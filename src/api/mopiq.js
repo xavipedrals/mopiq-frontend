@@ -5,7 +5,14 @@ import { supabase, supabaseAnonKey, supabaseUrl } from '../supabaseInit';
 import { getDownloadURL, ref as storageRef } from 'firebase/storage';
 import { doc, getDoc } from 'firebase/firestore';
 import { db, storage } from '../firebaseInit';
-import { deleteFirebaseUser, getAccessToken, getCurrentUser, logout } from '../auth/session';
+import {
+  deleteFirebaseUser,
+  getAccessToken,
+  getCurrentUser,
+  hasRecentFirebaseLogin,
+  logout,
+  runAccountDeletion,
+} from '../auth/session';
 import { MAX_REVIEW_DURATION_MS, PAGE_SIZE } from '../constants';
 import { CARD_BROWSE_FIRST_PAGE, defaultCardBrowseQuery, toBrowseDeckCardsParams } from '../study/cardBrowse';
 import { ankiDayEndExclusive, ankiDayStart, ankiDayString, studyDayWireFields, toIso } from '../study/ankiDay';
@@ -1114,41 +1121,48 @@ export async function resetDeckProgress(deck) {
 }
 
 export async function deleteCurrentAccount() {
+  if (!hasRecentFirebaseLogin()) {
+    const retry = new Error('Sign in again, then delete your account.');
+    retry.code = 'requires-recent-login';
+    throw retry;
+  }
   const token = await getAccessToken();
   if (!token) throw new Error('Could not delete this account');
-  try {
-    await deleteFirebaseUser();
-  } catch (error) {
-    if (error?.code === 'auth/requires-recent-login') {
-      const retry = new Error('Sign in again, then delete your account.');
-      retry.code = 'requires-recent-login';
-      throw retry;
+  await runAccountDeletion(async () => {
+    const response = await fetch(edgeFunctionUrl('delete_current_user'), {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        apikey: supabaseAnonKey,
+      },
+    });
+    const text = await response.text();
+    let parsed = null;
+    try {
+      parsed = text ? JSON.parse(text) : null;
+    } catch {
+      parsed = null;
     }
-    throw error;
-  }
-  const response = await fetch(edgeFunctionUrl('delete_current_user'), {
-    method: 'DELETE',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      apikey: supabaseAnonKey,
-    },
+    if (!response.ok) {
+      throw new Error(parsed?.error || text || 'Could not delete this account');
+    }
+    try {
+      await deleteFirebaseUser();
+    } catch (error) {
+      if (error?.code === 'auth/requires-recent-login') {
+        const retry = new Error('Sign in again, then delete your account.');
+        retry.code = 'requires-recent-login';
+        throw retry;
+      }
+      throw error;
+    }
+    try {
+      await logout();
+    } catch {
+      // Firebase/Supabase sessions may already be gone.
+    }
+    clearDeckCache();
   });
-  const text = await response.text();
-  let parsed = null;
-  try {
-    parsed = text ? JSON.parse(text) : null;
-  } catch {
-    parsed = null;
-  }
-  if (!response.ok) {
-    throw new Error(parsed?.error || text || 'Could not delete this account');
-  }
-  try {
-    await logout();
-  } catch {
-    // Firebase/Supabase sessions may already be gone.
-  }
-  clearDeckCache();
 }
 
 export async function requestTextToSpeech(text, language) {

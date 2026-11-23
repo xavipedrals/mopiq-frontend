@@ -15,8 +15,15 @@ import {
 import { auth, functions } from '../firebaseInit';
 import { supabase } from '../supabaseInit';
 import { registerWebDevice } from '../api/userDevice';
+import { clearDeckCache } from '../api/deckCache';
 import { trackWebLogin } from '../analytics';
 import { isLocalDebugHost } from '../debug/flags';
+import {
+  isRecentFirebaseLogin,
+  isTransientBridgeError,
+  sessionMatchesFirebaseUser,
+  tokenLooksExpired,
+} from './sessionIdentity';
 
 const getSupabaseTokens = httpsCallable(functions, 'getSupabaseTokensV1');
 const sendSignupVerificationEmail = httpsCallable(functions, 'sendSignupVerificationEmailV1');
@@ -29,6 +36,8 @@ export const authReady = new Promise((resolve) => {
 const listeners = new Set();
 let currentUser = null;
 let accessTokenInFlight = null;
+let accessTokenInFlightUid = null;
+let deletingAccount = false;
 
 function notify() {
   for (const fn of listeners) fn(currentUser);
@@ -43,11 +52,6 @@ function sessionUserFrom(firebaseUser, supabaseUid) {
   };
 }
 
-function tokenLooksExpired(session) {
-  const expiresAt = Number(session?.expires_at || 0) * 1000;
-  return Boolean(expiresAt && expiresAt < Date.now() + 30_000);
-}
-
 function trackWebSession() {
   if (!currentUser) return;
   void getAccessToken()
@@ -57,31 +61,62 @@ function trackWebSession() {
     });
 }
 
+async function syncCurrentUserFromSupabaseSession(firebaseUser) {
+  if (!firebaseUser || auth.currentUser?.uid !== firebaseUser.uid) {
+    currentUser = null;
+    return null;
+  }
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session?.user?.id || !sessionMatchesFirebaseUser(session, firebaseUser.uid)) {
+    currentUser = null;
+    return null;
+  }
+  currentUser = sessionUserFrom(firebaseUser, session.user.id);
+  return currentUser;
+}
+
 export async function getAccessToken() {
-  if (accessTokenInFlight) return accessTokenInFlight;
-  const pending = loadAccessToken().finally(() => {
-    if (accessTokenInFlight === pending) accessTokenInFlight = null;
+  const uid = auth.currentUser?.uid || null;
+  if (!uid) return null;
+  if (accessTokenInFlight && accessTokenInFlightUid === uid) return accessTokenInFlight;
+  const pending = loadAccessToken(uid).finally(() => {
+    if (accessTokenInFlight === pending) {
+      accessTokenInFlight = null;
+      accessTokenInFlightUid = null;
+    }
   });
   accessTokenInFlight = pending;
+  accessTokenInFlightUid = uid;
   return pending;
 }
 
-async function loadAccessToken() {
-  if (!auth.currentUser) return null;
-  const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (!userError && userData.user) {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (session?.access_token && !tokenLooksExpired(session)) {
+async function loadAccessToken(expectedUid) {
+  if (deletingAccount || auth.currentUser?.uid !== expectedUid) return null;
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session?.access_token && sessionMatchesFirebaseUser(session, expectedUid)) {
+    if (!tokenLooksExpired(session)) {
       return session.access_token;
     }
+    const refreshed = await supabase.auth.refreshSession();
+    if (
+      !refreshed.error &&
+      refreshed.data.session?.access_token &&
+      sessionMatchesFirebaseUser(refreshed.data.session, expectedUid)
+    ) {
+      return refreshed.data.session.access_token;
+    }
+  } else if (session) {
+    // Cached Supabase session belongs to a different Firebase user; clear locally
+    // before re-bridging so sibling devices are never signed out.
+    await supabase.auth.signOut({ scope: 'local' });
   }
-  const refreshed = await supabase.auth.refreshSession();
-  if (!refreshed.error && refreshed.data.session?.access_token) {
-    return refreshed.data.session.access_token;
+  await bridgeSupabaseSession(expectedUid);
+  if (auth.currentUser?.uid !== expectedUid) return null;
+  const { data: { session: bridgedSession } } = await supabase.auth.getSession();
+  if (!bridgedSession?.access_token || !sessionMatchesFirebaseUser(bridgedSession, expectedUid)) {
+    return null;
   }
-  await bridgeSupabaseSession();
-  const { data: { session } } = await supabase.auth.getSession();
-  return session?.access_token || null;
+  return bridgedSession.access_token;
 }
 
 export function onSessionChange(fn) {
@@ -98,17 +133,39 @@ export function isLoggedIn() {
   return Boolean(currentUser);
 }
 
-async function bridgeSupabaseSession() {
+async function callTokenBridgeWithRetry(firebaseUser, attempts = 3) {
+  let lastError = null;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    if (auth.currentUser?.uid !== firebaseUser.uid) {
+      return null;
+    }
+    try {
+      if (attempt > 0) {
+        await firebaseUser.getIdToken(true);
+      }
+      return await getSupabaseTokens();
+    } catch (error) {
+      lastError = error;
+      if (attempt === attempts - 1 || !isTransientBridgeError(error)) {
+        throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
+    }
+  }
+  throw lastError;
+}
+
+async function bridgeSupabaseSession(expectedUid) {
   const firebaseUser = auth.currentUser;
-  if (!firebaseUser) {
-    await supabase.auth.signOut();
+  if (!firebaseUser || (expectedUid && firebaseUser.uid !== expectedUid)) {
+    await supabase.auth.signOut({ scope: 'local' });
     currentUser = null;
     return;
   }
-  if (!firebaseUser.email) {
-    throw new Error('This account has no email, so web study is not available. Use the iOS app, or sign in with Apple, Google, or email.');
+  const result = await callTokenBridgeWithRetry(firebaseUser);
+  if (!result || auth.currentUser?.uid !== firebaseUser.uid) {
+    return;
   }
-  const result = await getSupabaseTokens();
   const data = result.data || {};
   if (!data.access_token || !data.refresh_token) {
     throw new Error('Could not create a study session. Please try again.');
@@ -118,21 +175,29 @@ async function bridgeSupabaseSession() {
     refresh_token: data.refresh_token,
   });
   if (error) throw error;
+  if (auth.currentUser?.uid !== firebaseUser.uid) {
+    await supabase.auth.signOut({ scope: 'local' });
+    currentUser = null;
+    return;
+  }
   currentUser = sessionUserFrom(firebaseUser, data.supabase_uid);
 }
 
 onAuthStateChanged(auth, async (user) => {
+  if (deletingAccount) {
+    readyResolve();
+    return;
+  }
   try {
     if (user) {
       const token = await getAccessToken();
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!token || !session?.user?.id) {
+      if (!token) {
         currentUser = null;
       } else {
-        currentUser = sessionUserFrom(user, session.user.id);
+        await syncCurrentUserFromSupabaseSession(user);
       }
     } else {
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: 'local' });
       currentUser = null;
     }
   } catch (error) {
@@ -145,13 +210,21 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-export async function loginWithEmail(email, password) {
-  await signInWithEmailAndPassword(auth, email, password);
+async function completeSignIn(trackLogin = true) {
+  const firebaseUser = auth.currentUser;
   const token = await getAccessToken();
+  if (token && firebaseUser) {
+    await syncCurrentUserFromSupabaseSession(firebaseUser);
+  }
   notify();
   trackWebSession();
-  void trackWebLogin();
-  return Boolean(token);
+  if (trackLogin) void trackWebLogin();
+  return Boolean(token && currentUser);
+}
+
+export async function loginWithEmail(email, password) {
+  await signInWithEmailAndPassword(auth, email, password);
+  return completeSignIn(true);
 }
 
 export async function registerWithEmail(name, email, password) {
@@ -164,20 +237,13 @@ export async function registerWithEmail(name, email, password) {
   } catch (error) {
     console.warn('Could not confirm signup verification email', error?.code);
   }
-  const token = await getAccessToken();
-  notify();
-  trackWebSession();
-  return Boolean(token);
+  return completeSignIn(false);
 }
 
 export async function loginWithGoogle() {
   const provider = new GoogleAuthProvider();
   await signInWithPopup(auth, provider);
-  const token = await getAccessToken();
-  notify();
-  trackWebSession();
-  void trackWebLogin();
-  return Boolean(token);
+  return completeSignIn(true);
 }
 
 export async function loginWithApple() {
@@ -185,11 +251,7 @@ export async function loginWithApple() {
   provider.addScope('email');
   provider.addScope('name');
   await signInWithPopup(auth, provider);
-  const token = await getAccessToken();
-  notify();
-  trackWebSession();
-  void trackWebLogin();
-  return Boolean(token);
+  return completeSignIn(true);
 }
 
 export async function updateAccountDisplayName(name) {
@@ -209,10 +271,9 @@ export async function signInWithImpersonationToken(token) {
   }
   const trimmed = String(token || '').trim();
   if (!trimmed) throw new Error('Paste a custom token.');
+  clearDeckCache();
   await signInWithCustomToken(auth, trimmed);
-  await getAccessToken();
-  notify();
-  trackWebSession();
+  await completeSignIn(false);
 }
 
 export async function resetPassword(email) {
@@ -220,10 +281,24 @@ export async function resetPassword(email) {
 }
 
 export async function logout() {
-  await firebaseSignOut(auth);
-  await supabase.auth.signOut();
   currentUser = null;
+  clearDeckCache();
+  await firebaseSignOut(auth);
+  await supabase.auth.signOut({ scope: 'local' });
   notify();
+}
+
+export function hasRecentFirebaseLogin() {
+  return isRecentFirebaseLogin(auth.currentUser?.metadata?.lastSignInTime);
+}
+
+export async function runAccountDeletion(operation) {
+  deletingAccount = true;
+  try {
+    return await operation();
+  } finally {
+    deletingAccount = false;
+  }
 }
 
 export async function deleteFirebaseUser() {
@@ -241,6 +316,7 @@ export async function ensureSession() {
   if (auth.currentUser) {
     const token = await getAccessToken();
     if (token) {
+      await syncCurrentUserFromSupabaseSession(auth.currentUser);
       notify();
       trackWebSession();
     }

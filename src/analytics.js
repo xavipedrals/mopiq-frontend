@@ -67,6 +67,7 @@ export function shouldTrackAnonymousLanding({ loggedIn, path, nextQuery }) {
 let analyticsClient;
 
 async function initializeAnalyticsClient() {
+  if (import.meta.env?.VITE_MOPIQ_STAGING === 'local') return null;
   const { getAnalytics, initializeAnalytics, isSupported, logEvent } = await import('firebase/analytics');
   const { app } = await import('./firebaseInit');
   if (!(await isSupported())) return null;

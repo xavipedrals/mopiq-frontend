@@ -5,9 +5,9 @@ import vue from '@vitejs/plugin-vue';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { visitorCountryPlugin } from './visitorCountryPlugin.js';
 
-function supabaseFunctionsProxy(): ProxyOptions {
+function supabaseFunctionsProxy(staging = false): ProxyOptions {
   return {
-    target: 'https://gytvwrpkwjegeatpvyqu.supabase.co',
+    target: staging ? 'http://127.0.0.1:55421' : 'https://gytvwrpkwjegeatpvyqu.supabase.co',
     changeOrigin: true,
     timeout: 0,
     proxyTimeout: 0,
@@ -22,8 +22,14 @@ function supabaseFunctionsProxy(): ProxyOptions {
   };
 }
 
-export default defineConfig(({ command, mode }) => {
-  const env = loadEnv(mode, process.cwd(), ['VITE_SENTRY_DSN', 'SENTRY_AUTH_TOKEN']);
+export default defineConfig(({ command, mode, isPreview }) => {
+  const env = loadEnv(mode, process.cwd(), ['VITE_', 'SENTRY_AUTH_TOKEN']);
+  const staging = mode === 'staging';
+  if ((staging && env.VITE_MOPIQ_STAGING !== 'local')
+      || (!staging && env.VITE_MOPIQ_STAGING)
+      || (staging && (command === 'build' || isPreview))) {
+    throw new Error('Use staging mode with VITE_MOPIQ_STAGING=local for local development only.');
+  }
   const sentryBuild = command === 'build' && Boolean(env.VITE_SENTRY_DSN);
   const uploadSourceMaps = sentryBuild && Boolean(env.SENTRY_AUTH_TOKEN);
 
@@ -53,11 +59,13 @@ export default defineConfig(({ command, mode }) => {
       },
     },
     server: {
-      port: 8080,
+      port: staging ? 55430 : 8080,
+      host: staging ? '127.0.0.1' : undefined,
+      strictPort: staging,
       // Sandbox checkout has to be opened from an approved https host.
       allowedHosts: mode === 'sandbox' ? true : undefined,
       proxy: {
-        '/functions/v1': supabaseFunctionsProxy(),
+        '/functions/v1': supabaseFunctionsProxy(staging),
       },
     },
     preview: {

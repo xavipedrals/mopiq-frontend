@@ -1,8 +1,9 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore } from 'firebase/firestore';
-import { getStorage } from 'firebase/storage';
-import { getAuth } from 'firebase/auth';
-import { getFunctions } from 'firebase/functions';
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
+import { connectStorageEmulator, getStorage } from 'firebase/storage';
+import { connectAuthEmulator, getAuth } from 'firebase/auth';
+import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
+import { localStaging } from './localStaging';
 
 const firebaseConfig = {
   apiKey: "AIzaSyDOZJJ4okDK--j4iZHzx750S6rCt8BQ0mc",
@@ -14,10 +15,17 @@ const firebaseConfig = {
   measurementId: "G-HKWN8CG2E8"
 };
 
-const app = initializeApp(firebaseConfig);
+const app = initializeApp(localStaging?.firebase ?? firebaseConfig);
 const db = getFirestore(app);
 const storage = getStorage(app);
 const auth = getAuth(app);
 const functions = getFunctions(app, 'us-central1');
+
+if (localStaging) {
+  connectAuthEmulator(auth, 'http://127.0.0.1:55499');
+  connectFirestoreEmulator(db, '127.0.0.1', 55480);
+  connectStorageEmulator(storage, '127.0.0.1', 55419);
+  connectFunctionsEmulator(functions, '127.0.0.1', 55401);
+}
 
 export { app, db, storage, auth, functions };
