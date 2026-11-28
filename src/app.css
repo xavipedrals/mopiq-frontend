@@ -274,6 +274,18 @@ html[data-theme="dark"]:has(body.app-shell) {
   background-color: #1E293C;
 }
 
+html:has(.landing, .pp),
+body:has(.landing, .pp) {
+  background-color: #fffdf7;
+  background-image: none;
+}
+
+html[data-theme="dark"]:has(.landing, .pp),
+html[data-theme="dark"] body:has(.landing, .pp) {
+  background-color: #0f1422;
+  background-image: none;
+}
+
 .ios-search {
   display: flex;
   align-items: center;

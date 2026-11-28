@@ -4,6 +4,7 @@ import {
   OAuthProvider,
   createUserWithEmailAndPassword,
   deleteUser,
+  getAdditionalUserInfo,
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithCustomToken,
@@ -38,6 +39,7 @@ let currentUser = null;
 let accessTokenInFlight = null;
 let accessTokenInFlightUid = null;
 let deletingAccount = false;
+const onboardingCompletionCache = new Map();
 
 function notify() {
   for (const fn of listeners) fn(currentUser);
@@ -133,6 +135,27 @@ export function isLoggedIn() {
   return Boolean(currentUser);
 }
 
+/** True when Firebase holds a restored user even if the Supabase bridge has not completed yet. */
+export function hasPendingFirebaseUser() {
+  return Boolean(auth.currentUser);
+}
+
+/**
+ * Ensures the Supabase session is valid and identity-bound to the current
+ * Firebase user, then returns the verified Supabase user ID (or null).
+ */
+export async function getAuthenticatedSupabaseUserId() {
+  const firebaseUser = auth.currentUser;
+  if (!firebaseUser || deletingAccount) return null;
+  const token = await getAccessToken();
+  if (!token) return null;
+  if (currentUser?.firebaseUid === firebaseUser.uid && currentUser?.supabaseUid) {
+    return currentUser.supabaseUid;
+  }
+  const synced = await syncCurrentUserFromSupabaseSession(firebaseUser);
+  return synced?.supabaseUid || null;
+}
+
 async function callTokenBridgeWithRetry(firebaseUser, attempts = 3) {
   let lastError = null;
   for (let attempt = 0; attempt < attempts; attempt += 1) {
@@ -222,6 +245,64 @@ async function completeSignIn(trackLogin = true) {
   return Boolean(token && currentUser);
 }
 
+function normalizeOnboardingFlag(value) {
+  if (value === true) return true;
+  if (value === false) return false;
+  return null;
+}
+
+export async function getOnboardingCompletion({ force = false } = {}) {
+  await authReady;
+  const uid = currentUser?.supabaseUid;
+  if (!uid) return null;
+  if (!force && onboardingCompletionCache.has(uid)) {
+    return onboardingCompletionCache.get(uid);
+  }
+  const token = await getAccessToken();
+  if (!token || currentUser?.supabaseUid !== uid) return null;
+  const { data, error } = await supabase.auth.getUser();
+  if (error || data?.user?.id !== uid) return null;
+  const flag = normalizeOnboardingFlag(data.user.user_metadata?.mopiq_onboarding_completed);
+  onboardingCompletionCache.set(uid, flag);
+  return flag;
+}
+
+export async function markOnboardingPending() {
+  const uid = currentUser?.supabaseUid;
+  if (!uid) return false;
+  const token = await getAccessToken();
+  if (!token || currentUser?.supabaseUid !== uid) return false;
+  const { data, error } = await supabase.auth.updateUser({
+    data: { mopiq_onboarding_completed: false },
+  });
+  if (error || data?.user?.id !== uid) {
+    console.warn('Could not mark onboarding pending', error);
+    return false;
+  }
+  onboardingCompletionCache.set(uid, false);
+  return true;
+}
+
+export async function markOnboardingCompleted(statsId) {
+  const uid = currentUser?.supabaseUid;
+  if (!uid) throw new Error('Sign in to save onboarding.');
+  const token = await getAccessToken();
+  if (!token || currentUser?.supabaseUid !== uid) throw new Error('Session changed while saving onboarding.');
+  const metadata = {
+    mopiq_onboarding_completed: true,
+    ...(statsId ? { mopiq_onboarding_stats_id: statsId } : {}),
+  };
+  const { data, error } = await supabase.auth.updateUser({ data: metadata });
+  if (error || data?.user?.id !== uid) {
+    throw error || new Error('Onboarding completion was not confirmed.');
+  }
+  if (data.user.user_metadata?.mopiq_onboarding_completed !== true) {
+    throw new Error('Onboarding completion was not confirmed.');
+  }
+  onboardingCompletionCache.set(uid, true);
+  return true;
+}
+
 export async function loginWithEmail(email, password) {
   await signInWithEmailAndPassword(auth, email, password);
   return completeSignIn(true);
@@ -237,21 +318,29 @@ export async function registerWithEmail(name, email, password) {
   } catch (error) {
     console.warn('Could not confirm signup verification email', error?.code);
   }
-  return completeSignIn(false);
+  const ready = await completeSignIn(false);
+  if (ready) await markOnboardingPending();
+  return ready;
 }
 
 export async function loginWithGoogle() {
   const provider = new GoogleAuthProvider();
-  await signInWithPopup(auth, provider);
-  return completeSignIn(true);
+  const result = await signInWithPopup(auth, provider);
+  const isNew = Boolean(getAdditionalUserInfo(result)?.isNewUser);
+  const ready = await completeSignIn(true);
+  if (ready && isNew) await markOnboardingPending();
+  return ready;
 }
 
 export async function loginWithApple() {
   const provider = new OAuthProvider('apple.com');
   provider.addScope('email');
   provider.addScope('name');
-  await signInWithPopup(auth, provider);
-  return completeSignIn(true);
+  const result = await signInWithPopup(auth, provider);
+  const isNew = Boolean(getAdditionalUserInfo(result)?.isNewUser);
+  const ready = await completeSignIn(true);
+  if (ready && isNew) await markOnboardingPending();
+  return ready;
 }
 
 export async function updateAccountDisplayName(name) {
@@ -282,6 +371,7 @@ export async function resetPassword(email) {
 
 export async function logout() {
   currentUser = null;
+  onboardingCompletionCache.clear();
   clearDeckCache();
   await firebaseSignOut(auth);
   await supabase.auth.signOut({ scope: 'local' });

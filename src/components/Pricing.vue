@@ -1,169 +1,276 @@
 <template>
-  <div class="pp">
-    <div class="pp-aurora" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span></div>
-
-    <div class="pp-nav-shell">
-      <header class="pp-nav">
+  <div class="pp" :class="{ 'is-dark': currentTheme === 'dark' }">
+    <header class="pp-nav">
+      <div class="pp-wrap pp-nav-inner">
         <router-link class="pp-brand" to="/">
-          <img src="/logo-small.svg" alt="" width="30" height="22">
-          mopiq
+          <img src="/logo-small.svg" alt="Mopiq" width="34" height="25">
+          <span>Mopiq</span>
         </router-link>
         <nav class="pp-nav-links" aria-label="On this page">
-          <a href="#features">Features</a>
           <a href="#compare">Compare</a>
+          <a href="#features">Features</a>
           <a href="#faq">FAQ</a>
-          <router-link class="pp-login" :to="accountTo">{{ loggedIn ? 'My decks' : 'Log in' }}</router-link>
         </nav>
-      </header>
-    </div>
-
-    <main class="pp-wrap">
-      <section class="pp-hero">
-        <span class="pp-chip"><b>PLUS</b> Everything in Mopiq, without the limits</span>
-        <h1>Learn more. Forget less. <span class="pp-grad">No daily cap.</span></h1>
-        <p>Mopiq Plus gives you unlimited study, AI that schedules every review, and 10,000+ premium decks for medicine, languages, school and more.</p>
-
-        <div ref="billing" class="pp-billing" role="radiogroup" aria-label="Billing">
-          <span class="pp-thumb" :class="frequency" aria-hidden="true"></span>
+        <div class="pp-nav-right">
           <button
+            class="pp-theme-btn"
             type="button"
-            role="radio"
-            :aria-checked="frequency === 'month'"
-            :tabindex="frequency === 'month' ? 0 : -1"
-            @click="frequency = 'month'"
-            @keydown="onBillingKey"
-          >Monthly</button>
-          <button
-            type="button"
-            role="radio"
-            :aria-checked="frequency === 'year'"
-            :tabindex="frequency === 'year' ? 0 : -1"
-            @click="frequency = 'year'"
-            @keydown="onBillingKey"
+            :aria-label="currentTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+            @click="toggleTheme"
           >
-            Yearly
-            <span v-if="savingsPercent" class="pp-save">−{{ savingsPercent }}%</span>
+            <span></span>
           </button>
+          <router-link class="pp-pill-btn sm" :to="accountTo">
+            {{ loggedIn ? 'My decks' : 'Log in' }}
+          </router-link>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="pp-wrap">
+      <section class="pp-hero-stage">
+        <div class="pp-hero-copy">
+          <span class="pp-eyebrow">Mopiq Plus</span>
+          <h1>Study without a <span class="pp-hl">daily cap.</span></h1>
+          <p class="pp-lede">
+            Everything in Mopiq unlocked on one account — iPhone, iPad, Mac, Android and web.
+          </p>
+          <ul class="pp-perks">
+            <li><span class="pp-perk-ic"><Glyph d="M5 12.5l4.5 4.5L19 7" /></span>Unlimited flashcard reviews every day</li>
+            <li><span class="pp-perk-ic"><Glyph d="M5 12.5l4.5 4.5L19 7" /></span>Unlimited AI quiz questions &amp; explanations</li>
+            <li><span class="pp-perk-ic"><Glyph d="M5 12.5l4.5 4.5L19 7" /></span>AI-optimised spaced repetition schedule</li>
+            <li><span class="pp-perk-ic"><Glyph d="M5 12.5l4.5 4.5L19 7" /></span>Ready-to-study premade decks &amp; 2 streak freezes</li>
+          </ul>
+          <blockquote class="pp-quote">
+            <p>“I use it regularly for medical school. Much nicer than classic Anki — and it actually makes studying fun.”</p>
+            <cite>★★★★★ · Lucy · Medical student · App Store (4.7 ★)</cite>
+          </blockquote>
         </div>
 
-        <p v-if="errorMessage" class="pp-error" role="alert">{{ errorMessage }}</p>
-        <p v-else-if="selectedQuote?.trialPeriod" class="pp-error" role="status">This plan is temporarily unavailable. Please choose another billing option.</p>
+        <div ref="plusCard" class="pp-picker-card">
+          <div class="pp-picker-head">
+            <h2>Choose your plan</h2>
+            <span class="pp-cancel-pill">Cancel anytime</span>
+          </div>
 
-        <div class="pp-pricing">
-          <article class="pp-tier">
-            <div class="pp-tier-head"><h2>Free</h2></div>
-            <p class="pp-lead">For trying Mopiq out</p>
-            <div class="pp-amount"><strong>{{ freePrice }}</strong><span>forever</span></div>
-            <p class="pp-amount-note">No card needed</p>
-            <router-link class="pp-btn pp-btn-ghost" :to="accountTo">Keep studying for free</router-link>
-            <ul class="pp-list">
-              <li><Glyph d="M5 12.5l4.5 4.5L19 7" />Create and study your own decks</li>
-              <li><Glyph d="M5 12.5l4.5 4.5L19 7" />{{ dailyLimit }} cards a day</li>
-              <li><Glyph d="M5 12.5l4.5 4.5L19 7" />AI quizzes within your daily allowance</li>
-              <li class="pp-dim"><Glyph d="M6 6l12 12M18 6 6 18" />AI-optimised review schedule</li>
-              <li class="pp-dim"><Glyph d="M6 6l12 12M18 6 6 18" />Premium pre-made decks</li>
-            </ul>
-          </article>
+          <p v-if="errorMessage" class="pp-error" role="alert">{{ errorMessage }}</p>
+          <p v-else-if="selectedQuote?.trialPeriod" class="pp-error" role="status">
+            This plan is temporarily unavailable. Please choose another billing option.
+          </p>
 
-          <article ref="plusCard" class="pp-tier pp-plus">
-            <div class="pp-tier-head">
-              <h2>Mopiq Plus</h2>
-              <span class="pp-plan-badge">{{ badge }}</span>
-            </div>
-            <p class="pp-lead">For learning without limits</p>
-            <div class="pp-amount" :key="heroAmount + heroPer" aria-live="polite">
-              <strong>{{ heroAmount }}</strong><span>{{ heroPer }}</span>
-            </div>
-            <p class="pp-amount-note">
-              <template v-if="frequency === 'year' && yearQuote">
-                {{ yearQuote.formatted }} billed yearly
-                <template v-if="savingsPercent"> · <b>save {{ savingsPercent }}%</b></template>
-              </template>
-              <template v-else-if="monthQuote">Billed monthly · cancel anytime</template>
-              <template v-else>Loading prices…</template>
-            </p>
-            <router-link v-if="alreadyPlus" class="pp-btn pp-btn-grad" to="/decks">Plus is active</router-link>
-            <button v-else class="pp-btn pp-btn-grad" type="button" :disabled="!canSubscribe" @click="subscribe">
-              {{ ctaLabel }}
-              <Glyph d="M5 12h14M13 6l6 6-6 6" />
+          <div ref="billing" class="pp-plan-opts" role="radiogroup" aria-label="Billing plan">
+            <button
+              type="button"
+              role="radio"
+              class="pp-plan-opt"
+              :class="{ on: frequency === 'year' }"
+              :aria-checked="frequency === 'year'"
+              :tabindex="frequency === 'year' ? 0 : -1"
+              @click="frequency = 'year'"
+              @keydown="onBillingKey"
+            >
+              <span class="pp-plan-left">
+                <span class="pp-radio" aria-hidden="true"></span>
+                <span>
+                  <strong>
+                    Yearly
+                    <span v-if="savingsPercent" class="pp-save-pill">SAVE {{ savingsPercent }}%</span>
+                  </strong>
+                  <small>
+                    <template v-if="yearQuote">{{ yearQuote.formatted }} billed once a year</template>
+                    <template v-else-if="loadingPrices">Loading yearly price…</template>
+                    <template v-else>Billed once a year</template>
+                  </small>
+                </span>
+              </span>
+              <span class="pp-plan-right" aria-live="polite">
+                <b>{{ yearlyDisplayAmount }}</b>
+                <span>{{ yearlyDisplayPer }}</span>
+              </span>
             </button>
-            <p class="pp-fine">{{ alreadyPlus ? 'This account already has Plus, from the website or the iPhone app. You do not need to buy it again.' : finePrint }}</p>
-            <ul class="pp-list">
-              <li><Glyph d="M5 12.5l4.5 4.5L19 7" />Unlimited cards every day</li>
-              <li><Glyph d="M5 12.5l4.5 4.5L19 7" />Unlimited AI quiz questions</li>
-              <li><Glyph d="M5 12.5l4.5 4.5L19 7" />AI that improves your learning quality and speed</li>
-              <li><Glyph d="M5 12.5l4.5 4.5L19 7" />10,000+ premium pre-made decks</li>
-              <li><Glyph d="M5 12.5l4.5 4.5L19 7" />The same Plus features as the iPhone app</li>
-            </ul>
-          </article>
+
+            <button
+              type="button"
+              role="radio"
+              class="pp-plan-opt"
+              :class="{ on: frequency === 'month' }"
+              :aria-checked="frequency === 'month'"
+              :tabindex="frequency === 'month' ? 0 : -1"
+              @click="frequency = 'month'"
+              @keydown="onBillingKey"
+            >
+              <span class="pp-plan-left">
+                <span class="pp-radio" aria-hidden="true"></span>
+                <span>
+                  <strong>Monthly</strong>
+                  <small>Flexible · billed monthly</small>
+                </span>
+              </span>
+              <span class="pp-plan-right" aria-live="polite">
+                <b>{{ monthlyDisplayAmount }}</b>
+                <span>{{ monthQuote ? '/ month' : '' }}</span>
+              </span>
+            </button>
+          </div>
+
+          <router-link v-if="alreadyPlus" class="pp-cta-btn" to="/decks">Plus is active</router-link>
+          <button
+            v-else
+            class="pp-cta-btn"
+            type="button"
+            :disabled="!canSubscribe"
+            @click="subscribe"
+          >
+            {{ ctaLabel }}
+            <Glyph d="M5 12h14M13 6l6 6-6 6" />
+          </button>
+
+          <p class="pp-fine">
+            {{
+              alreadyPlus
+                ? 'This account already has Plus, from the website or the iPhone app. You do not need to buy it again.'
+                : finePrint
+            }}
+          </p>
+
+          <router-link class="pp-free-link" :to="accountTo">
+            Or <b>keep studying for free</b> ({{ freePrice }} forever · {{ dailyLimit }} cards/day, no card needed)
+          </router-link>
         </div>
       </section>
 
-      <section id="features" class="pp-subjects">
-        <span class="pp-eyebrow">Made for whatever you're studying</span>
-        <h2>One subscription. Every subject.</h2>
-        <div class="pp-chips">
-          <span v-for="topic in topics" :key="topic.label"><span class="pp-topic-icon" aria-hidden="true">{{ topic.icon }}</span>{{ topic.label }}</span>
-        </div>
-        <div class="pp-highlights">
-          <article>
-            <div class="pp-ic"><Glyph d="M7 8c-2.2 0-4 1.8-4 4s1.8 4 4 4c3 0 7-8 10-8 2.2 0 4 1.8 4 4s-1.8 4-4 4c-3 0-7-8-10-8z" /></div>
-            <h3>Study on your schedule</h3>
-            <p>No daily limits. Do ten cards on the bus or five hundred the night before an exam.</p>
-          </article>
-          <article>
-            <div class="pp-ic"><Glyph d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z" /></div>
-            <h3>Reviews that adapt to you</h3>
-            <p>Mopiq's AI learns what you know and what you're about to forget, so each session counts.</p>
-          </article>
-          <article>
-            <div class="pp-ic"><Glyph :d="['M5 8h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z', 'M7 4h12a2 2 0 0 1 2 2v10']" /></div>
-            <h3>Skip the setup</h3>
-            <p>Open one of more than 10,000 premium decks and start learning in seconds.</p>
-          </article>
-        </div>
-      </section>
+      <div class="pp-trust-row">
+        <span><b class="pp-stars-inline">★★★★★</b> 4.7 on the App Store</span>
+        <span aria-hidden="true">•</span>
+        <span>Secure checkout via Paddle</span>
+        <span aria-hidden="true">•</span>
+        <span>Syncs across iPhone, iPad, Mac, Android &amp; web</span>
+      </div>
 
-      <section id="compare" class="pp-compare-wrap">
-        <span class="pp-eyebrow">Compare</span>
-        <h2>Free vs. Plus, side by side</h2>
-        <div class="pp-compare">
+      <section id="compare" class="pp-section">
+        <div class="pp-section-head">
+          <span class="pp-eyebrow">Compare</span>
+          <h2>Free vs. Plus, side by side</h2>
+        </div>
+        <div class="pp-compare-card">
           <table>
             <thead>
-              <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Plus</th></tr>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Free</th>
+                <th scope="col">Mopiq Plus</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><td>Your own decks</td><td class="pp-yes">✓</td><td class="pp-yes">✓</td></tr>
-              <tr><td>Cards per day</td><td>{{ dailyLimit }}</td><td>Unlimited</td></tr>
-              <tr><td>AI quiz questions</td><td>Daily allowance</td><td>Unlimited</td></tr>
-              <tr><td>AI-optimised reviews</td><td class="pp-no">—</td><td class="pp-yes">✓</td></tr>
-              <tr><td>10,000+ premium decks</td><td class="pp-no">—</td><td class="pp-yes">✓</td></tr>
+              <tr>
+                <td>Your own decks &amp; cross-device sync</td>
+                <td class="pp-yes">✓</td>
+                <td class="pp-yes">✓</td>
+              </tr>
+              <tr>
+                <td>Cards per day</td>
+                <td>{{ dailyLimit }}</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <td>AI quiz questions</td>
+                <td>Daily allowance</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <td>AI-optimised review schedule</td>
+                <td class="pp-no">—</td>
+                <td class="pp-yes">✓</td>
+              </tr>
+              <tr>
+                <td>Ready-to-study premade decks</td>
+                <td class="pp-no">—</td>
+                <td class="pp-yes">✓</td>
+              </tr>
+              <tr>
+                <td>Streak freeze slots</td>
+                <td>1 slot</td>
+                <td>2 slots</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section id="faq" class="pp-faq">
-        <div>
+      <section id="features" class="pp-section">
+        <div class="pp-section-head">
+          <span class="pp-eyebrow">Made for whatever you’re studying</span>
+          <h2>One subscription. Every subject.</h2>
+        </div>
+        <div class="pp-chips">
+          <span v-for="topic in topics" :key="topic.label">
+            <span class="pp-topic-icon" aria-hidden="true">{{ topic.icon }}</span>{{ topic.label }}
+          </span>
+        </div>
+        <div class="pp-bento">
+          <article class="bg-lilac">
+            <span class="pp-bento-pill">
+              <Glyph d="M7 8c-2.2 0-4 1.8-4 4s1.8 4 4 4c3 0 7-8 10-8 2.2 0 4 1.8 4 4s-1.8 4-4 4c-3 0-7-8-10-8z" />
+              Unlimited
+            </span>
+            <h3>Study on your schedule</h3>
+            <p>No daily limits. Do ten cards on the bus or five hundred the night before an exam.</p>
+          </article>
+          <article class="bg-mint">
+            <span class="pp-bento-pill">
+              <Glyph d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z" />
+              Smart SRS
+            </span>
+            <h3>Reviews that adapt to you</h3>
+            <p>Mopiq’s AI learns what you know and what you’re about to forget, so each session counts.</p>
+          </article>
+          <article class="bg-peach">
+            <span class="pp-bento-pill">
+              <Glyph :d="['M5 8h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z', 'M7 4h12a2 2 0 0 1 2 2v10']" />
+              Instant decks
+            </span>
+            <h3>Skip the setup</h3>
+            <p>Open ready-to-study premade decks across medicine, languages, law, nursing and more.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="pp-section">
+        <div class="pp-section-head">
           <span class="pp-eyebrow">FAQ</span>
           <h2>Questions, answered</h2>
-          <p class="pp-sub">Can't find what you need? <a :href="helpUrl" target="_blank" rel="noopener">Contact support</a> and we'll help.</p>
+          <p class="pp-sub">
+            Can’t find what you need?
+            <a :href="helpUrl" target="_blank" rel="noopener">Contact support</a> and we’ll help.
+          </p>
         </div>
-        <div>
-          <details open>
-            <summary>When will I be charged?<Glyph d="M6 9l6 6 6-6" /></summary>
+        <div class="pp-faq-list">
+          <details class="pp-faq-item" open>
+            <summary>
+              <span>When will I be charged?</span>
+              <span class="pp-faq-plus" aria-hidden="true"><Glyph d="M12 5v14M5 12h14" /></span>
+            </summary>
             <p>Your first payment is taken at checkout. Monthly plans renew each month and yearly plans renew once a year, until you cancel. Web subscriptions do not include a free trial.</p>
           </details>
-          <details>
-            <summary>Can I switch or cancel later?<Glyph d="M6 9l6 6 6-6" /></summary>
+          <details class="pp-faq-item">
+            <summary>
+              <span>Can I switch or cancel later?</span>
+              <span class="pp-faq-plus" aria-hidden="true"><Glyph d="M12 5v14M5 12h14" /></span>
+            </summary>
             <p>Yes. Monthly and yearly plans renew automatically until you cancel from the link in your Paddle receipt. After you cancel, Plus stays active until the end of the period you already paid for.</p>
           </details>
-          <details>
-            <summary>I already subscribe in the iPhone app.<Glyph d="M6 9l6 6 6-6" /></summary>
-            <p>Log in with the same Mopiq account first. If Plus is already active, you're all set and don't need to buy it again.</p>
+          <details class="pp-faq-item">
+            <summary>
+              <span>I already subscribe in the iPhone app.</span>
+              <span class="pp-faq-plus" aria-hidden="true"><Glyph d="M12 5v14M5 12h14" /></span>
+            </summary>
+            <p>Log in with the same Mopiq account first. If Plus is already active, you’re all set and don’t need to buy it again.</p>
           </details>
-          <details>
-            <summary>Is payment secure?<Glyph d="M6 9l6 6 6-6" /></summary>
+          <details class="pp-faq-item">
+            <summary>
+              <span>Is payment secure?</span>
+              <span class="pp-faq-plus" aria-hidden="true"><Glyph d="M12 5v14M5 12h14" /></span>
+            </summary>
             <p>Checkout is handled by Paddle, our payment partner. Mopiq never sees or stores your card details.</p>
           </details>
         </div>
@@ -172,28 +279,46 @@
       <section class="pp-final">
         <h2>Your next exam will thank you.</h2>
         <p>{{ finalSub }}</p>
-        <router-link v-if="alreadyPlus" class="pp-btn pp-btn-grad" to="/decks">Plus is active</router-link>
-        <button v-else class="pp-btn pp-btn-grad" type="button" :disabled="!canSubscribe" @click="subscribe">
+        <router-link v-if="alreadyPlus" class="pp-final-btn" to="/decks">Plus is active</router-link>
+        <button
+          v-else
+          class="pp-final-btn"
+          type="button"
+          :disabled="!canSubscribe"
+          @click="subscribe"
+        >
           {{ ctaLabel }}
           <Glyph d="M5 12h14M13 6l6 6-6 6" />
         </button>
       </section>
 
       <footer class="pp-footer">
+        <router-link class="pp-brand" to="/">
+          <img src="/logo-small.svg" alt="Mopiq" width="30" height="22">
+          <span>Mopiq</span>
+        </router-link>
         <span>© {{ year }} Mopiq</span>
         <nav aria-label="Legal">
+          <router-link to="/">Home</router-link>
           <router-link to="/terms">Terms</router-link>
           <router-link to="/privacy">Privacy</router-link>
           <router-link to="/refund">Refund policy</router-link>
+          <a :href="helpUrl" target="_blank" rel="noopener">Support</a>
         </nav>
       </footer>
     </main>
 
     <div class="pp-sticky" :class="{ show: stickyVisible }">
-      <div><small>{{ stickyPlan }}</small><strong>{{ stickyPrice }}</strong></div>
-      <router-link v-if="alreadyPlus" class="pp-btn pp-btn-grad" to="/decks">Open decks</router-link>
-      <button v-else class="pp-btn pp-btn-grad" type="button" :disabled="!canSubscribe" @click="subscribe">{{ shortCta }}</button>
+      <div>
+        <small>{{ stickyPlan }}</small>
+        <strong>{{ stickyPrice }}</strong>
+      </div>
+      <router-link v-if="alreadyPlus" class="pp-sticky-btn" to="/decks">Open decks</router-link>
+      <button v-else class="pp-sticky-btn" type="button" :disabled="!canSubscribe" @click="subscribe">
+        {{ shortCta }}
+      </button>
     </div>
+
     <Login
       :open="loginOpen"
       inline
@@ -205,23 +330,15 @@
 </template>
 
 <script>
-import { trackProductEvent } from '../analytics';
-
-const observedPaddleTransactions = new Set();
-function trackCheckoutEvent(event) {
-  const id = event?.data?.transaction_id;
-  if (event?.name !== 'checkout.completed' || !id || observedPaddleTransactions.has(id)) return;
-  if (observedPaddleTransactions.size === 100) observedPaddleTransactions.delete(observedPaddleTransactions.values().next().value);
-  observedPaddleTransactions.add(id);
-  void trackProductEvent('purchase_confirmed');
-}
 import { h } from 'vue';
-import { initializePaddle } from '@paddle/paddle-js';
+import { trackProductEvent } from '../analytics';
 import { HELP_CENTER_URL } from '../constants';
 import { authReady, getCurrentUser, isLoggedIn } from '../auth/session';
 import { fetchUserProfile } from '../api/mopiq';
+import { getTheme, setTheme, subscribeTheme } from '../theme/theme';
 import Login from './Login.vue';
-import { readPaddleConfig } from '../pricing/paddleConfig';
+import { isProfilePremium } from '../pricing/entitlements';
+import { loadPaddleClient, openPlusCheckout, previewPlanQuotes } from '../pricing/paddleClient';
 import { plan } from '../pricing/plan';
 import { formatMoney, yearlyMonthlyEquivalent, yearlySavingsPercent } from '../pricing/money';
 import { FREE_CARD_DAILY_LIMIT } from '../study/freeStudyQuota';
@@ -250,6 +367,8 @@ export default {
     return {
       plan,
       frequency: 'year',
+      currentTheme: getTheme(),
+      unsubscribeTheme: null,
       paddle: null,
       quotes: {},
       currency: '',
@@ -302,21 +421,20 @@ export default {
       if (!this.yearQuote) return '';
       return yearlyMonthlyEquivalent(this.yearQuote.lowest, this.currency);
     },
-    heroAmount() {
-      if (this.loadingPrices || !this.selectedQuote) return '…';
-      if (this.frequency === 'year' && this.monthlyEquivalent) return this.monthlyEquivalent;
-      return this.selectedQuote.formatted;
+    yearlyDisplayAmount() {
+      if (this.loadingPrices || !this.yearQuote) return '…';
+      return this.monthlyEquivalent || this.yearQuote.formatted;
     },
-    heroPer() {
-      if (!this.selectedQuote) return '';
-      if (this.frequency === 'year' && this.monthlyEquivalent) return '/ month';
-      return this.frequency === 'year' ? '/ year' : '/ month';
+    yearlyDisplayPer() {
+      if (!this.yearQuote) return '';
+      return this.monthlyEquivalent ? '/ month' : '/ year';
+    },
+    monthlyDisplayAmount() {
+      if (this.loadingPrices || !this.monthQuote) return '…';
+      return this.monthQuote.formatted;
     },
     freePrice() {
-      return this.currency ? formatMoney(0, this.currency) : '…';
-    },
-    badge() {
-      return this.frequency === 'year' ? 'Most popular' : 'Flexible';
+      return this.currency ? formatMoney(0, this.currency) : '$0';
     },
     ctaLabel() {
       return this.frequency === 'year' ? 'Get Plus yearly' : 'Get Plus monthly';
@@ -339,7 +457,7 @@ export default {
     finePrint() {
       if (this.loadingPrices || !this.selectedQuote) return 'Prices load for your country before checkout.';
       const period = this.frequency === 'year' ? 'year' : 'month';
-      return `You'll be charged ${this.selectedQuote.formatted} today, then every ${period} until you cancel.`;
+      return `You’ll be charged ${this.selectedQuote.formatted} today, then every ${period} until you cancel. Web subscriptions do not include a free trial.`;
     },
     canSubscribe() {
       // Trials are configured on Paddle prices, so copy alone cannot remove them.
@@ -347,19 +465,18 @@ export default {
     },
   },
   async mounted() {
+    this.unsubscribeTheme = subscribeTheme((theme) => {
+      this.currentTheme = theme;
+    });
     this.observePlusCard();
     void trackProductEvent('paywall_view');
     await authReady;
     this.refreshAccount();
     await this.loadEntitlement();
     try {
-      const { environment, token } = readPaddleConfig();
-      const paddle = await initializePaddle({
-        environment, token,
-        ...(environment === 'production' ? { eventCallback: trackCheckoutEvent } : {}),
+      this.paddle = await loadPaddleClient({
+        onPurchaseConfirmed: () => trackProductEvent('purchase_confirmed'),
       });
-      if (!paddle) throw new Error('Paddle.js did not initialize.');
-      this.paddle = paddle;
       await this.loadPrices();
     } catch (error) {
       this.loadingPrices = false;
@@ -367,11 +484,15 @@ export default {
     }
   },
   beforeUnmount() {
+    if (this.unsubscribeTheme) this.unsubscribeTheme();
     this.stickyObserver?.disconnect();
   },
   methods: {
+    toggleTheme() {
+      setTheme(this.currentTheme === 'dark' ? 'light' : 'dark');
+    },
     onBillingKey(event) {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
       event.preventDefault();
       this.frequency = this.frequency === 'month' ? 'year' : 'month';
       this.$nextTick(() => {
@@ -402,24 +523,9 @@ export default {
     },
     async loadPrices() {
       const country = await this.resolveCountry();
-      const address = country ? { countryCode: country } : undefined;
-      const preview = await this.paddle.PricePreview({
-        items: [
-          { priceId: this.plan.priceId.month, quantity: 1 },
-          { priceId: this.plan.priceId.year, quantity: 1 },
-        ],
-        ...(address ? { address } : {}),
-      });
-      const quotes = {};
-      for (const item of preview.data.details.lineItems) {
-        quotes[item.price.id] = {
-          formatted: item.formattedTotals.total,
-          lowest: item.totals.total,
-          trialPeriod: item.price.trialPeriod,
-        };
-      }
+      const { quotes, currency } = await previewPlanQuotes(this.paddle, this.plan.priceId, country);
       this.quotes = quotes;
-      this.currency = preview.data.currencyCode;
+      this.currency = currency;
       this.loadingPrices = false;
     },
     async loadEntitlement() {
@@ -429,7 +535,7 @@ export default {
       }
       try {
         const profile = await fetchUserProfile();
-        this.alreadyPlus = profile?.isPremium === true;
+        this.alreadyPlus = isProfilePremium(profile);
       } catch {
         this.alreadyPlus = false;
       }
@@ -459,17 +565,10 @@ export default {
       if (this.loggedIn && !this.alreadyPlus) this.openCheckout();
     },
     openCheckout() {
-      const user = getCurrentUser();
-      const origin = window.location.origin;
-      this.paddle.Checkout.open({
-        items: [{ priceId: this.plan.priceId[this.frequency], quantity: 1 }],
-        ...(user?.email ? { customer: { email: user.email } } : {}),
-        ...(user?.supabaseUid ? { customData: { user_id: user.supabaseUid } } : {}),
-        settings: {
-          displayMode: 'overlay',
-          variant: 'one-page',
-          successUrl: `${origin}/welcome`,
-        },
+      openPlusCheckout(this.paddle, {
+        priceId: this.plan.priceId[this.frequency],
+        user: getCurrentUser(),
+        origin: window.location.origin,
       });
     },
   },
@@ -478,295 +577,564 @@ export default {
 
 <style scoped>
 .pp {
-  --ink: #0d1324;
-  --muted: #5b6478;
-  --line: rgba(13, 19, 36, 0.09);
-  --blue: #2f6bff;
-  --violet: #8b5cf6;
-  --mint: #14c8a8;
-  --grad: linear-gradient(120deg, #2f6bff 0%, #8b5cf6 55%, #e25ce0 100%);
-  position: relative;
-  display: flow-root;
-  isolation: isolate;
+  --bg: #fffdf7;
+  --s1: #ffffff;
+  --s2: #f6f2e8;
+  --ink: #18213a;
+  --muted: #58637d;
+  --line: #e9e3d4;
+  --blue: #007aff;
+  --sun: #ffd23f;
+  --sky: #d9ecff;
+  --mint: #d8f5e7;
+  --lilac: #e7e0ff;
+  --peach: #ffe4d6;
+  --ok: #0f9f6e;
+  --hard: 0 4px 0 #18213a;
+
   min-height: 100vh;
+  background: var(--bg);
   color: var(--ink);
-  background: #f7f8fc;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", Roboto, sans-serif;
-  line-height: normal;
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-.pp :where(h1, h2, h3, p) { margin: 0; }
+.pp.is-dark {
+  --bg: #0f1422;
+  --s1: #171e31;
+  --s2: #1f2840;
+  --ink: #f4f6fc;
+  --muted: #a2aec8;
+  --line: #2a3552;
+  --sun: #f2be22;
+  --sky: #1c3152;
+  --mint: #193933;
+  --lilac: #2d264d;
+  --peach: #442b23;
+  --ok: #34d399;
+  --hard: 0 4px 0 #000;
+}
+
+.pp * { box-sizing: border-box; }
+.pp :where(h1, h2, h3) {
+  font-family: "SF Pro Rounded", ui-rounded, "Nunito", "Varela Round", -apple-system, sans-serif;
+  margin: 0;
+}
+.pp :where(p, blockquote) { margin: 0; }
 .pp :where(a) { color: inherit; text-decoration: none; }
-.pp :where(button) { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
-.pp button:disabled { cursor: default; opacity: 0.55; }
-.pp :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.pp :where(button) { font: inherit; color: inherit; cursor: pointer; }
+.pp :where(button):disabled { cursor: default; opacity: .55; }
+.pp :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
 .pp :deep(.pp-glyph) {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.pp-wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
 
-.pp-aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.pp-aurora span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55; }
-.pp-aurora .a { width: 620px; height: 620px; background: #7aa2ff; top: -260px; left: -140px; }
-.pp-aurora .b { width: 560px; height: 560px; background: #c4a5ff; top: -200px; right: -160px; }
-.pp-aurora .c { width: 520px; height: 520px; background: #8ff0d9; top: 420px; left: 38%; opacity: 0.35; }
-
-.pp-nav-shell, .pp-wrap, .pp-sticky { position: relative; z-index: 1; }
-.pp-nav-shell { position: sticky; top: 14px; z-index: 20; padding: 0 20px; }
+/* Sticky Sunny Navbar */
 .pp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(16px);
+}
+.pp-nav-inner { display: flex; align-items: center; gap: 26px; height: 72px; }
+.pp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 21px/1 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif;
+  color: var(--blue);
+}
+.pp-brand img { width: 34px; height: 25px; flex-shrink: 0; }
+.pp-nav-links { display: flex; gap: 24px; font-weight: 600; font-size: 15px; color: var(--muted); }
+.pp-nav-links a:hover { color: var(--ink); }
+.pp-nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.pp-theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--s1);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.pp-theme-btn span { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset -5px -2px 0 0 var(--ink); }
+.pp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid var(--ink);
+  background: var(--s1);
+  color: var(--ink);
+  white-space: nowrap;
+  transition: transform .15s;
+}
+.pp-pill-btn:hover { transform: translateY(-1px); }
+
+/* Option 2: Split Paywall Hero on Warm Sunlit Notebook Grid Stage */
+.pp-hero-stage {
+  margin-top: 18px;
+  border-radius: 38px;
+  padding: 46px 40px;
+  background:
+    linear-gradient(to right, rgba(24, 33, 58, .048) 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(to bottom, rgba(24, 33, 58, .048) 1px, transparent 1px) 0 0/24px 24px,
+    radial-gradient(circle at 12% 14%, rgba(251, 146, 60, .38), transparent 52%),
+    radial-gradient(circle at 88% 86%, rgba(250, 204, 21, .32), transparent 50%),
+    #fffdf9;
+  border: 1.5px solid rgba(180, 83, 9, .14);
+  box-shadow: 0 22px 54px rgba(24, 33, 58, .06), inset 0 1px 0 rgba(255, 255, 255, .85);
+  display: grid;
+  grid-template-columns: 1.02fr .98fr;
+  gap: 40px;
+  align-items: center;
+}
+.pp.is-dark .pp-hero-stage {
+  background:
+    linear-gradient(to right, rgba(148, 163, 184, .085) 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(to bottom, rgba(148, 163, 184, .085) 1px, transparent 1px) 0 0/24px 24px,
+    radial-gradient(circle at 14% 16%, rgba(56, 189, 248, .16), transparent 52%),
+    radial-gradient(circle at 86% 85%, rgba(167, 139, 250, .14), transparent 50%),
+    #121829;
+  border-color: rgba(255, 255, 255, .09);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.pp-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+.pp-hero-copy h1 {
+  font-size: clamp(38px, 4.8vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.pp-hl {
+  position: relative;
+  color: var(--blue);
+  white-space: nowrap;
+  isolation: isolate;
+}
+.pp-hl::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: .02em;
+  height: .27em;
+  background: var(--sun);
+  z-index: -1;
+  border-radius: 6px;
+  transform: rotate(-1.3deg);
+}
+.pp-lede { font-size: 18px; color: var(--muted); max-width: 470px; margin-bottom: 26px; }
+.pp-perks { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 11px; font-size: 15.5px; font-weight: 600; }
+.pp-perks li { display: flex; align-items: center; gap: 11px; }
+.pp-perk-ic {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--s1);
+  border: 1.5px solid var(--ink);
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  flex: 0 0 auto;
+}
+.pp-perk-ic :deep(.pp-glyph) { width: 15px; height: 15px; stroke-width: 2.6; }
+.pp-quote {
+  background: var(--sun);
+  color: #18213a;
+  border: 2px solid #18213a;
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: var(--hard);
+  transform: rotate(-1.2deg);
+  max-width: 446px;
+}
+.pp-quote p { font-size: 14.5px; font-weight: 650; line-height: 1.42; }
+.pp-quote cite { display: block; font-style: normal; font-size: 12.5px; font-weight: 800; opacity: .78; margin-top: 7px; }
+
+/* Focused Plan Picker Card */
+.pp-picker-card {
+  background: var(--s1);
+  border: 2px solid var(--ink);
+  border-radius: 30px;
+  padding: 28px;
+  box-shadow: var(--hard);
+}
+.pp-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.pp-picker-head h2 { font-size: 23px; font-weight: 800; letter-spacing: -.02em; }
+.pp-cancel-pill {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: #0b6e4f;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pp.is-dark .pp-cancel-pill { background: #124538; color: #6ee7b7; }
+.pp-error {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.pp.is-dark .pp-error { background: #451a1d; color: #fecaca; }
+
+.pp-plan-opts { display: grid; gap: 12px; margin-bottom: 18px; }
+.pp-plan-opt {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  max-width: 1100px;
-  margin: 14px auto 0;
-  padding: 10px 10px 10px 18px;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 8px 30px rgba(13, 19, 36, 0.06);
-  border-radius: 16px;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 20px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  text-align: left;
+  transition: border-color .15s, background-color .15s, box-shadow .15s;
 }
-.pp-brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; }
-.pp-nav-links { display: flex; gap: 4px; align-items: center; font-size: 14px; font-weight: 500; color: var(--muted); }
-.pp-nav-links a { padding: 8px 12px; border-radius: 10px; }
-.pp-nav-links a:hover { color: var(--ink); background: rgba(13, 19, 36, 0.05); }
-.pp-login { background: var(--ink); color: #fff !important; padding: 9px 16px !important; }
-.pp-login:hover { background: #242c42 !important; color: #fff !important; }
+.pp-plan-opt:hover { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.pp-plan-opt.on {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 7%, var(--s1));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 22%, transparent);
+}
+.pp-plan-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pp-radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.pp-plan-opt.on .pp-radio { border-color: var(--blue); background: var(--blue); }
+.pp-plan-opt.on .pp-radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.pp-plan-opt strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; }
+.pp-plan-opt small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.pp-save-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: #18213a;
+  font-size: 11px;
+  font-weight: 850;
+  vertical-align: 1px;
+}
+.pp-plan-right { text-align: right; flex-shrink: 0; }
+.pp-plan-right b {
+  display: block;
+  font: 800 24px/1.05 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.pp-plan-right span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
-.pp-wrap { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
-.pp-hero { text-align: center; padding: 84px 0 40px; }
-.pp-chip {
+.pp-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 54px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 2px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+  font-size: 16.5px;
+  font-weight: 750;
+  box-shadow: 0 8px 22px rgba(0, 122, 255, .28);
+  transition: transform .15s, opacity .15s;
+}
+.pp-cta-btn:hover:not(:disabled) { transform: translateY(-1px); opacity: .95; }
+.pp-cta-btn:active:not(:disabled) { transform: none; }
+.pp-fine { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 14px; line-height: 1.48; min-height: 37px; }
+.pp-free-link {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--line);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pp-free-link b { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Trust row */
+.pp-trust-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.pp-trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+.pp-stars-inline { color: #ffb400; letter-spacing: 1px; }
+
+/* Sections */
+.pp-section { padding-top: 96px; }
+#compare, #features, #faq { scroll-margin-top: 84px; }
+.pp-section-head { text-align: center; max-width: 680px; margin: 0 auto 32px; }
+.pp-section-head h2 {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+  font-weight: 800;
+}
+
+/* Comparison Table Card */
+.pp-compare-card {
+  border-radius: 28px;
+  background: var(--s1);
+  border: 2px solid var(--ink);
+  box-shadow: var(--hard);
+  overflow: hidden;
+}
+.pp-compare-card table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.pp-compare-card th, .pp-compare-card td { padding: 16px 24px; border-bottom: 1.5px solid var(--line); text-align: left; }
+.pp-compare-card tr:last-child td { border-bottom: 0; }
+.pp-compare-card thead th {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  background: var(--s2);
+}
+.pp-compare-card th:not(:first-child), .pp-compare-card td:not(:first-child) { text-align: center; width: 22%; }
+.pp-compare-card thead th:last-child { color: var(--blue); }
+.pp-compare-card td:last-child { font-weight: 700; }
+.pp-yes { color: var(--ok); font-weight: 900; font-size: 17px; }
+.pp-no { color: var(--muted); opacity: .55; }
+
+/* Subjects + 3 Pastel Bento Highlights */
+.pp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-bottom: 34px; }
+.pp-chips > span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 8px;
+  gap: 6px;
+  background: var(--s1);
+  border: 2px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid var(--line);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-.pp-chip b { background: var(--grad); color: #fff; border-radius: 999px; padding: 3px 9px; font-size: 11px; letter-spacing: 0.03em; }
-.pp-hero h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 750; margin: 26px auto 0; max-width: 14ch; }
-.pp-grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.pp-hero > p { font-size: clamp(16px, 1.9vw, 19px); line-height: 1.6; color: var(--muted); max-width: 600px; margin: 22px auto 0; }
-
-.pp-billing {
-  position: relative;
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 40px auto 0;
-  padding: 5px;
-  border-radius: 14px;
-  background: rgba(13, 19, 36, 0.06);
-  border: 1px solid var(--line);
-}
-.pp-billing button {
-  position: relative;
-  z-index: 1;
-  padding: 10px 22px;
+  padding: 8px 14px;
   font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  white-space: nowrap;
-  transition: color 0.2s;
-}
-.pp-billing button[aria-checked="true"] { color: var(--ink); }
-.pp-save { font-size: 11px; font-weight: 700; color: #0c8a72; background: #d8f7ef; border-radius: 6px; padding: 2px 6px; }
-.pp-thumb {
-  position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 5px;
-  width: calc((100% - 10px) / 2);
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(13, 19, 36, 0.1), 0 0 0 1px rgba(13, 19, 36, 0.04);
-  transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.5, 1);
-}
-.pp-thumb.year { transform: translateX(100%); }
-.pp-error { margin: 18px auto 0; max-width: 520px; color: #b42318; font-weight: 600; }
-
-.pp-pricing { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; max-width: 880px; margin: 36px auto 0; align-items: stretch; text-align: left; }
-.pp-tier {
-  position: relative;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 20px 50px rgba(13, 19, 36, 0.07);
-  border-radius: 24px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-}
-.pp-plus {
-  background: linear-gradient(#0d1324, #0d1324) padding-box, var(--grad) border-box;
-  border: 1.5px solid transparent;
-  color: #fff;
-  box-shadow: 0 30px 80px rgba(47, 107, 255, 0.28);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-.pp-plus::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 23px;
-  background:
-    radial-gradient(600px 220px at 100% 0%, rgba(139, 92, 246, 0.35), transparent 60%),
-    radial-gradient(400px 200px at 0% 0%, rgba(47, 107, 255, 0.25), transparent 60%);
-  pointer-events: none;
-}
-.pp-plus > * { position: relative; z-index: 1; }
-.pp-tier h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
-.pp-tier-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.pp-plan-badge { font-size: 12px; font-weight: 650; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); }
-.pp-lead { font-size: 14px; color: var(--muted); margin-top: 6px; }
-.pp-plus .pp-lead { color: rgba(255, 255, 255, 0.65); }
-.pp-amount { display: flex; align-items: baseline; gap: 8px; margin-top: 26px; min-height: 64px; animation: pp-rise 0.22s ease; }
-.pp-amount strong { font-size: 56px; line-height: 1; font-weight: 700; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-.pp-amount span { font-size: 15px; color: var(--muted); }
-.pp-plus .pp-amount span, .pp-plus .pp-amount-note { color: rgba(255, 255, 255, 0.7); }
-.pp-amount-note { font-size: 14px; color: var(--muted); margin-top: 8px; min-height: 21px; line-height: 1.45; }
-.pp-amount-note b { color: #8ff0d9; font-weight: 600; }
-.pp-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 12px;
-  padding: 15px 18px;
-  font-size: 15px;
   font-weight: 650;
-  margin-top: 26px;
-  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
 }
-.pp-btn :deep(.pp-glyph) { width: 18px; height: 18px; }
-.pp-btn-ghost { background: rgba(13, 19, 36, 0.05); color: var(--ink); border: 1px solid var(--line); }
-.pp-btn-ghost:hover { background: rgba(13, 19, 36, 0.08); }
-.pp-btn-grad { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4); }
-.pp-btn-grad:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(139, 92, 246, 0.5); }
-.pp-btn-grad:active:not(:disabled) { transform: none; }
-.pp-fine { font-size: 12px; line-height: 1.55; text-align: center; margin-top: 12px; color: rgba(255, 255, 255, 0.55); min-height: 37px; }
-.pp-list { list-style: none; padding: 24px 0 0; margin: 26px 0 0; display: grid; gap: 13px; font-size: 14.5px; border-top: 1px solid var(--line); }
-.pp-plus .pp-list { border-color: rgba(255, 255, 255, 0.12); }
-.pp-list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
-.pp-list :deep(.pp-glyph) { margin-top: 1px; color: var(--mint); }
-.pp-dim { color: var(--muted); }
-.pp-dim :deep(.pp-glyph) { color: #aab1c2; }
+.pp-topic-icon { font-size: 15px; line-height: 1; }
+.pp-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.pp-bento article { border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+.pp-bento .bg-lilac { background: var(--lilac); }
+.pp-bento .bg-mint { background: var(--mint); }
+.pp-bento .bg-peach { background: var(--peach); }
+.pp-bento-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--s1);
+  border: 2px solid var(--line);
+  font-size: 13px;
+  font-weight: 750;
+  margin-bottom: 4px;
+}
+.pp-bento-pill :deep(.pp-glyph) { width: 15px; height: 15px; color: var(--blue); }
+.pp-bento h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.pp-bento p { font-size: 15px; color: var(--muted); line-height: 1.5; }
 
-.pp-subjects, .pp-compare-wrap { text-align: center; padding: 90px 0 20px; }
-.pp-eyebrow { font-size: 13px; font-weight: 650; color: var(--blue); letter-spacing: 0.02em; }
-.pp-subjects h2, .pp-compare-wrap h2, .pp-faq h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.035em; font-weight: 700; margin-top: 10px; line-height: 1.1; }
-.pp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
-.pp-chips > span { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.75); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 550; }
-.pp-topic-icon { font-size: 16px; line-height: 1; }
-.pp-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 60px; text-align: left; }
-.pp-highlights article { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 10px 30px rgba(13, 19, 36, 0.05); border-radius: 20px; padding: 26px; }
-.pp-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--grad); margin-bottom: 18px; }
-.pp-ic :deep(.pp-glyph) { width: 20px; height: 20px; }
-.pp-highlights h3 { font-size: 17px; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 8px; }
-.pp-highlights p { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+/* FAQ */
+.pp-sub { color: var(--muted); font-size: 17px; line-height: 1.55; margin-top: 12px; }
+.pp-sub a { color: var(--blue); font-weight: 700; }
+.pp-sub a:hover { text-decoration: underline; }
+.pp-faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+.pp-faq-item { border-radius: 24px; background: var(--s1); border: 2px solid var(--line); }
+.pp-faq-item[open] { border-color: var(--ink); }
+.pp-faq-item summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  font: 700 18px/1.3 "SF Pro Rounded", ui-rounded, -apple-system, sans-serif;
+  cursor: pointer;
+}
+.pp-faq-item summary::-webkit-details-marker { display: none; }
+.pp-faq-plus {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: #18213a;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  transition: transform .2s;
+}
+.pp-faq-item[open] .pp-faq-plus { transform: rotate(45deg); }
+.pp-faq-item p { padding: 0 24px 20px; color: var(--muted); font-size: 15.5px; line-height: 1.58; }
 
-.pp-compare { margin-top: 32px; background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(13, 19, 36, 0.05); text-align: left; }
-.pp-compare table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.pp-compare th, .pp-compare td { padding: 16px 24px; border-bottom: 1px solid var(--line); }
-.pp-compare tr:last-child td { border-bottom: 0; }
-.pp-compare thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
-.pp-compare th:not(:first-child), .pp-compare td:not(:first-child) { text-align: center; width: 22%; }
-.pp-compare td:last-child { font-weight: 600; }
-.pp-compare thead th:last-child { color: var(--violet); }
-.pp-yes { color: var(--mint); }
-.pp-no { color: #b6bccb; }
+/* Final CTA Banner */
+.pp-final {
+  margin-top: 96px;
+  border-radius: 40px;
+  background: var(--blue);
+  color: #fff;
+  padding: 58px 36px;
+  text-align: center;
+}
+.pp-final h2 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
+.pp-final p { font-size: 18.5px; opacity: .9; margin-top: 12px; }
+.pp-final-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 54px;
+  padding: 0 28px;
+  margin-top: 26px;
+  border-radius: 999px;
+  border: 2px solid #18213a;
+  background: var(--sun);
+  color: #18213a;
+  font-size: 16.5px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #18213a;
+  transition: transform .15s;
+}
+.pp-final-btn:hover:not(:disabled) { transform: translateY(-2px); }
 
-.pp-faq { padding: 90px 0 20px; display: grid; grid-template-columns: 0.9fr 1.5fr; gap: 56px; text-align: left; }
-.pp-sub { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 14px; }
-.pp-sub a { color: var(--blue); font-weight: 600; }
-.pp-faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-.pp-faq details:first-child { padding-top: 4px; }
-.pp-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-weight: 600; font-size: 16px; }
-.pp-faq summary::-webkit-details-marker { display: none; }
-.pp-faq summary :deep(.pp-glyph) { color: var(--muted); transition: transform 0.25s; }
-.pp-faq details[open] summary :deep(.pp-glyph) { transform: rotate(180deg); }
-.pp-faq details p { color: var(--muted); font-size: 15px; line-height: 1.65; margin-top: 12px; padding-right: 30px; }
+/* Footer */
+.pp-footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 48px 0 42px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.pp-footer nav { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
+.pp-footer nav a:hover { color: var(--ink); }
 
-.pp-final { margin: 90px auto 0; border-radius: 28px; padding: 56px 40px; text-align: center; color: #fff; background: #0d1324; position: relative; overflow: hidden; }
-.pp-final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(500px 260px at 15% 0%, rgba(47, 107, 255, 0.5), transparent 60%), radial-gradient(500px 260px at 85% 100%, rgba(226, 92, 224, 0.4), transparent 60%); }
-.pp-final > * { position: relative; }
-.pp-final h2 { font-size: clamp(28px, 4.5vw, 46px); letter-spacing: -0.04em; font-weight: 700; }
-.pp-final p { color: rgba(255, 255, 255, 0.7); margin-top: 12px; font-size: 16px; }
-.pp-final .pp-btn { display: inline-flex; margin-top: 28px; padding: 15px 26px; }
-
-.pp-footer { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 40px 0 60px; font-size: 13px; color: var(--muted); }
-.pp-footer nav { display: flex; gap: 20px; }
-.pp-footer a:hover { color: var(--ink); }
-
+/* Sticky Mobile CTA Bar */
 .pp-sticky {
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  z-index: 30;
+  left: 14px;
+  right: 14px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 40;
   display: none;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 10px 10px 16px;
-  border-radius: 16px;
-  background: rgba(13, 19, 36, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: #fff;
-  box-shadow: 0 12px 30px rgba(13, 19, 36, 0.3);
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, .32);
   transform: translateY(140%);
-  transition: transform 0.3s;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1);
 }
 .pp-sticky.show { transform: none; }
 .pp-sticky:not(.show) { visibility: hidden; }
-.pp-sticky small { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.6); }
-.pp-sticky strong { font-size: 15px; }
-.pp-sticky .pp-btn { margin: 0; padding: 12px 16px; font-size: 14px; }
+.pp-sticky small { display: block; font-size: 11.5px; opacity: .72; font-weight: 600; line-height: 1.1; }
+.pp-sticky strong { font-size: 15.5px; font-weight: 800; }
+.pp-sticky-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 750;
+  white-space: nowrap;
+}
 
-#features, #compare, #faq { scroll-margin-top: 96px; }
-
-@media (max-width: 860px) {
-  .pp-pricing { grid-template-columns: 1fr; max-width: 480px; }
-  .pp-plus { order: -1; }
-  .pp-highlights, .pp-faq { grid-template-columns: 1fr; }
-  .pp-faq { gap: 20px; }
+@media (max-width: 960px) {
+  .pp-hero-stage { grid-template-columns: 1fr; padding: 34px 26px; gap: 28px; }
+  .pp-bento { grid-template-columns: 1fr; }
   .pp-sticky { display: flex; }
 }
-@media (max-width: 560px) {
-  .pp-nav-links a:not(.pp-login) { display: none; }
-  .pp-hero { padding-top: 56px; }
-  .pp-billing { display: grid; width: min(100%, 420px); }
-  .pp-billing button { padding: 10px 6px; font-size: 13px; flex-direction: column; gap: 3px; }
-  .pp-tier { padding: 24px; }
-  .pp-compare th, .pp-compare td { padding: 14px 12px; font-size: 14px; }
-  .pp-final { padding: 44px 22px; border-radius: 22px; }
-  .pp-footer { padding-bottom: 110px; }
+@media (max-width: 640px) {
+  .pp { font-size: 15.5px; }
+  .pp-wrap { padding: 0 18px; }
+  .pp-nav-inner { height: 64px; gap: 12px; }
+  .pp-brand { font-size: 19px; gap: 8px; }
+  .pp-brand img { width: 30px; height: 22px; }
+  .pp-nav-links { display: none; }
+  .pp-theme-btn { width: 36px; height: 36px; }
+  .pp-pill-btn { height: 36px; padding: 0 14px; font-size: 13.5px; }
+  .pp-hero-stage { margin-top: 10px; border-radius: 28px; padding: 24px 18px; gap: 22px; }
+  .pp-hero-copy h1 { font-size: clamp(34px, 9.5vw, 44px); }
+  .pp-lede { font-size: 16px; margin-bottom: 18px; }
+  .pp-perks { font-size: 14.5px; margin-bottom: 20px; }
+  .pp-quote { transform: none; padding: 14px 16px; }
+  .pp-picker-card { border-radius: 24px; padding: 20px 18px; }
+  .pp-picker-head h2 { font-size: 20px; }
+  .pp-plan-opt { padding: 14px; border-radius: 16px; }
+  .pp-plan-right b { font-size: 21px; }
+  .pp-trust-row { gap: 8px 16px; margin-top: 18px; font-size: 13.5px; }
+  .pp-trust-row [aria-hidden='true'] { display: none; }
+  .pp-section { padding-top: 64px; }
+  .pp-section-head { margin-bottom: 24px; }
+  .pp-section-head h2 { font-size: 30px; }
+  .pp-compare-card { border-radius: 22px; }
+  .pp-compare-card th, .pp-compare-card td { padding: 13px 14px; font-size: 14px; }
+  .pp-chips { gap: 7px; margin-bottom: 24px; }
+  .pp-chips > span { padding: 6px 11px; font-size: 13px; }
+  .pp-bento article { padding: 20px 18px; border-radius: 22px; }
+  .pp-faq-item summary { padding: 15px 18px; font-size: 16px; }
+  .pp-faq-item p { padding: 0 18px 15px; font-size: 14.5px; }
+  .pp-final { margin-top: 64px; border-radius: 28px; padding: 36px 20px; }
+  .pp-final h2 { font-size: 30px; }
+  .pp-final p { font-size: 16px; }
+  .pp-footer { padding: 36px 0 96px; gap: 14px 18px; }
+  .pp-footer nav { margin-left: 0; gap: 12px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pp-amount, .pp-thumb, .pp-sticky, .pp-faq summary :deep(.pp-glyph), .pp-btn { animation: none; transition: none; }
-}
-@keyframes pp-rise {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
+  .pp-sticky, .pp-faq-plus, .pp-cta-btn, .pp-final-btn, .pp-plan-opt { transition: none !important; }
 }
 </style>

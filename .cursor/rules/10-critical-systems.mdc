@@ -1,0 +1,24 @@
+---
+description: Require reading Mopiq Web's critical-system contracts before modifying auth/tokens, payments/Paddle/premium detection, or onboarding/auth routing.
+globs:
+  - "src/auth/**"
+  - "src/pricing/**"
+  - "src/api/paddleBilling.js"
+  - "src/profile/mapProfile.js"
+  - "src/components/Pricing.vue"
+  - "src/components/Login.vue"
+  - "src/components/Welcome.vue"
+  - "src/router.ts"
+alwaysApply: false
+---
+
+# Critical Systems Contract Check (Web)
+
+Before modifying any critical domain—or adding Firebase auth, `supabase.auth`, Paddle, or `is_premium` logic anywhere in `src/`—read its contract under `docs/critical-systems/` first:
+
+- Auth & Tokens: `docs/critical-systems/auth-tokens.md`
+- Payments, Paywall & Premium: `docs/critical-systems/payments-entitlements.md`
+- Onboarding & Auth Routing: `docs/critical-systems/onboarding.md`
+- Backend Supabase Migrations: `docs/critical-systems/backend-migrations.md`
+
+Run `npm run lint:check && npm test && npm run type-check` before handing off and include the contract's audit summary.

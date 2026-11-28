@@ -8,6 +8,7 @@ import { db, storage } from '../firebaseInit';
 import {
   deleteFirebaseUser,
   getAccessToken,
+  getAuthenticatedSupabaseUserId,
   getCurrentUser,
   hasRecentFirebaseLogin,
   logout,
@@ -1043,7 +1044,7 @@ async function withAvatar(profile) {
 }
 
 function getUserProfileUrl() {
-  return edgeFunctionUrl('get_user_profile');
+  return `${edgeFunctionUrl('get_user_profile')}?allow_missing_profile=1`;
 }
 
 async function fetchSupabaseDisplayProfile(sessionUser, token) {
@@ -1323,8 +1324,7 @@ export async function moveCardToAnotherDeck(sourceDeck, card, targetDeck, target
 export async function updateUserProfileName(name) {
   const trimmed = String(name || '').trim();
   if (!trimmed) throw new Error('Enter a name');
-  const { data: sessionData } = await supabase.auth.getSession();
-  const userId = sessionData.session?.user?.id;
+  const userId = await getAuthenticatedSupabaseUserId();
   if (!userId) throw new Error('Not signed in');
   await invokeBulkSync([
     bulkOp(1, 'userProfile', 'update', userId, { name: trimmed }),
@@ -1332,8 +1332,7 @@ export async function updateUserProfileName(name) {
 }
 
 export async function updateUserProfileAnswerFeedback(position) {
-  const { data: sessionData } = await supabase.auth.getSession();
-  const userId = sessionData.session?.user?.id;
+  const userId = await getAuthenticatedSupabaseUserId();
   if (!userId) return;
   await invokeBulkSync([
     bulkOp(1, 'userProfile', 'update', userId, { answerFeedbackPosition: position }),
@@ -1343,34 +1342,17 @@ export async function updateUserProfileAnswerFeedback(position) {
 export async function updateUserProfileLocale(locale) {
   const code = String(locale || '').trim();
   if (!code) return;
-  const token = await getAccessToken();
-  const { data: sessionData } = await supabase.auth.getSession();
-  const userId = sessionData.session?.user?.id;
+  const userId = await getAuthenticatedSupabaseUserId();
   if (!userId) return;
-  const { data, error } = await supabase.functions.invoke('bulk_sync', {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-    body: {
-      operations: [{
-        id: 1,
-        entity: 'userProfile',
-        operation: 'update',
-        record_id: userId,
-        payload: JSON.stringify({ locale: code }),
-      }],
-    },
-  });
-  throwIfError(error, 'Could not save language');
-  const failed = (data?.results || []).find((row) => row.status !== 'ok');
-  if (failed) {
-    throw new Error(failed.error || 'Could not save language');
-  }
+  await invokeBulkSync([
+    bulkOp(1, 'userProfile', 'update', userId, { locale: code }),
+  ], 'Could not save language');
 }
 
 let languageHydratedForUser = null;
 
 export async function hydrateLanguageFromProfile() {
-  const { data: sessionData } = await supabase.auth.getSession();
-  const userId = sessionData.session?.user?.id;
+  const userId = await getAuthenticatedSupabaseUserId();
   if (!userId || languageHydratedForUser === userId) return;
   languageHydratedForUser = userId;
   if (getLanguagePreference()) {

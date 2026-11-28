@@ -34,3 +34,35 @@ authorizes deployment. The restricted reviewer must never execute SQL or deploy.
 
 Preserve the existing user approval requirement for every remote migration or
 function deployment. A guardian report never grants deployment permission.
+
+## Critical systems guardrails
+
+Before modifying any critical domain—or introducing auth/token, payment/Paddle/premium,
+or onboarding/auth-routing logic anywhere in `src/`—read its contract under
+`docs/critical-systems/` first and route all changes through its single owner
+(enforced by `.agents/hooks.json` and ESLint boundary rules in `eslint.config.js`):
+
+| Critical Domain | Contract | Single Owner |
+| :--- | :--- | :--- |
+| Auth & Tokens | `docs/critical-systems/auth-tokens.md` | `src/auth/` (`session.js`, `sessionIdentity.js`) |
+| Payments, Paywall & Premium | `docs/critical-systems/payments-entitlements.md` | `src/pricing/` (`paddleClient.js`, `entitlements.js`) + `src/api/paddleBilling.js` |
+| Onboarding & Auth Routing | `docs/critical-systems/onboarding.md` | `src/router.ts`, `src/components/Welcome.vue`, `src/components/Login.vue` |
+| Backend Supabase Migrations | `docs/critical-systems/backend-migrations.md` | `anki-supabase-local` + `database-guardian` |
+
+Never import `firebase/auth`, call `supabase.auth.*`, read `auth.currentUser`, or
+invoke `getSupabaseTokensV1` outside `src/auth/`. Never import `@paddle/paddle-js`
+outside `src/pricing/` or read raw `.is_premium` outside `src/pricing/entitlements.js`.
+Run `npm run lint:check && npm test && npm run type-check` before handing off.
+
+## Sentry fix log
+
+Always check `SENTRY_FIXES.md` at the repository root **before** investigating or
+fixing any Sentry issue:
+
+- If an issue is already `attempted`, `deployed`, or `confirmed`, tell the user
+  instead of re-solving it, unless new Sentry events occurred **after** the
+  recorded deploy timestamp (in which case mark it `regressed` and rethink the
+  fix).
+- Whenever you fix, deploy, or verify a Sentry issue in this repository, add or
+  update its row in `SENTRY_FIXES.md` with the Sentry ID, status, commit,
+  deployed UTC timestamp, and summary.

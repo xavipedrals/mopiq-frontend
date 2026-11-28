@@ -18,10 +18,12 @@ import ProfilePage from './components/Profile.vue';
 import PricingPage from './components/Pricing.vue';
 import RefundPolicy from './components/RefundPolicy.vue';
 import WelcomePage from './components/Welcome.vue';
+import OnboardingPage from './components/Onboarding.vue';
 import { HELP_CENTER_URL } from './constants';
 import { markArrivedViaShare } from './analytics';
-import { authReady, isLoggedIn } from './auth/session';
+import { authReady, getOnboardingCompletion, isLoggedIn } from './auth/session';
 import { hydrateLanguageFromProfile } from './api/mopiq';
+import { requiresWebOnboarding } from './onboarding/onboardingDraft';
 import { loadWebPricingEnabled } from './pricing/visibility';
 
 const routes: RouteRecordRaw[] = [
@@ -93,7 +95,8 @@ const routes: RouteRecordRaw[] = [
     },
   },
   { path: '/pricing', component: PricingPage },
-  { path: '/welcome', component: WelcomePage },
+  { path: '/welcome', component: WelcomePage, meta: { appShell: true } },
+  { path: '/onboarding', component: OnboardingPage, meta: { requiresAuth: true, appShell: true } },
   { path: '/about', component: AboutPage },
   { path: '/contact', component: ContactPage },
   { path: '/shared/:globalDeckId', component: SharedDeck },
@@ -131,6 +134,12 @@ router.beforeEach(async (to) => {
     return { path: '/decks' };
   }
   if (to.meta.requiresAuth && isLoggedIn()) {
+    if (to.path !== '/onboarding' && !to.meta.preview) {
+      const completion = await getOnboardingCompletion();
+      if (requiresWebOnboarding(completion)) {
+        return { path: '/onboarding' };
+      }
+    }
     void hydrateLanguageFromProfile();
   }
   return true;

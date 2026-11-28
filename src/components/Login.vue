@@ -81,6 +81,7 @@
 <script>
 import {
   authReady,
+  hasPendingFirebaseUser,
   loginWithApple,
   loginWithEmail,
   loginWithGoogle,
@@ -89,7 +90,6 @@ import {
   ensureSession,
   isLoggedIn,
 } from '../auth/session';
-import { auth } from '../firebaseInit';
 import { trackProductEvent } from '../analytics';
 
 export default {
@@ -145,7 +145,7 @@ export default {
         this.goToApp();
         return;
       }
-      if (auth.currentUser && !isLoggedIn()) {
+      if (hasPendingFirebaseUser() && !isLoggedIn()) {
         try {
           await ensureSession();
           if (isLoggedIn()) this.goToApp();

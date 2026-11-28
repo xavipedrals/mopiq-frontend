@@ -1,3 +1,5 @@
+import { resolveHasPaidAccess } from '../pricing/entitlements.js';
+
 export function statNumber(...values) {
   for (const value of values) {
     if (value == null || value === '') continue;
@@ -21,8 +23,7 @@ export function mapDisplayProfileRow(row = {}, extras = {}) {
     avatarNumber: statNumber(row.avatar_number, row.avatarNumber),
     joinedDate: row.joined_date || row.joinedDate || null,
     imageStoragePath: row.image_storage_path || row.imageStoragePath || '',
-    isPremium: extras.hasPaidAccess === true
-      || (extras.hasPaidAccess !== false && (row.is_premium === true || row.isPremium === true)),
+    isPremium: resolveHasPaidAccess(row, extras),
     canManageSubscription: extras.canManageSubscription === true,
     locale: row.locale || extras.locale || '',
     answerFeedbackPosition: row.answer_feedback_position || row.answerFeedbackPosition || '',

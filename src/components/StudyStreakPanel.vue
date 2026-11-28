@@ -4,11 +4,10 @@
     <span>{{ state.current_streak }}</span>
   </button>
   <Teleport to="body">
-    <dialog ref="detail" class="streak-dialog" aria-labelledby="study-streak-title" @close="closeChildren">
+    <dialog ref="detail" class="streak-dialog" aria-labelledby="study-streak-title" @close="closeFreeze">
       <header class="streak-header">
         <button class="glass-action glass-action--icon" type="button" :aria-label="$t('common.close')" @click="detail.close()">×</button>
         <h2 id="study-streak-title">{{ $t('streak.title') }}</h2>
-        <button class="glass-action glass-action--icon" type="button" :aria-label="$t('streak.rules')" @click="rules.showModal()">ⓘ</button>
       </header>
       <div class="streak-body">
         <div v-if="streakFailed" class="streak-error" role="status">
@@ -87,13 +86,6 @@
         </div>
       </template>
     </dialog>
-    <dialog ref="rules" class="streak-dialog rules-dialog" aria-labelledby="streak-rules-title">
-      <header class="streak-header">
-        <h2 id="streak-rules-title">{{ $t('streak.rules') }}</h2>
-        <button class="glass-action glass-action--icon" type="button" :aria-label="$t('common.close')" @click="rules.close()">×</button>
-      </header>
-      <p>{{ $t('streak.rulesBody') }}</p>
-    </dialog>
   </Teleport>
 </template>
 
@@ -105,7 +97,6 @@ import TablerIcon from './TablerIcon.vue';
 
 const detail = ref(null);
 const freeze = ref(null);
-const rules = ref(null);
 const monthOffset = ref(0);
 const state = computed(() => streakSnapshot.value?.state);
 const studied = computed(() => new Set(streakSnapshot.value?.study_dates));
@@ -155,13 +146,12 @@ function open() {
   detail.value.showModal();
   refresh();
 }
-function closeChildren() {
+function closeFreeze() {
   freeze.value?.close();
-  rules.value?.close();
 }
 watch(streakSnapshot, (next, previous) => {
   if (!next && previous) {
-    closeChildren();
+    closeFreeze();
     detail.value?.close();
   }
 });
@@ -189,8 +179,8 @@ onUnmounted(() => {
 :global(html[data-theme="dark"] .streak-dialog) { --warm: #fde68a; --warm-bg: #451a03; --cool-bg: #082f49; --streak-panel: #334155; }
 :global(html[data-theme="dark"] .streak-entry) { background: #451a03; color: #fde68a; }
 .streak-dialog::backdrop { background: #02061766; }
-.streak-header { display: flex; align-items: center; justify-content: space-between; min-height: 55px; padding: 4px 12px; }
-.streak-header h2 { margin: 0; font-size: 17px; font-weight: 650; }
+.streak-header { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; min-height: 55px; padding: 4px 12px; }
+.streak-header h2 { margin: 0; font-size: 17px; font-weight: 650; text-align: center; }
 .streak-header button, .streak-month-title button { font-size: 24px; line-height: 1; }
 .streak-body { padding: 18px 20px; display: grid; gap: 18px; }
 .streak-error { color: var(--text); text-align: center; }
@@ -225,7 +215,7 @@ onUnmounted(() => {
 .streak-legend, .streak-legend small { display: flex; align-items: center; gap: 5px; }
 .streak-legend { margin-top: 10px; gap: 13px; }
 .freeze-dialog { margin-block: auto 12px; }
-.freeze-header { justify-content: end; }
+.freeze-header { display: flex; justify-content: end; }
 .freeze-content { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 0 20px 26px; }
 .freeze-content h2 { font-size: 19px; margin: 10px 0 0; }
 .freeze-content p { margin: 0; }
@@ -241,5 +231,4 @@ onUnmounted(() => {
 .freeze-progress.points-second::before { inset-inline-start: calc(50% + 44px); }
 .freeze-progress strong { display: flex; align-items: center; gap: 6px; justify-content: center; font-size: 20px; }
 .freeze-progress :deep(svg) { color: var(--warm); width: 18px; height: 18px; }
-.rules-dialog p { margin: 0; padding: 0 20px 20px; color: var(--text); }
 </style>

@@ -14,13 +14,13 @@ function requiredMatch(source: string, pattern: RegExp): string {
 }
 const firebaseKey = requiredMatch(firebaseSource, /apiKey:\s*["']([^"']+)/);
 const projectID = requiredMatch(firebaseSource, /projectId:\s*["']([^"']+)/);
-const supabaseURL = requiredMatch(supabaseSource, /supabaseUrl\s*=\s*["']([^"']+)/);
-const supabaseKey = requiredMatch(supabaseSource, /supabaseAnonKey\s*=\s*["']([^"']+)/);
+const supabaseURL = requiredMatch(supabaseSource, /supabaseUrl\s*=\s*(?:[^'"\n]*\?\?\s*)?["']([^"']+)/);
+const supabaseKey = requiredMatch(supabaseSource, /supabaseAnonKey\s*=\s*(?:[^'"\n]*\?\?\s*)?["']([^"']+)/);
 const firebaseEndpoint = (operation: string) => `https://identitytoolkit.googleapis.com/v1/accounts:${operation}?key=${firebaseKey}`;
 
 export class DisposableAccount {
   readonly name = 'Playwright New User';
-  readonly email = `mopiq-playwright-${Date.now()}-${randomUUID()}@example.com`;
+  readonly email: string;
   readonly password = `Pw!${randomUUID()}a9`;
   firebaseUID = '';
   supabaseUID = '';
@@ -32,7 +32,9 @@ export class DisposableAccount {
   private supabaseToken = '';
   private pending: Promise<void>[] = [];
 
-  constructor(private request: APIRequestContext) {}
+  constructor(private request: APIRequestContext, emailDomain = 'example.com') {
+    this.email = `mopiq-pw-${Date.now()}-${randomUUID().slice(0, 8)}@${emailDomain}`;
+  }
 
   observe = (response: Response) => {
     const url = response.url();
@@ -102,7 +104,7 @@ export class DisposableAccount {
   private async cleanupPrivateTestData() {
     // Explicit opt-in for a developer's linked Supabase CLI. This is teardown
     // only: it must never turn a failing account-deletion assertion green.
-    if (!/^mopiq-playwright-\d+-[a-f0-9-]+@example\.com$/.test(this.email)
+    if (!/^mopiq-(?:playwright|pw)-\d+-[a-f0-9-]+@(?:example\.com|mopiq\.app)$/.test(this.email)
       || !/^[a-f0-9-]{36}$/.test(this.supabaseUID)
       || !/^Playwright first deck \d+$/.test(this.createdDeckName)) {
       throw new Error('Refusing database cleanup for an unrecognized test identity');
@@ -147,9 +149,10 @@ export class DisposableAccount {
   }
 }
 
-export const test = base.extend<{ account: DisposableAccount }>({
-  account: [async ({ page, request }, use, testInfo) => {
-    const account = new DisposableAccount(request);
+export const test = base.extend<{ accountEmailDomain: string; account: DisposableAccount }>({
+  accountEmailDomain: ['example.com', { option: true }],
+  account: [async ({ page, request, accountEmailDomain }, use, testInfo) => {
+    const account = new DisposableAccount(request, accountEmailDomain);
     page.on('response', account.observe);
     try { await use(account); }
     finally {

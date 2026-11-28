@@ -1,0 +1,23 @@
+{
+  "critical-systems-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/critical_systems_guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/critical_systems_guard.py",
+        "timeout": 30
+      }
+    ]
+  }
+}

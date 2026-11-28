@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const sandboxMode = process.env.E2E_PADDLE_SANDBOX === '1';
 const externalBaseURL = process.env.E2E_BASE_URL;
-const baseURL = externalBaseURL || 'http://127.0.0.1:4173';
+const baseURL = externalBaseURL || (sandboxMode ? 'http://127.0.0.1:4174' : 'http://127.0.0.1:4173');
 
 export default defineConfig({
   testDir: './e2e',
@@ -30,17 +31,28 @@ export default defineConfig({
     { name: 'chromium', testMatch: '**/*.spec.ts', testIgnore: '**/*.live.spec.ts' },
     {
       name: 'account-lifecycle',
-      testMatch: '**/*.live.spec.ts',
+      testMatch: '**/account-lifecycle.live.spec.ts',
       timeout: 240_000,
       // Auth responses contain bearer tokens. Keep them out of trace/video files.
       use: { trace: 'off', video: 'off' },
     },
+    {
+      name: 'paddle-sandbox',
+      testMatch: '**/paddle-sandbox-payment.live.spec.ts',
+      timeout: 240_000,
+      // Auth responses and Paddle sandbox keys must stay out of trace/video files.
+      use: { trace: 'off', video: 'off' },
+    },
   ],
   webServer: externalBaseURL ? undefined : {
-    command: 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
+    command: sandboxMode
+      ? 'npm run dev -- --mode sandbox --host 127.0.0.1 --port 4174 --strictPort'
+      : 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env.CI && !sandboxMode,
     timeout: 60_000,
-    env: { VITE_PADDLE_ENV: process.env.VITE_PADDLE_ENV || 'production' },
+    env: sandboxMode
+      ? { VITE_PADDLE_ENV: 'sandbox' }
+      : { VITE_PADDLE_ENV: process.env.VITE_PADDLE_ENV || 'production' },
   },
 });

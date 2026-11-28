@@ -49,7 +49,7 @@ for (const theme of ['light', 'dark'] as const) {
     // Returning to an existing language restores LTR and its original copy.
     await page.locator('.language-trigger').click();
     await page.getByRole('menuitemradio', { name: 'English', exact: true }).click();
-    await expect(page.locator('.hero h1')).toHaveText('Learn everything faster');
+    await expect(page.locator('.hero h1')).toHaveText('Remember everything you study');
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   });
 }

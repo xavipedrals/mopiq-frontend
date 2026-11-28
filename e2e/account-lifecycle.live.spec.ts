@@ -17,6 +17,15 @@ test('new visitor signs up, completes first-use study, and deletes their account
     await signup.getByLabel('Email', { exact: true }).fill(account.email);
     await signup.getByLabel('Password (6+ characters)', { exact: true }).fill(account.password);
     await signup.getByRole('button', { name: 'Create account', exact: true }).click();
+    await expect(page).toHaveURL(/\/onboarding$/, { timeout: 60_000 });
+    await page.getByRole('radio', { name: /Ace an exam or course/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+    await page.getByRole('button', { name: /Geography/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+    await page.getByRole('radio', { name: /^Student/i }).click();
+    await page.getByRole('button', { name: /Continue/i }).click();
+    await page.getByRole('radio', { name: /15 min \/ day/i }).click();
+    await page.getByRole('button', { name: /Finish & start studying/i }).click();
     await expect(page).toHaveURL(/\/decks$/, { timeout: 60_000 });
     await expect(page.getByText('No decks yet. Create one to start studying.', { exact: true })).toBeVisible();
     await account.ready();

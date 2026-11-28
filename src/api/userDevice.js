@@ -1,4 +1,4 @@
-import { supabase, supabaseAnonKey } from '../supabaseInit';
+import { supabaseAnonKey } from '../supabaseInit';
 import { edgeFunctionUrl } from './functionsUrl';
 
 const DEVICE_ID_KEY = 'mopiq-web-device-id';
@@ -37,13 +37,12 @@ function osVersion() {
 }
 
 export async function registerWebDevice(accessToken) {
-  const token = accessToken || (await supabase.auth.getSession()).data.session?.access_token;
-  if (!token) return;
+  if (!accessToken) return;
   await fetch(edgeFunctionUrl('upsert_user_device'), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${accessToken}`,
       apikey: supabaseAnonKey,
     },
     body: JSON.stringify({

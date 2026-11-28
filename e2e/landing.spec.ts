@@ -22,3 +22,36 @@ test('a visitor can open signup from the main page', async ({ page }) => {
   await expect(signup).toHaveCount(0);
   await expect(page).toHaveURL(/\/$/);
 });
+
+for (const route of ['/', '/pricing']) {
+  test(`${route} matches html and body canvas background to light and dark themes`, async ({ page }) => {
+    await page.goto(route);
+
+    const readCanvas = () => page.evaluate(() => {
+      const htmlStyle = getComputedStyle(document.documentElement);
+      const bodyStyle = getComputedStyle(document.body);
+      return {
+        htmlBg: htmlStyle.backgroundColor,
+        htmlBgImage: htmlStyle.backgroundImage,
+        bodyBg: bodyStyle.backgroundColor,
+        bodyBgImage: bodyStyle.backgroundImage,
+      };
+    });
+
+    await expect.poll(readCanvas).toEqual({
+      htmlBg: 'rgb(255, 253, 247)',
+      htmlBgImage: 'none',
+      bodyBg: 'rgb(255, 253, 247)',
+      bodyBgImage: 'none',
+    });
+
+    await page.getByRole('button', { name: 'Switch to dark mode', exact: true }).click();
+
+    await expect.poll(readCanvas).toEqual({
+      htmlBg: 'rgb(15, 20, 34)',
+      htmlBgImage: 'none',
+      bodyBg: 'rgb(15, 20, 34)',
+      bodyBgImage: 'none',
+    });
+  });
+}

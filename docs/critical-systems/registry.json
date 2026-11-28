@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "description": "Single source of truth mapping Mopiq Web's critical domains to their contracts, code paths, sensitive primitives, ESLint boundary rules, and invariant tests.",
+  "exemptPathGlobs": [
+    "docs/critical-systems/**",
+    ".agents/hooks/**",
+    ".agents/hooks.json",
+    ".cursor/rules/**",
+    "AGENTS.md",
+    "**/AGENTS.md",
+    "src/**/*.test.*",
+    "e2e/**"
+  ],
+  "domains": [
+    {
+      "id": "auth-tokens",
+      "title": "Auth & Token Management",
+      "contractDoc": "docs/critical-systems/auth-tokens.md",
+      "status": "consolidated",
+      "singleOwners": [
+        "src/auth/"
+      ],
+      "pathGlobs": [
+        "src/auth/**",
+        "src/firebaseInit.js",
+        "src/supabaseInit.js",
+        "src/components/Login.vue",
+        "src/components/DeleteAccount.vue"
+      ],
+      "contentPatterns": [
+        "from\\s+['\"]firebase/auth['\"]",
+        "\\bsupabase\\.auth\\.",
+        "\\bauth\\.currentUser\\b",
+        "getSupabaseTokensV1"
+      ],
+      "lintRules": [
+        "no-restricted-imports (firebase/auth)",
+        "no-restricted-syntax (supabase.auth / auth.currentUser / getSupabaseTokensV1)"
+      ],
+      "requiredTests": [
+        "src/auth/sessionIdentity.test.js"
+      ]
+    },
+    {
+      "id": "payments-entitlements",
+      "title": "Payments, Paywall & Premium Entitlements",
+      "contractDoc": "docs/critical-systems/payments-entitlements.md",
+      "status": "consolidated",
+      "singleOwners": [
+        "src/pricing/",
+        "src/api/paddleBilling.js"
+      ],
+      "pathGlobs": [
+        "src/pricing/**",
+        "src/api/paddleBilling.js",
+        "src/components/Pricing.vue",
+        "src/profile/mapProfile.js"
+      ],
+      "contentPatterns": [
+        "@paddle/paddle-js",
+        "\\binitializePaddle\\b",
+        "\\.is_premium\\b",
+        "create_paddle_portal_session"
+      ],
+      "lintRules": [
+        "no-restricted-imports (@paddle/paddle-js)",
+        "no-restricted-syntax (.is_premium)"
+      ],
+      "requiredTests": [
+        "src/pricing/entitlements.test.js",
+        "src/pricing/paddleClient.test.js",
+        "src/pricing/money.test.js",
+        "src/pricing/visibility.test.js",
+        "src/profile/mapProfile.test.js"
+      ]
+    },
+    {
+      "id": "onboarding",
+      "title": "Onboarding, Welcome & Auth Routing",
+      "contractDoc": "docs/critical-systems/onboarding.md",
+      "status": "guarded",
+      "singleOwners": [
+        "src/router.ts",
+        "src/components/Welcome.vue",
+        "src/components/Login.vue"
+      ],
+      "pathGlobs": [
+        "src/router.ts",
+        "src/components/Welcome.vue",
+        "src/components/Login.vue"
+      ],
+      "contentPatterns": [
+        "onboarding_welcome_",
+        "onboarding_sign_in_"
+      ],
+      "lintRules": [],
+      "requiredTests": []
+    },
+    {
+      "id": "backend-migrations",
+      "title": "Backend Supabase Migrations & Production Contracts",
+      "contractDoc": "docs/critical-systems/backend-migrations.md",
+      "status": "guarded-by-database-guardian",
+      "singleOwners": [
+        "../anki-supabase-local/supabase/migrations/"
+      ],
+      "pathGlobs": [
+        "supabase/migrations/**",
+        "supabase/functions/**"
+      ],
+      "contentPatterns": [
+        "\\bsupabase\\s+db\\s+push\\b"
+      ],
+      "lintRules": [],
+      "requiredTests": []
+    }
+  ]
+}
