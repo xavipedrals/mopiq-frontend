@@ -173,6 +173,8 @@ export default extendReleaseMessages("fi", mergeCatalog(mergeCatalog(mergeCatalo
     "loadError": "Jotain meni pieleen",
     "search": "Etsi",
     "addADeck": "Lisää pakka",
+    "emptyTitle": "Ei vielä pakkoja",
+    "emptyBody": "Luo tai tuo pakka aloittaaksesi opiskelun.",
     "cardsAndDue": "{count}-kortit - {due} tänään",
     "premade": "Valmiit pakat",
     "premadeTitle": "Valmiit pakat",

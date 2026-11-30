@@ -173,6 +173,8 @@ export default extendReleaseMessages("nb", mergeCatalog(mergeCatalog(mergeCatalo
     "loadError": "Noe gikk galt",
     "search": "Søk",
     "addADeck": "Legg til en kortstokk",
+    "emptyTitle": "Ingen kortstokker ennå",
+    "emptyBody": "Opprett eller importer en kortstokk for å begynne å studere.",
     "cardsAndDue": "{count}-kort - {due} for i dag",
     "premade": "Premade kortstokk",
     "premadeTitle": "Premade kortstokk",

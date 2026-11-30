@@ -261,6 +261,7 @@
       <StudyTutorial :open="tutorialOpen" @done="finishTutorial" />
       <EnjoyPrompt :open="enjoyOpen" @done="finishEnjoy" />
       <CardEditor
+        v-if="editorOpen"
         :open="editorOpen"
         :deck="deck"
         :card="current"
@@ -316,8 +317,9 @@ import {
   rootFolderId,
 } from '../study/deckFolders';
 import { cardEditableOnWeb } from '../study/cardFields';
+import { defineAsyncComponent } from 'vue';
 import AskAISheet from './AskAISheet.vue';
-import CardEditor from './CardEditor.vue';
+const CardEditor = defineAsyncComponent(() => import('./CardEditor.vue'));
 import RobotLoader from './RobotLoader.vue';
 import StudyAnswerToast from './StudyAnswerToast.vue';
 import StudyStreakReviewBanner from './StudyStreakReviewBanner.vue';

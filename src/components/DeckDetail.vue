@@ -385,6 +385,7 @@
       @delete="openDelete(inspectedCard)"
     />
     <CardEditor
+      v-if="editorOpen"
       :open="editorOpen"
       :embedded="editorEmbedded"
       :deck="deck"
@@ -544,8 +545,9 @@ import { submitReview } from '../api/mopiq';
 import DeckStats from './DeckStats.vue';
 import StudyLimitSheet from './StudyLimitSheet.vue';
 import DeckSettings from './DeckSettings.vue';
+import { defineAsyncComponent } from 'vue';
 import CardBrowseFilters from './CardBrowseFilters.vue';
-import CardEditor from './CardEditor.vue';
+const CardEditor = defineAsyncComponent(() => import('./CardEditor.vue'));
 import CardViewer from './CardViewer.vue';
 import CustomStudySetup from './CustomStudySetup.vue';
 import QuizSetup from './QuizSetup.vue';

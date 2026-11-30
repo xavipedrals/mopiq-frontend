@@ -368,68 +368,134 @@ test('visitor pays in Paddle Sandbox and is treated as a Plus user across the we
       await personalizeLink.click();
 
       await expect(page).toHaveURL(/\/onboarding\?from=checkout/);
-      await expect(page.getByText('Personalizing your Plus account', { exact: true })).toBeVisible();
+
+      const captureLightDark = async (slug: string) => {
+        if (!captureDir) return;
+        await page.waitForTimeout(220);
+        await page.screenshot({ path: `${captureDir}/${slug}-light.png` });
+        await page.evaluate(() => {
+          localStorage.setItem('mopiq-theme', 'dark');
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('.ob')?.classList.add('is-dark');
+        });
+        await page.waitForTimeout(220);
+        await page.screenshot({ path: `${captureDir}/${slug}-dark.png` });
+        await page.evaluate(() => {
+          localStorage.setItem('mopiq-theme', 'light');
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('.ob')?.classList.remove('is-dark');
+        });
+        await page.waitForTimeout(220);
+      };
+
+      // 1. letsGo
+      await expect(page.getByRole('heading', { name: /Let’s customize your learning experience/i })).toBeVisible();
+      await page.getByRole('button', { name: /Let’s go/i }).click();
+
+      // 2. whatsYourGoal (tap to advance)
+      await expect(page.getByRole('heading', { name: 'What is your goal?' })).toBeVisible();
+      await captureLightDark('onboarding-goal');
+      await page.getByRole('button', { name: 'Pass an exam', exact: true }).click();
+
+      // 3. whatExamTopic
+      await expect(page.getByRole('heading', { name: 'What do you want to study?' })).toBeVisible();
+      await page.getByRole('button', { name: 'Medical Science', exact: true }).click();
+      await captureLightDark('onboarding-topics');
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
+
+      // 4. whereDoNotesComeFrom
+      await expect(page.getByRole('heading', { name: 'Where do your notes come from?' })).toBeVisible();
+      await page.getByRole('button', { name: 'PDF, Word, etc.', exact: true }).click();
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
+
+      // 5. studyMaterialsToFlashcards (PDF scan -> NeonPulledOverlay -> flashcard stack)
+      await expect(page.getByRole('heading', { name: 'Turn your study materials into flashcards' })).toBeVisible();
+      await page.getByRole('button', { name: 'Generate flashcards', exact: true }).click();
+      if (captureDir) {
+        await page.waitForTimeout(260);
+        await page.screenshot({ path: `${captureDir}/onboarding-generating-light.png` });
+        await page.evaluate(() => {
+          localStorage.setItem('mopiq-theme', 'dark');
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('.ob')?.classList.add('is-dark');
+        });
+        await page.waitForTimeout(120);
+        await page.screenshot({ path: `${captureDir}/onboarding-generating-dark.png` });
+        await page.evaluate(() => {
+          localStorage.setItem('mopiq-theme', 'light');
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('.ob')?.classList.remove('is-dark');
+        });
+      }
+      await expect(page.getByText('What is the conus arteriosus?')).toBeVisible({ timeout: 10_000 });
+      await captureLightDark('onboarding-materials');
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
+
+      // 6. whoAreYou (tap Student -> whereInSchool)
+      await expect(page.getByRole('heading', { name: 'Which best describes you?' })).toBeVisible();
+      await page.getByRole('button', { name: 'Student', exact: true }).click();
+
+      // 7. whereInSchool
+      await expect(page.getByRole('heading', { name: 'Where are you in school?' })).toBeVisible();
+      await page.getByRole('button', { name: 'College / University', exact: true }).click();
+
+      // 8. whatMotivatesYou
       await expect(page.getByRole('heading', { name: 'What brings you to Mopiq?' })).toBeVisible();
+      await page.getByRole('button', { name: 'Improve my marks', exact: true }).click();
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
-      // Step 1: Goal
-      await page.getByRole('radio', { name: /Ace an exam or course/i }).click();
-      if (captureDir) {
-        await page.waitForTimeout(200);
-        await page.screenshot({ path: `${captureDir}/onboarding-goal-light.png` });
-        await page.evaluate(() => {
-          localStorage.setItem('mopiq-theme', 'dark');
-          document.documentElement.dataset.theme = 'dark';
-          document.querySelector('.ob')?.classList.add('is-dark');
-        });
-        await page.waitForTimeout(200);
-        await page.screenshot({ path: `${captureDir}/onboarding-goal-dark.png` });
-        await page.evaluate(() => {
-          localStorage.setItem('mopiq-theme', 'light');
-          document.documentElement.dataset.theme = 'light';
-          document.querySelector('.ob')?.classList.remove('is-dark');
-        });
-        await page.waitForTimeout(200);
-      }
-      await page.getByRole('button', { name: /Continue/i }).click();
+      // 9. resultsOverview
+      await expect(page.getByRole('heading', { name: 'You took the first step!' })).toBeVisible();
+      await page.waitForTimeout(350);
+      await captureLightDark('onboarding-results');
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
-      // Step 2: Subjects
-      await expect(page.getByRole('heading', { name: 'What are you studying?' })).toBeVisible();
-      await page.getByRole('button', { name: /Medicine & health/i }).click();
-      if (captureDir) {
-        await page.waitForTimeout(200);
-        await page.screenshot({ path: `${captureDir}/onboarding-topics-light.png` });
-        await page.evaluate(() => {
-          localStorage.setItem('mopiq-theme', 'dark');
-          document.documentElement.dataset.theme = 'dark';
-          document.querySelector('.ob')?.classList.add('is-dark');
-        });
-        await page.waitForTimeout(200);
-        await page.screenshot({ path: `${captureDir}/onboarding-topics-dark.png` });
-        await page.evaluate(() => {
-          localStorage.setItem('mopiq-theme', 'light');
-          document.documentElement.dataset.theme = 'light';
-          document.querySelector('.ob')?.classList.remove('is-dark');
-        });
-        await page.waitForTimeout(200);
-      }
-      await page.getByRole('button', { name: /Continue/i }).click();
+      // 10. goodCompany
+      await expect(page.getByRole('heading', { name: "You're in good company!" })).toBeVisible();
+      await expect(page.getByText(/medicine students/i)).toBeVisible();
+      await captureLightDark('onboarding-good-company');
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
-      // Step 3: Role
-      await expect(page.getByRole('heading', { name: 'Tell us a bit about you' })).toBeVisible();
-      await page.getByRole('radio', { name: /^Student/i }).click();
-      await page.getByRole('button', { name: /Continue/i }).click();
+      // 11. howMuchTimePerDay (tap to advance)
+      await expect(page.getByRole('heading', { name: 'How much time do you want to study per day?' })).toBeVisible();
+      await page.getByRole('button', { name: /15 minutes/i }).click();
 
-      // Step 4: Daily study time -> submits real upsert_onboarding_stats, mopiq_onboarding_completed=true, and profile-sync
-      await expect(page.getByRole('heading', { name: 'Set your daily study goal' })).toBeVisible();
-      await page.getByRole('radio', { name: /15 min \/ day/i }).click();
+      // 12. thanksForSharing (2-tap reveal)
+      await expect(page.getByRole('heading', { name: 'Noted, thanks for sharing!' })).toBeVisible();
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
+      await expect(page.getByText('We’ll adjust the app to suit you')).toBeVisible();
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
 
+      // 13. rateApp (social proof reviews)
+      await expect(page.getByRole('heading', { name: /Trusted by medicine students worldwide/i })).toBeVisible();
+      await captureLightDark('onboarding-reviews');
+
+      // 14. personalizedLoading -> submits real upsert_onboarding_stats, mopiq_onboarding_completed=true, and profile-sync
       const statsCall = page.waitForResponse(
         (res) => res.url().includes('/functions/v1/upsert_onboarding_stats') && res.request().method() === 'POST',
       );
       const profileSyncCall = page.waitForResponse(
         (res) => res.url().includes('/functions/v1/profile-sync') && res.request().method() === 'POST',
       );
-      await page.getByRole('button', { name: /Finish & start studying/i }).click();
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
+
+      await expect(page.getByRole('heading', { name: 'Personalizing your app experience' })).toBeVisible();
+      if (captureDir) {
+        await page.waitForTimeout(350);
+        await page.screenshot({ path: `${captureDir}/onboarding-loading-light.png` });
+        await page.evaluate(() => {
+          localStorage.setItem('mopiq-theme', 'dark');
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('.ob')?.classList.add('is-dark');
+        });
+        await page.waitForTimeout(180);
+        await page.screenshot({ path: `${captureDir}/onboarding-loading-dark.png` });
+        await page.evaluate(() => {
+          localStorage.setItem('mopiq-theme', 'light');
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('.ob')?.classList.remove('is-dark');
+        });
+      }
 
       const statsRes = await statsCall;
       expect(statsRes.ok(), `upsert_onboarding_stats failed with HTTP ${statsRes.status()}`).toBe(true);

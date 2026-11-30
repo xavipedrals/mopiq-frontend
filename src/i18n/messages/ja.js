@@ -206,6 +206,8 @@ export default extendReleaseMessages('ja', {
     topicAiThinksHelp: "デッキ名に基づいています",
     title: 'マイデッキ',
     empty: 'まだデッキがありません。作成して学習を始めましょう。',
+    emptyTitle: 'デッキはまだありません',
+    emptyBody: 'デッキを作成またはインポートして勉強を始めましょう。',
     add: 'デッキを追加',
     addTitle: 'デッキを作成',
     addBody: '名前を付けてトピックを選んでください。カードは次に追加できます。',

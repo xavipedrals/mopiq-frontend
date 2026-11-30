@@ -206,6 +206,8 @@ export default extendReleaseMessages('pt', {
     topicAiThinksHelp: "Com base no nome do teu baralho",
     title: 'Os meus baralhos',
     empty: 'Ainda não há baralhos. Cria um para começares a estudar.',
+    emptyTitle: 'Nenhum baralho por enquanto',
+    emptyBody: 'Crie ou importe um baralho para começar a estudar.',
     add: 'Adicionar baralho',
     addTitle: 'Criar um baralho',
     addBody: 'Dá-lhe um nome e escolhe um tema. Depois podes adicionar cartões.',

@@ -206,6 +206,8 @@ export default extendReleaseMessages('fr', {
     topicAiThinksHelp: "D'après le nom de ton paquet",
     title: 'Mes paquets',
     empty: 'Pas encore de paquets. Créez-en un pour commencer à étudier.',
+    emptyTitle: 'Aucun jeu de cartes pour le moment',
+    emptyBody: 'Créez ou importez un jeu de cartes pour commencer à étudier.',
     add: 'Ajouter un paquet',
     addTitle: 'Créer un paquet',
     addBody: 'Donnez-lui un nom et choisissez un thème. Vous pourrez ajouter des cartes ensuite.',

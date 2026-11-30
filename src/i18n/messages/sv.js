@@ -173,6 +173,8 @@ export default extendReleaseMessages("sv", mergeCatalog(mergeCatalog(mergeCatalo
     "loadError": "Något gick fel",
     "search": "Sök",
     "addADeck": "Lägg till en kortlek",
+    "emptyTitle": "Inga kortlekar ännu",
+    "emptyBody": "Skapa eller importera en kortlek för att börja studera.",
     "cardsAndDue": "{count}-kort - {due} för idag",
     "premade": "Färdiga kortlekar",
     "premadeTitle": "Färdiga kortlekar",

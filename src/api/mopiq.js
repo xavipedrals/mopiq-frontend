@@ -4,7 +4,7 @@ import { refreshStudyStreak } from './studyStreak';
 import { supabase, supabaseAnonKey, supabaseUrl } from '../supabaseInit';
 import { getDownloadURL, ref as storageRef } from 'firebase/storage';
 import { doc, getDoc } from 'firebase/firestore';
-import { db, storage } from '../firebaseInit';
+import { db, storage } from '../firebaseData';
 import {
   deleteFirebaseUser,
   getAccessToken,

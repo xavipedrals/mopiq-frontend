@@ -173,6 +173,8 @@ export default extendReleaseMessages("zh-Hans", mergeCatalog(mergeCatalog(mergeC
     "loadError": "出了点问题",
     "search": "搜索",
     "addADeck": "添加卡组",
+    "emptyTitle": "还没有卡组",
+    "emptyBody": "创建或导入卡组即可开始学习。",
     "cardsAndDue": "{count} 卡 - 今天的 {due}",
     "premade": "预制卡组",
     "premadeTitle": "预制卡组",

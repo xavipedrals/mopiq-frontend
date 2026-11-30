@@ -1,30 +1,30 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
-import HomePage from './components/Home.vue';
-import AboutPage from './components/About.vue';
-import ContactPage from './components/Contact.vue';
-import SharedDeck from './components/SharedDeck.vue';
-import NotFound from './components/404.vue';
-import TermsOfService from './components/TermsOfService.vue';
-import PrivacyPolicy from './components/PrivacyPolicy.vue';
-import DeleteAccount from './components/DeleteAccount.vue';
-import DeleteData from './components/DeleteData.vue';
-import AppSplit from './components/AppSplit.vue';
-import DeckPlaceholder from './components/DeckPlaceholder.vue';
-import DeckDetailPage from './components/DeckDetail.vue';
-import SettingsPreview from './components/SettingsPreview.vue';
-import StudySessionPage from './components/StudySession.vue';
-import QuizSessionPage from './components/QuizSession.vue';
-import ProfilePage from './components/Profile.vue';
-import PricingPage from './components/Pricing.vue';
-import RefundPolicy from './components/RefundPolicy.vue';
-import WelcomePage from './components/Welcome.vue';
-import OnboardingPage from './components/Onboarding.vue';
 import { HELP_CENTER_URL } from './constants';
 import { markArrivedViaShare } from './analytics';
 import { authReady, getOnboardingCompletion, isLoggedIn } from './auth/session';
-import { hydrateLanguageFromProfile } from './api/mopiq';
 import { requiresWebOnboarding } from './onboarding/onboardingDraft';
 import { loadWebPricingEnabled } from './pricing/visibility';
+
+const HomePage = () => import('./components/Home.vue');
+const AboutPage = () => import('./components/About.vue');
+const ContactPage = () => import('./components/Contact.vue');
+const SharedDeck = () => import('./components/SharedDeck.vue');
+const NotFound = () => import('./components/404.vue');
+const TermsOfService = () => import('./components/TermsOfService.vue');
+const PrivacyPolicy = () => import('./components/PrivacyPolicy.vue');
+const DeleteAccount = () => import('./components/DeleteAccount.vue');
+const DeleteData = () => import('./components/DeleteData.vue');
+const AppSplit = () => import('./components/AppSplit.vue');
+const DeckPlaceholder = () => import('./components/DeckPlaceholder.vue');
+const DeckDetailPage = () => import('./components/DeckDetail.vue');
+const SettingsPreview = () => import('./components/SettingsPreview.vue');
+const StudySessionPage = () => import('./components/StudySession.vue');
+const QuizSessionPage = () => import('./components/QuizSession.vue');
+const ProfilePage = () => import('./components/Profile.vue');
+const PricingPage = () => import('./components/Pricing.vue');
+const RefundPolicy = () => import('./components/RefundPolicy.vue');
+const WelcomePage = () => import('./components/Welcome.vue');
+const OnboardingPage = () => import('./components/Onboarding.vue');
 
 const routes: RouteRecordRaw[] = [
   { path: '/', component: HomePage },
@@ -140,7 +140,7 @@ router.beforeEach(async (to) => {
         return { path: '/onboarding' };
       }
     }
-    void hydrateLanguageFromProfile();
+    void import('./api/mopiq').then(({ hydrateLanguageFromProfile }) => hydrateLanguageFromProfile());
   }
   return true;
 });

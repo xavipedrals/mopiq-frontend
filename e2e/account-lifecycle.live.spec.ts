@@ -27,7 +27,8 @@ test('new visitor signs up, completes first-use study, and deletes their account
     await page.getByRole('radio', { name: /15 min \/ day/i }).click();
     await page.getByRole('button', { name: /Finish & start studying/i }).click();
     await expect(page).toHaveURL(/\/decks$/, { timeout: 60_000 });
-    await expect(page.getByText('No decks yet. Create one to start studying.', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'No decks yet', exact: true })).toBeVisible();
+    await expect(page.getByText('Create a deck or import one to start studying.', { exact: true })).toBeVisible();
     await account.ready();
   });
 

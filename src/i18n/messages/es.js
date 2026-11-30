@@ -206,6 +206,8 @@ export default extendReleaseMessages('es', {
     topicAiThinksHelp: "Según el nombre de tu mazo",
     title: 'Mis mazos',
     empty: 'Aún no hay mazos. Crea uno para empezar a estudiar.',
+    emptyTitle: 'Aún no tienes mazos',
+    emptyBody: 'Crea o importa un mazo para empezar a estudiar.',
     add: 'Añadir mazo',
     addTitle: 'Crear un mazo',
     addBody: 'Ponle un nombre y elige un tema. Luego puedes añadir tarjetas.',

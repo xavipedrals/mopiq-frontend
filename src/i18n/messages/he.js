@@ -173,6 +173,8 @@ export default extendReleaseMessages("he", mergeCatalog(mergeCatalog(mergeCatalo
     "loadError": "משהו השתבש",
     "search": "חפש",
     "addADeck": "הוסף חפיסה",
+    "emptyTitle": "עדיין אין חפיסות",
+    "emptyBody": "צור או ייבא חפיסה כדי להתחיל ללמוד.",
     "cardsAndDue": "כרטיסי {count} - {due} להיום",
     "premade": "חפיסות מוכנות מראש",
     "premadeTitle": "חפיסות מוכנות מראש",

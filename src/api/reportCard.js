@@ -1,6 +1,7 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
-import { db, functions } from '../firebaseInit';
+import { db } from '../firebaseData';
+import { functions } from '../firebaseInit';
 
 const reportDeck = httpsCallable(functions, 'reportDeck');
 

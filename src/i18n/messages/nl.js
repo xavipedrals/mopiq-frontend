@@ -173,6 +173,8 @@ export default extendReleaseMessages("nl", mergeCatalog(mergeCatalog(mergeCatalo
     "loadError": "Er is iets misgegaan",
     "search": "Zoeken",
     "addADeck": "Voeg een kaartspel toe",
+    "emptyTitle": "Nog geen kaartspellen",
+    "emptyBody": "Maak of importeer een kaartspel om te beginnen met studeren.",
     "cardsAndDue": "{count}-kaarten - {due} voor vandaag",
     "premade": "Vooraf gemaakte kaartensets",
     "premadeTitle": "Vooraf gemaakte kaartensets",

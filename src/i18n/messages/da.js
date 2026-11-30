@@ -173,6 +173,8 @@ export default extendReleaseMessages("da", mergeCatalog(mergeCatalog(mergeCatalo
     "loadError": "Noget gik galt",
     "search": "Søg",
     "addADeck": "Tilføj et kortsæt",
+    "emptyTitle": "Ingen kortsæt endnu",
+    "emptyBody": "Opret eller importér et kortsæt for at begynde at studere.",
     "cardsAndDue": "{count} kort - {due} for i dag",
     "premade": "Premade kortsæt",
     "premadeTitle": "Premade kortsæt",

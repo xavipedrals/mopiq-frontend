@@ -25,9 +25,15 @@ export default {
     locale() {
       return i18nState.locale;
     },
+    catalogVersion() {
+      return i18nState.version;
+    },
   },
   watch: {
     locale() {
+      applySeo(this.$route);
+    },
+    catalogVersion() {
       applySeo(this.$route);
     },
     $route: {

@@ -34,7 +34,7 @@
           </svg>
           <span>{{ $t('common.downloadApp') }}</span>
         </a>
-        <label class="search ios-search">
+        <label v-if="!isEmptyLibrary" class="search ios-search">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/>
             <path d="M16 16l4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -71,7 +71,8 @@
             </div>
           </div>
         </div>
-        <p v-else-if="decks.length === 0" class="empty">{{ $t('decks.empty') }}</p>
+        <DeckPlaceholder v-else-if="decks.length === 0 && !wideSplit" />
+        <p v-else-if="decks.length === 0" class="empty">{{ $t('decks.emptyTitle') }}</p>
         <p v-else-if="visibleDecks.length === 0" class="empty">{{ $t('decks.noSearchMatches') }}</p>
         <div v-else class="deck-rows">
           <router-link
@@ -102,7 +103,7 @@
           </router-link>
         </div>
       </div>
-      <div class="sidebar-add">
+      <div v-if="!(isEmptyLibrary && isListRoute)" class="sidebar-add">
         <button type="button" class="add-btn" @click="addOpen = true">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -133,6 +134,7 @@
 <script>
 import { ANALYTICS_CONSENT_EVENT, trackProductEvent } from '../analytics';
 import CreateDeckSheet from './Decks.vue';
+import DeckPlaceholder from './DeckPlaceholder.vue';
 import SkeletonBlock from './SkeletonBlock.vue';
 import StudyStreakPanel from './StudyStreakPanel.vue';
 import { listSharedGenerationJobs } from '../api/aiGeneration';
@@ -156,12 +158,13 @@ const WIDE_SPLIT_QUERY = '(min-width: 900px)';
 
 export default {
   name: 'AppSplit',
-  components: { CreateDeckSheet, SkeletonBlock, StudyStreakPanel },
+  components: { CreateDeckSheet, DeckPlaceholder, SkeletonBlock, StudyStreakPanel },
   provide() {
     return {
       refreshAppSplit: () => this.refreshDecks(),
       refreshAppProfile: () => this.loadProfile(),
       setInspectorOpen: (open) => { this.inspectorOpen = Boolean(open); },
+      openCreateDeck: () => { this.addOpen = true; },
     };
   },
   data() {
@@ -198,6 +201,9 @@ export default {
     showSkeleton() {
       return this.pending && this.decks.length === 0;
     },
+    isEmptyLibrary() {
+      return !this.pending && !this.error && this.decks.length === 0;
+    },
     visibleDecks() {
       const query = this.searchText.trim().toLowerCase();
       const decks = query
@@ -224,7 +230,7 @@ export default {
     showDetailPane() {
       if (!this.isListRoute) return true;
       if (!this.wideSplit) return false;
-      if (this.pending && this.decks.length === 0) return false;
+      if ((this.pending || this.error) && this.decks.length === 0) return false;
       return this.visibleDecks.length === 0;
     },
   },
@@ -296,6 +302,10 @@ export default {
     applyPreview() {
       this.pending = false;
       this.profile = { name: 'Alex', experience: 4200, avatarNumber: 3, avatarUrl: getAvatarImageName(3) };
+      if (this.$route.query.empty === '1') {
+        this.decks = [];
+        return;
+      }
       this.decks = [
         {
           id: 'preview',

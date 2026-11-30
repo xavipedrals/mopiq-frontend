@@ -210,6 +210,8 @@ export default extendReleaseMessages('en', {
     topicAiThinksHelp: "Based on your deck name",
     title: 'My decks',
     empty: 'No decks yet. Create one to start studying.',
+    emptyTitle: 'No decks yet',
+    emptyBody: 'Create a deck or import one to start studying.',
     add: 'Add deck',
     addTitle: 'Create a deck',
     addBody: 'Name it and pick a topic. You can add cards next.',

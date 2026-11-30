@@ -1,8 +1,22 @@
-import * as pdfjs from 'pdfjs-dist';
-import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { thumbnailPixelSize } from './pdfPages';
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+let pdfjsPromise;
+
+async function loadPdfJs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+    ]).then(([pdfjs, { default: workerUrl }]) => {
+      pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+      return pdfjs;
+    }).catch((error) => {
+      pdfjsPromise = undefined;
+      throw error;
+    });
+  }
+  return pdfjsPromise;
+}
 
 const THUMBNAIL_BATCH = 6;
 
@@ -30,7 +44,8 @@ async function thumbnailUrl(page) {
 }
 
 export async function loadPdfPreviews(file, { onOpen, onThumbnails, isCancelled } = {}) {
-  const data = new Uint8Array(await file.arrayBuffer());
+  const [pdfjs, buffer] = await Promise.all([loadPdfJs(), file.arrayBuffer()]);
+  const data = new Uint8Array(buffer);
   if (isCancelled?.()) return null;
   let doc;
   try {

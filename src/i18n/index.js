@@ -7,30 +7,57 @@ import {
   detectBrowserLanguage,
   matchAppLanguage,
 } from './languages';
-import de from './messages/de';
 import en from './messages/en';
-import es from './messages/es';
-import fr from './messages/fr';
-import it from './messages/it';
-import ja from './messages/ja';
-import pt from './messages/pt';
 
-import nb from './messages/nb.js';
-import nl from './messages/nl.js';
-import sv from './messages/sv.js';
-import he from './messages/he.js';
-import fi from './messages/fi.js';
-import da from './messages/da.js';
-import zhHans from './messages/zh-Hans.js';
-
-const CATALOGS = { en, es, pt, fr, it, ja, de, nb, nl, sv, he, fi, da, 'zh-Hans': zhHans };
+const CATALOGS = { en };
+const CATALOG_LOADERS = {
+  de: () => import('./messages/de'),
+  es: () => import('./messages/es'),
+  fr: () => import('./messages/fr'),
+  it: () => import('./messages/it'),
+  ja: () => import('./messages/ja'),
+  pt: () => import('./messages/pt'),
+  nb: () => import('./messages/nb.js'),
+  nl: () => import('./messages/nl.js'),
+  sv: () => import('./messages/sv.js'),
+  he: () => import('./messages/he.js'),
+  fi: () => import('./messages/fi.js'),
+  da: () => import('./messages/da.js'),
+  'zh-Hans': () => import('./messages/zh-Hans.js'),
+};
+const pendingLoads = new Map();
 
 const state = reactive({
   preference: readStoredPreference(),
   locale: DEFAULT_LANGUAGE,
+  version: 0,
 });
 
 state.locale = resolveLocale(state.preference);
+
+export function isLocaleLoaded(locale = state.locale) {
+  return Boolean(CATALOGS[locale]);
+}
+
+export function ensureLocaleLoaded(locale = state.locale) {
+  if (CATALOGS[locale]) return Promise.resolve(CATALOGS[locale]);
+  const load = CATALOG_LOADERS[locale];
+  if (!load) return Promise.resolve(en);
+  if (!pendingLoads.has(locale)) {
+    const promise = load()
+      .then((mod) => {
+        CATALOGS[locale] = mod.default;
+        state.version += 1;
+        return CATALOGS[locale];
+      })
+      .catch(() => en)
+      .finally(() => {
+        pendingLoads.delete(locale);
+      });
+    pendingLoads.set(locale, promise);
+  }
+  return pendingLoads.get(locale);
+}
 
 function readStoredPreference() {
   try {
@@ -62,6 +89,9 @@ function applyDocumentLang(locale) {
 }
 
 applyDocumentLang(state.locale);
+if (state.locale !== 'en') {
+  void ensureLocaleLoaded(state.locale);
+}
 
 function lookup(messages, key) {
   return key.split('.').reduce((node, part) => (node == null ? undefined : node[part]), messages);
@@ -74,6 +104,7 @@ export function interpolate(template, params = {}) {
 }
 
 export function t(key, params) {
+  void state.version;
   const locale = state.locale;
   const raw = lookup(CATALOGS[locale], key) ?? lookup(en, key) ?? key;
   return interpolate(raw, params);
@@ -97,6 +128,9 @@ export function setLanguagePreference(code) {
   state.locale = resolveLocale(matched);
   persistPreference(matched);
   applyDocumentLang(state.locale);
+  if (state.locale !== 'en') {
+    void ensureLocaleLoaded(state.locale);
+  }
   return state.locale;
 }
 
@@ -118,6 +152,7 @@ export function formatJoinedDate(value, locale = state.locale) {
 }
 
 export function translateTopic(topic) {
+  void state.version;
   const slug = String(topic?.imageName || topic?.name || '').toLowerCase();
   if (!slug) return '';
   const raw = lookup(CATALOGS[state.locale], `topics.${slug}`) ?? lookup(en, `topics.${slug}`);
@@ -139,10 +174,12 @@ export function createI18nPlugin() {
     install(app) {
       app.config.globalProperties.$t = (key, params) => {
         void state.locale;
+        void state.version;
         return t(key, params);
       };
       app.config.globalProperties.$topic = (topic) => {
         void state.locale;
+        void state.version;
         return translateTopic(topic);
       };
       app.config.globalProperties.$i18n = state;

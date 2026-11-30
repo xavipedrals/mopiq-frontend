@@ -216,7 +216,7 @@
 </style>
 
 <script>
-import { db, storage } from '@/firebaseInit';
+import { db, storage } from '@/firebaseData';
 import { supabaseAnonKey, supabaseUrl } from '@/supabaseInit';
 import { doc, getDoc } from 'firebase/firestore';
 import { ref, getDownloadURL } from 'firebase/storage';

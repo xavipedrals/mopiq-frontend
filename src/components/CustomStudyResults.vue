@@ -53,7 +53,7 @@
       <button type="button" :class="retryCount ? 'done-button' : 'mopiq-btn'" :disabled="retrying || leaving || deleting" @click="$emit('done')">{{ leaving ? $t('study.saving') : $t('customStudy.done') }}</button>
     </footer>
 
-    <CardEditor :open="Boolean(editingCard)" :deck="deck" :card="editingCard" @dismiss="editingCard = null" @saved="cardSaved"/>
+    <CardEditor v-if="editingCard" :open="Boolean(editingCard)" :deck="deck" :card="editingCard" @dismiss="editingCard = null" @saved="cardSaved"/>
     <StudyConfirmSheet :open="Boolean(pendingDelete)" :title="$t('study.deleteTitle')" :message="$t('study.deleteMessage')" :confirm-label="$t('study.deleteCard')" :busy="deleting" :error="deleteError" @dismiss="pendingDelete = null; deleteError = ''" @confirm="removeCard"/>
     <Teleport to="body">
       <div v-if="flagCard" v-dialog-focus class="result-flags-root" @keydown.esc.stop.prevent="closeFlags">
@@ -70,7 +70,8 @@
 </template>
 
 <script>
-import CardEditor from './CardEditor.vue';
+import { defineAsyncComponent } from 'vue';
+const CardEditor = defineAsyncComponent(() => import('./CardEditor.vue'));
 import StudyConfirmSheet from './StudyConfirmSheet.vue';
 import StudyMenuIcon from './StudyMenuIcon.vue';
 import { dialogFocus } from '../dialogFocus';

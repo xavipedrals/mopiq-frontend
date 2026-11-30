@@ -5,7 +5,7 @@ import router from './router';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './app.css';
 import { initTheme } from './theme/theme';
-import { createI18nPlugin } from './i18n';
+import { createI18nPlugin, ensureLocaleLoaded, isLocaleLoaded } from './i18n';
 import './auth/session';
 
 const app = createApp(App);
@@ -35,4 +35,12 @@ if (sentryDsn) {
 
 initTheme();
 
-app.use(router).use(createI18nPlugin()).mount('#app');
+function mountApp() {
+  app.use(router).use(createI18nPlugin()).mount('#app');
+}
+
+if (isLocaleLoaded()) {
+  mountApp();
+} else {
+  void ensureLocaleLoaded().finally(mountApp);
+}

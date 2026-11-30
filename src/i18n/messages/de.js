@@ -206,6 +206,8 @@ export default extendReleaseMessages('de', {
     topicAiThinksHelp: "Basierend auf deinem Stapelnamen",
     title: 'Meine Stapel',
     empty: 'Noch keine Stapel. Erstelle einen, um mit dem Lernen zu beginnen.',
+    emptyTitle: 'Noch keine Decks',
+    emptyBody: 'Erstelle oder importiere ein Deck, um mit dem Lernen zu beginnen.',
     add: 'Stapel hinzufügen',
     addTitle: 'Stapel erstellen',
     addBody: 'Gib ihm einen Namen und wähle ein Thema. Karten kannst du danach hinzufügen.',
