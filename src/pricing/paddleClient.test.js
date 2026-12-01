@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCheckoutTracker, openPlusCheckout, previewPlanQuotes } from './paddleClient.js';
+import {
+  clearCheckoutStarted,
+  createCheckoutTracker,
+  markCheckoutStarted,
+  openPlusCheckout,
+  previewPlanQuotes,
+  readCheckoutStartedAt,
+} from './paddleClient.js';
 
 test('createCheckoutTracker fires once per unique transaction_id and ignores non-completed events', () => {
   const confirmed = [];
@@ -45,7 +52,7 @@ test('previewPlanQuotes maps Paddle PricePreview line items and omits address wi
   assert.equal('address' in calls[1], false);
 });
 
-test('openPlusCheckout attaches customer email, customData.user_id, and /welcome successUrl', () => {
+test('openPlusCheckout attaches customer email, customData.user_id, and /welcome?checkout=1 successUrl', () => {
   let payload = null;
   const fakePaddle = { Checkout: { open(arg) { payload = arg; } } };
 
@@ -62,7 +69,22 @@ test('openPlusCheckout attaches customer email, customData.user_id, and /welcome
     settings: {
       displayMode: 'overlay',
       variant: 'one-page',
-      successUrl: 'https://mopiq.app/welcome',
+      successUrl: 'https://mopiq.app/welcome?checkout=1',
     },
   });
+});
+
+test('checkout marker helpers persist, read, and clear timestamps safely', () => {
+  const store = new Map();
+  const fakeStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => { store.set(k, String(v)); },
+    removeItem: (k) => { store.delete(k); },
+  };
+
+  assert.equal(readCheckoutStartedAt(fakeStorage), null);
+  markCheckoutStarted(fakeStorage, 1_700_000_000_000);
+  assert.equal(readCheckoutStartedAt(fakeStorage), 1_700_000_000_000);
+  clearCheckoutStarted(fakeStorage);
+  assert.equal(readCheckoutStartedAt(fakeStorage), null);
 });

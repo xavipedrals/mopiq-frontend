@@ -2,6 +2,34 @@ import { initializePaddle } from '@paddle/paddle-js';
 import { readPaddleConfig } from './paddleConfig.js';
 
 const MAX_OBSERVED_TRANSACTIONS = 100;
+const CHECKOUT_MARKER_KEY = 'mopiq:paddleCheckoutStartedAt';
+
+export function markCheckoutStarted(storage = typeof sessionStorage !== 'undefined' ? sessionStorage : null, now = Date.now()) {
+  try {
+    storage?.setItem(CHECKOUT_MARKER_KEY, String(now));
+  } catch {
+    // ignore storage errors in restricted browsing contexts
+  }
+}
+
+export function readCheckoutStartedAt(storage = typeof sessionStorage !== 'undefined' ? sessionStorage : null) {
+  try {
+    const raw = storage?.getItem(CHECKOUT_MARKER_KEY);
+    if (!raw) return null;
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearCheckoutStarted(storage = typeof sessionStorage !== 'undefined' ? sessionStorage : null) {
+  try {
+    storage?.removeItem(CHECKOUT_MARKER_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 /**
  * Pure helper creating a bounded deduplicator for Paddle `checkout.completed`
@@ -65,6 +93,7 @@ export async function previewPlanQuotes(paddle, priceIds, countryCode = '') {
 }
 
 export function openPlusCheckout(paddle, { priceId, user, origin }) {
+  markCheckoutStarted();
   paddle.Checkout.open({
     items: [{ priceId, quantity: 1 }],
     ...(user?.email ? { customer: { email: user.email } } : {}),
@@ -72,7 +101,7 @@ export function openPlusCheckout(paddle, { priceId, user, origin }) {
     settings: {
       displayMode: 'overlay',
       variant: 'one-page',
-      successUrl: `${origin}/welcome`,
+      successUrl: `${origin}/welcome?checkout=1`,
     },
   });
 }

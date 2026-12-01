@@ -45,3 +45,15 @@ test('pricing page loads Paddle prices, switches billing period, and gates check
   await expect(loginDialog).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('logged-out visitor on /welcome is redirected to the main landing page', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+
+  await page.goto('/welcome');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading', { name: /Remember everything you study/i })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Log in', exact: true })).toHaveCount(0);
+  await expect(page.getByText('Mopiq Plus active')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

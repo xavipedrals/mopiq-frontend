@@ -95,7 +95,7 @@ const routes: RouteRecordRaw[] = [
     },
   },
   { path: '/pricing', component: PricingPage },
-  { path: '/welcome', component: WelcomePage, meta: { appShell: true } },
+  { path: '/welcome', component: WelcomePage, meta: { requiresAuth: true, appShell: true } },
   { path: '/onboarding', component: OnboardingPage, meta: { requiresAuth: true, appShell: true } },
   { path: '/about', component: AboutPage },
   { path: '/contact', component: ContactPage },
@@ -128,13 +128,16 @@ router.beforeEach(async (to) => {
   if (to.meta.skipAuthReady) return true;
   await authReady;
   if (to.meta.requiresAuth && !isLoggedIn()) {
+    if (to.path === '/welcome') {
+      return { path: '/' };
+    }
     return { path: '/', query: { login: '1', next: to.fullPath } };
   }
   if (to.meta.guestOnly && isLoggedIn()) {
     return { path: '/decks' };
   }
   if (to.meta.requiresAuth && isLoggedIn()) {
-    if (to.path !== '/onboarding' && !to.meta.preview) {
+    if (to.path !== '/onboarding' && to.path !== '/welcome' && !to.meta.preview) {
       const completion = await getOnboardingCompletion();
       if (requiresWebOnboarding(completion)) {
         return { path: '/onboarding' };

@@ -307,8 +307,9 @@ test('visitor pays in Paddle Sandbox and is treated as a Plus user across the we
         }
         throw err;
       }
-      await expect(page.getByRole('heading', { name: "You're in" })).toBeVisible();
-      await expect(page.getByText('Mopiq Flashcards Pro is ready on this account.')).toBeVisible();
+      await expect(
+        page.getByRole('heading', { name: /You’re all set\.|Activating Mopiq Plus…/ }),
+      ).toBeVisible();
       await testInfo.attach('welcome-after-sandbox-payment', { body: await page.screenshot(), contentType: 'image/png' });
     });
 
@@ -353,16 +354,25 @@ test('visitor pays in Paddle Sandbox and is treated as a Plus user across the we
 
     await test.step('Complete post-payment Web onboarding and verify real upsert_onboarding_stats + profile-sync', async () => {
       const captureDir = process.env.E2E_CAPTURE_DIR;
-      // Brand-new buyer on /welcome sees "Personalize my study plan →" instead of skipping onboarding.
+      // Brand-new buyer on /welcome sees confirmed Plus screen + "Personalize my study plan".
+      await expect(page.getByRole('heading', { name: 'You’re all set.' })).toBeVisible({ timeout: 15_000 });
       const personalizeLink = page.getByRole('link', { name: /Personalize my study plan/i });
       await expect(personalizeLink).toBeVisible({ timeout: 15_000 });
       if (captureDir) {
         await page.waitForTimeout(250);
         await page.screenshot({ path: `${captureDir}/welcome-light.png` });
-        await page.getByRole('button', { name: 'Switch to dark mode', exact: true }).click();
+        await page.evaluate(() => {
+          localStorage.setItem('mopiq-theme', 'dark');
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('.wp')?.classList.add('is-dark');
+        });
         await page.waitForTimeout(250);
         await page.screenshot({ path: `${captureDir}/welcome-dark.png` });
-        await page.getByRole('button', { name: 'Switch to light mode', exact: true }).click();
+        await page.evaluate(() => {
+          localStorage.setItem('mopiq-theme', 'light');
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('.wp')?.classList.remove('is-dark');
+        });
         await page.waitForTimeout(250);
       }
       await personalizeLink.click();
