@@ -160,7 +160,7 @@ export default extendReleaseMessages('ja', {
   },
   seo: {
     homeTitle: 'Mopiq Flashcards — 間隔反復でもっと速く学ぶ',
-    homeDescription: 'フラッシュカードを作り、あなたに合わせて変わる間隔反復で学習。iPhone、iPad、Mac、ウェブで無料。',
+    homeDescription: 'フラッシュカードを作り、あなたに合わせて変わる間隔反復で学習。iPhone、iPad、Mac、Android、ウェブで無料。',
     privacyTitle: 'プライバシーポリシー — Mopiq Flashcards',
     privacyDescription: 'Mopiqが情報を収集・利用・保護する方法。',
     termsTitle: '利用規約 — Mopiq Flashcards',

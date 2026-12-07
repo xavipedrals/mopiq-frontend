@@ -117,7 +117,7 @@ export default {
   },
   "seo": {
     "homeTitle": "Mopiq Flashcards — 通过间隔重复更快学习",
-    "homeDescription": "创建学习卡片，使用适合你的间隔重复进行学习。在 iPhone、iPad、Mac 和网页上免费使用。",
+    "homeDescription": "创建学习卡片，使用适合你的间隔重复进行学习。在 iPhone、iPad、Mac、Android 和网页上免费使用。",
     "privacyTitle": "隐私政策 — Mopiq Flashcards",
     "privacyDescription": "了解 Mopiq 如何收集、使用和保护你的信息。",
     "termsTitle": "服务条款 — Mopiq Flashcards",

@@ -117,7 +117,7 @@ export default {
   },
   "seo": {
     "homeTitle": "Mopiq Flashcards — Leer sneller met gespreide herhaling",
-    "homeDescription": "Maak flitskaarten en studeer met gespreide herhaling die zich aan jou aanpast. Gratis op iPhone, iPad, Mac en het web.",
+    "homeDescription": "Maak flitskaarten en studeer met gespreide herhaling die zich aan jou aanpast. Gratis op iPhone, iPad, Mac, Android en het web.",
     "privacyTitle": "Privacybeleid — Mopiq Flashcards",
     "privacyDescription": "Hoe Mopiq je gegevens verzamelt, gebruikt en beschermt.",
     "termsTitle": "Gebruiksvoorwaarden — Mopiq Flashcards",

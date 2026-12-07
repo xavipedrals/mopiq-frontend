@@ -117,7 +117,7 @@ export default {
   },
   "seo": {
     "homeTitle": "Mopiq Flashcards — Opi nopeammin aikavälikertauksella",
-    "homeDescription": "Luo muistikortteja ja opiskele sinuun mukautuvalla aikavälikertauksella. Ilmaiseksi iPhonessa, iPadissa, Macissa ja verkossa.",
+    "homeDescription": "Luo muistikortteja ja opiskele sinuun mukautuvalla aikavälikertauksella. Ilmaiseksi iPhonessa, iPadissa, Macissa, Androidissa ja verkossa.",
     "privacyTitle": "Tietosuojakäytäntö — Mopiq Flashcards",
     "privacyDescription": "Miten Mopiq kerää, käyttää ja suojaa tietojasi.",
     "termsTitle": "Käyttöehdot — Mopiq Flashcards",

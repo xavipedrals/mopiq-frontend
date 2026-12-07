@@ -160,7 +160,7 @@ export default extendReleaseMessages('de', {
   },
   seo: {
     homeTitle: 'Mopiq Flashcards — Schneller lernen mit Spaced Repetition',
-    homeDescription: 'Erstelle Karteikarten und lerne mit Spaced Repetition, die sich an dich anpasst. Kostenlos auf iPhone, iPad, Mac und im Web.',
+    homeDescription: 'Erstelle Karteikarten und lerne mit Spaced Repetition, die sich an dich anpasst. Kostenlos auf iPhone, iPad, Mac, Android und im Web.',
     privacyTitle: 'Datenschutz — Mopiq Flashcards',
     privacyDescription: 'Wie Mopiq deine Daten erhebt, nutzt und schützt.',
     termsTitle: 'Nutzungsbedingungen — Mopiq Flashcards',

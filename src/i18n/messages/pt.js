@@ -160,7 +160,7 @@ export default extendReleaseMessages('pt', {
   },
   seo: {
     homeTitle: 'Mopiq Flashcards — Estuda mais depressa com repetição espaçada',
-    homeDescription: 'Cria flashcards e estuda com repetição espaçada que se adapta a ti. Grátis no iPhone, iPad, Mac e na web.',
+    homeDescription: 'Cria flashcards e estuda com repetição espaçada que se adapta a ti. Grátis no iPhone, iPad, Mac, Android e na web.',
     privacyTitle: 'Política de privacidade — Mopiq Flashcards',
     privacyDescription: 'Como o Mopiq recolhe, usa e protege as tuas informações.',
     termsTitle: 'Termos de serviço — Mopiq Flashcards',

@@ -29,6 +29,7 @@ coverage/
 test-results/
 playwright-report/
 playwright/.cache/
+e2e/anki-rendering/report/
 
 # Caches
 .eslintcache

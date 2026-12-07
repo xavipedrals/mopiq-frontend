@@ -160,7 +160,7 @@ export default extendReleaseMessages('it', {
   },
   seo: {
     homeTitle: 'Mopiq Flashcards — Studia più in fretta con la ripetizione dilazionata',
-    homeDescription: 'Crea flashcard e studia con una ripetizione dilazionata che si adatta a te. Gratis su iPhone, iPad, Mac e web.',
+    homeDescription: 'Crea flashcard e studia con una ripetizione dilazionata che si adatta a te. Gratis su iPhone, iPad, Mac, Android e web.',
     privacyTitle: 'Informativa sulla privacy — Mopiq Flashcards',
     privacyDescription: 'Come Mopiq raccoglie, usa e protegge le tue informazioni.',
     termsTitle: 'Termini di servizio — Mopiq Flashcards',

@@ -164,7 +164,7 @@ export default extendReleaseMessages('en', {
   },
   seo: {
     homeTitle: 'Mopiq Flashcards — Study faster with spaced repetition',
-    homeDescription: 'Create flashcards and study with spaced repetition that adapts to you. Free on iPhone, iPad, Mac, and the web.',
+    homeDescription: 'Create flashcards and study with spaced repetition that adapts to you. Free on iPhone, iPad, Mac, Android, and the web.',
     privacyTitle: 'Privacy Policy — Mopiq Flashcards',
     privacyDescription: 'How Mopiq collects, uses, and protects your information.',
     termsTitle: 'Terms of Service — Mopiq Flashcards',

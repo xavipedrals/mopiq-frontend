@@ -117,7 +117,7 @@ export default {
   },
   "seo": {
     "homeTitle": "Mopiq Flashcards — לומדים מהר יותר עם חזרה במרווחים",
-    "homeDescription": "יוצרים כרטיסיות ולומדים עם חזרה במרווחים שמתאימה את עצמה אליך. בחינם ב-iPhone, ב-iPad, ב-Mac ובאתר.",
+    "homeDescription": "יוצרים כרטיסיות ולומדים עם חזרה במרווחים שמתאימה את עצמה אליך. בחינם ב-iPhone, ב-iPad, ב-Mac, ב-Android ובאתר.",
     "privacyTitle": "מדיניות פרטיות — Mopiq Flashcards",
     "privacyDescription": "איך Mopiq אוסף את המידע שלך, משתמש בו ומגן עליו.",
     "termsTitle": "תנאי שימוש — Mopiq Flashcards",

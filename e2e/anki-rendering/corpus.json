@@ -1,0 +1,3631 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T13:19:16.928Z",
+  "sourceDecks": [
+    "Captain Hook Anki Deck.apkg"
+  ],
+  "counts": {
+    "total": 48,
+    "real": 25,
+    "synthetic": 23
+  },
+  "cards": [
+    {
+      "id": "real-basic-plain-1",
+      "category": "Basic",
+      "title": "Basic Q/A with inline HTML & entities",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791015",
+      "sourceModelId": "1759592847146",
+      "ankiVersion": "legacy",
+      "features": [
+        "basic_plain_text",
+        "frontside_hr_answer",
+        "html_entities"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::0 - Essential Equations",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592847146",
+        "name": "Captain Hook Basic",
+        "type": 0,
+        "css": ".card {\n font-family: Apple Braille;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */ \na { color: #00BFFF !important; text-decoration: underline; font-size: 18px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}\n\n/* STYLE TAGS TO APPEAR WHEN HOVERING OVER TOP OF CARD */\n.tags { \n    color: #7EF7F1;\n    opacity: 0;\n    font-size: 20px; \n    width: 100%;\n    text-align: center;\n    text-transform: uppercase; \n    position: fixed; \n    padding: 0; \n    top:0;  \n    right: 0;}\n.tags:hover { opacity: 1; position: fixed;}",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "How to find pH from molar concentration (cheat trick)<br><br>What is the pH of a solution with [H<sub>3</sub>O] = <b><i>5.3</i></b> x 10<sup>-<b><u>4</u></b></sup>&nbsp;M?",
+        "Drop down the exponent and subtract the rounded&nbsp;<i>mantissa</i>&nbsp;/ 10<br><br><b><u>4</u></b> - (<b><i>5</i></b>/10) = pH 3.5"
+      ],
+      "postgres": {
+        "id": "97d3900b-7478-599f-adbc-4652753b2b21",
+        "noteModelId": "1759592847146",
+        "templateIndex": 0,
+        "noteFields": [
+          "How to find pH from molar concentration (cheat trick)<br><br>What is the pH of a solution with [H<sub>3</sub>O] = <b><i>5.3</i></b> x 10<sup>-<b><u>4</u></b></sup>&nbsp;M?",
+          "Drop down the exponent and subtract the rounded&nbsp;<i>mantissa</i>&nbsp;/ 10<br><br><b><u>4</u></b> - (<b><i>5</i></b>/10) = pH 3.5"
+        ],
+        "question": "How to find pH from molar concentration (cheat trick)<br><br>What is the pH of a solution with [H<sub>3</sub>O] = <b><i>5.3</i></b> x 10<sup>-<b><u>4</u></b></sup>&nbsp;M?",
+        "answer": "Drop down the exponent and subtract the rounded&nbsp;<i>mantissa</i>&nbsp;/ 10<br><br><b><u>4</u></b> - (<b><i>5</i></b>/10) = pH 3.5",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-basic-empty-answer",
+      "category": "Basic",
+      "title": "Basic card with empty back field",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525796802",
+      "sourceModelId": "1498950069140",
+      "ankiVersion": "legacy",
+      "features": [
+        "basic_plain_text",
+        "empty_answer_card"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::5 - OG Jack Sparrow Miscellaneous - I DIDN'T USE THESE::AAMC (SPOILERS)",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1498950069140",
+        "name": "Basic-bfeb9",
+        "type": 0,
+        "css": ".card {\n font-family: Apple Braille;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}\n",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "If you calculate pOH you need to change it to pH idiot",
+        ""
+      ],
+      "postgres": {
+        "id": "c3e39e18-5e4a-5559-a865-552393ccb705",
+        "noteModelId": "1498950069140",
+        "templateIndex": 0,
+        "noteFields": [
+          "If you calculate pOH you need to change it to pH idiot",
+          ""
+        ],
+        "question": "If you calculate pOH you need to change it to pH idiot",
+        "answer": "",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-single-1",
+      "category": "Cloze",
+      "title": "Single cloze deletion ({{c1::...}})",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525797748",
+      "sourceModelId": "1529002236455",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_single",
+        "html_entities"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::5 - OG Jack Sparrow Miscellaneous - I DIDN'T USE THESE::C/P Miscellaneous",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1529002236455",
+        "name": "Cloze-73c56",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n.cloze { font-weight: bold; color: blue;}\n.nightMode .cloze {\n color: lightblue;\n}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "The rate at which nuclei decay is&nbsp;{{c1::proportional}} to the number of nuclei that remain&nbsp;",
+        "Aka as time goes on and less nuclei remain, decay will be slower&nbsp;<div><br /></div><div>Think: first half life gets rid of half whereas second half life only gets rid of 1/4 of the original total. These half lives are the same amount of time. So decay rate must have been fastest at the beginning since more decayed in an equal amount of time&nbsp;</div>"
+      ],
+      "postgres": {
+        "id": "1be8c525-544d-53d9-b89e-b78cacbd85d7",
+        "noteModelId": "1529002236455",
+        "templateIndex": 0,
+        "noteFields": [
+          "The rate at which nuclei decay is&nbsp;{{c1::proportional}} to the number of nuclei that remain&nbsp;",
+          "Aka as time goes on and less nuclei remain, decay will be slower&nbsp;<div><br /></div><div>Think: first half life gets rid of half whereas second half life only gets rid of 1/4 of the original total. These half lives are the same amount of time. So decay rate must have been fastest at the beginning since more decayed in an equal amount of time&nbsp;</div>"
+        ],
+        "question": "The rate at which nuclei decay is&nbsp;{{c1::proportional}} to the number of nuclei that remain&nbsp;",
+        "answer": "The rate at which nuclei decay is&nbsp;{{c1::proportional}} to the number of nuclei that remain&nbsp;<br>\nAka as time goes on and less nuclei remain, decay will be slower&nbsp;<div><br /></div><div>Think: first half life gets rid of half whereas second half life only gets rid of 1/4 of the original total. These half lives are the same amount of time. So decay rate must have been fastest at the beginning since more decayed in an equal amount of time&nbsp;</div>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-same-ordinal-multi",
+      "category": "Cloze",
+      "title": "Multiple blanks with same ordinal (c1 × 2+)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791276",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_same_ordinal_multiple",
+        "cloze_with_html_formatting"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::1 - Chemical and Physical Foundations of Biological Systems::A) Chemistry::05 Chemical Kinetics",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "For a&nbsp;<i>first</i> order&nbsp;reaction:<div><br></div><div>Rate Law:&nbsp;{{c1::<img src=\"a11c426c0b88d4f92fc0.png\">}}</div><div><br></div><div>Integrated Rate Law:&nbsp;{{c1::<img src=\"e157753ca3304f5d3366.png\">}}</div>",
+        "<div><img src=\"b295275e880ebc2e448a.png\" width=\"545\"><br></div><div><br></div><div><br></div>\n<a href=\"https://www.khanacademy.org/science/chemistry/chem-kinetics/copy-of-kinetics/v/first-order-reaction-with-calculus\">Khan Academy Link</a>"
+      ],
+      "postgres": {
+        "id": "fd0d2233-0ece-5708-a0ca-abfd22a7e0c9",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "For a&nbsp;<i>first</i> order&nbsp;reaction:<div><br></div><div>Rate Law:&nbsp;{{c1::<img src=\"a11c426c0b88d4f92fc0.png\">}}</div><div><br></div><div>Integrated Rate Law:&nbsp;{{c1::<img src=\"e157753ca3304f5d3366.png\">}}</div>",
+          "<div><img src=\"b295275e880ebc2e448a.png\" width=\"545\"><br></div><div><br></div><div><br></div>\n<a href=\"https://www.khanacademy.org/science/chemistry/chem-kinetics/copy-of-kinetics/v/first-order-reaction-with-calculus\">Khan Academy Link</a>"
+        ],
+        "question": "For a&nbsp;<i>first</i> order&nbsp;reaction:<div><br></div><div>Rate Law:&nbsp;{{c1::<img src=\"a11c426c0b88d4f92fc0.png\">}}</div><div><br></div><div>Integrated Rate Law:&nbsp;{{c1::<img src=\"e157753ca3304f5d3366.png\">}}</div>",
+        "answer": "For a&nbsp;<i>first</i> order&nbsp;reaction:<div><br></div><div>Rate Law:&nbsp;{{c1::<img src=\"a11c426c0b88d4f92fc0.png\">}}</div><div><br></div><div>Integrated Rate Law:&nbsp;{{c1::<img src=\"e157753ca3304f5d3366.png\">}}</div><br>\n<div><img src=\"b295275e880ebc2e448a.png\" width=\"545\"><br></div><div><br></div><div><br></div>\n<a href=\"https://www.khanacademy.org/science/chemistry/chem-kinetics/copy-of-kinetics/v/first-order-reaction-with-calculus\">Khan Academy Link</a>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "a11c426c0b88d4f92fc0.png",
+          "e157753ca3304f5d3366.png",
+          "b295275e880ebc2e448a.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 3,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-multi-ord-1",
+      "category": "Cloze",
+      "title": "Multi-ordinal cloze (Card 1: c1 active, c2 revealed)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791779",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_multi_ordinal_c1_c2",
+        "cloze_with_html_formatting"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::1 - Chemical and Physical Foundations of Biological Systems::B) Organic Chemistry::10 Nitrogen and Phosphorus-Containing Compounds",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "All {{c2::L::D or L}}-amino acids have {{c3::(S)::R or S}} configurations except for&nbsp;{{c1::cysteine::which amino acid?}}.",
+        "This is becasue the Sulfur in Cysteine's side chain flips its priority around. &nbsp;Try it yourself!"
+      ],
+      "postgres": {
+        "id": "bfb6521a-3a41-56f6-ab6c-22aa8fd064be",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "All {{c2::L::D or L}}-amino acids have {{c3::(S)::R or S}} configurations except for&nbsp;{{c1::cysteine::which amino acid?}}.",
+          "This is becasue the Sulfur in Cysteine's side chain flips its priority around. &nbsp;Try it yourself!"
+        ],
+        "question": "All L-amino acids have (S) configurations except for&nbsp;{{c1::cysteine::which amino acid?}}.",
+        "answer": "All L-amino acids have (S) configurations except for&nbsp;{{c1::cysteine::which amino acid?}}.<br>\nThis is becasue the Sulfur in Cysteine's side chain flips its priority around. &nbsp;Try it yourself!",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-multi-ord-2",
+      "category": "Cloze",
+      "title": "Multi-ordinal cloze (Card 2: c1 revealed, c2 active)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525794366",
+      "sourceModelId": "1584595513524",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_multi_ordinal_c1_c2",
+        "cloze_with_html_formatting"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::3 - Mr. Pankow P/S::6::MrPankow 6A: Sensing the Environment",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 1,
+      "model": {
+        "id": "1584595513524",
+        "name": "AACloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "{{c1::<font color=\"#ff0004\">Anterior chamber</font>}} is a space filled with {{c2::<font color=\"#ff0004\">aqueous humour</font>}} in the front of the eye",
+        "<br><div><img src=\"fa8580b681b2e1192ebd.png\"><br></div>"
+      ],
+      "postgres": {
+        "id": "bb87a20c-7006-5bfd-bbc8-481a597bc414",
+        "noteModelId": "1584595513524",
+        "templateIndex": 1,
+        "noteFields": [
+          "{{c1::<font color=\"#ff0004\">Anterior chamber</font>}} is a space filled with {{c2::<font color=\"#ff0004\">aqueous humour</font>}} in the front of the eye",
+          "<br><div><img src=\"fa8580b681b2e1192ebd.png\"><br></div>"
+        ],
+        "question": "<font color=\"#ff0004\">Anterior chamber</font> is a space filled with {{c2::<font color=\"#ff0004\">aqueous humour</font>}} in the front of the eye",
+        "answer": "<font color=\"#ff0004\">Anterior chamber</font> is a space filled with {{c2::<font color=\"#ff0004\">aqueous humour</font>}} in the front of the eye<br>\n<br><div><img src=\"fa8580b681b2e1192ebd.png\"><br></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "fa8580b681b2e1192ebd.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-multi-ord-3",
+      "category": "Cloze",
+      "title": "Multi-ordinal cloze (Card 3: c3 active, c1 & c2 revealed)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791777",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_multi_ordinal_3plus"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::1 - Chemical and Physical Foundations of Biological Systems::B) Organic Chemistry::10 Nitrogen and Phosphorus-Containing Compounds",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 2,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "All {{c2::L::D or L}}-amino acids have {{c3::(S)::R or S}} configurations except for&nbsp;{{c1::cysteine::which amino acid?}}.",
+        "This is becasue the Sulfur in Cysteine's side chain flips its priority around. &nbsp;Try it yourself!"
+      ],
+      "postgres": {
+        "id": "48975c07-1798-5fc6-9e53-d103b8cdbc44",
+        "noteModelId": "1759592862192",
+        "templateIndex": 2,
+        "noteFields": [
+          "All {{c2::L::D or L}}-amino acids have {{c3::(S)::R or S}} configurations except for&nbsp;{{c1::cysteine::which amino acid?}}.",
+          "This is becasue the Sulfur in Cysteine's side chain flips its priority around. &nbsp;Try it yourself!"
+        ],
+        "question": "All L-amino acids have {{c3::(S)::R or S}} configurations except for&nbsp;cysteine.",
+        "answer": "All L-amino acids have {{c3::(S)::R or S}} configurations except for&nbsp;cysteine.<br>\nThis is becasue the Sulfur in Cysteine's side chain flips its priority around. &nbsp;Try it yourself!",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-hint-1",
+      "category": "Cloze",
+      "title": "Cloze with hint ({{c1::mitochondria::mitochondria or cytoplasm}})",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525794231",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_with_hint",
+        "html_entities",
+        "html_links_anchor"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::2 - Biological and Biochemical Foundations of Living Systems::B) Biochemistry::11 Lipid and Amino Acid Metabolism",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Ketogenesis occurs in the&nbsp;{{c1::mitochondria::mitochondria or cytoplasm}} of liver cells.",
+        "<br><a href=\"https://www.youtube.com/watch?v=dbno1Aa-E_4\">YouTube Link</a>"
+      ],
+      "postgres": {
+        "id": "6836362c-1631-5383-b67a-acfff48f8a42",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "Ketogenesis occurs in the&nbsp;{{c1::mitochondria::mitochondria or cytoplasm}} of liver cells.",
+          "<br><a href=\"https://www.youtube.com/watch?v=dbno1Aa-E_4\">YouTube Link</a>"
+        ],
+        "question": "Ketogenesis occurs in the&nbsp;{{c1::mitochondria::mitochondria or cytoplasm}} of liver cells.",
+        "answer": "Ketogenesis occurs in the&nbsp;{{c1::mitochondria::mitochondria or cytoplasm}} of liver cells.<br>\n<br><a href=\"https://www.youtube.com/watch?v=dbno1Aa-E_4\">YouTube Link</a>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-hint-2",
+      "category": "Cloze",
+      "title": "Cloze with hint + back extra image",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791156",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_with_hint",
+        "image_png_jpg_webp"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::1 - Chemical and Physical Foundations of Biological Systems::A) Chemistry::03 Bonding and Chemical Interactions",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Often,&nbsp;{{c1::more than one::only one or more than one?}} lewis structure can be drawn for a compound.",
+        "<img src=\"53322c3ac30f938bf923.jpg\">"
+      ],
+      "postgres": {
+        "id": "2825fb0e-da63-516b-803f-8f562ae5b16e",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "Often,&nbsp;{{c1::more than one::only one or more than one?}} lewis structure can be drawn for a compound.",
+          "<img src=\"53322c3ac30f938bf923.jpg\">"
+        ],
+        "question": "Often,&nbsp;{{c1::more than one::only one or more than one?}} lewis structure can be drawn for a compound.",
+        "answer": "Often,&nbsp;{{c1::more than one::only one or more than one?}} lewis structure can be drawn for a compound.<br>\n<img src=\"53322c3ac30f938bf923.jpg\">",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "53322c3ac30f938bf923.jpg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-image-inside-hooke",
+      "category": "Cloze",
+      "title": "Cloze wrapping <img> + apostrophe filename (Hooke's law)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525790947",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_with_image_inside",
+        "image_apostrophe_or_spaces",
+        "image_multiple_per_card",
+        "html_entities"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::0 - Essential Equations",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "The equation related to&nbsp;<b><i>Hooke's law</i> </b>is:<div><br></div><div>{{c1::<img src=\"746a5e9d80e8c4050a45.png\">}}</div>",
+        "<div>Force applied to the spring = &nbsp;- (spring constant) x (displacement of the spring)<br></div><div><br></div><div>Note: &nbsp;The negative sign means that the force exerted by the spring opposes the spring's displacement</div><div><br></div><div><img src=\"d4e5c6f1878a44e0864a.jpg\"></div><div><br></div><div><img src=\"9eef9e6bb6b4af3da362.jpg\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/ap-physics-1/ap-work-and-energy/spring-potential-energy-and-hookes-law-ap/v/intro-to-springs-and-hooke-s-law\">Khan Academy Link</a><br></div>"
+      ],
+      "postgres": {
+        "id": "bdf05053-32a8-5c97-8279-70082a96ce02",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "The equation related to&nbsp;<b><i>Hooke's law</i> </b>is:<div><br></div><div>{{c1::<img src=\"746a5e9d80e8c4050a45.png\">}}</div>",
+          "<div>Force applied to the spring = &nbsp;- (spring constant) x (displacement of the spring)<br></div><div><br></div><div>Note: &nbsp;The negative sign means that the force exerted by the spring opposes the spring's displacement</div><div><br></div><div><img src=\"d4e5c6f1878a44e0864a.jpg\"></div><div><br></div><div><img src=\"9eef9e6bb6b4af3da362.jpg\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/ap-physics-1/ap-work-and-energy/spring-potential-energy-and-hookes-law-ap/v/intro-to-springs-and-hooke-s-law\">Khan Academy Link</a><br></div>"
+        ],
+        "question": "The equation related to&nbsp;<b><i>Hooke's law</i> </b>is:<div><br></div><div>{{c1::<img src=\"746a5e9d80e8c4050a45.png\">}}</div>",
+        "answer": "The equation related to&nbsp;<b><i>Hooke's law</i> </b>is:<div><br></div><div>{{c1::<img src=\"746a5e9d80e8c4050a45.png\">}}</div><br>\n<div>Force applied to the spring = &nbsp;- (spring constant) x (displacement of the spring)<br></div><div><br></div><div>Note: &nbsp;The negative sign means that the force exerted by the spring opposes the spring's displacement</div><div><br></div><div><img src=\"d4e5c6f1878a44e0864a.jpg\"></div><div><br></div><div><img src=\"9eef9e6bb6b4af3da362.jpg\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/ap-physics-1/ap-work-and-energy/spring-potential-energy-and-hookes-law-ap/v/intro-to-springs-and-hooke-s-law\">Khan Academy Link</a><br></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "746a5e9d80e8c4050a45.png",
+          "d4e5c6f1878a44e0864a.jpg",
+          "9eef9e6bb6b4af3da362.jpg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 3,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-image-inside-capacitor",
+      "category": "Cloze",
+      "title": "Cloze wrapping <img> + front/back images (capacitor energy)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525790923",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_with_image_inside",
+        "image_on_front_and_back",
+        "image_png_jpg_webp",
+        "html_links_anchor"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::0 - Essential Equations",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "<div><img src=\"b89ae2c30fc1f397b2e0.png\"></div><div><br></div><div>Give the equation for <b>potential energy of a capacitor</b>:<br></div><div><br></div><div>{{c1::<img src=\"73a026f394e39244e652.png\">}}</div>",
+        "<div><img src=\"c86d286ebb228730b34c.png\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-with-capacitors/v/energy-capacitor\">Khan Academy Link</a></div><br>"
+      ],
+      "postgres": {
+        "id": "ed350feb-7efb-5dc5-b333-bc166730801d",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "<div><img src=\"b89ae2c30fc1f397b2e0.png\"></div><div><br></div><div>Give the equation for <b>potential energy of a capacitor</b>:<br></div><div><br></div><div>{{c1::<img src=\"73a026f394e39244e652.png\">}}</div>",
+          "<div><img src=\"c86d286ebb228730b34c.png\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-with-capacitors/v/energy-capacitor\">Khan Academy Link</a></div><br>"
+        ],
+        "question": "<div><img src=\"b89ae2c30fc1f397b2e0.png\"></div><div><br></div><div>Give the equation for <b>potential energy of a capacitor</b>:<br></div><div><br></div><div>{{c1::<img src=\"73a026f394e39244e652.png\">}}</div>",
+        "answer": "<div><img src=\"b89ae2c30fc1f397b2e0.png\"></div><div><br></div><div>Give the equation for <b>potential energy of a capacitor</b>:<br></div><div><br></div><div>{{c1::<img src=\"73a026f394e39244e652.png\">}}</div><br>\n<div><img src=\"c86d286ebb228730b34c.png\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-with-capacitors/v/energy-capacitor\">Khan Academy Link</a></div><br>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "b89ae2c30fc1f397b2e0.png",
+          "73a026f394e39244e652.png",
+          "c86d286ebb228730b34c.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 1,
+        "expectImagesOnBack": 3,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-sup-apostrophe",
+      "category": "Cloze",
+      "title": "Cloze with <sup> + apostrophe image (Avogadro's number)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525790932",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_with_html_formatting",
+        "html_sub_sup",
+        "image_apostrophe_or_spaces",
+        "html_links_anchor"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::0 - Essential Equations",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "<b>Avogadro's number</b> = {{c1::6.02 x 10<sup>23</sup>}}",
+        "<img src=\"4128136f47f135d375be.png\"><br><a href=\"https://www.khanacademy.org/science/chemistry/atomic-structure-and-properties/introduction-to-the-atom/v/the-mole-and-avogadro-s-number\">Khan Academy Link</a>"
+      ],
+      "postgres": {
+        "id": "15fc8b3e-67b8-5a77-b166-7f3f4d665536",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "<b>Avogadro's number</b> = {{c1::6.02 x 10<sup>23</sup>}}",
+          "<img src=\"4128136f47f135d375be.png\"><br><a href=\"https://www.khanacademy.org/science/chemistry/atomic-structure-and-properties/introduction-to-the-atom/v/the-mole-and-avogadro-s-number\">Khan Academy Link</a>"
+        ],
+        "question": "<b>Avogadro's number</b> = {{c1::6.02 x 10<sup>23</sup>}}",
+        "answer": "<b>Avogadro's number</b> = {{c1::6.02 x 10<sup>23</sup>}}<br>\n<img src=\"4128136f47f135d375be.png\"><br><a href=\"https://www.khanacademy.org/science/chemistry/atomic-structure-and-properties/introduction-to-the-atom/v/the-mole-and-avogadro-s-number\">Khan Academy Link</a>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "4128136f47f135d375be.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-cloze-wrapped-kard-flynn",
+      "category": "Cloze",
+      "title": "Wrapped Cloze-8d4a6 (<div id='kard'>) + SVG chart (Flynn effect)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525796508",
+      "sourceModelId": "1562050932228",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_wrapped_template_kard",
+        "image_svg_diagram",
+        "tags_field",
+        "html_entities"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::3 - Mr. Pankow P/S::9::9C::Unformatted Extras",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1562050932228",
+        "name": "Cloze-8d4a6",
+        "type": 1,
+        "css": "html { overflow: scroll; overflow-x: hidden; }\n/* CONTAINER FOR YOUR CARDS */\n#kard {\n    padding: 0px 0px;\n    max-width: 700px; /* CHANGE CARD SIZE HERE */\n    margin: 0 auto; /* CENTERS THE CARD IN THE MIDDLE OF THE WINDOW */\n    word-wrap: break-word; /* BREAKS UP LONG WORKS */\n}\n\n/* APPLIES TO THE WHOLE CARD */\n.card {\n    font-family: verdana;\n    font-size: 18px; /* FONT SIZE */\n    text-align: center; /* ALIGN TEXT */\n    color: #D7DEE9; /* FONT COLOR */\n    line-height: 1.6em;\n    background-color: #333B45; /* BACKGROUND COLOR */\n}\n/* STYLE FOR CLOZE DELETIONS */\n.cloze, .cloze b, .cloze u, .cloze i { font-weight: bold; color: #00F6D1 !important;}\n\n/* STYLE FOR EXTRA PORTION ON BACK OF CARD */\n#extra, #extra i { font-size: 15px; color:#D7DEE9; font-style: Timesnewroman; }\n\n/* STYLE TAGS TO APPEAR WHEN HOVERING OVER TOP OF CARD */\n.tags { \n    color: #A6ABB9;\n    opacity: 0;\n    font-size: 10px; \n    width: 100%;\n    text-align: center;\n    text-transform: uppercase; \n    position: fixed; \n    padding: 0; \n    top:0;  \n    right: 0;}\n.tags:hover { opacity: 1; position: fixed;}\n\n/* IMAGE STYLE */\nimg { display: block; max-width: 100%; max-height: none; margin-left: auto; margin: 10px auto 10px auto;}\nimg:active { width: 100%; }\ntr {font-size: 12px; }\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "<div id=\"kard\">\n<div class=\"tags\">{{Tags}}</div>\n{{cloze:Text}}\n</div>",
+            "afmt": "<div id=\"kard\">\n    <div class=\"tags\" id='tags'>{{Tags}}</div>\n    {{cloze:Text}}\n    <div>&nbsp;</div>\n    <div id='extra'>{{Extra}}</div>\n</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "What is the <b>Flynn effect?</b><div><b><br></b></div><div>{{c1::The growth of IQ in each generation}}<b><br></b></div>",
+        "Each generation is getting smarter<div><img src=\"4d7fd0c3d622de845efe.svg\"><br></div>"
+      ],
+      "postgres": {
+        "id": "1ec92602-73d7-500c-b58c-8e963e6ef884",
+        "noteModelId": "1562050932228",
+        "templateIndex": 0,
+        "noteFields": [
+          "What is the <b>Flynn effect?</b><div><b><br></b></div><div>{{c1::The growth of IQ in each generation}}<b><br></b></div>",
+          "Each generation is getting smarter<div><img src=\"4d7fd0c3d622de845efe.svg\"><br></div>"
+        ],
+        "question": "<div id=\"kard\">\n\nWhat is the <b>Flynn effect?</b><div><b><br></b></div><div>{{c1::The growth of IQ in each generation}}<b><br></b></div>\n</div>",
+        "answer": "<div id=\"kard\">\n    \n    What is the <b>Flynn effect?</b><div><b><br></b></div><div>{{c1::The growth of IQ in each generation}}<b><br></b></div>\n    <div>&nbsp;</div>\n    <div id='extra'>Each generation is getting smarter<div><img src=\"4d7fd0c3d622de845efe.svg\"><br></div></div>\n</div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "4d7fd0c3d622de845efe.svg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": true
+      }
+    },
+    {
+      "id": "real-cloze-wrapped-kard-role",
+      "category": "Cloze",
+      "title": "Wrapped Cloze-8d4a6 (<div id='kard'>) text-only (Role Strain)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525795832",
+      "sourceModelId": "1562050932228",
+      "ankiVersion": "legacy",
+      "features": [
+        "cloze_wrapped_template_kard",
+        "tags_field",
+        "html_entities"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::3 - Mr. Pankow P/S::8::8C",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1562050932228",
+        "name": "Cloze-8d4a6",
+        "type": 1,
+        "css": "html { overflow: scroll; overflow-x: hidden; }\n/* CONTAINER FOR YOUR CARDS */\n#kard {\n    padding: 0px 0px;\n    max-width: 700px; /* CHANGE CARD SIZE HERE */\n    margin: 0 auto; /* CENTERS THE CARD IN THE MIDDLE OF THE WINDOW */\n    word-wrap: break-word; /* BREAKS UP LONG WORKS */\n}\n\n/* APPLIES TO THE WHOLE CARD */\n.card {\n    font-family: verdana;\n    font-size: 18px; /* FONT SIZE */\n    text-align: center; /* ALIGN TEXT */\n    color: #D7DEE9; /* FONT COLOR */\n    line-height: 1.6em;\n    background-color: #333B45; /* BACKGROUND COLOR */\n}\n/* STYLE FOR CLOZE DELETIONS */\n.cloze, .cloze b, .cloze u, .cloze i { font-weight: bold; color: #00F6D1 !important;}\n\n/* STYLE FOR EXTRA PORTION ON BACK OF CARD */\n#extra, #extra i { font-size: 15px; color:#D7DEE9; font-style: Timesnewroman; }\n\n/* STYLE TAGS TO APPEAR WHEN HOVERING OVER TOP OF CARD */\n.tags { \n    color: #A6ABB9;\n    opacity: 0;\n    font-size: 10px; \n    width: 100%;\n    text-align: center;\n    text-transform: uppercase; \n    position: fixed; \n    padding: 0; \n    top:0;  \n    right: 0;}\n.tags:hover { opacity: 1; position: fixed;}\n\n/* IMAGE STYLE */\nimg { display: block; max-width: 100%; max-height: none; margin-left: auto; margin: 10px auto 10px auto;}\nimg:active { width: 100%; }\ntr {font-size: 12px; }\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "<div id=\"kard\">\n<div class=\"tags\">{{Tags}}</div>\n{{cloze:Text}}\n</div>",
+            "afmt": "<div id=\"kard\">\n    <div class=\"tags\" id='tags'>{{Tags}}</div>\n    {{cloze:Text}}\n    <div>&nbsp;</div>\n    <div id='extra'>{{Extra}}</div>\n</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "What is <b>Role Strain?</b><div><b><br></b></div><div>{{c1::When you cannot carry out all obligations of a status results in tensions within one status}}</div>",
+        "one role"
+      ],
+      "postgres": {
+        "id": "71b8d642-8f25-54e4-8fbd-79bcd26979ad",
+        "noteModelId": "1562050932228",
+        "templateIndex": 0,
+        "noteFields": [
+          "What is <b>Role Strain?</b><div><b><br></b></div><div>{{c1::When you cannot carry out all obligations of a status results in tensions within one status}}</div>",
+          "one role"
+        ],
+        "question": "<div id=\"kard\">\n\nWhat is <b>Role Strain?</b><div><b><br></b></div><div>{{c1::When you cannot carry out all obligations of a status results in tensions within one status}}</div>\n</div>",
+        "answer": "<div id=\"kard\">\n    \n    What is <b>Role Strain?</b><div><b><br></b></div><div>{{c1::When you cannot carry out all obligations of a status results in tensions within one status}}</div>\n    <div>&nbsp;</div>\n    <div id='extra'>one role</div>\n</div>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": true
+      }
+    },
+    {
+      "id": "real-io-enhanced-header",
+      "category": "Image Occlusion",
+      "title": "Image Occlusion Enhanced with Header & narrow-space PNG (NMR Spec)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525796592",
+      "sourceModelId": "1621535463523",
+      "ankiVersion": "addon:io-enhanced",
+      "features": [
+        "io_enhanced_addon",
+        "image_svg_mask",
+        "image_apostrophe_or_spaces",
+        "conditional_truthy"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::4 - AAMC FL Error Cards::C/P",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1621535463523",
+        "name": "Image Occlusion Enhanced",
+        "type": 0,
+        "css": "/* GENERAL CARD STYLE */\n.card {\n  font-family: Apple Braille;\n  font-size: 20px;\n  text-align: center;\n  color: black;\n  background-color: white;\n}\n\n/* OCCLUSION CSS START - don't edit this */\n#io-overlay {\n  position:absolute;\n  top:0;\n  width:100%;\n  z-index:3\n}\n\n#io-original {\n  position:relative;\n  top:0;\n  width:100%;\n  z-index:2;\n  visibility: hidden;\n}\n\n#io-wrapper {\n  position:relative;\n  width: 100%;\n}\n/* OCCLUSION CSS END */\n\n/* OTHER STYLES */\n#io-header{\n  font-size: 1.1em;\n  margin-bottom: 0.2em;\n}\n\n#io-footer{\n  max-width: 80%;\n  margin-left: auto;\n  margin-right: auto;\n  margin-top: 0.8em;\n  font-style: italic;\n}\n\n#io-extra-wrapper{\n  /* the wrapper is needed to center the\n  left-aligned blocks below it */\n  width: 80%;\n  margin-left: auto;\n  margin-right: auto;\n  margin-top: 0.5em;\n}\n\n#io-extra{\n  text-align:center;\n  display: inline-block;\n}\n\n.io-extra-entry{\n  margin-top: 0.8em;\n  font-size: 0.9em;\n  text-align:left;\n}\n\n.io-field-descr{\n  margin-bottom: 0.2em;\n  font-weight: bold;\n  font-size: 1em;\n}\n\n#io-revl-btn {\n  font-size: 0.5em;\n}\n\n/* ADJUSTMENTS FOR MOBILE DEVICES */\n\n.mobile .card, .mobile #content {\n  font-size: 120%;\n  margin: 0;\n}\n\n.mobile #io-extra-wrapper {\n  width: 95%;\n}\n\n.mobile #io-revl-btn {\n  font-size: 0.8em;\n}\n",
+        "flds": [
+          {
+            "name": "ID (hidden)",
+            "ord": 0
+          },
+          {
+            "name": "Header",
+            "ord": 1
+          },
+          {
+            "name": "Image",
+            "ord": 2
+          },
+          {
+            "name": "Question Mask",
+            "ord": 3
+          },
+          {
+            "name": "Footer",
+            "ord": 4
+          },
+          {
+            "name": "Remarks",
+            "ord": 5
+          },
+          {
+            "name": "Sources",
+            "ord": 6
+          },
+          {
+            "name": "Extra 1",
+            "ord": 7
+          },
+          {
+            "name": "Extra 2",
+            "ord": 8
+          },
+          {
+            "name": "Answer Mask",
+            "ord": 9
+          },
+          {
+            "name": "Original Mask",
+            "ord": 10
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "IO Card",
+            "ord": 0,
+            "qfmt": "{{#Image}}\n<div id=\"io-header\">{{Header}}</div>\n<div id=\"io-wrapper\">\n  <div id=\"io-overlay\">{{Question Mask}}</div>\n  <div id=\"io-original\">{{Image}}</div>\n</div>\n<div id=\"io-footer\">{{Footer}}</div>\n\n<script>\n// Prevent original image from loading before mask\naFade = 50, qFade = 0;\nvar mask = document.querySelector('#io-overlay>img');\nfunction loaded() {\n    var original = document.querySelector('#io-original');\n    original.style.visibility = \"visible\";\n}\nif (mask === null || mask.complete) {\n    loaded();\n} else {\n    mask.addEventListener('load', loaded);\n}\n</script>\n{{/Image}}\n",
+            "afmt": "{{#Image}}\n<div id=\"io-header\">{{Header}}</div>\n<div id=\"io-wrapper\">\n  <div id=\"io-overlay\">{{Answer Mask}}</div>\n  <div id=\"io-original\">{{Image}}</div>\n</div>\n{{#Footer}}<div id=\"io-footer\">{{Footer}}</div>{{/Footer}}\n<button id=\"io-revl-btn\" onclick=\"toggle();\">Toggle Masks</button>\n<div id=\"io-extra-wrapper\">\n  <div id=\"io-extra\">\n    {{#Remarks}}\n      <div class=\"io-extra-entry\">\n        <div class=\"io-field-descr\">Remarks</div>{{Remarks}}\n      </div>\n    {{/Remarks}}\n    {{#Sources}}\n      <div class=\"io-extra-entry\">\n        <div class=\"io-field-descr\">Sources</div>{{Sources}}\n      </div>\n    {{/Sources}}\n    {{#Extra 1}}\n      <div class=\"io-extra-entry\">\n        <div class=\"io-field-descr\">Extra 1</div>{{Extra 1}}\n      </div>\n    {{/Extra 1}}\n    {{#Extra 2}}\n      <div class=\"io-extra-entry\">\n        <div class=\"io-field-descr\">Extra 2</div>{{Extra 2}}\n      </div>\n    {{/Extra 2}}\n  </div>\n</div>\n\n<script>\n// Toggle answer mask on clicking the image\nvar toggle = function() {\n  var amask = document.getElementById('io-overlay');\n  if (amask.style.display === 'block' || amask.style.display === '')\n    amask.style.display = 'none';\n  else\n    amask.style.display = 'block'\n}\n\n// Prevent original image from loading before mask\naFade = 50, qFade = 0;\nvar mask = document.querySelector('#io-overlay>img');\nfunction loaded() {\n    var original = document.querySelector('#io-original');\n    original.style.visibility = \"visible\";\n}\nif (mask === null || mask.complete) {\n    loaded();\n} else {\n    mask.addEventListener('load', loaded);\n}\n</script>\n{{/Image}}\n"
+          }
+        ]
+      },
+      "rawFields": [
+        "49c25b05f2dc4678bf7aaf2606a29db7-ao-1",
+        "",
+        "<img src=\"c799028fae8b5c89fa3b.png\" />",
+        "<img src=\"ef3c6707afaf61f9ff60.svg\" />",
+        "NMR Spec",
+        "",
+        "",
+        "",
+        "",
+        "<img src=\"db3d6692e2669d4fafa1.svg\" />",
+        "<img src=\"0db92dfeaa43219d0871.svg\">"
+      ],
+      "postgres": {
+        "id": "737588f9-8c56-5ed2-a078-e7325d46a928",
+        "noteModelId": "1621535463523",
+        "templateIndex": 0,
+        "noteFields": [
+          "49c25b05f2dc4678bf7aaf2606a29db7-ao-1",
+          "",
+          "<img src=\"c799028fae8b5c89fa3b.png\" />",
+          "<img src=\"ef3c6707afaf61f9ff60.svg\" />",
+          "NMR Spec",
+          "",
+          "",
+          "",
+          "",
+          "<img src=\"db3d6692e2669d4fafa1.svg\" />",
+          "<img src=\"0db92dfeaa43219d0871.svg\">"
+        ],
+        "question": "<div class=\"io-enhanced-frame\" style=\"position:relative;display:inline-block;max-width:100%;line-height:0;\"><div class=\"io-enhanced-base\" style=\"position:relative;z-index:1;\"><img src=\"c799028fae8b5c89fa3b.png\" /></div><div class=\"io-enhanced-mask\" style=\"position:absolute;inset:0;z-index:2;pointer-events:none;\"><img src=\"ef3c6707afaf61f9ff60.svg\" /></div></div><div class=\"io-footer\">NMR Spec</div>",
+        "answer": "<div class=\"io-enhanced-frame\" style=\"position:relative;display:inline-block;max-width:100%;line-height:0;\"><div class=\"io-enhanced-base\" style=\"position:relative;z-index:1;\"><img src=\"c799028fae8b5c89fa3b.png\" /></div><div class=\"io-enhanced-mask\" style=\"position:absolute;inset:0;z-index:2;pointer-events:none;\"><img src=\"db3d6692e2669d4fafa1.svg\" /></div></div><div class=\"io-footer\">NMR Spec</div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "c799028fae8b5c89fa3b.png",
+          "ef3c6707afaf61f9ff60.svg",
+          "db3d6692e2669d4fafa1.svg",
+          "0db92dfeaa43219d0871.svg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 2,
+        "expectImagesOnBack": 2,
+        "expectIoEnhanced": true,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-io-enhanced-no-header",
+      "category": "Image Occlusion",
+      "title": "Image Occlusion Enhanced without Header (SN1/SN2/E1/E2)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525796658",
+      "sourceModelId": "1621535463523",
+      "ankiVersion": "addon:io-enhanced",
+      "features": [
+        "io_enhanced_addon",
+        "image_svg_mask",
+        "image_apostrophe_or_spaces",
+        "conditional_truthy"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::4 - AAMC FL Error Cards::Random Weak Topics",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1621535463523",
+        "name": "Image Occlusion Enhanced",
+        "type": 0,
+        "css": "/* GENERAL CARD STYLE */\n.card {\n  font-family: Apple Braille;\n  font-size: 20px;\n  text-align: center;\n  color: black;\n  background-color: white;\n}\n\n/* OCCLUSION CSS START - don't edit this */\n#io-overlay {\n  position:absolute;\n  top:0;\n  width:100%;\n  z-index:3\n}\n\n#io-original {\n  position:relative;\n  top:0;\n  width:100%;\n  z-index:2;\n  visibility: hidden;\n}\n\n#io-wrapper {\n  position:relative;\n  width: 100%;\n}\n/* OCCLUSION CSS END */\n\n/* OTHER STYLES */\n#io-header{\n  font-size: 1.1em;\n  margin-bottom: 0.2em;\n}\n\n#io-footer{\n  max-width: 80%;\n  margin-left: auto;\n  margin-right: auto;\n  margin-top: 0.8em;\n  font-style: italic;\n}\n\n#io-extra-wrapper{\n  /* the wrapper is needed to center the\n  left-aligned blocks below it */\n  width: 80%;\n  margin-left: auto;\n  margin-right: auto;\n  margin-top: 0.5em;\n}\n\n#io-extra{\n  text-align:center;\n  display: inline-block;\n}\n\n.io-extra-entry{\n  margin-top: 0.8em;\n  font-size: 0.9em;\n  text-align:left;\n}\n\n.io-field-descr{\n  margin-bottom: 0.2em;\n  font-weight: bold;\n  font-size: 1em;\n}\n\n#io-revl-btn {\n  font-size: 0.5em;\n}\n\n/* ADJUSTMENTS FOR MOBILE DEVICES */\n\n.mobile .card, .mobile #content {\n  font-size: 120%;\n  margin: 0;\n}\n\n.mobile #io-extra-wrapper {\n  width: 95%;\n}\n\n.mobile #io-revl-btn {\n  font-size: 0.8em;\n}\n",
+        "flds": [
+          {
+            "name": "ID (hidden)",
+            "ord": 0
+          },
+          {
+            "name": "Header",
+            "ord": 1
+          },
+          {
+            "name": "Image",
+            "ord": 2
+          },
+          {
+            "name": "Question Mask",
+            "ord": 3
+          },
+          {
+            "name": "Footer",
+            "ord": 4
+          },
+          {
+            "name": "Remarks",
+            "ord": 5
+          },
+          {
+            "name": "Sources",
+            "ord": 6
+          },
+          {
+            "name": "Extra 1",
+            "ord": 7
+          },
+          {
+            "name": "Extra 2",
+            "ord": 8
+          },
+          {
+            "name": "Answer Mask",
+            "ord": 9
+          },
+          {
+            "name": "Original Mask",
+            "ord": 10
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "IO Card",
+            "ord": 0,
+            "qfmt": "{{#Image}}\n<div id=\"io-header\">{{Header}}</div>\n<div id=\"io-wrapper\">\n  <div id=\"io-overlay\">{{Question Mask}}</div>\n  <div id=\"io-original\">{{Image}}</div>\n</div>\n<div id=\"io-footer\">{{Footer}}</div>\n\n<script>\n// Prevent original image from loading before mask\naFade = 50, qFade = 0;\nvar mask = document.querySelector('#io-overlay>img');\nfunction loaded() {\n    var original = document.querySelector('#io-original');\n    original.style.visibility = \"visible\";\n}\nif (mask === null || mask.complete) {\n    loaded();\n} else {\n    mask.addEventListener('load', loaded);\n}\n</script>\n{{/Image}}\n",
+            "afmt": "{{#Image}}\n<div id=\"io-header\">{{Header}}</div>\n<div id=\"io-wrapper\">\n  <div id=\"io-overlay\">{{Answer Mask}}</div>\n  <div id=\"io-original\">{{Image}}</div>\n</div>\n{{#Footer}}<div id=\"io-footer\">{{Footer}}</div>{{/Footer}}\n<button id=\"io-revl-btn\" onclick=\"toggle();\">Toggle Masks</button>\n<div id=\"io-extra-wrapper\">\n  <div id=\"io-extra\">\n    {{#Remarks}}\n      <div class=\"io-extra-entry\">\n        <div class=\"io-field-descr\">Remarks</div>{{Remarks}}\n      </div>\n    {{/Remarks}}\n    {{#Sources}}\n      <div class=\"io-extra-entry\">\n        <div class=\"io-field-descr\">Sources</div>{{Sources}}\n      </div>\n    {{/Sources}}\n    {{#Extra 1}}\n      <div class=\"io-extra-entry\">\n        <div class=\"io-field-descr\">Extra 1</div>{{Extra 1}}\n      </div>\n    {{/Extra 1}}\n    {{#Extra 2}}\n      <div class=\"io-extra-entry\">\n        <div class=\"io-field-descr\">Extra 2</div>{{Extra 2}}\n      </div>\n    {{/Extra 2}}\n  </div>\n</div>\n\n<script>\n// Toggle answer mask on clicking the image\nvar toggle = function() {\n  var amask = document.getElementById('io-overlay');\n  if (amask.style.display === 'block' || amask.style.display === '')\n    amask.style.display = 'none';\n  else\n    amask.style.display = 'block'\n}\n\n// Prevent original image from loading before mask\naFade = 50, qFade = 0;\nvar mask = document.querySelector('#io-overlay>img');\nfunction loaded() {\n    var original = document.querySelector('#io-original');\n    original.style.visibility = \"visible\";\n}\nif (mask === null || mask.complete) {\n    loaded();\n} else {\n    mask.addEventListener('load', loaded);\n}\n</script>\n{{/Image}}\n"
+          }
+        ]
+      },
+      "rawFields": [
+        "7956f801e1554901bb8689661809cc21-oa-1",
+        "",
+        "<img src=\"4aaf3ee43895b596d89a.png\" />",
+        "<img src=\"a2ee84f119889761155e.svg\">",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "<img src=\"329a5ce79f3e7a3e0e57.svg\">",
+        "<img src=\"842b140a2b71c9ffa90b.svg\">"
+      ],
+      "postgres": {
+        "id": "03ee1cce-3519-53a3-a2d1-4fd7afaa3e59",
+        "noteModelId": "1621535463523",
+        "templateIndex": 0,
+        "noteFields": [
+          "7956f801e1554901bb8689661809cc21-oa-1",
+          "",
+          "<img src=\"4aaf3ee43895b596d89a.png\" />",
+          "<img src=\"a2ee84f119889761155e.svg\">",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "<img src=\"329a5ce79f3e7a3e0e57.svg\">",
+          "<img src=\"842b140a2b71c9ffa90b.svg\">"
+        ],
+        "question": "<div class=\"io-enhanced-frame\" style=\"position:relative;display:inline-block;max-width:100%;line-height:0;\"><div class=\"io-enhanced-base\" style=\"position:relative;z-index:1;\"><img src=\"4aaf3ee43895b596d89a.png\" /></div><div class=\"io-enhanced-mask\" style=\"position:absolute;inset:0;z-index:2;pointer-events:none;\"><img src=\"a2ee84f119889761155e.svg\"></div></div>",
+        "answer": "<div class=\"io-enhanced-frame\" style=\"position:relative;display:inline-block;max-width:100%;line-height:0;\"><div class=\"io-enhanced-base\" style=\"position:relative;z-index:1;\"><img src=\"4aaf3ee43895b596d89a.png\" /></div><div class=\"io-enhanced-mask\" style=\"position:absolute;inset:0;z-index:2;pointer-events:none;\"><img src=\"329a5ce79f3e7a3e0e57.svg\"></div></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "4aaf3ee43895b596d89a.png",
+          "a2ee84f119889761155e.svg",
+          "329a5ce79f3e7a3e0e57.svg",
+          "842b140a2b71c9ffa90b.svg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 2,
+        "expectImagesOnBack": 2,
+        "expectIoEnhanced": true,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-image-adobe-svg-1",
+      "category": "Images & Media",
+      "title": "Adobe Illustrator SVG (>512-byte DOCTYPE prolog) — Chromatography",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791848",
+      "sourceModelId": "1759592847146",
+      "ankiVersion": "legacy",
+      "features": [
+        "image_svg_diagram",
+        "image_svg_long_doctype"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::1 - Chemical and Physical Foundations of Biological Systems::B) Organic Chemistry::12 Separations and Purifications",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592847146",
+        "name": "Captain Hook Basic",
+        "type": 0,
+        "css": ".card {\n font-family: Apple Braille;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */ \na { color: #00BFFF !important; text-decoration: underline; font-size: 18px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}\n\n/* STYLE TAGS TO APPEAR WHEN HOVERING OVER TOP OF CARD */\n.tags { \n    color: #7EF7F1;\n    opacity: 0;\n    font-size: 20px; \n    width: 100%;\n    text-align: center;\n    text-transform: uppercase; \n    position: fixed; \n    padding: 0; \n    top:0;  \n    right: 0;}\n.tags:hover { opacity: 1; position: fixed;}",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "What property does chromatography separate samples based on?",
+        "Uses <u>mobile</u> and<u> stationary phases</u> to <b>separate molecules w/ different properties</b><br><br>More affinity for mobile phase = travel further<br><div><br></div><div><img src=\"dbc6a8f8d39d7a253c83.svg\"></div>"
+      ],
+      "postgres": {
+        "id": "b61e17e5-2e57-57a4-90d5-3fa8f9349248",
+        "noteModelId": "1759592847146",
+        "templateIndex": 0,
+        "noteFields": [
+          "What property does chromatography separate samples based on?",
+          "Uses <u>mobile</u> and<u> stationary phases</u> to <b>separate molecules w/ different properties</b><br><br>More affinity for mobile phase = travel further<br><div><br></div><div><img src=\"dbc6a8f8d39d7a253c83.svg\"></div>"
+        ],
+        "question": "What property does chromatography separate samples based on?",
+        "answer": "Uses <u>mobile</u> and<u> stationary phases</u> to <b>separate molecules w/ different properties</b><br><br>More affinity for mobile phase = travel further<br><div><br></div><div><img src=\"dbc6a8f8d39d7a253c83.svg\"></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "dbc6a8f8d39d7a253c83.svg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-image-svg-hund",
+      "category": "Images & Media",
+      "title": "Standard SVG diagram — Hund's Rule",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791105",
+      "sourceModelId": "1759592847146",
+      "ankiVersion": "legacy",
+      "features": [
+        "image_svg_diagram",
+        "html_entities"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::1 - Chemical and Physical Foundations of Biological Systems::A) Chemistry::01 Atomic Structure",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592847146",
+        "name": "Captain Hook Basic",
+        "type": 0,
+        "css": ".card {\n font-family: Apple Braille;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */ \na { color: #00BFFF !important; text-decoration: underline; font-size: 18px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}\n\n/* STYLE TAGS TO APPEAR WHEN HOVERING OVER TOP OF CARD */\n.tags { \n    color: #7EF7F1;\n    opacity: 0;\n    font-size: 20px; \n    width: 100%;\n    text-align: center;\n    text-transform: uppercase; \n    position: fixed; \n    padding: 0; \n    top:0;  \n    right: 0;}\n.tags:hover { opacity: 1; position: fixed;}",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "What is Hund's Rule?",
+        "<div><i>All orbitals</i> in sublevel must&nbsp;<i>first have one electron</i>&nbsp;before any orbital can obtain a second electron<br></div><div><br></div><div><img src=\"30d3f7d283ba108c951e.svg\"></div><div><a href=\"ahttps://www.khanacademy.org/science/chemistry/electronic-structure-of-atoms/electron-configurations-jay-sal/v/electron-configurations-for-the-first-period\">Khan Academy Link</a><br></div>"
+      ],
+      "postgres": {
+        "id": "4362f482-d2c8-55b4-a075-6f9dcac29e84",
+        "noteModelId": "1759592847146",
+        "templateIndex": 0,
+        "noteFields": [
+          "What is Hund's Rule?",
+          "<div><i>All orbitals</i> in sublevel must&nbsp;<i>first have one electron</i>&nbsp;before any orbital can obtain a second electron<br></div><div><br></div><div><img src=\"30d3f7d283ba108c951e.svg\"></div><div><a href=\"ahttps://www.khanacademy.org/science/chemistry/electronic-structure-of-atoms/electron-configurations-jay-sal/v/electron-configurations-for-the-first-period\">Khan Academy Link</a><br></div>"
+        ],
+        "question": "What is Hund's Rule?",
+        "answer": "<div><i>All orbitals</i> in sublevel must&nbsp;<i>first have one electron</i>&nbsp;before any orbital can obtain a second electron<br></div><div><br></div><div><img src=\"30d3f7d283ba108c951e.svg\"></div><div><a href=\"ahttps://www.khanacademy.org/science/chemistry/electronic-structure-of-atoms/electron-configurations-jay-sal/v/electron-configurations-for-the-first-period\">Khan Academy Link</a><br></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "30d3f7d283ba108c951e.svg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-image-gif",
+      "category": "Images & Media",
+      "title": "Animated/Static GIF image in card",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525790928",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "image_gif",
+        "basic_plain_text"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::0 - Essential Equations",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Give the equation for total <i>resistance</i> when the resistors are in <i>series</i>:<div><br></div><div>{{c1::<img src=\"7dc3b0449efea4dc2043.png\">}}</div>",
+        "<div>Resistance is additive when in series. Sum together to create a large total resistance of a circuit<br></div><div><br></div><div><img src=\"040d02c67c1e599ffca1.gif\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-resistance/v/circuits-part-2\">Khan Academy Link</a></div>"
+      ],
+      "postgres": {
+        "id": "6f7e258d-d816-5d31-a29c-38e987d467cb",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "Give the equation for total <i>resistance</i> when the resistors are in <i>series</i>:<div><br></div><div>{{c1::<img src=\"7dc3b0449efea4dc2043.png\">}}</div>",
+          "<div>Resistance is additive when in series. Sum together to create a large total resistance of a circuit<br></div><div><br></div><div><img src=\"040d02c67c1e599ffca1.gif\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-resistance/v/circuits-part-2\">Khan Academy Link</a></div>"
+        ],
+        "question": "Give the equation for total <i>resistance</i> when the resistors are in <i>series</i>:<div><br></div><div>{{c1::<img src=\"7dc3b0449efea4dc2043.png\">}}</div>",
+        "answer": "Give the equation for total <i>resistance</i> when the resistors are in <i>series</i>:<div><br></div><div>{{c1::<img src=\"7dc3b0449efea4dc2043.png\">}}</div><br>\n<div>Resistance is additive when in series. Sum together to create a large total resistance of a circuit<br></div><div><br></div><div><img src=\"040d02c67c1e599ffca1.gif\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-resistance/v/circuits-part-2\">Khan Academy Link</a></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "7dc3b0449efea4dc2043.png",
+          "040d02c67c1e599ffca1.gif"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 2,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-image-front-and-back",
+      "category": "Images & Media",
+      "title": "Images on both Front and Back (multi-image)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791321",
+      "sourceModelId": "1759592847146",
+      "ankiVersion": "legacy",
+      "features": [
+        "image_on_front_and_back",
+        "image_multiple_per_card",
+        "image_png_jpg_webp"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::1 - Chemical and Physical Foundations of Biological Systems::A) Chemistry::06 Equilibrium",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592847146",
+        "name": "Captain Hook Basic",
+        "type": 0,
+        "css": ".card {\n font-family: Apple Braille;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */ \na { color: #00BFFF !important; text-decoration: underline; font-size: 18px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}\n\n/* STYLE TAGS TO APPEAR WHEN HOVERING OVER TOP OF CARD */\n.tags { \n    color: #7EF7F1;\n    opacity: 0;\n    font-size: 20px; \n    width: 100%;\n    text-align: center;\n    text-transform: uppercase; \n    position: fixed; \n    padding: 0; \n    top:0;  \n    right: 0;}\n.tags:hover { opacity: 1; position: fixed;}",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "How do we write an equilibrium expression given the balanced equation:<br><i><br><img src=\"31395c018a97d0bd07a1.jpg\"></i>",
+        "<div><i><br></i></div><div>The equilibrium expression will equal:</div><div><br></div><div><img src=\"1e231afc5972f1722179.jpg\"></div>"
+      ],
+      "postgres": {
+        "id": "8512d647-0985-5720-be4f-5403243a2306",
+        "noteModelId": "1759592847146",
+        "templateIndex": 0,
+        "noteFields": [
+          "How do we write an equilibrium expression given the balanced equation:<br><i><br><img src=\"31395c018a97d0bd07a1.jpg\"></i>",
+          "<div><i><br></i></div><div>The equilibrium expression will equal:</div><div><br></div><div><img src=\"1e231afc5972f1722179.jpg\"></div>"
+        ],
+        "question": "How do we write an equilibrium expression given the balanced equation:<br><i><br><img src=\"31395c018a97d0bd07a1.jpg\"></i>",
+        "answer": "<div><i><br></i></div><div>The equilibrium expression will equal:</div><div><br></div><div><img src=\"1e231afc5972f1722179.jpg\"></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "31395c018a97d0bd07a1.jpg",
+          "1e231afc5972f1722179.jpg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 1,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-image-external-url",
+      "category": "Images & Media",
+      "title": "External https:// image URL (EurekAlert)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525795121",
+      "sourceModelId": "1584595513524",
+      "ankiVersion": "legacy",
+      "features": [
+        "image_external_http",
+        "cloze_multi_ordinal_c1_c2"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::3 - Mr. Pankow P/S::7::MrPankow 7A:Individual Influences on Behavior",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 1,
+      "model": {
+        "id": "1584595513524",
+        "name": "AACloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "{{c1::Glutamate}} is the {{c2::most common excitatory neurotransmitter}}",
+        "<br><div><img src=\"https://media.eurekalert.org/multimedia_prod/pub/web/196799_web.jpg\"><br></div>"
+      ],
+      "postgres": {
+        "id": "494b6f18-86ee-5a37-addb-449d9b6fc94f",
+        "noteModelId": "1584595513524",
+        "templateIndex": 1,
+        "noteFields": [
+          "{{c1::Glutamate}} is the {{c2::most common excitatory neurotransmitter}}",
+          "<br><div><img src=\"https://media.eurekalert.org/multimedia_prod/pub/web/196799_web.jpg\"><br></div>"
+        ],
+        "question": "Glutamate is the {{c2::most common excitatory neurotransmitter}}",
+        "answer": "Glutamate is the {{c2::most common excitatory neurotransmitter}}<br>\n<br><div><img src=\"https://media.eurekalert.org/multimedia_prod/pub/web/196799_web.jpg\"><br></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-formatting-lists",
+      "category": "Formatting & Colors",
+      "title": "HTML bulleted/numbered lists (<ul>/<ol>)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791536",
+      "sourceModelId": "1759592847146",
+      "ankiVersion": "legacy",
+      "features": [
+        "html_lists_ul_ol",
+        "html_inline_colors_font_span"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::1 - Chemical and Physical Foundations of Biological Systems::A) Chemistry::12 Electrochemistry",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592847146",
+        "name": "Captain Hook Basic",
+        "type": 0,
+        "css": ".card {\n font-family: Apple Braille;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */ \na { color: #00BFFF !important; text-decoration: underline; font-size: 18px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}\n\n/* STYLE TAGS TO APPEAR WHEN HOVERING OVER TOP OF CARD */\n.tags { \n    color: #7EF7F1;\n    opacity: 0;\n    font-size: 20px; \n    width: 100%;\n    text-align: center;\n    text-transform: uppercase; \n    position: fixed; \n    padding: 0; \n    top:0;  \n    right: 0;}\n.tags:hover { opacity: 1; position: fixed;}",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "What is the purpose of a salt bridge?",
+        "<div><div>Salt bridge = <u>maintains charge balance in electrochemical cell</u><br><br></div><div>\n<u>As e⁻ flow</u> --&gt; <b>Cathode builds up (–)</b> charge while <b>Anode builds up (+) charge</b></div><ul>\n</ul>\n<div><u>Salt bridge releases Cations → cathode</u> and <u>Anions → anode</u></div><ul>\n</ul>\n<div><b>Prevents charge buildup</b> → keeps reaction running smoothly</div><div><br>\n<i>Ions in bridge are inert </i>(don’t interfere w/ redox)</div></div><div><br></div><div><img src=\"dc5e99d51936a0c4a299.png\"></div><div><br></div><div><br></div>"
+      ],
+      "postgres": {
+        "id": "a89fd024-d9f1-5130-b36d-57014073e47f",
+        "noteModelId": "1759592847146",
+        "templateIndex": 0,
+        "noteFields": [
+          "What is the purpose of a salt bridge?",
+          "<div><div>Salt bridge = <u>maintains charge balance in electrochemical cell</u><br><br></div><div>\n<u>As e⁻ flow</u> --&gt; <b>Cathode builds up (–)</b> charge while <b>Anode builds up (+) charge</b></div><ul>\n</ul>\n<div><u>Salt bridge releases Cations → cathode</u> and <u>Anions → anode</u></div><ul>\n</ul>\n<div><b>Prevents charge buildup</b> → keeps reaction running smoothly</div><div><br>\n<i>Ions in bridge are inert </i>(don’t interfere w/ redox)</div></div><div><br></div><div><img src=\"dc5e99d51936a0c4a299.png\"></div><div><br></div><div><br></div>"
+        ],
+        "question": "What is the purpose of a salt bridge?",
+        "answer": "<div><div>Salt bridge = <u>maintains charge balance in electrochemical cell</u><br><br></div><div>\n<u>As e⁻ flow</u> --&gt; <b>Cathode builds up (–)</b> charge while <b>Anode builds up (+) charge</b></div><ul>\n</ul>\n<div><u>Salt bridge releases Cations → cathode</u> and <u>Anions → anode</u></div><ul>\n</ul>\n<div><b>Prevents charge buildup</b> → keeps reaction running smoothly</div><div><br>\n<i>Ions in bridge are inert </i>(don’t interfere w/ redox)</div></div><div><br></div><div><img src=\"dc5e99d51936a0c4a299.png\"></div><div><br></div><div><br></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "dc5e99d51936a0c4a299.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-formatting-colors-darkmode",
+      "category": "Formatting & Colors",
+      "title": "Inline colors & highlights (<font color> / dark-mode contrast test)",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525794281",
+      "sourceModelId": "1584595513524",
+      "ankiVersion": "legacy",
+      "features": [
+        "html_inline_colors_font_span",
+        "html_sub_sup",
+        "html_entities"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::3 - Mr. Pankow P/S::6::MrPankow 6A: Sensing the Environment",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 1,
+      "model": {
+        "id": "1584595513524",
+        "name": "AACloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "{{c2::<font color=\"#00ffff\">Visual cues</font>}} allow us to {{c1::<font color=\"#00ffff\">perceptually</font><font color=\"#ff0004\"> </font><font color=\"#00ffff\">organize</font>}}",
+        ""
+      ],
+      "postgres": {
+        "id": "23c05203-be5b-5a0b-9bb5-48bc81bf6343",
+        "noteModelId": "1584595513524",
+        "templateIndex": 1,
+        "noteFields": [
+          "{{c2::<font color=\"#00ffff\">Visual cues</font>}} allow us to {{c1::<font color=\"#00ffff\">perceptually</font><font color=\"#ff0004\"> </font><font color=\"#00ffff\">organize</font>}}",
+          ""
+        ],
+        "question": "{{c2::<font color=\"#00ffff\">Visual cues</font>}} allow us to <font color=\"#00ffff\">perceptually</font><font color=\"#ff0004\"> </font><font color=\"#00ffff\">organize</font>",
+        "answer": "{{c2::<font color=\"#00ffff\">Visual cues</font>}} allow us to <font color=\"#00ffff\">perceptually</font><font color=\"#ff0004\"> </font><font color=\"#00ffff\">organize</font><br>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-unicode-greek-chem",
+      "category": "Formatting & Colors",
+      "title": "Unicode Greek symbols, arrows, and sub/sup chemistry",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525791017",
+      "sourceModelId": "1759592847146",
+      "ankiVersion": "legacy",
+      "features": [
+        "unicode_greek_arrows_chem",
+        "html_sub_sup",
+        "html_entities"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::0 - Essential Equations",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592847146",
+        "name": "Captain Hook Basic",
+        "type": 0,
+        "css": ".card {\n font-family: Apple Braille;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */ \na { color: #00BFFF !important; text-decoration: underline; font-size: 18px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}\n\n/* STYLE TAGS TO APPEAR WHEN HOVERING OVER TOP OF CARD */\n.tags { \n    color: #7EF7F1;\n    opacity: 0;\n    font-size: 20px; \n    width: 100%;\n    text-align: center;\n    text-transform: uppercase; \n    position: fixed; \n    padding: 0; \n    top:0;  \n    right: 0;}\n.tags:hover { opacity: 1; position: fixed;}",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "How does one calculate the energy required to promote an electron from one energy level to another?",
+        "<img src=\"ab55646f43f4c2fa3f01.jpg\">&nbsp;<div><i>R<sub>H</sub></i>&nbsp;is the Rydberg constant</div><div><b>n</b><sub><b>i</b> </sub>is the initial energy level</div><div><u>n<sub>f</sub></u>&nbsp;is the final energy level.</div><div><br></div><div>h = Planck's constant (6.6x10<sup>-34</sup>&nbsp;JS)</div><div>c = Speed of Light (3.0*10<sup>8&nbsp;</sup>m/s)</div><div>λ = wavelength<br></div>"
+      ],
+      "postgres": {
+        "id": "94f2ba2f-0d48-5075-b341-e54633337d66",
+        "noteModelId": "1759592847146",
+        "templateIndex": 0,
+        "noteFields": [
+          "How does one calculate the energy required to promote an electron from one energy level to another?",
+          "<img src=\"ab55646f43f4c2fa3f01.jpg\">&nbsp;<div><i>R<sub>H</sub></i>&nbsp;is the Rydberg constant</div><div><b>n</b><sub><b>i</b> </sub>is the initial energy level</div><div><u>n<sub>f</sub></u>&nbsp;is the final energy level.</div><div><br></div><div>h = Planck's constant (6.6x10<sup>-34</sup>&nbsp;JS)</div><div>c = Speed of Light (3.0*10<sup>8&nbsp;</sup>m/s)</div><div>λ = wavelength<br></div>"
+        ],
+        "question": "How does one calculate the energy required to promote an electron from one energy level to another?",
+        "answer": "<img src=\"ab55646f43f4c2fa3f01.jpg\">&nbsp;<div><i>R<sub>H</sub></i>&nbsp;is the Rydberg constant</div><div><b>n</b><sub><b>i</b> </sub>is the initial energy level</div><div><u>n<sub>f</sub></u>&nbsp;is the final energy level.</div><div><br></div><div>h = Planck's constant (6.6x10<sup>-34</sup>&nbsp;JS)</div><div>c = Speed of Light (3.0*10<sup>8&nbsp;</sup>m/s)</div><div>λ = wavelength<br></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "ab55646f43f4c2fa3f01.jpg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "real-complex-combo-1",
+      "category": "Complex Combos",
+      "title": "Real combo: Cloze + inline colors + image + external link",
+      "source": "real",
+      "sourceDeck": "Captain Hook Anki Deck.apkg",
+      "sourceCardId": "1761525790930",
+      "sourceModelId": "1759592862192",
+      "ankiVersion": "legacy",
+      "features": [
+        "complex_combo",
+        "cloze_single",
+        "html_inline_colors_font_span",
+        "image_png_jpg_webp",
+        "html_links_anchor"
+      ],
+      "replaceWithRealWhenAvailable": false,
+      "deckName": ".Captain Hook Deck v2::0 - Essential Equations",
+      "tags": [
+        "from-anki"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "1759592862192",
+        "name": "Captain Hook Cloze",
+        "type": 1,
+        "css": ".card {\n font-family: arial;\n font-size: 20px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n.cloze {\n font-weight: bold;\n color: #7EF7F1;\n}\n\n.card {\n font-family: Apple Braille;\n font-size: 21px;\n text-align: center;\n color: black;\n background-color: white;\n}\n\n/* COLOR ACCENTS FOR BOLD-ITALICS-UNDERLINE */\nb { color: #ffc9ff !important; } /* BOLD STYLE */\nu { text-decoration: none; color: #7EF7F1;} /* UNDERLINE STYLE */\ni  { color: lightsalmon; } /* ITALICS STYLE */\na { color: LightGray !important; text-decoration: none; font-size: 10px; font-style: normal; } /* LINK STYLE */\n\n\n/* ADJUSTMENT FOR MOBILE DEVICES */\n.mobile .card { color: #D7DEE9; background-color: #333B45; } \n.mobile .tags:hover { opacity: 1; position: relative;}\n.mobile .card img:active { width: inherit; max-height: none;}",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Back Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Back Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Give the equation for total&nbsp;<b>capacitance</b> when the capacitors are in&nbsp;<i style=\"\">series</i>:<br><div><br></div><div>{{c1::<img src=\"d5c281856d1a98e79462.png\">}}</div>",
+        "<div>When capacitors are in series, the total capacitance will&nbsp;<u>always be less</u>&nbsp;than the value of the&nbsp;smallest capacitor<br></div><div><br></div><div><img src=\"ac939d0612f1c32ee240.png\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-with-capacitors/v/capacitors-series\">Khan Academy Link</a></div>"
+      ],
+      "postgres": {
+        "id": "af14482b-6056-539b-b617-298d255a7dba",
+        "noteModelId": "1759592862192",
+        "templateIndex": 0,
+        "noteFields": [
+          "Give the equation for total&nbsp;<b>capacitance</b> when the capacitors are in&nbsp;<i style=\"\">series</i>:<br><div><br></div><div>{{c1::<img src=\"d5c281856d1a98e79462.png\">}}</div>",
+          "<div>When capacitors are in series, the total capacitance will&nbsp;<u>always be less</u>&nbsp;than the value of the&nbsp;smallest capacitor<br></div><div><br></div><div><img src=\"ac939d0612f1c32ee240.png\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-with-capacitors/v/capacitors-series\">Khan Academy Link</a></div>"
+        ],
+        "question": "Give the equation for total&nbsp;<b>capacitance</b> when the capacitors are in&nbsp;<i style=\"\">series</i>:<br><div><br></div><div>{{c1::<img src=\"d5c281856d1a98e79462.png\">}}</div>",
+        "answer": "Give the equation for total&nbsp;<b>capacitance</b> when the capacitors are in&nbsp;<i style=\"\">series</i>:<br><div><br></div><div>{{c1::<img src=\"d5c281856d1a98e79462.png\">}}</div><br>\n<div>When capacitors are in series, the total capacitance will&nbsp;<u>always be less</u>&nbsp;than the value of the&nbsp;smallest capacitor<br></div><div><br></div><div><img src=\"ac939d0612f1c32ee240.png\"></div><div><br></div><div><a href=\"https://www.khanacademy.org/science/physics/circuits-topic/circuits-with-capacitors/v/capacitors-series\">Khan Academy Link</a></div>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "d5c281856d1a98e79462.png",
+          "ac939d0612f1c32ee240.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 2,
+        "expectNoDuplicateFrontOnBack": false
+      }
+    },
+    {
+      "id": "synth-io-native-rect-ord0",
+      "category": "Image Occlusion",
+      "title": "[SYNTHETIC] Native Anki 23.10+ IO (Hide All, Guess One — Card 1)",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000003",
+      "ankiVersion": "23.10+",
+      "features": [
+        "io_native_anki23",
+        "io_rect",
+        "io_hide_all_guess_one"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 native Anki 23.10+ image-occlusion cards (only IO Enhanced add-on).",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000003",
+        "name": "Image Occlusion (Anki 23.10+)",
+        "type": 1,
+        "css": ".card { text-align: center; }",
+        "flds": [
+          {
+            "name": "Occlusion",
+            "ord": 0
+          },
+          {
+            "name": "Image",
+            "ord": 1
+          },
+          {
+            "name": "Header",
+            "ord": 2
+          },
+          {
+            "name": "Back Extra",
+            "ord": 3
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Image Occlusion",
+            "ord": 0,
+            "qfmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
+            "afmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div>{{Back Extra}}</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "{{c1::image-occlusion:rect:left=0.0833:top=0.1500:width=0.3125:height=0.3250:oi=1}}<br>{{c2::image-occlusion:rect:left=0.5417:top=0.1500:width=0.3542:height=0.3250:oi=1}}<br>{{c3::image-occlusion:rect:left=0.2500:top=0.6000:width=0.5000:height=0.2750:oi=1}}",
+        "<img src=\"cce4a594eca19f0c1ffe.png\">",
+        "Anatomy Regions",
+        "Blue region = Target 1"
+      ],
+      "postgres": {
+        "id": "synth-io-native-rect-ord0",
+        "noteModelId": "9900000000003",
+        "templateIndex": 0,
+        "noteFields": [
+          "{{c1::image-occlusion:rect:left=0.0833:top=0.1500:width=0.3125:height=0.3250:oi=1}}<br>{{c2::image-occlusion:rect:left=0.5417:top=0.1500:width=0.3542:height=0.3250:oi=1}}<br>{{c3::image-occlusion:rect:left=0.2500:top=0.6000:width=0.5000:height=0.2750:oi=1}}",
+          "<img src=\"cce4a594eca19f0c1ffe.png\">",
+          "Anatomy Regions",
+          "Blue region = Target 1"
+        ],
+        "question": "{{c1::image-occlusion:rect:left=0.0833:top=0.1500:width=0.3125:height=0.3250:oi=1}}<br>{{c2::image-occlusion:rect:left=0.5417:top=0.1500:width=0.3542:height=0.3250:oi=1}}<br>{{c3::image-occlusion:rect:left=0.2500:top=0.6000:width=0.5000:height=0.2750:oi=1}}",
+        "answer": "<img src=\"cce4a594eca19f0c1ffe.png\">",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "cce4a594eca19f0c1ffe.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 1,
+        "expectImagesOnBack": 1,
+        "expectNativeIo": true
+      }
+    },
+    {
+      "id": "synth-io-native-rect-ord1",
+      "category": "Image Occlusion",
+      "title": "[SYNTHETIC] Native Anki 23.10+ IO (Hide All, Guess One — Card 2)",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000003",
+      "ankiVersion": "23.10+",
+      "features": [
+        "io_native_anki23",
+        "io_rect",
+        "io_hide_all_guess_one",
+        "multi_ordinal"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Tests templateIndex=1 targeting the second occlusion rectangle.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 1,
+      "model": {
+        "id": "9900000000003",
+        "name": "Image Occlusion (Anki 23.10+)",
+        "type": 1,
+        "css": ".card { text-align: center; }",
+        "flds": [
+          {
+            "name": "Occlusion",
+            "ord": 0
+          },
+          {
+            "name": "Image",
+            "ord": 1
+          },
+          {
+            "name": "Header",
+            "ord": 2
+          },
+          {
+            "name": "Back Extra",
+            "ord": 3
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Image Occlusion",
+            "ord": 0,
+            "qfmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
+            "afmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div>{{Back Extra}}</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "{{c1::image-occlusion:rect:left=0.0833:top=0.1500:width=0.3125:height=0.3250:oi=1}}<br>{{c2::image-occlusion:rect:left=0.5417:top=0.1500:width=0.3542:height=0.3250:oi=1}}<br>{{c3::image-occlusion:rect:left=0.2500:top=0.6000:width=0.5000:height=0.2750:oi=1}}",
+        "<img src=\"cce4a594eca19f0c1ffe.png\">",
+        "Anatomy Regions",
+        "Emerald region = Target 2"
+      ],
+      "postgres": {
+        "id": "synth-io-native-rect-ord1",
+        "noteModelId": "9900000000003",
+        "templateIndex": 1,
+        "noteFields": [
+          "{{c1::image-occlusion:rect:left=0.0833:top=0.1500:width=0.3125:height=0.3250:oi=1}}<br>{{c2::image-occlusion:rect:left=0.5417:top=0.1500:width=0.3542:height=0.3250:oi=1}}<br>{{c3::image-occlusion:rect:left=0.2500:top=0.6000:width=0.5000:height=0.2750:oi=1}}",
+          "<img src=\"cce4a594eca19f0c1ffe.png\">",
+          "Anatomy Regions",
+          "Emerald region = Target 2"
+        ],
+        "question": "{{c1::image-occlusion:rect:left=0.0833:top=0.1500:width=0.3125:height=0.3250:oi=1}}<br>{{c2::image-occlusion:rect:left=0.5417:top=0.1500:width=0.3542:height=0.3250:oi=1}}<br>{{c3::image-occlusion:rect:left=0.2500:top=0.6000:width=0.5000:height=0.2750:oi=1}}",
+        "answer": "<img src=\"cce4a594eca19f0c1ffe.png\">",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "cce4a594eca19f0c1ffe.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 1,
+        "expectImagesOnBack": 1,
+        "expectNativeIo": true
+      }
+    },
+    {
+      "id": "synth-io-native-ellipse-rot",
+      "category": "Image Occlusion",
+      "title": "[SYNTHETIC] Native Anki 23.10+ IO (Ellipse + Rotation, Hide One)",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000003",
+      "ankiVersion": "23.10+",
+      "features": [
+        "io_native_anki23",
+        "io_ellipse",
+        "io_rotation",
+        "io_hide_one_guess_one"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Tests ellipse geometry (rx/ry) + rotation transform with oi=0.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000003",
+        "name": "Image Occlusion (Anki 23.10+)",
+        "type": 1,
+        "css": ".card { text-align: center; }",
+        "flds": [
+          {
+            "name": "Occlusion",
+            "ord": 0
+          },
+          {
+            "name": "Image",
+            "ord": 1
+          },
+          {
+            "name": "Header",
+            "ord": 2
+          },
+          {
+            "name": "Back Extra",
+            "ord": 3
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Image Occlusion",
+            "ord": 0,
+            "qfmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
+            "afmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div>{{Back Extra}}</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "{{c1::image-occlusion:ellipse:left=0.2500:top=0.5800:rx=0.2400:ry=0.1400:rotation=-12.50:oi=0}}",
+        "<img src=\"cce4a594eca19f0c1ffe.png\">",
+        "Rotated Ellipse",
+        "Amber bottom region"
+      ],
+      "postgres": {
+        "id": "synth-io-native-ellipse-rot",
+        "noteModelId": "9900000000003",
+        "templateIndex": 0,
+        "noteFields": [
+          "{{c1::image-occlusion:ellipse:left=0.2500:top=0.5800:rx=0.2400:ry=0.1400:rotation=-12.50:oi=0}}",
+          "<img src=\"cce4a594eca19f0c1ffe.png\">",
+          "Rotated Ellipse",
+          "Amber bottom region"
+        ],
+        "question": "{{c1::image-occlusion:ellipse:left=0.2500:top=0.5800:rx=0.2400:ry=0.1400:rotation=-12.50:oi=0}}",
+        "answer": "<img src=\"cce4a594eca19f0c1ffe.png\">",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "cce4a594eca19f0c1ffe.png"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 1,
+        "expectImagesOnBack": 1,
+        "expectNativeIo": true
+      }
+    },
+    {
+      "id": "synth-cloze-nested-ord0",
+      "category": "Cloze",
+      "title": "[SYNTHETIC] Nested Cloze deletions (Anki 2.1.56+ — Card 1 outer)",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000002",
+      "ankiVersion": "2.1.56+",
+      "features": [
+        "cloze_nested",
+        "cloze_with_hint"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 nested cloze deletions.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000002",
+        "name": "Synthetic Cloze",
+        "type": 1,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; }",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "{{c1::Canberra {{c2::was founded::verb}} in {{c3::1913}}}} as the capital of Australia.",
+        "Outer c1 wraps inner c2 and c3."
+      ],
+      "postgres": {
+        "id": "synth-cloze-nested-ord0",
+        "noteModelId": "9900000000002",
+        "templateIndex": 0,
+        "noteFields": [
+          "{{c1::Canberra {{c2::was founded::verb}} in {{c3::1913}}}} as the capital of Australia.",
+          "Outer c1 wraps inner c2 and c3."
+        ],
+        "question": "{{c1::Canberra was founded in 1913}} as the capital of Australia.",
+        "answer": "{{c1::Canberra was founded in 1913}} as the capital of Australia.<br>\nOuter c1 wraps inner c2 and c3.",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-cloze-nested-ord1",
+      "category": "Cloze",
+      "title": "[SYNTHETIC] Nested Cloze deletions (Anki 2.1.56+ — Card 2 inner)",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000002",
+      "ankiVersion": "2.1.56+",
+      "features": [
+        "cloze_nested",
+        "cloze_with_hint"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Tests inner c2 active while outer c1 and sibling c3 stay revealed.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 1,
+      "model": {
+        "id": "9900000000002",
+        "name": "Synthetic Cloze",
+        "type": 1,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; }",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "{{c1::Canberra {{c2::was founded::verb}} in {{c3::1913}}}} as the capital of Australia.",
+        "Inner c2 should blank as [verb] while Canberra and 1913 stay visible."
+      ],
+      "postgres": {
+        "id": "synth-cloze-nested-ord1",
+        "noteModelId": "9900000000002",
+        "templateIndex": 1,
+        "noteFields": [
+          "{{c1::Canberra {{c2::was founded::verb}} in {{c3::1913}}}} as the capital of Australia.",
+          "Inner c2 should blank as [verb] while Canberra and 1913 stay visible."
+        ],
+        "question": "Canberra {{c2::was founded::verb}} in 1913 as the capital of Australia.",
+        "answer": "Canberra {{c2::was founded::verb}} in 1913 as the capital of Australia.<br>\nInner c2 should blank as [verb] while Canberra and 1913 stay visible.",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-cloze-only-filter",
+      "category": "Cloze",
+      "title": "[SYNTHETIC] {{cloze-only:Text}} template filter",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000008",
+      "ankiVersion": "2.1.60+",
+      "features": [
+        "cloze_only_filter"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 {{cloze-only:...}} templates.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000008",
+        "name": "Synthetic Cloze-Only",
+        "type": 1,
+        "css": ".card { font-size: 20px; }",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "ClozeOnly",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<hr id=answer><div>Active only: {{cloze-only:Text}}</div><div>{{Extra}}</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "The {{c1::hippocampus}} consolidates short-term memory into {{c2::long-term memory}}.",
+        "Back uses cloze-only filter."
+      ],
+      "postgres": {
+        "id": "synth-cloze-only-filter",
+        "noteModelId": "9900000000008",
+        "templateIndex": 0,
+        "noteFields": [
+          "The {{c1::hippocampus}} consolidates short-term memory into {{c2::long-term memory}}.",
+          "Back uses cloze-only filter."
+        ],
+        "question": "The {{c1::hippocampus}} consolidates short-term memory into long-term memory.",
+        "answer": "The {{c1::hippocampus}} consolidates short-term memory into long-term memory.<hr id=answer><div>Active only: {{c1::hippocampus}}</div><div>Back uses cloze-only filter.</div>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-audio-front-and-back",
+      "category": "Images & Media",
+      "title": "[SYNTHETIC] Audio [sound:...] on Front & Back across <hr id=answer>",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "legacy",
+      "features": [
+        "audio_sound_tag",
+        "frontside_hr_answer"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 [sound:...] audio clips.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Listen to the pronunciation: [sound:badf9500cc3efb133cfb.mp3]",
+        "<b>Bonjour</b> — Hello in French [sound:badf9500cc3efb133cfb.mp3]"
+      ],
+      "postgres": {
+        "id": "synth-audio-front-and-back",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "Listen to the pronunciation: [sound:badf9500cc3efb133cfb.mp3]",
+          "<b>Bonjour</b> — Hello in French [sound:badf9500cc3efb133cfb.mp3]"
+        ],
+        "question": "Listen to the pronunciation: [sound:badf9500cc3efb133cfb.mp3]",
+        "answer": "<b>Bonjour</b> — Hello in French [sound:badf9500cc3efb133cfb.mp3]",
+        "hasImage": false,
+        "hasAudio": true,
+        "referencedMedia": [
+          "badf9500cc3efb133cfb.mp3"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectAudio": true
+      }
+    },
+    {
+      "id": "synth-audio-html-tag",
+      "category": "Images & Media",
+      "title": "[SYNTHETIC] Raw HTML <audio controls> + SVG diagram",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "legacy",
+      "features": [
+        "audio_html_tag",
+        "image_svg_diagram"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 raw <audio> tags.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "What reaction is shown here?<br><img src=\"672eaacdadcd2b2798d9.svg\">",
+        "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"badf9500cc3efb133cfb.mp3\"></audio>"
+      ],
+      "postgres": {
+        "id": "synth-audio-html-tag",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "What reaction is shown here?<br><img src=\"672eaacdadcd2b2798d9.svg\">",
+          "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"badf9500cc3efb133cfb.mp3\"></audio>"
+        ],
+        "question": "What reaction is shown here?<br><img src=\"672eaacdadcd2b2798d9.svg\">",
+        "answer": "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"badf9500cc3efb133cfb.mp3\"></audio>",
+        "hasImage": true,
+        "hasAudio": true,
+        "referencedMedia": [
+          "672eaacdadcd2b2798d9.svg",
+          "badf9500cc3efb133cfb.mp3"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 1,
+        "expectImagesOnBack": 1
+      }
+    },
+    {
+      "id": "synth-mathjax-inline-block",
+      "category": "MathJax & LaTeX",
+      "title": "[SYNTHETIC] MathJax inline \\(...\\) and display \\[...\\]",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "2.1+",
+      "features": [
+        "mathjax_inline_paren",
+        "mathjax_block_bracket"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 MathJax equations (it uses PNG screenshots instead).",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "State the Gaussian integral and Einstein's mass-energy relation \\(E = mc^2\\).",
+        "\\[\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}\\]<br>And \\(\\Delta G = \\Delta H - T\\Delta S\\)."
+      ],
+      "postgres": {
+        "id": "synth-mathjax-inline-block",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "State the Gaussian integral and Einstein's mass-energy relation \\(E = mc^2\\).",
+          "\\[\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}\\]<br>And \\(\\Delta G = \\Delta H - T\\Delta S\\)."
+        ],
+        "question": "State the Gaussian integral and Einstein's mass-energy relation \\(E = mc^2\\).",
+        "answer": "\\[\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}\\]<br>And \\(\\Delta G = \\Delta H - T\\Delta S\\).",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-mathjax-mhchem",
+      "category": "MathJax & LaTeX",
+      "title": "[SYNTHETIC] MathJax mhchem chemistry \\(\\ce{...}\\)",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "2.1+",
+      "features": [
+        "mathjax_mhchem"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Official Anki docs explicitly highlight mhchem support in MathJax.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Balance the carbonic acid equilibrium in blood:",
+        "\\(\\ce{CO2 + H2O <=> H2CO3 <=> H+ + HCO3-}\\)"
+      ],
+      "postgres": {
+        "id": "synth-mathjax-mhchem",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "Balance the carbonic acid equilibrium in blood:",
+          "\\(\\ce{CO2 + H2O <=> H2CO3 <=> H+ + HCO3-}\\)"
+        ],
+        "question": "Balance the carbonic acid equilibrium in blood:",
+        "answer": "\\(\\ce{CO2 + H2O <=> H2CO3 <=> H+ + HCO3-}\\)",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-mathjax-inside-cloze",
+      "category": "MathJax & LaTeX",
+      "title": "[SYNTHETIC] MathJax inside a Cloze deletion (trailing space before }})",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000002",
+      "ankiVersion": "2.1+",
+      "features": [
+        "mathjax_inline_paren",
+        "cloze_single",
+        "cloze_with_hint"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Classic Anki edge case: closing brace `}` inside MathJax next to cloze `}}`.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000002",
+        "name": "Synthetic Cloze",
+        "type": 1,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; }",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "The quadratic formula is {{c1::\\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\)::formula}}.",
+        "Note the space between } and }} per Anki docs."
+      ],
+      "postgres": {
+        "id": "synth-mathjax-inside-cloze",
+        "noteModelId": "9900000000002",
+        "templateIndex": 0,
+        "noteFields": [
+          "The quadratic formula is {{c1::\\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\)::formula}}.",
+          "Note the space between } and }} per Anki docs."
+        ],
+        "question": "The quadratic formula is {{c1::\\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\)::formula}}.",
+        "answer": "The quadratic formula is {{c1::\\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\)::formula}}.<br>\nNote the space between } and }} per Anki docs.",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-latex-legacy",
+      "category": "MathJax & LaTeX",
+      "title": "[SYNTHETIC] Legacy Anki [$], [$$], and [latex] tags",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "legacy",
+      "features": [
+        "latex_legacy_tags"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 legacy LaTeX bracket tags.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "What is the derivative of [$]f(x) = \\ln(x)[/$]?",
+        "[$$]\\frac{d}{dx}\\ln(x) = \\frac{1}{x}[/$$]<br>[latex]\\begin{math}x > 0\\end{math}[/latex]"
+      ],
+      "postgres": {
+        "id": "synth-latex-legacy",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "What is the derivative of [$]f(x) = \\ln(x)[/$]?",
+          "[$$]\\frac{d}{dx}\\ln(x) = \\frac{1}{x}[/$$]<br>[latex]\\begin{math}x > 0\\end{math}[/latex]"
+        ],
+        "question": "What is the derivative of [$]f(x) = \\ln(x)[/$]?",
+        "answer": "[$$]\\frac{d}{dx}\\ln(x) = \\frac{1}{x}[/$$]<br>[latex]\\begin{math}x > 0\\end{math}[/latex]",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-hint-and-nested-cond-truthy",
+      "category": "Templates & Filters",
+      "title": "[SYNTHETIC] {{hint:Hint}} + nested AND conditionals {{#Extra}}{{#Note}}",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000004",
+      "ankiVersion": "legacy",
+      "features": [
+        "hint_field",
+        "conditional_truthy",
+        "conditional_nested_and"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 {{hint:}} fields and 0 nested AND conditionals.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000004",
+        "name": "Synthetic Hint & Conditionals",
+        "type": 0,
+        "css": ".card { font-size: 20px; } .extra-box { margin-top: 12px; padding: 10px; border-radius: 8px; background: #f1f5f9; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Hint",
+            "ord": 1
+          },
+          {
+            "name": "Back",
+            "ord": 2
+          },
+          {
+            "name": "Extra",
+            "ord": 3
+          },
+          {
+            "name": "Note",
+            "ord": 4
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}{{#Hint}}<br>{{hint:Hint}}{{/Hint}}",
+            "afmt": "{{FrontSide}}<hr id=answer>{{Back}}{{#Extra}}<div class=\"extra-box\">{{#Note}}<b>Verified:</b> {{/Note}}{{Extra}}</div>{{/Extra}}{{^Extra}}<em>No extra notes provided.</em>{{/Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Which enzyme catalyzes the rate-limiting step of glycolysis?",
+        "Starts with PFK...",
+        "<b>Phosphofructokinase-1 (PFK-1)</b>",
+        "Allosterically activated by fructose-2,6-bisphosphate; inhibited by ATP and citrate.",
+        "1"
+      ],
+      "postgres": {
+        "id": "synth-hint-and-nested-cond-truthy",
+        "noteModelId": "9900000000004",
+        "templateIndex": 0,
+        "noteFields": [
+          "Which enzyme catalyzes the rate-limiting step of glycolysis?",
+          "Starts with PFK...",
+          "<b>Phosphofructokinase-1 (PFK-1)</b>",
+          "Allosterically activated by fructose-2,6-bisphosphate; inhibited by ATP and citrate.",
+          "1"
+        ],
+        "question": "Which enzyme catalyzes the rate-limiting step of glycolysis?<br><div class=\"anki-hint\">Starts with PFK...</div>",
+        "answer": "<b>Phosphofructokinase-1 (PFK-1)</b><div class=\"extra-box\"><b>Verified:</b> Allosterically activated by fructose-2,6-bisphosphate; inhibited by ATP and citrate.</div>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-cond-negated-empty",
+      "category": "Templates & Filters",
+      "title": "[SYNTHETIC] Negated conditional {{^Extra}} when field is empty",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000004",
+      "ankiVersion": "legacy",
+      "features": [
+        "conditional_negated"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 {{^Field}} negated conditionals.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000004",
+        "name": "Synthetic Hint & Conditionals",
+        "type": 0,
+        "css": ".card { font-size: 20px; } .extra-box { margin-top: 12px; padding: 10px; border-radius: 8px; background: #f1f5f9; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Hint",
+            "ord": 1
+          },
+          {
+            "name": "Back",
+            "ord": 2
+          },
+          {
+            "name": "Extra",
+            "ord": 3
+          },
+          {
+            "name": "Note",
+            "ord": 4
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}{{#Hint}}<br>{{hint:Hint}}{{/Hint}}",
+            "afmt": "{{FrontSide}}<hr id=answer>{{Back}}{{#Extra}}<div class=\"extra-box\">{{#Note}}<b>Verified:</b> {{/Note}}{{Extra}}</div>{{/Extra}}{{^Extra}}<em>No extra notes provided.</em>{{/Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "What is the SI unit of capacitance?",
+        "",
+        "Farad (F = C/V)",
+        "",
+        ""
+      ],
+      "postgres": {
+        "id": "synth-cond-negated-empty",
+        "noteModelId": "9900000000004",
+        "templateIndex": 0,
+        "noteFields": [
+          "What is the SI unit of capacitance?",
+          "",
+          "Farad (F = C/V)",
+          "",
+          ""
+        ],
+        "question": "What is the SI unit of capacitance?",
+        "answer": "Farad (F = C/V)<em>No extra notes provided.</em>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-type-in-answer",
+      "category": "Templates & Filters",
+      "title": "[SYNTHETIC] Type-in-the-answer ({{type:Back}})",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000005",
+      "ankiVersion": "legacy",
+      "features": [
+        "type_in_answer"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 {{type:...}} templates.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000005",
+        "name": "Synthetic Type Answer",
+        "type": 0,
+        "css": ".card { font-size: 20px; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}<br>{{type:Back}}",
+            "afmt": "{{FrontSide}}<hr id=answer>{{type:Back}}<br>{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Spell the capital of Switzerland:",
+        "Bern"
+      ],
+      "postgres": {
+        "id": "synth-type-in-answer",
+        "noteModelId": "9900000000005",
+        "templateIndex": 0,
+        "noteFields": [
+          "Spell the capital of Switzerland:",
+          "Bern"
+        ],
+        "question": "Spell the capital of Switzerland:<br>",
+        "answer": "<br>Bern",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-furigana-ruby",
+      "category": "Templates & Filters",
+      "title": "[SYNTHETIC] Furigana / Kana / Kanji filters + raw <ruby>",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000006",
+      "ankiVersion": "legacy",
+      "features": [
+        "furigana_ruby_brackets",
+        "furigana_filters"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 Japanese furigana/ruby cards.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000006",
+        "name": "Synthetic Japanese Furigana",
+        "type": 0,
+        "css": ".card { font-size: 24px; }",
+        "flds": [
+          {
+            "name": "Expression",
+            "ord": 0
+          },
+          {
+            "name": "Meaning",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Recognition",
+            "ord": 0,
+            "qfmt": "<div>{{kanji:Expression}}</div>",
+            "afmt": "<div>{{furigana:Expression}}</div><div>Reading: {{kana:Expression}}</div><hr id=answer><div>{{Meaning}}</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "日本語[にほんご]を勉強[べんきょう]します",
+        "I study Japanese (<ruby>漢字<rt>かんじ</rt></ruby>)"
+      ],
+      "postgres": {
+        "id": "synth-furigana-ruby",
+        "noteModelId": "9900000000006",
+        "templateIndex": 0,
+        "noteFields": [
+          "日本語[にほんご]を勉強[べんきょう]します",
+          "I study Japanese (<ruby>漢字<rt>かんじ</rt></ruby>)"
+        ],
+        "question": "<div>日本語を勉強します</div>",
+        "answer": "<div><ruby>日本語<rt>にほんご</rt></ruby><ruby>を勉強<rt>べんきょう</rt></ruby>します</div><div>Reading: にほんごべんきょうします</div><hr id=answer><div>I study Japanese (<ruby>漢字<rt>かんじ</rt></ruby>)</div>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-special-fields-filters",
+      "category": "Templates & Filters",
+      "title": "[SYNTHETIC] {{Deck}}, {{Subdeck}}, {{Type}}, {{Tags}}, {{text:}}, {{edit:}}, {{tts}}",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000007",
+      "ankiVersion": "2.1+",
+      "features": [
+        "special_fields_deck_subdeck",
+        "filter_text",
+        "filter_edit",
+        "filter_tts"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 Deck/Subdeck/text:/edit:/tts template tags.",
+      "deckName": "Languages::Spanish::Verbs",
+      "tags": [
+        "grammar",
+        "irregular"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000007",
+        "name": "Synthetic Special Fields & Filters",
+        "type": 0,
+        "css": ".card { font-size: 19px; } .meta { font-size: 13px; color: #64748b; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Forward",
+            "ord": 0,
+            "qfmt": "<div class=\"meta\">{{Deck}} · {{Subdeck}} · {{Type}}</div><div>{{edit:Front}}</div>{{tts en_US:Front}}",
+            "afmt": "{{FrontSide}}<hr id=answer><div>{{Back}}</div><div class=\"meta\">Plain: {{text:Back}} | Tags: {{Tags}}</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "Conjugate <b>ir</b> (present, 1st person singular)",
+        "<i>yo</i> <span style='color:#0284c7'><b>voy</b></span>"
+      ],
+      "postgres": {
+        "id": "synth-special-fields-filters",
+        "noteModelId": "9900000000007",
+        "templateIndex": 0,
+        "noteFields": [
+          "Conjugate <b>ir</b> (present, 1st person singular)",
+          "<i>yo</i> <span style='color:#0284c7'><b>voy</b></span>"
+        ],
+        "question": "<div class=\"meta\">Languages::Spanish::Verbs · Verbs · Synthetic Special Fields & Filters</div><div>Conjugate <b>ir</b> (present, 1st person singular)</div>",
+        "answer": "<div><i>yo</i> <span style='color:#0284c7'><b>voy</b></span></div><div class=\"meta\">Plain: yo voy | Tags: grammar irregular</div>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-html-table",
+      "category": "Formatting & Colors",
+      "title": "[SYNTHETIC] Multi-column HTML <table> comparison",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "legacy",
+      "features": [
+        "html_table"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 HTML <table> elements.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Compare <b>Mitosis</b> vs <b>Meiosis</b>:",
+        "<table><thead><tr><th>Property</th><th>Mitosis</th><th>Meiosis</th></tr></thead><tbody><tr><td>Divisions</td><td>1</td><td>2</td></tr><tr><td>Daughter cells</td><td>2 diploid (2n)</td><td>4 haploid (n)</td></tr><tr><td>Crossing over</td><td>No</td><td>Yes (Prophase I)</td></tr></tbody></table>"
+      ],
+      "postgres": {
+        "id": "synth-html-table",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "Compare <b>Mitosis</b> vs <b>Meiosis</b>:",
+          "<table><thead><tr><th>Property</th><th>Mitosis</th><th>Meiosis</th></tr></thead><tbody><tr><td>Divisions</td><td>1</td><td>2</td></tr><tr><td>Daughter cells</td><td>2 diploid (2n)</td><td>4 haploid (n)</td></tr><tr><td>Crossing over</td><td>No</td><td>Yes (Prophase I)</td></tr></tbody></table>"
+        ],
+        "question": "Compare <b>Mitosis</b> vs <b>Meiosis</b>:",
+        "answer": "<table><thead><tr><th>Property</th><th>Mitosis</th><th>Meiosis</th></tr></thead><tbody><tr><td>Divisions</td><td>1</td><td>2</td></tr><tr><td>Daughter cells</td><td>2 diploid (2n)</td><td>4 haploid (n)</td></tr><tr><td>Crossing over</td><td>No</td><td>Yes (Prophase I)</td></tr></tbody></table>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-html-code-blockquote",
+      "category": "Formatting & Colors",
+      "title": "[SYNTHETIC] <pre><code> block + <blockquote> + <h1>/<h3> headings",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "legacy",
+      "features": [
+        "html_code_pre",
+        "html_blockquote",
+        "html_headings"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 <code>, <pre>, <blockquote>, or <h1>-<h6> tags.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "<h3>Binary Search Complexity</h3>What is the time complexity of this function?<pre><code>int mid = lo + (hi - lo) / 2;</code></pre>",
+        "<blockquote>Halving the search interval each iteration yields <code>O(log n)</code> time and <code>O(1)</code> space.</blockquote>"
+      ],
+      "postgres": {
+        "id": "synth-html-code-blockquote",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "<h3>Binary Search Complexity</h3>What is the time complexity of this function?<pre><code>int mid = lo + (hi - lo) / 2;</code></pre>",
+          "<blockquote>Halving the search interval each iteration yields <code>O(log n)</code> time and <code>O(1)</code> space.</blockquote>"
+        ],
+        "question": "<h3>Binary Search Complexity</h3>What is the time complexity of this function?<pre><code>int mid = lo + (hi - lo) / 2;</code></pre>",
+        "answer": "<blockquote>Halving the search interval each iteration yields <code>O(log n)</code> time and <code>O(1)</code> space.</blockquote>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-custom-nightmode-css",
+      "category": "Formatting & Colors",
+      "title": "[SYNTHETIC] Custom template CSS with .nightMode dark-mode overrides",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000009",
+      "ankiVersion": "legacy",
+      "features": [
+        "custom_nightmode_css",
+        "html_headings"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Tests dark-mode template CSS handling across iOS/Android/Web.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000009",
+        "name": "Synthetic Custom NightMode CSS",
+        "type": 0,
+        "css": ".card { background: #ffffff; color: #111827; font-size: 19px; }\n.nightMode.card, .night_mode .card { background: #0f172a; color: #e2e8f0; }\n.callout { padding: 10px 14px; border-left: 4px solid #3b82f6; background: #eff6ff; color: #1e3a8a; }\n.nightMode .callout, .night_mode .callout { background: #1e293b; color: #93c5fd; border-left-color: #60a5fa; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "<h2>{{Front}}</h2>",
+            "afmt": "{{FrontSide}}<hr id=answer><div class=\"callout\">{{Back}}</div>"
+          }
+        ]
+      },
+      "rawFields": [
+        "How does template .nightMode CSS behave?",
+        "This callout should have readable light-blue text on slate in dark mode, and navy on pale blue in light mode."
+      ],
+      "postgres": {
+        "id": "synth-custom-nightmode-css",
+        "noteModelId": "9900000000009",
+        "templateIndex": 0,
+        "noteFields": [
+          "How does template .nightMode CSS behave?",
+          "This callout should have readable light-blue text on slate in dark mode, and navy on pale blue in light mode."
+        ],
+        "question": "<h2>How does template .nightMode CSS behave?</h2>",
+        "answer": "<div class=\"callout\">This callout should have readable light-blue text on slate in dark mode, and navy on pale blue in light mode.</div>",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-rtl-arabic-hebrew",
+      "category": "Formatting & Colors",
+      "title": "[SYNTHETIC] RTL Arabic & Hebrew mixed with English + Cloze",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000002",
+      "ankiVersion": "legacy",
+      "features": [
+        "rtl_arabic_hebrew",
+        "cloze_single"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Captain Hook has 0 RTL Arabic/Hebrew cards.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000002",
+        "name": "Synthetic Cloze",
+        "type": 1,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; }",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "<div dir=\"rtl\">العاصمة هي {{c1::القاهرة::مدينة}} (Cairo) — שלום עולם 2026</div>",
+        "Mixed RTL/LTR directionality test."
+      ],
+      "postgres": {
+        "id": "synth-rtl-arabic-hebrew",
+        "noteModelId": "9900000000002",
+        "templateIndex": 0,
+        "noteFields": [
+          "<div dir=\"rtl\">العاصمة هي {{c1::القاهرة::مدينة}} (Cairo) — שלום עולם 2026</div>",
+          "Mixed RTL/LTR directionality test."
+        ],
+        "question": "<div dir=\"rtl\">العاصمة هي {{c1::القاهرة::مدينة}} (Cairo) — שלום עולם 2026</div>",
+        "answer": "<div dir=\"rtl\">العاصمة هي {{c1::القاهرة::مدينة}} (Cairo) — שלום עולם 2026</div><br>\nMixed RTL/LTR directionality test.",
+        "hasImage": false,
+        "hasAudio": false,
+        "referencedMedia": []
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0
+      }
+    },
+    {
+      "id": "synth-security-xss",
+      "category": "Security & Edge Cases",
+      "title": "[SYNTHETIC] XSS sanitization (<script>, onerror, javascript: href, <iframe>)",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "legacy",
+      "features": [
+        "security_xss_sanitization"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Verifies all 3 platforms strip scripts/handlers while keeping valid card text & images.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Safe question text <script>window.__xss=1</script><img src=\"672eaacdadcd2b2798d9.svg\" onerror=\"alert(1)\"><iframe src=\"https://evil.example\"></iframe>",
+        "<a href=\"javascript:alert(1)\">Blocked link</a> &amp; <a href=\"https://docs.ankiweb.net\">Safe Anki Docs link</a>"
+      ],
+      "postgres": {
+        "id": "synth-security-xss",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "Safe question text <script>window.__xss=1</script><img src=\"672eaacdadcd2b2798d9.svg\" onerror=\"alert(1)\"><iframe src=\"https://evil.example\"></iframe>",
+          "<a href=\"javascript:alert(1)\">Blocked link</a> &amp; <a href=\"https://docs.ankiweb.net\">Safe Anki Docs link</a>"
+        ],
+        "question": "Safe question text <img src=\"672eaacdadcd2b2798d9.svg\">",
+        "answer": "<a href=\"\">Blocked link</a> &amp; <a href=\"https://docs.ankiweb.net\">Safe Anki Docs link</a>",
+        "hasImage": true,
+        "hasAudio": false,
+        "referencedMedia": [
+          "672eaacdadcd2b2798d9.svg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 1,
+        "expectImagesOnBack": 1
+      }
+    },
+    {
+      "id": "synth-kitchen-sink-combo",
+      "category": "Complex Combos",
+      "title": "[SYNTHETIC] Kitchen-sink: Multi-cloze + Hint + MathJax + Colors + Table + Image + Audio",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000002",
+      "ankiVersion": "2.1.56+",
+      "features": [
+        "complex_combo",
+        "cloze_multi_ordinal_c1_c2",
+        "cloze_with_hint",
+        "mathjax_inline_paren",
+        "html_inline_colors_font_span",
+        "html_table",
+        "image_svg_diagram",
+        "audio_sound_tag"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Stress-tests combining 7+ Anki features on a single complex card.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 1,
+      "model": {
+        "id": "9900000000002",
+        "name": "Synthetic Cloze",
+        "type": 1,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; }",
+        "flds": [
+          {
+            "name": "Text",
+            "ord": 0
+          },
+          {
+            "name": "Extra",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Cloze",
+            "ord": 0,
+            "qfmt": "{{cloze:Text}}",
+            "afmt": "{{cloze:Text}}<br>\n{{Extra}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "<div>In {{c1::<span style=\"color:#dc2626\"><b>aerobic respiration</b></span>}}, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:badf9500cc3efb133cfb.mp3]</div>",
+        "<div><img src=\"672eaacdadcd2b2798d9.svg\"></div><table><tr><th>Pathway</th><th>Net ATP</th></tr><tr><td>Glycolysis</td><td>2</td></tr><tr><td>Oxidative phos.</td><td>~28</td></tr></table>"
+      ],
+      "postgres": {
+        "id": "synth-kitchen-sink-combo",
+        "noteModelId": "9900000000002",
+        "templateIndex": 1,
+        "noteFields": [
+          "<div>In {{c1::<span style=\"color:#dc2626\"><b>aerobic respiration</b></span>}}, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:badf9500cc3efb133cfb.mp3]</div>",
+          "<div><img src=\"672eaacdadcd2b2798d9.svg\"></div><table><tr><th>Pathway</th><th>Net ATP</th></tr><tr><td>Glycolysis</td><td>2</td></tr><tr><td>Oxidative phos.</td><td>~28</td></tr></table>"
+        ],
+        "question": "<div>In <span style=\"color:#dc2626\"><b>aerobic respiration</b></span>, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:badf9500cc3efb133cfb.mp3]</div>",
+        "answer": "<div>In <span style=\"color:#dc2626\"><b>aerobic respiration</b></span>, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:badf9500cc3efb133cfb.mp3]</div><br>\n<div><img src=\"672eaacdadcd2b2798d9.svg\"></div><table><tr><th>Pathway</th><th>Net ATP</th></tr><tr><td>Glycolysis</td><td>2</td></tr><tr><td>Oxidative phos.</td><td>~28</td></tr></table>",
+        "hasImage": true,
+        "hasAudio": true,
+        "referencedMedia": [
+          "badf9500cc3efb133cfb.mp3",
+          "672eaacdadcd2b2798d9.svg"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 1,
+        "expectAudio": true
+      }
+    }
+  ]
+}

@@ -117,7 +117,7 @@ export default {
   },
   "seo": {
     "homeTitle": "Mopiq Flashcards — Lær raskere med intervallrepetisjon",
-    "homeDescription": "Lag huskekort og studer med intervallrepetisjon som tilpasser seg deg. Gratis på iPhone, iPad, Mac og nettet.",
+    "homeDescription": "Lag huskekort og studer med intervallrepetisjon som tilpasser seg deg. Gratis på iPhone, iPad, Mac, Android og nettet.",
     "privacyTitle": "Personvernerklæring — Mopiq Flashcards",
     "privacyDescription": "Hvordan Mopiq samler inn, bruker og beskytter opplysningene dine.",
     "termsTitle": "Bruksvilkår — Mopiq Flashcards",
