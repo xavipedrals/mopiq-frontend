@@ -23,6 +23,12 @@
         @continue="submitPdf"
       />
     </template>
+    <div v-else-if="showFileUploading" class="import-wait" aria-live="polite" aria-busy="true">
+      <span class="pdf-spin" aria-hidden="true"></span>
+      <p id="add-deck-import-title" class="wait-title">{{ file?.name || $t('decks.magicWorking') }}</p>
+      <p v-if="uploadProgressText">{{ uploadProgressText }}</p>
+      <p v-else>{{ $t('decks.magicWorking') }}</p>
+    </div>
     <div v-else-if="showJobProgress" class="import-wait" aria-live="polite" :aria-busy="formError ? 'false' : 'true'">
       <span v-if="!formError" class="pdf-spin" aria-hidden="true"></span>
       <p id="add-deck-import-title" class="wait-title">{{ $t('decks.magicProgressTitle') }}</p>
@@ -130,7 +136,7 @@
         <path v-for="(d, index) in fileGlyph" :key="index" :d="d" />
       </svg>
       <p class="drag-title">{{ file ? file.name : $t('decks.magicDragHint') }}</p>
-      <p class="drop-hint">{{ $t(hintKey) }}</p>
+      <p class="drop-hint">{{ dropHintText }}</p>
       <button type="button" class="select-files" :disabled="busy || polling" @click="pickFile">
         {{ $t('decks.magicSelectFiles') }}
       </button>
@@ -151,6 +157,7 @@ import { sharedGenerationEnabled } from '../api/aiGeneration';
 import { observePdfStart, observePdfProgress, submitAdditionalGeneration } from '../study/generationJobs';
 import { trimGenerationInstructions } from '../study/sharedGeneration';
 import { fetchDeck, fetchMagicImportJob, startMagicImport } from '../api/mopiq';
+import { removeCachedDeck } from '../api/deckCache';
 import DeckTopicsPicker from './DeckTopicsPicker.vue';
 import PdfPageSelector from './PdfPageSelector.vue';
 import GenerationFocusControl from './GenerationFocusControl.vue';
@@ -165,9 +172,11 @@ import {
 } from '../study/pdfPages';
 import {
   acceptForSource,
+  ankiSizeErrorCode,
   backgroundsPromptDeck,
   fileMatchesSource,
   fileTooLarge,
+  formatAnkiLimit,
   importJobView,
   isFileDropSource,
   MAGIC_SOURCES,
@@ -228,6 +237,7 @@ export default {
     deckId: { type: String, default: '' },
     targetSubdeckId: { type: Number, default: null },
     backgroundExistingDeck: { type: Boolean, default: false },
+    isPremium: { type: Boolean, default: false },
   },
   emits: ['busy', 'queued', 'done', 'background', 'layout', 'submitted'],
   data() {
@@ -247,6 +257,8 @@ export default {
       busy: false,
       polling: false,
       progress: 0,
+      uploadLoaded: 0,
+      uploadTotal: 0,
       formError: '',
       jobId: '',
       resultDeckId: '',
@@ -291,6 +303,7 @@ export default {
     },
     bodyKey() {
       if (this.source === 'paste' || this.source === 'youtube') return '';
+      if (this.source === 'anki') return 'decks.magicAnkiBody';
       if (this.isFileSource) return 'decks.magicDragSubtitle';
       if (this.source === 'aiPrompt') return 'decks.magicPromptBody';
       return 'decks.magicDropBody';
@@ -303,8 +316,23 @@ export default {
       if (this.source === 'anki') return 'decks.magicDropHintAnki';
       return 'decks.magicDropHintPdf';
     },
+    dropHintText() {
+      const base = this.$t(this.hintKey);
+      if (this.source !== 'anki') return base;
+      return `${base} · ${formatAnkiLimit(this.isPremium)}`;
+    },
     pdfBusy() {
       return this.pdfPhase === 'opening' || this.pdfPhase === 'uploading';
+    },
+    showFileUploading() {
+      return this.busy && !this.polling && this.isFileSource && this.source !== 'photo' && !this.pdfBusy && !this.officePhase;
+    },
+    uploadProgressText() {
+      if (this.uploadTotal <= 0) return '';
+      const pct = Math.min(100, Math.round((this.uploadLoaded / this.uploadTotal) * 100));
+      const loadedMb = (this.uploadLoaded / (1024 * 1024)).toFixed(1);
+      const totalMb = (this.uploadTotal / (1024 * 1024)).toFixed(1);
+      return `${pct}% · ${loadedMb} / ${totalMb} MB`;
     },
     showJobProgress() {
       return this.polling || this.pdfPhase === 'progress';
@@ -416,7 +444,22 @@ export default {
         this.file = null;
         return;
       }
-      if (fileTooLarge(this.source, next.size)) {
+      if (this.source === 'anki') {
+        const sizeCode = ankiSizeErrorCode(next.size, this.isPremium);
+        if (sizeCode === 'anki_file_too_large_free') {
+          this.formError = this.messageFor({
+            code: sizeCode,
+            message: 'Free accounts can import .apkg files up to 80 MB. Upgrade to Mopiq Plus to import files up to 3 GB.',
+          });
+          this.file = null;
+          return;
+        }
+        if (sizeCode) {
+          this.formError = this.$t('decks.magicFileTooLarge');
+          this.file = null;
+          return;
+        }
+      } else if (fileTooLarge(this.source, next.size, { isPremium: this.isPremium })) {
         this.formError = this.$t('decks.magicFileTooLarge');
         this.file = null;
         return;
@@ -643,6 +686,11 @@ export default {
         file: this.file,
         pages: usesPdfPagePicker(this.source) ? sortedPdfPages(this.pdfPageSelection) : null,
         generationInstructions: this.generationInstructions,
+        isPremium: this.isPremium,
+        onUploadProgress: ({ loaded, total }) => {
+          this.uploadLoaded = loaded;
+          this.uploadTotal = total;
+        },
       };
       if (this.isOfficeSource) {
         try {
@@ -684,7 +732,7 @@ export default {
           this.$emit('done', deck);
           return;
         }
-        if ((sharedGenerationEnabled && started.jobId) || (this.isOfficeSource && started.jobId && !this.deckId) || backgroundsPromptDeck({
+        if ((sharedGenerationEnabled && this.source !== 'anki' && started.jobId) || (this.isOfficeSource && started.jobId && !this.deckId) || backgroundsPromptDeck({
           source: this.source,
           deckId: this.deckId,
           jobId: started.jobId,
@@ -708,6 +756,8 @@ export default {
       } finally {
         this.officePhase = '';
         this.starting = false;
+        this.uploadLoaded = 0;
+        this.uploadTotal = 0;
         this.setBusy(false);
         if (this.pdfPhase === 'uploading') {
           this.pdfPhase = this.formError ? 'pages' : 'progress';
@@ -729,7 +779,11 @@ export default {
         if (!view.finished && !view.failed) return;
         this.stopPoll();
         if (view.failed) {
-          this.formError = job?.errorMessage || this.$t('decks.magicProgressFailed');
+          if (this.source === 'anki' && this.resultDeckId) {
+            removeCachedDeck(this.resultDeckId);
+            this.$emit('queued', null);
+          }
+          this.formError = this.messageFor({ code: job?.errorCode, message: job?.errorMessage });
           return;
         }
         const deck = await fetchDeck(this.resultDeckId).catch(() => ({ id: this.resultDeckId }));

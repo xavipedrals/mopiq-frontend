@@ -1,16 +1,24 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  ANKI_IMPORT_BUCKET,
+  ankiMaxBytes,
+  ankiSizeErrorCode,
   backgroundsPromptDeck,
+  bucketForSource,
   fileMatchesSource,
   fileTooLarge,
+  formatAnkiLimit,
   importJobView,
   isFileDropSource,
+  MAGIC_IMPORT_BUCKET,
   MAGIC_SOURCES,
   magicImportObjectPath,
   magicImportRoute,
   mapImportJob,
   MAX_ANKI_BYTES,
+  MAX_ANKI_BYTES_FREE,
+  MAX_ANKI_BYTES_PREMIUM,
   sourcesForExistingDeck,
   validateNotes,
   validatePrompt,
@@ -18,9 +26,9 @@ import {
 } from './magicImport.js';
 
 describe('magic import routing', () => {
-  it('sends spreadsheet to the importer, Anki to the app, and other new-deck sources to a job', () => {
+  it('sends spreadsheet to the importer and Anki plus other new-deck sources to a job', () => {
     assert.equal(magicImportRoute('sheets'), 'spreadsheet');
-    assert.equal(magicImportRoute('anki'), 'appOnly');
+    assert.equal(magicImportRoute('anki'), 'job');
     assert.equal(magicImportRoute('pdf'), 'job');
     assert.equal(magicImportRoute('aiPrompt'), 'job');
     assert.equal(magicImportRoute('missing'), 'rejected');
@@ -115,7 +123,22 @@ describe('magic import input checks', () => {
     assert.equal(fileMatchesSource('pdf', 'notes.PDF'), true);
     assert.equal(fileMatchesSource('pdf', 'notes.docx'), false);
     assert.equal(fileMatchesSource('anki', 'deck.apkg'), true);
+    assert.equal(bucketForSource('anki'), ANKI_IMPORT_BUCKET);
+    assert.equal(bucketForSource('pdf'), MAGIC_IMPORT_BUCKET);
+    assert.equal(formatAnkiLimit(false), '80 MB');
+    assert.equal(formatAnkiLimit(true), '3 GB');
     assert.equal(fileTooLarge('anki', MAX_ANKI_BYTES + 1), true);
+    assert.equal(ankiMaxBytes(false), MAX_ANKI_BYTES_FREE);
+    assert.equal(ankiMaxBytes(true), MAX_ANKI_BYTES_PREMIUM);
+    assert.equal(MAX_ANKI_BYTES_PREMIUM, 3 * 1024 * 1024 * 1024);
+    assert.equal(fileTooLarge('anki', MAX_ANKI_BYTES_FREE + 1, { isPremium: false }), true);
+    assert.equal(fileTooLarge('anki', MAX_ANKI_BYTES_FREE + 1, { isPremium: true }), false);
+    assert.equal(fileTooLarge('anki', MAX_ANKI_BYTES_PREMIUM + 1, { isPremium: true }), true);
+    assert.equal(ankiSizeErrorCode(MAX_ANKI_BYTES_FREE, false), '');
+    assert.equal(ankiSizeErrorCode(MAX_ANKI_BYTES_FREE + 1, false), 'anki_file_too_large_free');
+    assert.equal(ankiSizeErrorCode(MAX_ANKI_BYTES_FREE + 1, true), '');
+    assert.equal(ankiSizeErrorCode(MAX_ANKI_BYTES_PREMIUM + 1, false), 'file_too_large');
+    assert.equal(ankiSizeErrorCode(MAX_ANKI_BYTES_PREMIUM + 1, true), 'file_too_large');
     assert.equal(
       magicImportObjectPath('USER', 'JOB', 'my notes.pdf'),
       'users/user/imports/job/my_notes.pdf',

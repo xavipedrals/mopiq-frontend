@@ -94,10 +94,17 @@ export function extractMediaFilenames(card) {
     card?.answer,
   ].filter(Boolean).join('\n');
   const names = new Set();
-  for (const match of text.matchAll(/<img[^>]+src\s*=\s*["']([^"']+)["']/gi)) {
-    const src = String(match[1] || '');
+  for (const match of text.matchAll(/<img\b[^>]*\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) {
+    const src = String(match[1] ?? match[2] ?? '');
     if (/^https?:|^data:|^blob:/i.test(src)) continue;
-    const file = decodeURIComponent(src.split('/').pop() || '').trim();
+    const tail = src.split('/').pop() || '';
+    let file = tail;
+    try {
+      file = decodeURIComponent(tail);
+    } catch {
+      file = tail;
+    }
+    file = file.trim();
     if (file) names.add(file);
   }
   for (const match of text.matchAll(/\[sound:([^\]]+)\]/gi)) {
@@ -115,7 +122,7 @@ function cardMarkupText(card) {
 export function cardWebEditLock(card) {
   if (!card) return '';
   const text = cardMarkupText(card);
-  if (/image-occlusion:|anki\.imageOcclusion|<canvas\b/i.test(text)) return 'occlusion';
+  if (/image-occlusion:|anki\.imageOcclusion|<canvas\b|io-enhanced-frame/i.test(text)) return 'occlusion';
   return '';
 }
 

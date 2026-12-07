@@ -164,6 +164,7 @@
           <div v-else-if="page === 'magicImport'" class="step">
             <MagicImportPanel
               :source="magicSource"
+              :is-premium="isPremium"
               @busy="saving = $event"
               @layout="magicLayout = $event"
               @queued="onMagicQueued"
@@ -221,6 +222,7 @@ export default {
   components: { DeckTopicsPicker, MagicImportPanel, AutomaticTopicTile, TablerIcon },
   props: {
     open: { type: Boolean, default: false },
+    isPremium: { type: Boolean, default: false },
   },
   emits: ['dismiss', 'created', 'queued', 'background'],
   data() {

@@ -55,6 +55,9 @@ import {
 } from '../study/spreadsheetImport';
 import { buildOcclusionCards } from '../study/imageOcclusion';
 import {
+  ANKI_IMPORT_BUCKET,
+  ankiSizeErrorCode,
+  bucketForSource,
   edgeForSource,
   fileMatchesSource,
   fileTooLarge,
@@ -285,21 +288,208 @@ export async function fetchAllStudyCards(deckId) {
   return all;
 }
 
-export async function fetchMediaMap(deckId) {
-  const map = {};
-  let cursor = null;
-  for (;;) {
-    const body = { deckVersionId: deckId, limit: MEDIA_URL_PAGE_SIZE };
-    if (cursor) body.cursor = cursor;
-    const parsed = await invokeEdgeFunction('get_deck_media_urls', body, 'Could not load media');
-    const files = parsed?.files || [];
-    for (const file of files) {
-      if (file?.fileName && file?.url) map[file.fileName] = file.url;
-    }
-    if (!parsed?.nextCursor) break;
-    cursor = parsed.nextCursor;
+const MEDIA_MAP_TTL_MS = 40 * 60 * 1000;
+const mediaMapCache = new Map();
+const mediaMapInFlight = new Map();
+const mediaMissingCache = new Map();
+
+function mediaMapKey(deckId) {
+  const uid = getCurrentUser()?.supabaseUid || '';
+  return `${uid}:${deckId}`;
+}
+
+function getFreshCachedMediaMap(key) {
+  const cached = mediaMapCache.get(key);
+  if (cached && cached.expiresAt > Date.now()) return cached;
+  if (cached) mediaMapCache.delete(key);
+  return null;
+}
+
+function mergeCachedMediaMap(key, files, { complete = false } = {}) {
+  const existing = getFreshCachedMediaMap(key);
+  const merged = existing ? { ...existing.map } : {};
+  for (const [name, url] of Object.entries(files || {})) {
+    if (name && url) merged[name] = url;
   }
-  return map;
+  const entry = {
+    map: merged,
+    expiresAt: Date.now() + MEDIA_MAP_TTL_MS,
+    complete: Boolean(complete || existing?.complete),
+  };
+  mediaMapCache.set(key, entry);
+  return entry.map;
+}
+
+export function invalidateMediaMapCache(deckId) {
+  if (!deckId) {
+    mediaMapCache.clear();
+    mediaMissingCache.clear();
+    return;
+  }
+  const suffix = `:${deckId}`;
+  for (const key of [...mediaMapCache.keys()]) {
+    if (key.endsWith(suffix)) mediaMapCache.delete(key);
+  }
+  for (const key of [...mediaMissingCache.keys()]) {
+    if (key.endsWith(suffix)) mediaMissingCache.delete(key);
+  }
+}
+
+export async function fetchMediaUrlsForFiles(deckId, fileNames = [], { onUpdate, force = false } = {}) {
+  if (!deckId) return {};
+  const key = mediaMapKey(deckId);
+  const requested = [...new Set(
+    (Array.isArray(fileNames) ? fileNames : [])
+      .map((name) => String(name || '').trim())
+      .filter(Boolean),
+  )];
+  const cached = force ? null : getFreshCachedMediaMap(key);
+  const missingSet = force ? new Set() : (mediaMissingCache.get(key) || new Set());
+  if (!requested.length) {
+    const snapshot = cached ? { ...cached.map } : {};
+    if (Object.keys(snapshot).length) onUpdate?.(snapshot);
+    return snapshot;
+  }
+
+  const needed = requested.filter((name) => !cached?.map?.[name] && !missingSet.has(name));
+  if (!needed.length) {
+    const snapshot = cached ? { ...cached.map } : {};
+    onUpdate?.(snapshot);
+    return snapshot;
+  }
+
+  let currentMap = cached ? { ...cached.map } : {};
+  if (Object.keys(currentMap).length) onUpdate?.({ ...currentMap });
+
+  let fallbackCursor = null;
+  let serverTargeted = true;
+
+  for (let offset = 0; offset < needed.length; offset += MEDIA_URL_PAGE_SIZE) {
+    const chunk = needed.slice(offset, offset + MEDIA_URL_PAGE_SIZE);
+    const parsed = await invokeEdgeFunction(
+      'get_deck_media_urls',
+      { deckVersionId: deckId, fileNames: chunk },
+      'Could not load media',
+    );
+    const received = {};
+    for (const file of parsed?.files || []) {
+      if (file?.fileName && file?.url) received[file.fileName] = file.url;
+    }
+    currentMap = mergeCachedMediaMap(key, received, {
+      complete: parsed?.targeted !== true && !parsed?.nextCursor,
+    });
+    onUpdate?.({ ...currentMap });
+
+    if (parsed?.targeted === true) {
+      for (const name of chunk) {
+        if (!currentMap[name]) missingSet.add(name);
+      }
+      mediaMissingCache.set(key, missingSet);
+    } else {
+      // Pre-deploy fallback: older get_deck_media_urls ignored fileNames and returned page 1.
+      serverTargeted = false;
+      fallbackCursor = parsed?.nextCursor || null;
+      break;
+    }
+  }
+
+  if (!serverTargeted) {
+    let cursor = fallbackCursor;
+    while (cursor && needed.some((name) => !currentMap[name])) {
+      const parsed = await invokeEdgeFunction(
+        'get_deck_media_urls',
+        { deckVersionId: deckId, cursor, limit: MEDIA_URL_PAGE_SIZE },
+        'Could not load media',
+      );
+      const received = {};
+      for (const file of parsed?.files || []) {
+        if (file?.fileName && file?.url) received[file.fileName] = file.url;
+      }
+      currentMap = mergeCachedMediaMap(key, received, { complete: !parsed?.nextCursor });
+      onUpdate?.({ ...currentMap });
+      cursor = parsed?.nextCursor || null;
+    }
+    if (!cursor) {
+      for (const name of needed) {
+        if (!currentMap[name]) missingSet.add(name);
+      }
+      mediaMissingCache.set(key, missingSet);
+    }
+  }
+
+  return { ...currentMap };
+}
+
+export function prefetchMediaUrlsForFiles(deckId, fileNames = []) {
+  if (!deckId || !Array.isArray(fileNames) || !fileNames.length) return;
+  void fetchMediaUrlsForFiles(deckId, fileNames).catch(() => {});
+}
+
+export async function fetchMediaMap(deckId, { onUpdate, force = false } = {}) {
+  if (!deckId) return {};
+  const key = mediaMapKey(deckId);
+  if (!force) {
+    const cached = getFreshCachedMediaMap(key);
+    if (cached?.complete) {
+      const snapshot = { ...cached.map };
+      onUpdate?.(snapshot);
+      return snapshot;
+    }
+    const pending = mediaMapInFlight.get(key);
+    if (pending) {
+      if (typeof onUpdate === 'function') {
+        pending.listeners.add(onUpdate);
+        if (Object.keys(pending.map).length) onUpdate({ ...pending.map });
+      }
+      return pending.promise;
+    }
+  } else {
+    mediaMapCache.delete(key);
+    mediaMissingCache.delete(key);
+  }
+
+  const map = {};
+  const listeners = new Set();
+  if (typeof onUpdate === 'function') listeners.add(onUpdate);
+
+  const promise = (async () => {
+    let cursor = null;
+    for (;;) {
+      const body = { deckVersionId: deckId, limit: MEDIA_URL_PAGE_SIZE };
+      if (cursor) body.cursor = cursor;
+      const parsed = await invokeEdgeFunction('get_deck_media_urls', body, 'Could not load media');
+      const files = parsed?.files || [];
+      let added = false;
+      for (const file of files) {
+        if (file?.fileName && file?.url) {
+          map[file.fileName] = file.url;
+          added = true;
+        }
+      }
+      if (added && listeners.size) {
+        const snapshot = { ...map };
+        for (const listener of listeners) {
+          try { listener(snapshot); } catch { /* ignore listener errors */ }
+        }
+      }
+      if (!parsed?.nextCursor) break;
+      cursor = parsed.nextCursor;
+    }
+    const merged = mergeCachedMediaMap(key, map, { complete: true });
+    return { ...merged };
+  })().finally(() => {
+    if (mediaMapInFlight.get(key)?.promise === promise) {
+      mediaMapInFlight.delete(key);
+    }
+  });
+
+  mediaMapInFlight.set(key, { promise, listeners, map });
+  return promise;
+}
+
+export function prefetchMediaMap(deckId) {
+  if (!deckId) return;
+  void fetchMediaMap(deckId).catch(() => {});
 }
 
 export async function submitReview({ deckId, card, previous, answer, durationMs, reviewedAt, onStreakCelebration }) {
@@ -626,14 +816,124 @@ async function postMagicImport(name, body) {
   return parsed || {};
 }
 
-async function uploadMagicSource(userId, file) {
+const TUS_CHUNK_BYTES = 6 * 1024 * 1024;
+
+function encodeTusMeta(value) {
+  const bytes = new TextEncoder().encode(String(value));
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+async function uploadResumableToStorage(bucket, storagePath, file, onProgress) {
+  const token = await getAccessToken();
+  if (!token) throw new MagicImportError('Sign in to import cards');
+  const endpoint = `${supabaseUrl.replace(/\/$/, '')}/storage/v1/upload/resumable`;
+  const contentType = file.type || 'application/octet-stream';
+  const metadata = [
+    `bucketName ${encodeTusMeta(bucket)}`,
+    `objectName ${encodeTusMeta(storagePath)}`,
+    `contentType ${encodeTusMeta(contentType)}`,
+    `cacheControl ${encodeTusMeta('3600')}`,
+  ].join(',');
+
+  onProgress?.({ loaded: 0, total: file.size });
+
+  const createRes = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      apikey: supabaseAnonKey,
+      'Tus-Resumable': '1.0.0',
+      'Upload-Length': String(file.size),
+      'Upload-Metadata': metadata,
+      'x-upsert': 'false',
+    },
+  });
+  if (!createRes.ok) {
+    const detail = await createRes.text().catch(() => '');
+    throw new MagicImportError(detail || 'Could not start file upload', { code: 'upload_failed' });
+  }
+  const location = createRes.headers.get('location');
+  if (!location) throw new MagicImportError('Could not start file upload', { code: 'upload_failed' });
+  const uploadUrl = new URL(location, endpoint).toString();
+
+  let offset = 0;
+  while (offset < file.size) {
+    const end = Math.min(offset + TUS_CHUNK_BYTES, file.size);
+    const chunk = file.slice(offset, end);
+    let uploaded = false;
+    let lastError = '';
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const authToken = (await getAccessToken()) || token;
+        const patchRes = await fetch(uploadUrl, {
+          method: 'PATCH',
+          headers: {
+            Authorization: `Bearer ${authToken}`,
+            apikey: supabaseAnonKey,
+            'Tus-Resumable': '1.0.0',
+            'Upload-Offset': String(offset),
+            'Content-Type': 'application/offset+octet-stream',
+          },
+          body: chunk,
+        });
+        if (patchRes.ok) {
+          const nextOffset = Number(patchRes.headers.get('upload-offset'));
+          offset = Number.isFinite(nextOffset) && nextOffset > offset ? nextOffset : end;
+          onProgress?.({ loaded: Math.min(offset, file.size), total: file.size });
+          uploaded = true;
+          break;
+        }
+        lastError = await patchRes.text().catch(() => `HTTP ${patchRes.status}`);
+        if (patchRes.status >= 400 && patchRes.status < 500 && patchRes.status !== 409 && patchRes.status !== 429) {
+          break;
+        }
+        // Sync server offset before retrying after transient failure or 409 conflict.
+        const headRes = await fetch(uploadUrl, {
+          method: 'HEAD',
+          headers: {
+            Authorization: `Bearer ${authToken}`,
+            apikey: supabaseAnonKey,
+            'Tus-Resumable': '1.0.0',
+          },
+        }).catch(() => null);
+        const synced = Number(headRes?.headers.get('upload-offset'));
+        if (headRes?.ok && Number.isFinite(synced) && synced >= 0 && synced <= file.size) {
+          offset = synced;
+          onProgress?.({ loaded: Math.min(offset, file.size), total: file.size });
+          if (offset >= end) {
+            uploaded = true;
+            break;
+          }
+        }
+      } catch (err) {
+        lastError = err instanceof Error ? err.message : 'Upload interrupted';
+      }
+      await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+    }
+    if (!uploaded) {
+      throw new MagicImportError(lastError || 'Could not upload this file', { code: 'upload_failed' });
+    }
+  }
+}
+
+async function uploadMagicSource(userId, file, bucket = MAGIC_IMPORT_BUCKET, onProgress = null) {
   const jobId = crypto.randomUUID();
   const storagePath = magicImportObjectPath(userId, jobId, file.name);
-  const { error } = await supabase.storage.from(MAGIC_IMPORT_BUCKET).upload(storagePath, file, {
+  if (bucket === ANKI_IMPORT_BUCKET && file.size > TUS_CHUNK_BYTES) {
+    await uploadResumableToStorage(bucket, storagePath, file, onProgress);
+    return { jobId, storagePath };
+  }
+  onProgress?.({ loaded: 0, total: file.size });
+  const { error } = await supabase.storage.from(bucket).upload(storagePath, file, {
     upsert: false,
     contentType: file.type || undefined,
   });
   if (error) throw new MagicImportError(error.message || 'Could not upload this file', { code: 'upload_failed' });
+  onProgress?.({ loaded: file.size, total: file.size });
   return { jobId, storagePath };
 }
 
@@ -690,6 +990,8 @@ export async function startMagicImport({
   pages = null,
   generationInstructions = '',
   targetSubdeckId = null,
+  isPremium = false,
+  onUploadProgress = null,
 } = {}) {
   if (!deckId && isPersonalDeckTopic(topic) && !await supportsPersonalDeckTopics()) throw new Error('Personal topics unavailable');
   if (sharedGenerationEnabled && source !== 'anki') {
@@ -732,12 +1034,23 @@ export async function startMagicImport({
     if (!fileMatchesSource(source, file.name)) {
       throw new MagicImportError('That file type is not supported for this import', { code: 'file_type' });
     }
-    if (fileTooLarge(source, file.size)) {
+    if (source === 'anki') {
+      const sizeCode = ankiSizeErrorCode(file.size, isPremium);
+      if (sizeCode === 'anki_file_too_large_free') {
+        throw new MagicImportError(
+          'Free accounts can import .apkg files up to 80 MB. Upgrade to Mopiq Plus to import files up to 3 GB.',
+          { code: sizeCode },
+        );
+      }
+      if (sizeCode) {
+        throw new MagicImportError('That file is too large', { code: sizeCode });
+      }
+    } else if (fileTooLarge(source, file.size, { isPremium })) {
       throw new MagicImportError('That file is too large', { code: 'file_too_large' });
     }
     const userId = getCurrentUser()?.supabaseUid;
     if (!userId) throw new MagicImportError('Sign in to import cards');
-    const uploaded = await uploadMagicSource(userId, file);
+    const uploaded = await uploadMagicSource(userId, file, bucketForSource(source), onUploadProgress);
     body.jobId = uploaded.jobId;
     body.storagePath = uploaded.storagePath;
     if (source !== 'anki') body.sourceKind = source;
@@ -912,13 +1225,15 @@ async function blobToBase64(blob) {
 
 export async function uploadDeckMediaFile(deck, cardId, { blob, contentType, fileName }) {
   const data = await blobToBase64(blob);
-  return invokeEdgeFunction('upload_deck_media', {
+  const result = await invokeEdgeFunction('upload_deck_media', {
     deckVersionId: deck.id,
     cardId,
     data,
     contentType,
     fileName,
   }, 'Could not upload this file');
+  invalidateMediaMapCache(deck.id);
+  return result;
 }
 
 async function invokeEdgeFunction(name, body, fallback) {

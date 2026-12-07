@@ -36,6 +36,7 @@ export function createCustomStudyQueue(cards) {
     cardById: id => byID.get(id) || null,
     cardStudiedBefore: () => history.at(-1) ?? null,
     restoreLastPopped() { if (current != null) pending.unshift(current); history.pop(); current = null; },
+    peekUpcoming(limit = 8) { return pending.slice(0, limit).map(id => byID.get(id)).filter(Boolean); },
   };
 }
 

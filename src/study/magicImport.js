@@ -1,11 +1,14 @@
 export const MAGIC_IMPORT_BUCKET = 'user-imports';
+export const ANKI_IMPORT_BUCKET = 'anki-imports';
 export const POLL_INTERVAL_MS = 2000;
 export const MIN_PROMPT_CHARS = 8;
 export const MAX_PROMPT_CHARS = 2000;
 export const MIN_NOTES_CHARS = 200;
 export const MAX_NOTES_CHARS = 400_000;
 export const MAX_IMPORT_BYTES = 100 * 1024 * 1024;
-export const MAX_ANKI_BYTES = 80 * 1024 * 1024;
+export const MAX_ANKI_BYTES_FREE = 80 * 1024 * 1024;
+export const MAX_ANKI_BYTES_PREMIUM = 3 * 1024 * 1024 * 1024;
+export const MAX_ANKI_BYTES = MAX_ANKI_BYTES_FREE;
 
 // Tabler Icons (MIT), outline set. https://tabler.io/icons
 const ICONS = {
@@ -110,7 +113,7 @@ export function sourcesForExistingDeck() {
 export function magicImportRoute(sourceId, { existingDeck = false } = {}) {
   const source = MAGIC_SOURCES.find((item) => item.id === sourceId);
   if (!source) return 'rejected';
-  if (source.id === 'anki') return existingDeck ? 'rejected' : 'appOnly';
+  if (source.id === 'anki') return existingDeck ? 'rejected' : 'job';
   if (source.id === 'sheets') return 'spreadsheet';
   return 'job';
 }
@@ -128,8 +131,27 @@ export function fileMatchesSource(sourceId, fileName) {
   return (FILE_EXTENSIONS[sourceId] || []).includes(ext);
 }
 
-export function fileTooLarge(sourceId, size) {
-  const limit = sourceId === 'anki' ? MAX_ANKI_BYTES : MAX_IMPORT_BYTES;
+export function bucketForSource(sourceId) {
+  return sourceId === 'anki' ? ANKI_IMPORT_BUCKET : MAGIC_IMPORT_BUCKET;
+}
+
+export function ankiMaxBytes(isPremium = false) {
+  return isPremium ? MAX_ANKI_BYTES_PREMIUM : MAX_ANKI_BYTES_FREE;
+}
+
+export function formatAnkiLimit(isPremium = false) {
+  return isPremium ? '3 GB' : '80 MB';
+}
+
+export function ankiSizeErrorCode(size, isPremium = false) {
+  const bytes = Number(size);
+  if (bytes > MAX_ANKI_BYTES_PREMIUM) return 'file_too_large';
+  if (!isPremium && bytes > MAX_ANKI_BYTES_FREE) return 'anki_file_too_large_free';
+  return '';
+}
+
+export function fileTooLarge(sourceId, size, { isPremium = false } = {}) {
+  const limit = sourceId === 'anki' ? ankiMaxBytes(isPremium) : MAX_IMPORT_BYTES;
   return Number(size) > limit;
 }
 

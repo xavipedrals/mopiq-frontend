@@ -555,7 +555,7 @@ import StudyModeSheet from './StudyModeSheet.vue';
 import SkeletonBlock from './SkeletonBlock.vue';
 import { APP_STORE_URL } from '../constants';
 import { ankiDayString } from '../study/ankiDay';
-import { isImageOcclusionMarkup } from '../study/imageOcclusion';
+import { cardPreviewText } from '../study/cardHtml';
 import { FREE_CARD_DAILY_LIMIT, isDailyLimitReached } from '../study/freeStudyQuota';
 import {
   copyDeckCard,
@@ -571,6 +571,7 @@ import {
   fetchSubdeckCardCounts,
   moveCardToAnotherDeck,
   moveCardsToSubdeck,
+  prefetchMediaUrlsForFiles,
   reverseDeckCard,
   saveDeckFolders,
 } from '../api/mopiq';
@@ -591,7 +592,7 @@ import {
 } from '../study/cardBrowse';
 import { canShowInspectorColumn } from '../study/splitInspector';
 import { replacementAfterRemoval } from '../study/cardViewer';
-import { cardEditableOnWeb, reversedCardFields } from '../study/cardFields';
+import { cardEditableOnWeb, extractMediaFilenames, reversedCardFields } from '../study/cardFields';
 import { containsClozeMarkup } from '../study/sanitizeCardHtml';
 import {
   blocksDeckGeneration,
@@ -1171,7 +1172,13 @@ export default {
       }
       if (this.deck.canStudy) {
         await this.loadMoreCards();
-        if (gen === this.loadGen) this.loadFolderCounts(deckId);
+        if (gen === this.loadGen) {
+          this.loadFolderCounts(deckId);
+          const initialMedia = this.cards.slice(0, 10).flatMap((card) => extractMediaFilenames(card));
+          if (initialMedia.length) {
+            prefetchMediaUrlsForFiles(deckId, initialMedia);
+          }
+        }
       }
       if (gen === this.loadGen) this.cardsReady = true;
     },
@@ -1236,8 +1243,7 @@ export default {
       }
     },
     preview(text) {
-      if (isImageOcclusionMarkup(text)) return this.$t('deck.occlusionLabel');
-      return String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return cardPreviewText(text, { occlusionLabel: this.$t('deck.occlusionLabel') });
     },
     startCustomStudy(id) {
       this.customStudyOpen = false;

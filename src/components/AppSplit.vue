@@ -123,6 +123,7 @@
     ></aside>
     <CreateDeckSheet
       :open="addOpen"
+      :is-premium="isPlusUser"
       @dismiss="addOpen = false"
       @created="onDeckCreated"
       @queued="onDeckQueued"
@@ -152,6 +153,7 @@ import {
 } from '../study/generationJobs';
 import { getAvatarImageName, sidebarTablerIconUrl } from '../utils';
 import { getLevelAndPercentage } from '../profile/experience';
+import { isProfilePremium } from '../pricing/entitlements';
 import { APP_STORE_URL } from '../constants';
 
 const WIDE_SPLIT_QUERY = '(min-width: 900px)';
@@ -216,6 +218,9 @@ export default {
     },
     profileName() {
       return this.profile?.name || this.$t('nav.profile');
+    },
+    isPlusUser() {
+      return isProfilePremium(this.profile);
     },
     profileLevel() {
       return getLevelAndPercentage(this.profile?.experience || 0).level;

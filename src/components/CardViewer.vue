@@ -253,12 +253,12 @@
 </template>
 
 <script>
-import { fetchMediaMap } from '../api/mopiq';
+import { fetchMediaUrlsForFiles, prefetchMediaUrlsForFiles } from '../api/mopiq';
 import { fetchCardFlags, saveCardFlag } from '../api/personalFlags';
 import { personalFlagColor } from '../study/personalFlags';
 import { localeTag } from '../i18n';
 import { backHtml, cardDocument, frontHtml } from '../study/cardHtml';
-import { cardEditableOnWeb } from '../study/cardFields';
+import { cardEditableOnWeb, extractMediaFilenames } from '../study/cardFields';
 import {
   readShowAnswers,
   relativeReviewLabel,
@@ -294,6 +294,7 @@ export default {
       showAnswers: readShowAnswers(cardViewerStorage()),
       mediaMap: {},
       mediaDeckId: '',
+      mediaLoading: false,
       themeTick: 0,
       wide: false,
       slide: '',
@@ -365,9 +366,10 @@ export default {
       void this.themeTick;
       if (!this.card) return '';
       const dark = getTheme() === 'dark';
+      const renderOptions = { ...this.occlusionLabels, mediaPending: this.mediaLoading };
       const html = this.revealed
-        ? backHtml(this.card, this.mediaMap, { dark, ...this.occlusionLabels })
-        : frontHtml(this.card, this.mediaMap, this.occlusionLabels);
+        ? backHtml(this.card, this.mediaMap, { dark, ...renderOptions })
+        : frontHtml(this.card, this.mediaMap, renderOptions);
       return cardDocument(html, {
         dark,
         viewer: true,
@@ -645,14 +647,52 @@ export default {
       if (!deckId) {
         this.mediaMap = {};
         this.mediaDeckId = '';
+        this.mediaLoading = false;
         return;
       }
-      if (deckId === this.mediaDeckId && Object.keys(this.mediaMap).length) return;
+      if (deckId !== this.mediaDeckId) {
+        this.mediaMap = {};
+        this.mediaDeckId = deckId;
+      }
+      const activeNames = this.card ? extractMediaFilenames(this.card) : [];
+      const neighborCards = [];
+      if (this.index >= 0) {
+        for (const offset of [1, 2, -1]) {
+          const neighbor = this.cards[this.index + offset];
+          if (neighbor) neighborCards.push(neighbor);
+        }
+      }
+      const neighborNames = neighborCards.flatMap((c) => extractMediaFilenames(c));
+
+      if (!activeNames.length) {
+        this.mediaLoading = false;
+        if (neighborNames.length) prefetchMediaUrlsForFiles(deckId, neighborNames);
+        return;
+      }
+
+      const missingActive = activeNames.filter((name) => !this.mediaMap[name]);
+      if (!missingActive.length) {
+        this.mediaLoading = false;
+        if (neighborNames.length) prefetchMediaUrlsForFiles(deckId, neighborNames);
+        return;
+      }
+
+      const request = this.mediaRequest = (this.mediaRequest || 0) + 1;
+      this.mediaLoading = true;
       try {
-        this.mediaMap = await fetchMediaMap(deckId);
+        const merged = await fetchMediaUrlsForFiles(deckId, [...activeNames, ...neighborNames], {
+          onUpdate: (partial) => {
+            if (request !== this.mediaRequest || deckId !== this.deck?.id) return;
+            this.mediaMap = { ...this.mediaMap, ...partial };
+          },
+        });
+        if (request !== this.mediaRequest || deckId !== this.deck?.id) return;
+        this.mediaMap = { ...this.mediaMap, ...merged };
         this.mediaDeckId = deckId;
       } catch {
-        this.mediaMap = {};
+        // Keep any already-resolved URLs in mediaMap.
+      } finally {
+        if (request === this.mediaRequest) this.mediaLoading = false;
       }
     },
   },

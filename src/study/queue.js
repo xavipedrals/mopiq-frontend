@@ -159,5 +159,21 @@ export function createStudyQueue(initial) {
       else state.reviewCards.unshift(card);
       state.current = null;
     },
+    peekUpcoming(limit = 8) {
+      const out = [];
+      const seen = new Set();
+      const push = (card) => {
+        if (!card || card.id == null || seen.has(card.id) || out.length >= limit) return;
+        seen.add(card.id);
+        out.push(card);
+      };
+      for (const card of state.learningCards) push(card);
+      const maxLen = Math.max(state.newCards.length, state.reviewCards.length);
+      for (let i = 0; i < maxLen && out.length < limit; i += 1) {
+        if (i < state.newCards.length) push(state.newCards[i]);
+        if (i < state.reviewCards.length) push(state.reviewCards[i]);
+      }
+      return out;
+    },
   };
 }

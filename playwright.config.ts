@@ -28,7 +28,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', testMatch: '**/*.spec.ts', testIgnore: '**/*.live.spec.ts' },
+    { name: 'chromium', testMatch: '**/*.spec.ts', testIgnore: ['**/*.live.spec.ts', '**/anki-rendering/**'] },
     {
       name: 'account-lifecycle',
       testMatch: '**/account-lifecycle.live.spec.ts',
@@ -43,8 +43,21 @@ export default defineConfig({
       // Auth responses and Paddle sandbox keys must stay out of trace/video files.
       use: { trace: 'off', video: 'off' },
     },
+    {
+      name: 'anki-import',
+      testMatch: '**/anki-import.live.spec.ts',
+      timeout: 600_000,
+      // Auth responses contain bearer tokens. Keep them out of trace/video files.
+      use: { trace: 'off', video: 'off' },
+    },
+    {
+      name: 'anki-rendering-web',
+      testMatch: '**/anki-rendering/web-anki-rendering.spec.ts',
+      timeout: 300_000,
+      use: { trace: 'off', video: 'off' },
+    },
   ],
-  webServer: externalBaseURL ? undefined : {
+  webServer: (externalBaseURL || process.env.E2E_NO_WEBSERVER === '1') ? undefined : {
     command: sandboxMode
       ? 'npm run dev -- --mode sandbox --host 127.0.0.1 --port 4174 --strictPort'
       : 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',

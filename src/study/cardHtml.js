@@ -1,7 +1,20 @@
 import { personalFlagChipColors } from './personalFlags.js';
 import { darkCardColors } from './cardColors.js';
-import { containsClozeMarkup, WEB_CLOZE_NOTE_MODEL_ID } from './sanitizeCardHtml.js';
+import {
+  containsClozeMarkup,
+  WEB_CLOZE_NOTE_MODEL_ID,
+  WEB_OCCLUSION_NOTE_MODEL_ID,
+  WEB_QA_NOTE_MODEL_ID,
+} from './sanitizeCardHtml.js';
 import { cardHasImageOcclusion, renderOcclusionStudyHtml } from './imageOcclusion.js';
+
+const STANDARD_MOPIQ_MODEL_IDS = new Set([
+  '',
+  '0',
+  WEB_QA_NOTE_MODEL_ID,
+  WEB_CLOZE_NOTE_MODEL_ID,
+  WEB_OCCLUSION_NOTE_MODEL_ID,
+]);
 
 export const CARD_THEME = {
   light: {
@@ -44,35 +57,111 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-function rewriteMedia(html, mediaMap) {
-  if (!html) return '';
-  let next = html.replace(/\[sound:([^\]]+)\]/gi, (_, file) => {
-    const url = mediaMap[file];
-    return url ? `<audio controls src="${url}"></audio>` : '';
-  });
-  next = next.replace(/(src=["'])([^"']+)(["'])/gi, (full, pre, src, post) => {
-    if (/^https?:|^data:|^blob:/i.test(src)) return full;
-    const file = decodeURIComponent(src.split('/').pop());
-    const url = mediaMap[file] || mediaMap[src];
-    return url ? `${pre}${url}${post}` : full;
-  });
-  return next;
+function safeDecodeUriComponent(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
 }
 
-export function stripHtml(value) {
+function decodeHtmlEntities(value) {
   return String(value || '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\[sound:[^\]]+\]/gi, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>')
     .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#(\d+);/g, (full, code) => {
+      const n = Number.parseInt(code, 10);
+      return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : full;
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (full, hex) => {
+      const n = Number.parseInt(hex, 16);
+      return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : full;
+    });
+}
+
+function resolveMediaUrl(rawSrc, mediaMap) {
+  const map = mediaMap || {};
+  const trimmed = String(rawSrc || '').trim();
+  if (!trimmed) return '';
+  if (map[trimmed]) return map[trimmed];
+  const entityDecoded = decodeHtmlEntities(trimmed);
+  if (map[entityDecoded]) return map[entityDecoded];
+  const tail = trimmed.split('/').pop() || trimmed;
+  const decodedTail = safeDecodeUriComponent(tail);
+  const entityTail = decodeHtmlEntities(tail);
+  const decodedEntityTail = safeDecodeUriComponent(entityTail);
+  return map[decodedTail] || map[tail] || map[decodedEntityTail] || map[entityTail] || '';
+}
+
+function rewriteMedia(html, mediaMap, { mediaPending = false } = {}) {
+  if (!html) return '';
+  let next = html.replace(/\[sound:([^\]]+)\]/gi, (_, file) => {
+    const url = resolveMediaUrl(file, mediaMap);
+    return url ? `<audio controls src="${url}"></audio>` : '';
+  });
+  next = next.replace(/<img\b([^>]*?)>/gi, (tag, attrs) => {
+    const srcMatch = attrs.match(/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
+    if (!srcMatch) return tag;
+    const rawSrc = (srcMatch[1] ?? srcMatch[2] ?? '').trim();
+    if (!rawSrc || /^https?:|^data:|^blob:/i.test(rawSrc)) return tag;
+    const url = resolveMediaUrl(rawSrc, mediaMap);
+    if (url) {
+      return tag.replace(/\bsrc\s*=\s*(?:"[^"]+"|'[^']+')/i, `src="${url}"`);
+    }
+    if (mediaPending) {
+      return '<span class="mopiq-media-loading" aria-label="Loading image"></span>';
+    }
+    return tag;
+  });
+  next = next.replace(/(\bsrc\s*=\s*)(?:"([^"]+)"|'([^']+)')/gi, (full, pre, dqSrc, sqSrc) => {
+    const quote = dqSrc !== undefined ? '"' : "'";
+    const src = String(dqSrc ?? sqSrc ?? '').trim();
+    if (!src || /^https?:|^data:|^blob:/i.test(src)) return full;
+    const url = resolveMediaUrl(src, mediaMap);
+    return url ? `${pre}${quote}${url}${quote}` : full;
+  });
+  return next;
+}
+
+export function stripHtml(value) {
+  return decodeHtmlEntities(
+    String(value || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\[sound:[^\]]+\]/gi, ' '),
+  )
     .replace(/\s+/g, ' ')
     .trim();
 }
 
+function unwrapClozeTokens(html) {
+  return replaceBalancedClozeTokens(html, ({ text }) => unwrapClozeTokens(text));
+}
+
+export function cardPreviewText(html, { occlusionLabel = 'Image occlusion' } = {}) {
+  const raw = String(html || '');
+  if (/image-occlusion:/i.test(raw)) return occlusionLabel;
+  const withoutCloze = unwrapClozeTokens(raw);
+  const plain = stripHtml(withoutCloze);
+  if (!plain && raw.includes('io-enhanced-frame')) return occlusionLabel;
+  return plain;
+}
+
+export function usesPrerenderedAnkiHtml(card) {
+  const modelId = String(card?.noteModelId || '').trim();
+  if (STANDARD_MOPIQ_MODEL_IDS.has(modelId)) return false;
+  if (cardHasImageOcclusion(card)) return false;
+  return Boolean(String(card?.question || '').trim() || String(card?.answer || '').trim());
+}
+
 export function cardPlainText(card, index) {
+  if (usesPrerenderedAnkiHtml(card)) {
+    const rendered = index === 0 ? card?.question : card?.answer;
+    if (rendered) return stripHtml(rendered);
+  }
   const fields = card?.noteFields || [];
   const raw = fields[index];
   if (raw == null || raw === '') {
@@ -81,25 +170,94 @@ export function cardPlainText(card, index) {
   return stripHtml(raw);
 }
 
-export function fieldHtml(card, index, mediaMap) {
+export function fieldHtml(card, index, mediaMap, options = {}) {
+  if (usesPrerenderedAnkiHtml(card)) {
+    const rendered = index === 0 ? card?.question : card?.answer;
+    if (rendered) return rewriteMedia(rendered, mediaMap, options);
+  }
   const fields = card.noteFields || [];
   const raw = fields[index];
   if (raw == null || raw === '') {
     const fallback = index === 0 ? card.question : card.answer;
     if (!fallback) return '';
-    return rewriteMedia(fallback, mediaMap);
+    return rewriteMedia(fallback, mediaMap, options);
   }
-  return rewriteMedia(raw, mediaMap);
+  return rewriteMedia(raw, mediaMap, options);
+}
+
+function splitClozeInner(inner) {
+  const str = String(inner || '');
+  let depth = 0;
+  let split = -1;
+  for (let i = 0; i < str.length; i += 1) {
+    if (str.startsWith('{{', i)) {
+      depth += 1;
+      i += 1;
+    } else if (str.startsWith('}}', i)) {
+      depth = Math.max(0, depth - 1);
+      i += 1;
+    } else if (depth === 0 && str.startsWith('::', i)) {
+      split = i;
+      i += 1;
+    }
+  }
+  if (split === -1) return { text: str, hint: '' };
+  const candidateHint = str.slice(split + 2);
+  if (/[<>]/.test(candidateHint)) return { text: str, hint: '' };
+  return { text: str.slice(0, split), hint: candidateHint };
+}
+
+function replaceBalancedClozeTokens(html, transform) {
+  const src = String(html || '');
+  if (!/\{\{c\d+::/i.test(src)) return src;
+  const startRe = /\{\{c(\d+)::/gi;
+  let out = '';
+  let cursor = 0;
+  while (cursor < src.length) {
+    startRe.lastIndex = cursor;
+    const match = startRe.exec(src);
+    if (!match) {
+      out += src.slice(cursor);
+      break;
+    }
+    const start = match.index;
+    const bodyStart = start + match[0].length;
+    out += src.slice(cursor, start);
+
+    let depth = 1;
+    let pos = bodyStart;
+    while (pos < src.length && depth > 0) {
+      if (src.startsWith('{{', pos)) {
+        depth += 1;
+        pos += 2;
+      } else if (src.startsWith('}}', pos)) {
+        depth -= 1;
+        if (depth === 0) break;
+        pos += 2;
+      } else {
+        pos += 1;
+      }
+    }
+
+    if (depth !== 0) {
+      out += src.slice(start, bodyStart);
+      cursor = bodyStart;
+      continue;
+    }
+
+    const rawInner = src.slice(bodyStart, pos);
+    const { text, hint } = splitClozeInner(rawInner);
+    out += transform({ num: Number.parseInt(match[1], 10), text, hint });
+    cursor = pos + 2;
+  }
+  return out;
 }
 
 export function renderClozeHtml(html, { reveal = false } = {}) {
   const raw = String(html || '');
   if (!/\{\{c\d+::/i.test(raw)) return raw;
-  return raw.replace(/\{\{c\d+::([\s\S]*?)\}\}/g, (_, inner) => {
-    const split = inner.lastIndexOf('::');
-    const text = split === -1 ? inner : inner.slice(0, split);
-    const hint = split === -1 ? '' : inner.slice(split + 2);
-    if (reveal) return `<span class="cloze">${text}</span>`;
+  return replaceBalancedClozeTokens(raw, ({ text, hint }) => {
+    if (reveal) return `<span class="cloze">${renderClozeHtml(text, { reveal: true })}</span>`;
     const label = String(hint || '').trim() || '...';
     return `<span class="cloze">[${escapeHtml(stripHtml(label) || '...')}]</span>`;
   });
@@ -133,19 +291,42 @@ function cardHr(dark) {
 
 export function frontHtml(card, mediaMap, options = {}) {
   if (cardHasImageOcclusion(card)) return occlusionStudyHtml(card, mediaMap, { ...options, reveal: false });
-  return renderClozeHtml(fieldHtml(card, 0, mediaMap), { reveal: false });
+  if (usesPrerenderedAnkiHtml(card)) {
+    return renderClozeHtml(fieldHtml(card, 0, mediaMap, options), { reveal: false });
+  }
+  return renderClozeHtml(fieldHtml(card, 0, mediaMap, options), { reveal: false });
 }
 
 export function backHtml(card, mediaMap, { dark = false, ...options } = {}) {
   if (cardHasImageOcclusion(card)) return occlusionStudyHtml(card, mediaMap, { ...options, reveal: true });
+  if (usesPrerenderedAnkiHtml(card)) {
+    const rawBack = fieldHtml(card, 1, mediaMap, options);
+    const rawFront = fieldHtml(card, 0, mediaMap, options);
+    const front = renderClozeHtml(rawFront, { reveal: true });
+    const back = renderClozeHtml(rawBack, { reveal: true });
+    if (!back) return front;
+    const bothCloze = containsClozeMarkup(rawFront) && containsClozeMarkup(rawBack);
+    const frontPlain = stripHtml(front);
+    const backPlain = stripHtml(back);
+    const alreadyContainsFront =
+      back.includes('io-enhanced-frame')
+      || /<hr\b/i.test(back)
+      || back.indexOf(front) !== -1
+      || bothCloze
+      || (Boolean(frontPlain) && backPlain.startsWith(frontPlain));
+    if (front && !alreadyContainsFront) {
+      return `${front}${cardHr(dark)}${back}`;
+    }
+    return back;
+  }
   if (cardHasCloze(card)) {
-    const revealed = renderClozeHtml(fieldHtml(card, 0, mediaMap), { reveal: true });
-    const extra = fieldHtml(card, 1, mediaMap);
+    const revealed = renderClozeHtml(fieldHtml(card, 0, mediaMap, options), { reveal: true });
+    const extra = fieldHtml(card, 1, mediaMap, options);
     if (!extra) return revealed;
     return `${revealed}${cardHr(dark)}${extra}`;
   }
-  const back = fieldHtml(card, 1, mediaMap);
-  const front = fieldHtml(card, 0, mediaMap);
+  const back = fieldHtml(card, 1, mediaMap, options);
+  const front = fieldHtml(card, 0, mediaMap, options);
   if (!back) return front;
   if (front && back.indexOf(front) === -1) {
     return `${front}${cardHr(dark)}${back}`;
@@ -295,6 +476,45 @@ function cardCss(theme, { browse = false, viewer = false } = {}) {
     .io-check:checked ~ .io-toggle .io-hide { display: none; }
     .io-check:not(:checked) ~ .io-toggle .io-show { display: none; }
     .io-check:not(:checked) ~ .io-frame .io-masks { display: none; }
+    .io-enhanced-frame {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      line-height: 0;
+    }
+    .io-enhanced-base img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .io-enhanced-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .io-enhanced-mask img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: transparent !important;
+    }
+    .io-header, .io-footer, .io-extra, .io-enhanced-header, .io-enhanced-extra {
+      margin: 10px 0;
+      line-height: 1.45;
+    }
+    .mopiq-media-loading {
+      display: inline-block;
+      width: min(320px, 100%);
+      height: 140px;
+      border-radius: 12px;
+      background: ${theme === 'dark' ? 'rgba(148, 163, 184, 0.16)' : 'rgba(148, 163, 184, 0.18)'};
+      vertical-align: middle;
+    }
     .mopiq-flags {
       display: flex;
       flex-wrap: wrap;

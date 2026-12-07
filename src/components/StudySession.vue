@@ -275,7 +275,7 @@
 
 <script>
 import { createStudyMilestones } from '../analytics';
-import { fetchAllStudyCards, fetchDeck, fetchDeckList, fetchFreeStudyQuota, fetchMediaMap, fetchUserProfile, incrementFreeStudyQuota, deleteDeckCard, moveCardToAnotherDeck, moveCardToSubdeck, submitReview, updateUserProfileAnswerFeedback } from '../api/mopiq';
+import { fetchAllStudyCards, fetchDeck, fetchDeckList, fetchFreeStudyQuota, fetchMediaUrlsForFiles, fetchUserProfile, incrementFreeStudyQuota, deleteDeckCard, moveCardToAnotherDeck, moveCardToSubdeck, submitReview, updateUserProfileAnswerFeedback } from '../api/mopiq';
 import { fetchCustomStudyCards } from '../api/customStudy';
 import { refreshStudyStreak } from '../api/studyStreak';
 import { createCustomStudyQueue, readCustomStudySnapshot } from '../study/customStudy';
@@ -316,7 +316,7 @@ import {
   parseDeckFolders,
   rootFolderId,
 } from '../study/deckFolders';
-import { cardEditableOnWeb } from '../study/cardFields';
+import { cardEditableOnWeb, extractMediaFilenames } from '../study/cardFields';
 import { defineAsyncComponent } from 'vue';
 import AskAISheet from './AskAISheet.vue';
 const CardEditor = defineAsyncComponent(() => import('./CardEditor.vue'));
@@ -389,6 +389,8 @@ export default {
       shownAt: 0,
       remaining: 0,
       mediaMap: {},
+      mediaLoading: false,
+      mediaRequest: 0,
       last10: emptyLast10(),
       sessionAnswers: [],
       showCheckpoints: true,
@@ -477,6 +479,7 @@ export default {
       const labels = {
         showAnswers: this.$t('study.occlusionShow'),
         hideAnswers: this.$t('study.occlusionHide'),
+        mediaPending: this.mediaLoading,
       };
       const html = this.showAnswer
         ? backHtml(this.current, this.mediaMap, { dark, ...labels })
@@ -589,12 +592,10 @@ export default {
       }
       const ids = this.customMode ? readCustomStudySnapshot(sessionStorage, this.$route.query.custom, this.sessionOwner, deckId) : null;
       if (this.customMode && !ids) throw new Error(this.$t('customStudy.expired'));
-      const [cards, mediaMap] = await Promise.all([
-        this.customMode ? fetchCustomStudyCards(deckId, ids) : fetchAllStudyCards(deckId),
-        fetchMediaMap(deckId).catch(() => ({})),
-      ]);
+      const cards = this.customMode
+        ? await fetchCustomStudyCards(deckId, ids)
+        : await fetchAllStudyCards(deckId);
       if (this.sessionOwner !== getCurrentUser()?.supabaseUid) return;
-      this.mediaMap = mediaMap;
       this.skippedCustomCards = this.customMode ? Math.max(0, ids.length - cards.length) : 0;
       const built = this.customMode ? { uniqueCount: cards.length } : buildStudyQueues(cards, deck.config);
       this.queue = this.customMode ? createCustomStudyQueue(cards) : createStudyQueue(built);
@@ -717,9 +718,53 @@ export default {
       this.current = { ...this.current, ...card };
       this.queue?.recordCard?.(this.current);
       if (this.deck?.id) {
-        this.mediaMap = await fetchMediaMap(this.deck.id).catch(() => this.mediaMap);
+        const editedNames = extractMediaFilenames(this.current);
+        if (editedNames.length) {
+          this.mediaMap = await fetchMediaUrlsForFiles(this.deck.id, editedNames, { force: true }).catch(() => this.mediaMap);
+        }
       }
       if (!keepOpen) this.editorOpen = false;
+    },
+    async loadMediaForCurrentAndLookahead() {
+      const deckId = this.deck?.id;
+      const active = this.current;
+      if (!deckId || !active) {
+        this.mediaLoading = false;
+        return;
+      }
+      const activeNames = extractMediaFilenames(active);
+      const upcomingCards = this.queue?.peekUpcoming?.(8) || [];
+      const upcomingNames = upcomingCards.flatMap((card) => extractMediaFilenames(card));
+      const allNeeded = [...new Set([...activeNames, ...upcomingNames])];
+      if (!allNeeded.length) {
+        this.mediaLoading = false;
+        return;
+      }
+      const activeMissing = activeNames.filter((name) => !this.mediaMap[name]);
+      const anyMissing = allNeeded.filter((name) => !this.mediaMap[name]);
+      if (!anyMissing.length) {
+        this.mediaLoading = false;
+        return;
+      }
+      const request = this.mediaRequest = (this.mediaRequest || 0) + 1;
+      this.mediaLoading = activeMissing.length > 0;
+      try {
+        const merged = await fetchMediaUrlsForFiles(deckId, allNeeded, {
+          onUpdate: (partial) => {
+            if (request !== this.mediaRequest || deckId !== this.deck?.id) return;
+            this.mediaMap = { ...this.mediaMap, ...partial };
+            if (activeNames.every((name) => Boolean(this.mediaMap[name]))) {
+              this.mediaLoading = false;
+            }
+          },
+        });
+        if (request !== this.mediaRequest || deckId !== this.deck?.id) return;
+        this.mediaMap = { ...this.mediaMap, ...merged };
+      } catch {
+        // Keep any already-resolved URLs in mediaMap.
+      } finally {
+        if (request === this.mediaRequest) this.mediaLoading = false;
+      }
     },
     setAppearance(preference) {
       this.appearancePreference = preference;
@@ -970,6 +1015,7 @@ export default {
       this.current = card;
       this.resetCardUi();
       this.shownAt = Date.now();
+      void this.loadMediaForCurrentAndLookahead();
     },
     resetCardUi() {
       this.showAnswer = false;
@@ -995,6 +1041,7 @@ export default {
       this.shownAt = Date.now();
       this.remaining = this.queue.remaining();
       this.done = false;
+      void this.loadMediaForCurrentAndLookahead();
     },
     focusWriteInput() {
       if (!this.writing) return;

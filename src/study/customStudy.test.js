@@ -42,6 +42,13 @@ describe('custom study selection and finite queue', () => {
     assert.equal(readCustomStudySnapshot(store,id,'owner','other'),null);
     assert.equal(readCustomStudySnapshot(store,'missing','owner','deck'),null);
   });
+  it('peeks upcoming cards without mutating custom study queue', () => {
+    const customQueue = createCustomStudyQueue([{ id: 'c1' }, { id: 'c2' }, { id: 'c3' }]);
+    assert.deepEqual(customQueue.peekUpcoming(2).map((c) => c.id), ['c1', 'c2']);
+    assert.equal(customQueue.remaining(), 3);
+    assert.equal(customQueue.pop().id, 'c1');
+    assert.deepEqual(customQueue.peekUpcoming(5).map((c) => c.id), ['c2', 'c3']);
+  });
 });
 describe('filtered scheduling matches iOS early learning', () => {
   const now=new Date('2026-10-26T10:00:00Z');
