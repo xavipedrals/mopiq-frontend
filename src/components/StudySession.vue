@@ -98,8 +98,10 @@
             :position="toastPosition"
           />
           <iframe
+            ref="cardFrame"
             class="card-frame"
-            sandbox=""
+            sandbox="allow-same-origin"
+            referrerpolicy="no-referrer"
             :srcdoc="shownHtml"
             @load="onQuestionLoaded"
             :style="{ colorScheme: studyScheme }"
@@ -275,7 +277,7 @@
 
 <script>
 import { createStudyMilestones } from '../analytics';
-import { fetchAllStudyCards, fetchDeck, fetchDeckList, fetchFreeStudyQuota, fetchMediaUrlsForFiles, fetchUserProfile, incrementFreeStudyQuota, deleteDeckCard, moveCardToAnotherDeck, moveCardToSubdeck, submitReview, updateUserProfileAnswerFeedback } from '../api/mopiq';
+import { fetchAllStudyCards, fetchDeck, fetchDeckList, fetchDeckNoteModelCss, fetchFreeStudyQuota, fetchMediaUrlsForFiles, fetchUserProfile, incrementFreeStudyQuota, deleteDeckCard, moveCardToAnotherDeck, moveCardToSubdeck, requestCardTts, submitReview, updateUserProfileAnswerFeedback } from '../api/mopiq';
 import { fetchCustomStudyCards } from '../api/customStudy';
 import { refreshStudyStreak } from '../api/studyStreak';
 import { createCustomStudyQueue, readCustomStudySnapshot } from '../study/customStudy';
@@ -290,7 +292,15 @@ import { onSessionChange, getCurrentUser } from '../auth/session';
 import { desktopKeyboardLikely, isKeyboardEvidence, isTypingTarget,
   readShowStudyKeycaps, studyShortcutAction, writeShowStudyKeycaps } from '../study/keyboardHints';
 import { ankiDayString } from '../study/ankiDay';
-import { backHtml, cardDocument, cardPlainText, frontHtml } from '../study/cardHtml';
+import { bindCardAudioPlayers } from '../study/cardAudioPlayers';
+import { fixCardContrast } from '../study/cardContrast';
+import { canRequestCardTts, createCardTtsCache } from '../study/cardTtsPlayer';
+import {
+  backHtml,
+  cardDocument,
+  cardPlainText,
+  frontHtml,
+} from '../study/cardHtml';
 import { applyQuota, FREE_CARD_DAILY_LIMIT, isDailyLimitReached } from '../study/freeStudyQuota';
 import { applyAnswer, formatInterval, previewIntervals } from '../study/scheduler';
 import { buildStudyQueues, createStudyQueue } from '../study/queue';
@@ -333,6 +343,8 @@ import TablerIcon from './TablerIcon.vue';
 
 import { GRADE_BUTTONS } from '../study/gradeIcons';
 import CustomStudyResults from './CustomStudyResults.vue';
+
+const sharedStudyTtsCache = createCardTtsCache(requestCardTts);
 
 export default {
   name: 'StudySessionPage',
@@ -389,6 +401,7 @@ export default {
       shownAt: 0,
       remaining: 0,
       mediaMap: {},
+      noteModelCssMap: {},
       mediaLoading: false,
       mediaRequest: 0,
       last10: emptyLast10(),
@@ -484,7 +497,14 @@ export default {
       const html = this.showAnswer
         ? backHtml(this.current, this.mediaMap, { dark, ...labels })
         : frontHtml(this.current, this.mediaMap, labels);
-      return cardDocument(html, { dark, flags: this.currentFlags });
+      const modelCss = this.noteModelCssMap[this.current?.noteModelId] || '';
+      return cardDocument(html, { dark, flags: this.currentFlags, modelCss });
+    },
+    ttsAutoplayEnabled() {
+      return Boolean(this.deck?.config?.autoplayAudio);
+    },
+    fixTextContrastEnabled() {
+      return this.deck?.config?.fixTextContrast !== false && this.deck?.extraConfig?.fixTextContrast !== false;
     },
     formatInterval() {
       return formatInterval;
@@ -574,15 +594,17 @@ export default {
     try {
       const deckId = this.$route.params.deckId;
       const studyDay = ankiDayString();
-      const [deck, quota] = await Promise.all([
+      const [deck, quota, noteModelCssMap] = await Promise.all([
         fetchDeck(deckId),
         fetchFreeStudyQuota(studyDay).catch(() => null),
+        fetchDeckNoteModelCss(deckId).catch(() => ({})),
       ]);
       if (!deck.canStudy) {
         this.$router.replace(`/decks/${deckId}`);
         return;
       }
       this.deck = deck;
+      this.noteModelCssMap = noteModelCssMap || {};
       const applied = applyQuota(0, quota, studyDay);
       this.quotaUsed = applied.used;
       this.quotaUnlimited = applied.unlimited;
@@ -624,6 +646,7 @@ export default {
     window.removeEventListener('blur', this.updateKeyboardFocus);
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('beforeunload', this.onBeforeUnload);
+    this.cleanupCardAudio?.();
     this.unsubReviewSync?.();
     this.unsubTheme?.();
     this.clearFeedback();
@@ -636,7 +659,28 @@ export default {
   },
   methods: {
     tipStorage() { try { return window.localStorage; } catch { return null; } },
+    bindCardAudio() {
+      this.cleanupCardAudio?.();
+      this.cleanupCardAudio = null;
+      const doc = this.$refs.cardFrame?.contentDocument;
+      if (!doc) return;
+      try {
+        if (this.fixTextContrastEnabled) {
+          fixCardContrast(doc, { dark: this.theme === 'dark' });
+        }
+        this.cleanupCardAudio = bindCardAudioPlayers(doc, {
+          autoplay: this.ttsAutoplayEnabled,
+          answerSideOnly: this.showAnswer,
+          storage: this.tipStorage(),
+          ttsLoader: (clip, opts) => sharedStudyTtsCache.resolveAudioUrl(clip, opts),
+          canRequestTts: canRequestCardTts,
+        });
+      } catch {
+        // Ignore opaque/cross-origin iframe access errors.
+      }
+    },
     onQuestionLoaded() {
+      this.bindCardAudio();
       if (!this.current || this.showAnswer) return;
       this.questionLoaded = true;
       if (!this.tutorialOpen) this.studyMilestones.present();

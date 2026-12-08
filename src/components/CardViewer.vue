@@ -253,10 +253,13 @@
 </template>
 
 <script>
-import { fetchMediaUrlsForFiles, prefetchMediaUrlsForFiles } from '../api/mopiq';
+import { fetchDeckNoteModelCss, fetchMediaUrlsForFiles, prefetchMediaUrlsForFiles, requestCardTts } from '../api/mopiq';
 import { fetchCardFlags, saveCardFlag } from '../api/personalFlags';
 import { personalFlagColor } from '../study/personalFlags';
 import { localeTag } from '../i18n';
+import { bindCardAudioPlayers } from '../study/cardAudioPlayers';
+import { fixCardContrast } from '../study/cardContrast';
+import { canRequestCardTts, createCardTtsCache } from '../study/cardTtsPlayer';
 import { backHtml, cardDocument, frontHtml } from '../study/cardHtml';
 import { cardEditableOnWeb, extractMediaFilenames } from '../study/cardFields';
 import {
@@ -270,7 +273,8 @@ import {
 import { getTheme, getThemePreference, setThemePreference, subscribeTheme } from '../theme/theme';
 import StudyMenuIcon from './StudyMenuIcon.vue';
 
-const INTERACTIVE = 'a, button, input, textarea, select, audio, video, label, summary';
+const INTERACTIVE = 'a, button, input, textarea, select, audio, video, label, summary, .play-pause-btn';
+const sharedViewerTtsCache = createCardTtsCache(requestCardTts);
 
 export default {
   name: 'CardViewer',
@@ -293,6 +297,8 @@ export default {
       revealed: readShowAnswers(cardViewerStorage()),
       showAnswers: readShowAnswers(cardViewerStorage()),
       mediaMap: {},
+      noteModelCssMap: {},
+      noteModelCssDeckId: '',
       mediaDeckId: '',
       mediaLoading: false,
       themeTick: 0,
@@ -356,6 +362,9 @@ export default {
     showReview() {
       return Boolean(this.reviewKey && this.reviewAge);
     },
+    fixTextContrastEnabled() {
+      return this.deck?.config?.fixTextContrast !== false && this.deck?.extraConfig?.fixTextContrast !== false;
+    },
     occlusionLabels() {
       return {
         showAnswers: this.$t('study.occlusionShow'),
@@ -374,6 +383,7 @@ export default {
         dark,
         viewer: true,
         flags: this.selectedFlags.map(flag => ({ ...flag, name: flag.labelKey ? this.$t(flag.labelKey) : flag.name })),
+        modelCss: this.noteModelCssMap[this.card?.noteModelId] || '',
       });
     },
   },
@@ -386,6 +396,7 @@ export default {
           this.menuOpen = false;
           this.slide = '';
           this.loadMedia();
+          this.loadNoteModelCss();
           this.loadFlags();
           this.$nextTick(() => {
             this.observe();
@@ -459,6 +470,7 @@ export default {
     window.addEventListener('resize', this.onReposition);
   },
   beforeUnmount() {
+    this.cleanupCardAudio?.();
     this.observer?.disconnect();
     this.unsubscribeTheme?.();
     window.removeEventListener('keydown', this.onKey);
@@ -505,6 +517,17 @@ export default {
     flagColor(color) {
       void this.themeTick;
       return personalFlagColor(color, getTheme() === 'dark');
+    },
+    async loadNoteModelCss() {
+      const deckId = this.deck?.id;
+      if (!deckId || this.noteModelCssDeckId === deckId) return;
+      this.noteModelCssDeckId = deckId;
+      try {
+        const cssMap = await fetchDeckNoteModelCss(deckId);
+        if (this.deck?.id === deckId) this.noteModelCssMap = cssMap || {};
+      } catch {
+        // Note-model CSS is optional; fall back to default card styling.
+      }
     },
     async loadFlags() {
       const request = this.flagsRequest = (this.flagsRequest || 0) + 1;
@@ -612,7 +635,24 @@ export default {
     },
     onFrameLoad() {
       const doc = this.$refs.frame?.contentDocument;
-      if (!doc || doc.__mopiqViewerBound) return;
+      if (!doc) return;
+      this.cleanupCardAudio?.();
+      this.cleanupCardAudio = null;
+      try {
+        if (this.fixTextContrastEnabled) {
+          fixCardContrast(doc, { dark: getTheme() === 'dark' });
+        }
+        const storage = (() => { try { return window.localStorage; } catch { return null; } })();
+        this.cleanupCardAudio = bindCardAudioPlayers(doc, {
+          autoplay: false,
+          storage,
+          ttsLoader: (clip, opts) => sharedViewerTtsCache.resolveAudioUrl(clip, opts),
+          canRequestTts: canRequestCardTts,
+        });
+      } catch {
+        // Ignore opaque/cross-origin iframe access errors.
+      }
+      if (doc.__mopiqViewerBound) return;
       try {
         doc.__mopiqViewerBound = true;
         let startX = 0;

@@ -124,9 +124,11 @@ test('renders all Anki corpus cards in real Chromium sandboxed iframe (Light + D
       overflow: hidden;
       background: #ffffff;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
     }
     body.dark #paper { background: #020617; }
-    iframe { width: 100%; height: 100%; border: 0; display: block; }
+    iframe { width: 100%; flex: 1 1 auto; min-height: 0; border: 0; display: block; }
   </style>
 </head>
 <body>
@@ -135,6 +137,16 @@ test('renders all Anki corpus cards in real Chromium sandboxed iframe (Light + D
   </div>
 </body>
 </html>`);
+
+  const audioPlayersSource = readFileSync(join(__dirname, '..', '..', 'src', 'study', 'cardAudioPlayers.js'), 'utf8')
+    .replace(/export\s+const\s+/g, 'const ')
+    .replace(/export\s+function\s+/g, 'function ');
+  const cardContrastSource = readFileSync(join(__dirname, '..', '..', 'src', 'study', 'cardContrast.js'), 'utf8')
+    .replace(/export\s+const\s+/g, 'const ')
+    .replace(/export\s+function\s+/g, 'function ');
+  await page.addScriptTag({
+    content: `${audioPlayersSource}\nwindow.__bindCardAudioPlayers = bindCardAudioPlayers;\n${cardContrastSource}\nwindow.__fixCardContrast = fixCardContrast;`,
+  });
 
   const results: PlatformCardResult[] = [];
 
@@ -168,7 +180,7 @@ test('renders all Anki corpus cards in real Chromium sandboxed iframe (Light + D
         side === 'front'
           ? frontHtml(card, mediaMap, { showAnswers: 'Show Answers', hideAnswers: 'Hide Answers' })
           : backHtml(card, mediaMap, { dark, showAnswers: 'Show Answers', hideAnswers: 'Hide Answers' });
-      const docHtml = cardDocument(bodyHtml, { dark, viewer: true });
+      const docHtml = cardDocument(bodyHtml, { dark, viewer: true, modelCss: entry.model?.css || '' });
 
       const htmlRel = `html/${entry.id}-${side}-${theme}.html`;
       const shotRel = `shots/${entry.id}-${side}-${theme}.png`;
@@ -200,6 +212,40 @@ test('renders all Anki corpus cards in real Chromium sandboxed iframe (Light + D
           { timeout: 10_000, intervals: [60, 120, 250] },
         )
         .toBe(true);
+
+      // Bind production iOS-matching audio players from parent window (zero scripts in iframe)
+      // and wait for audio metadata so long clips (> 5s) switch to the expanded capsule UI.
+      await page.evaluate((isDark) => {
+        const win = window as unknown as {
+          __cleanupCardAudio?: () => void;
+          __bindCardAudioPlayers?: (doc: Document, opts: { autoplay: boolean }) => () => void;
+          __fixCardContrast?: (doc: Document, opts: { dark: boolean }) => number;
+        };
+        win.__cleanupCardAudio?.();
+        const frame = document.getElementById('card-frame') as HTMLIFrameElement;
+        if (frame?.contentDocument && win.__fixCardContrast) {
+          win.__fixCardContrast(frame.contentDocument, { dark: isDark });
+        }
+        if (frame?.contentDocument && win.__bindCardAudioPlayers) {
+          win.__cleanupCardAudio = win.__bindCardAudioPlayers(frame.contentDocument, { autoplay: false });
+        }
+      }, dark);
+
+      await expect
+        .poll(
+          async () => {
+            const handle = await frameEl.elementHandle();
+            const frame = await handle?.contentFrame();
+            if (!frame) return false;
+            return frame.evaluate(() => {
+              const audios = [...document.querySelectorAll('audio[src]')];
+              return audios.every((a) => a.readyState >= 1 || a.error != null);
+            });
+          },
+          { timeout: 6_000, intervals: [50, 100, 200] },
+        )
+        .toBe(true);
+      await page.waitForTimeout(40);
 
       const handle = await frameEl.elementHandle();
       const frame = await handle?.contentFrame();
