@@ -368,6 +368,7 @@ export default extendReleaseMessages("da", mergeCatalog(mergeCatalog(mergeCatalo
     "shuffle": "Bland kort",
     "checkpoints": "Vis kontrolpunkter",
     "autoplay": "Autoafspil lyd",
+    "fixTextContrast": "Forbedr tekstkontrast",
     "deckSection": "KORTSÆT",
     "topic": "Emne:",
     "rename": "Omdøb kortsæt",

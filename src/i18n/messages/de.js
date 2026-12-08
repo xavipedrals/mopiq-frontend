@@ -510,6 +510,7 @@ export default extendReleaseMessages('de', {
     shuffle: 'Karten mischen',
     checkpoints: 'Checkpoints anzeigen',
     autoplay: 'Audio automatisch abspielen',
+    fixTextContrast: 'Textkontrast korrigieren',
     deckSection: 'Stapel',
     topic: 'Thema',
     rename: 'Stapel umbenennen',

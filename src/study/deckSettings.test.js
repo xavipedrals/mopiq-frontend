@@ -10,6 +10,7 @@ describe('readDeckSettings', () => {
     assert.equal(settings.displayNewCardsInOrder, true);
     assert.equal(settings.showCheckpoints, true);
     assert.equal(settings.autoplayAudio, false);
+    assert.equal(settings.fixTextContrast, true);
   });
 });
 
@@ -25,6 +26,7 @@ describe('applyDeckSettings', () => {
       updateNewCardsPerDay: true,
       displayNewCardsInOrder: false,
       showCheckpoints: false,
+      fixTextContrast: false,
     });
     assert.equal(next.newCardsPerDay, 40);
     assert.equal(next.newCardsConfig.newCardsPerDay, 40);
@@ -32,6 +34,7 @@ describe('applyDeckSettings', () => {
     assert.deepEqual(next.newCardsConfig.learningStepsMinutes, [1, 10]);
     assert.equal(next.reviewCardsConfig.hardFactor, 1.2);
     assert.equal(next.showCheckpoints, false);
+    assert.equal(next.fixTextContrast, false);
   });
 });
 

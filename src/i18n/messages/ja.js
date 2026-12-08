@@ -510,6 +510,7 @@ export default extendReleaseMessages('ja', {
     shuffle: 'カードをシャッフル',
     checkpoints: 'チェックポイントを表示',
     autoplay: '音声を自動再生',
+    fixTextContrast: '文字のコントラストを自動補正',
     deckSection: 'デッキ',
     topic: 'トピック',
     rename: 'デッキ名を変更',

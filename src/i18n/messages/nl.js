@@ -368,6 +368,7 @@ export default extendReleaseMessages("nl", mergeCatalog(mergeCatalog(mergeCatalo
     "shuffle": "Schud kaarten",
     "checkpoints": "Controlepunten tonen",
     "autoplay": "Audio automatisch afspelen",
+    "fixTextContrast": "Tekstcontrast verbeteren",
     "deckSection": "KAARTENSET",
     "topic": "Onderwerp:",
     "rename": "Hernoem het kaartenset",

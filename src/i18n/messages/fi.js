@@ -368,6 +368,7 @@ export default extendReleaseMessages("fi", mergeCatalog(mergeCatalog(mergeCatalo
     "shuffle": "Sekoita kortit",
     "checkpoints": "Näytä tarkistuspisteet",
     "autoplay": "Automaattinen äänentoisto",
+    "fixTextContrast": "Paranna tekstin kontrastia",
     "deckSection": "PAKKA",
     "topic": "Aihe:",
     "rename": "Nimeä pakka uudelleen",

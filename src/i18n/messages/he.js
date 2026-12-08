@@ -368,6 +368,7 @@ export default extendReleaseMessages("he", mergeCatalog(mergeCatalog(mergeCatalo
     "shuffle": "ערבב כרטיסים",
     "checkpoints": "הצג מחסומים",
     "autoplay": "הפעלה אוטומטית של אודיו",
+    "fixTextContrast": "תיקון ניגודיות טקסט",
     "deckSection": "חפיסה",
     "topic": "נושא:",
     "rename": "שנה את שם החפיסה",

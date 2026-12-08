@@ -368,6 +368,7 @@ export default extendReleaseMessages("nb", mergeCatalog(mergeCatalog(mergeCatalo
     "shuffle": "Bland kort",
     "checkpoints": "Vis sjekkpunkter",
     "autoplay": "Automatisk avspilling av lyd",
+    "fixTextContrast": "Forbedre tekstkontrast",
     "deckSection": "KORTSTOKK",
     "topic": "Emne:",
     "rename": "Gi nytt navn til kortstokk",

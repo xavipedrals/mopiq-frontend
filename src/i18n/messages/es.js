@@ -510,6 +510,7 @@ export default extendReleaseMessages('es', {
     shuffle: 'Orden aleatorio',
     checkpoints: 'Mostrar checkpoints',
     autoplay: 'Reproducción automática de audio',
+    fixTextContrast: 'Corregir contraste del texto',
     deckSection: 'Mazo',
     topic: 'Tema',
     rename: 'Renombrar mazo',

@@ -510,6 +510,7 @@ export default extendReleaseMessages('pt', {
     shuffle: 'Ordem aleatória',
     checkpoints: 'Mostrar checkpoints',
     autoplay: 'Reprodução automática de áudio',
+    fixTextContrast: 'Corrigir contraste do texto',
     deckSection: 'Baralho',
     topic: 'Tópico',
     rename: 'Renomear baralho',

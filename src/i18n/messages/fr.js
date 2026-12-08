@@ -510,6 +510,7 @@ export default extendReleaseMessages('fr', {
     shuffle: 'Mélanger les cartes',
     checkpoints: 'Afficher les checkpoints',
     autoplay: 'Lecture audio automatique',
+    fixTextContrast: 'Corriger le contraste du texte',
     deckSection: 'Paquet',
     topic: 'Thème',
     rename: 'Renommer le paquet',

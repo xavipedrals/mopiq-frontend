@@ -88,6 +88,7 @@ export function readDeckSettings(extra = {}) {
     displayNewCardsInOrder: newCfg.displayNewCardsInOrder !== false,
     showCheckpoints: extra.showCheckpoints !== false,
     autoplayAudio: extra.autoplayAudio === true,
+    fixTextContrast: extra.fixTextContrast !== false,
   };
 }
 
@@ -137,6 +138,7 @@ export function applyDeckSettings(extra, settings = {}) {
   next.newCardsConfig = newCfg;
   if (settings.showCheckpoints != null) next.showCheckpoints = Boolean(settings.showCheckpoints);
   if (settings.autoplayAudio != null) next.autoplayAudio = Boolean(settings.autoplayAudio);
+  if (settings.fixTextContrast != null) next.fixTextContrast = Boolean(settings.fixTextContrast);
   next.listStatsSettingsSyncedAt = new Date().toISOString();
   return next;
 }

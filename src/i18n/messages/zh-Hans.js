@@ -368,6 +368,7 @@ export default extendReleaseMessages("zh-Hans", mergeCatalog(mergeCatalog(mergeC
     "shuffle": "洗牌",
     "checkpoints": "显示检查点",
     "autoplay": "自动播放音频",
+    "fixTextContrast": "自动修正文字对比度",
     "deckSection": "卡组",
     "topic": "主题：",
     "rename": "重命名卡组",

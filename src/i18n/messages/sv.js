@@ -368,6 +368,7 @@ export default extendReleaseMessages("sv", mergeCatalog(mergeCatalog(mergeCatalo
     "shuffle": "Blanda kort",
     "checkpoints": "Visa kontrollpunkter",
     "autoplay": "Spela upp ljud automatiskt",
+    "fixTextContrast": "Förbättra textkontrast",
     "deckSection": "KORTLEK",
     "topic": "Ämne:",
     "rename": "Byt namn på kortlek",

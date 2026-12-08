@@ -51,5 +51,7 @@ export function parseDeckConfig(extraConfig) {
       lapseCfg.rehabilitationIntervalMultiplier ?? DEFAULTS.rehabilitationIntervalMultiplier
     ),
     showCheckpoints: extra.showCheckpoints !== false,
+    autoplayAudio: extra.autoplayAudio === true,
+    fixTextContrast: extra.fixTextContrast !== false,
   };
 }

@@ -510,6 +510,7 @@ export default extendReleaseMessages('it', {
     shuffle: 'Ordine casuale',
     checkpoints: 'Mostra i checkpoint',
     autoplay: 'Riproduzione automatica dell’audio',
+    fixTextContrast: 'Correggi contrasto del testo',
     deckSection: 'Mazzo',
     topic: 'Argomento',
     rename: 'Rinomina mazzo',

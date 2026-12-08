@@ -146,6 +146,10 @@ const SETTING_ICONS = {
     'M15 8a5 5 0 0 1 0 8',
     'M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5',
   ],
+  fixTextContrast: [
+    'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
+    'M12 17a5 5 0 0 0 0 -10v10',
+  ],
   topic: [
     'M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
     'M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3',
@@ -182,6 +186,7 @@ export default {
         { key: 'shuffle', label: 'shuffle' },
         { key: 'showCheckpoints', label: 'checkpoints' },
         { key: 'autoplayAudio', label: 'autoplay' },
+        { key: 'fixTextContrast', label: 'fixTextContrast' },
       ],
       presetPickerOpen: false,
       presetId: 0,
@@ -189,6 +194,7 @@ export default {
       shuffle: false,
       showCheckpoints: true,
       autoplayAudio: false,
+      fixTextContrast: true,
       topicId: 'other',
       topicChanged: false,
       topicDraft: 'other',
@@ -262,6 +268,7 @@ export default {
       this.shuffle = !settings.displayNewCardsInOrder;
       this.showCheckpoints = settings.showCheckpoints;
       this.autoplayAudio = settings.autoplayAudio;
+      this.fixTextContrast = settings.fixTextContrast;
       this.topicId = deck.personalTopicKey ?? deck.topic?.imageName ?? 'other';
       this.topicChanged = false;
       this.name = deck.name || '';
@@ -401,6 +408,7 @@ export default {
           displayNewCardsInOrder: !this.shuffle,
           showCheckpoints: this.showCheckpoints,
           autoplayAudio: this.autoplayAudio,
+          fixTextContrast: this.fixTextContrast,
           ...(this.topicChanged ? { topic: this.topicId } : {}),
           name,
         });

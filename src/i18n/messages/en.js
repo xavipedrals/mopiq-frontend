@@ -514,6 +514,7 @@ export default extendReleaseMessages('en', {
     shuffle: 'Shuffle cards',
     checkpoints: 'Show checkpoints',
     autoplay: 'Autoplay audio',
+    fixTextContrast: 'Fix text contrast',
     deckSection: 'Deck',
     topic: 'Topic',
     rename: 'Rename deck',
