@@ -147,15 +147,27 @@ function makeSyntheticDiagramPng(): Buffer {
   ]);
 }
 
-// Minimal valid silent MPEG-1 Layer 3 frame (MP3)
-function makeSyntheticSilentMp3(): Buffer {
-  // 128 kbps, 44.1 kHz, Mono MP3 frame header (0xFF 0xFB 0x90 0xC4) padded to 417 bytes, repeated 4x
-  const frame = Buffer.alloc(417, 0);
-  frame[0] = 0xff;
-  frame[1] = 0xfb;
-  frame[2] = 0x90;
-  frame[3] = 0xc4;
-  return Buffer.concat([frame, frame, frame, frame]);
+// Valid 8 kHz, 8-bit mono PCM WAV of exact duration (decodes identically in WebKit, Chromium, and Android)
+function makeSyntheticSilentWav(durationSeconds: number): Buffer {
+  const sampleRate = 8000;
+  const numSamples = Math.max(1, Math.round(sampleRate * durationSeconds));
+  const dataSize = numSamples;
+  const buf = Buffer.alloc(44 + dataSize);
+  buf.write("RIFF", 0, "ascii");
+  buf.writeUInt32LE(36 + dataSize, 4);
+  buf.write("WAVE", 8, "ascii");
+  buf.write("fmt ", 12, "ascii");
+  buf.writeUInt32LE(16, 16); // PCM chunk size
+  buf.writeUInt16LE(1, 20); // PCM format
+  buf.writeUInt16LE(1, 22); // mono
+  buf.writeUInt32LE(sampleRate, 24);
+  buf.writeUInt32LE(sampleRate, 28); // byte rate
+  buf.writeUInt16LE(1, 32); // block align
+  buf.writeUInt16LE(8, 34); // bits per sample
+  buf.write("data", 36, "ascii");
+  buf.writeUInt32LE(dataSize, 40);
+  buf.fill(0x80, 44); // 8-bit unsigned PCM silence midpoint
+  return buf;
 }
 
 function makeSyntheticSvgDiagram(): Buffer {
@@ -603,9 +615,17 @@ async function main() {
   const synthSvgName = `${createHash("sha256").update(synthSvg).digest("hex").slice(0, 20)}.svg`;
   await writeFile(join(MEDIA_DIR, synthSvgName), synthSvg);
 
-  const synthMp3 = makeSyntheticSilentMp3();
-  const synthMp3Name = `${createHash("sha256").update(synthMp3).digest("hex").slice(0, 20)}.mp3`;
-  await writeFile(join(MEDIA_DIR, synthMp3Name), synthMp3);
+  const synthShortFrontWav = makeSyntheticSilentWav(1.5);
+  const synthShortFrontName = `${createHash("sha256").update(synthShortFrontWav).digest("hex").slice(0, 20)}.wav`;
+  await writeFile(join(MEDIA_DIR, synthShortFrontName), synthShortFrontWav);
+
+  const synthShortBackWav = makeSyntheticSilentWav(2.0);
+  const synthShortBackName = `${createHash("sha256").update(synthShortBackWav).digest("hex").slice(0, 20)}.wav`;
+  await writeFile(join(MEDIA_DIR, synthShortBackName), synthShortBackWav);
+
+  const synthLongWav = makeSyntheticSilentWav(8.0);
+  const synthLongName = `${createHash("sha256").update(synthLongWav).digest("hex").slice(0, 20)}.wav`;
+  await writeFile(join(MEDIA_DIR, synthLongName), synthLongWav);
 
   const corpusCards: CorpusCard[] = [];
 
@@ -727,8 +747,8 @@ async function main() {
       {
         name: "Image Occlusion",
         ord: 0,
-        qfmt: `<div style="display:none">{{cloze:Occlusion}}</div><div id="image-occlusion-container">{{Image}}<canvas id="image-occlusion-canvas"></canvas></div>`,
-        afmt: `<div style="display:none">{{cloze:Occlusion}}</div><div id="image-occlusion-container">{{Image}}<canvas id="image-occlusion-canvas"></canvas></div><div>{{Back Extra}}</div>`,
+        qfmt: `{{#Header}}<div class="io-header">{{Header}}</div>{{/Header}}<div style="display:none">{{cloze:Occlusion}}</div><div id="image-occlusion-container">{{Image}}<canvas id="image-occlusion-canvas"></canvas></div>`,
+        afmt: `{{#Header}}<div class="io-header">{{Header}}</div>{{/Header}}<div style="display:none">{{cloze:Occlusion}}</div><div id="image-occlusion-container">{{Image}}<canvas id="image-occlusion-canvas"></canvas></div><div class="image-occlusion-toggle-container"><button id="toggle">Toggle Masks</button></div>{{#Back Extra}}<div class="io-extra">{{Back Extra}}</div>{{/Back Extra}}`,
       },
     ],
   };
@@ -737,7 +757,7 @@ async function main() {
     id: "9900000000004",
     name: "Synthetic Hint & Conditionals",
     type: 0,
-    css: ".card { font-size: 20px; } .extra-box { margin-top: 12px; padding: 10px; border-radius: 8px; background: #f1f5f9; }",
+    css: ".card { font-size: 20px; } .extra-box { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f1f5f9; } .night_mode .extra-box, .nightMode .extra-box { background: #1e293b; }",
     flds: [
       { name: "Front", ord: 0 },
       { name: "Hint", ord: 1 },
@@ -963,14 +983,28 @@ async function main() {
     {
       id: "synth-audio-front-and-back",
       category: "Images & Media",
-      title: "[SYNTHETIC] Audio [sound:...] on Front & Back across <hr id=answer>",
+      title: "[SYNTHETIC] Short Audio (<= 5s) [sound:...] on Front & Back across <hr id=answer>",
       ankiVersion: "legacy",
-      features: ["audio_sound_tag", "frontside_hr_answer"],
+      features: ["audio_sound_tag", "audio_short_compact_player", "frontside_hr_answer"],
       syntheticReason: "Captain Hook has 0 [sound:...] audio clips.",
       model: BASIC_MODEL,
       fields: [
-        `Listen to the pronunciation: [sound:${synthMp3Name}]`,
-        `<b>Bonjour</b> — Hello in French [sound:${synthMp3Name}]`,
+        `Listen to the pronunciation: [sound:${synthShortFrontName}]`,
+        `<b>Bonjour</b> — Hello in French [sound:${synthShortBackName}]`,
+      ],
+      expectations: { expectAudio: true },
+    },
+    {
+      id: "synth-audio-long-capsule",
+      category: "Images & Media",
+      title: "[SYNTHETIC] Long Audio (> 5s, 8.0s) expanded capsule player with seek & speed",
+      ankiVersion: "legacy",
+      features: ["audio_sound_tag", "audio_long_capsule_player"],
+      syntheticReason: "Verifies the > 5s expanded capsule audio player (scrubber + timestamps + 1x speed) on iOS & Android.",
+      model: BASIC_MODEL,
+      fields: [
+        `Listen to the full 8-second dialogue clip: [sound:${synthLongName}]`,
+        `Transcript: <i>L'apprentissage espacé renforce la mémoire à long terme.</i>`,
       ],
       expectations: { expectAudio: true },
     },
@@ -984,7 +1018,7 @@ async function main() {
       model: BASIC_MODEL,
       fields: [
         `What reaction is shown here?<br><img src="${synthSvgName}">`,
-        `ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src="${synthMp3Name}"></audio>`,
+        `ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src="${synthShortBackName}"></audio>`,
       ],
       expectations: { expectImagesOnFront: 1, expectImagesOnBack: 1 },
     },
@@ -1212,7 +1246,7 @@ async function main() {
       model: CLOZE_MODEL,
       ord: 1,
       fields: [
-        `<div>In {{c1::<span style="color:#dc2626"><b>aerobic respiration</b></span>}}, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:${synthMp3Name}]</div>`,
+        `<div>In {{c1::<span style="color:#dc2626"><b>aerobic respiration</b></span>}}, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:${synthShortFrontName}]</div>`,
         `<div><img src="${synthSvgName}"></div><table><tr><th>Pathway</th><th>Net ATP</th></tr><tr><td>Glycolysis</td><td>2</td></tr><tr><td>Oxidative phos.</td><td>~28</td></tr></table>`,
       ],
       expectations: { expectImagesOnFront: 0, expectImagesOnBack: 1, expectAudio: true },

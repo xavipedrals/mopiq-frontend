@@ -1,5 +1,7 @@
 import { personalFlagChipColors } from './personalFlags.js';
 import { darkCardColors } from './cardColors.js';
+import { renderMathHtml } from './cardMath.js';
+import { cardAudioCss, replaceAudioTagsWithPlayers, replaceTtsTagsWithPlayers } from './cardAudioPlayers.js';
 import {
   containsClozeMarkup,
   WEB_CLOZE_NOTE_MODEL_ID,
@@ -187,16 +189,21 @@ export function fieldHtml(card, index, mediaMap, options = {}) {
 
 function splitClozeInner(inner) {
   const str = String(inner || '');
-  let depth = 0;
+  let clozeDepth = 0;
+  let braceDepth = 0;
   let split = -1;
   for (let i = 0; i < str.length; i += 1) {
-    if (str.startsWith('{{', i)) {
-      depth += 1;
+    if (braceDepth === 0 && str.startsWith('{{', i)) {
+      clozeDepth += 1;
       i += 1;
-    } else if (str.startsWith('}}', i)) {
-      depth = Math.max(0, depth - 1);
+    } else if (braceDepth === 0 && clozeDepth > 0 && str.startsWith('}}', i)) {
+      clozeDepth -= 1;
       i += 1;
-    } else if (depth === 0 && str.startsWith('::', i)) {
+    } else if (str[i] === '{') {
+      braceDepth += 1;
+    } else if (str[i] === '}' && braceDepth > 0) {
+      braceDepth -= 1;
+    } else if (clozeDepth === 0 && braceDepth === 0 && str.startsWith('::', i)) {
       split = i;
       i += 1;
     }
@@ -224,22 +231,29 @@ function replaceBalancedClozeTokens(html, transform) {
     const bodyStart = start + match[0].length;
     out += src.slice(cursor, start);
 
-    let depth = 1;
+    let clozeDepth = 1;
+    let braceDepth = 0;
     let pos = bodyStart;
-    while (pos < src.length && depth > 0) {
-      if (src.startsWith('{{', pos)) {
-        depth += 1;
+    while (pos < src.length && clozeDepth > 0) {
+      if (braceDepth === 0 && src.startsWith('{{', pos)) {
+        clozeDepth += 1;
         pos += 2;
-      } else if (src.startsWith('}}', pos)) {
-        depth -= 1;
-        if (depth === 0) break;
+      } else if (braceDepth === 0 && src.startsWith('}}', pos)) {
+        clozeDepth -= 1;
+        if (clozeDepth === 0) break;
         pos += 2;
+      } else if (src[pos] === '{') {
+        braceDepth += 1;
+        pos += 1;
+      } else if (src[pos] === '}' && braceDepth > 0) {
+        braceDepth -= 1;
+        pos += 1;
       } else {
         pos += 1;
       }
     }
 
-    if (depth !== 0) {
+    if (clozeDepth !== 0) {
       out += src.slice(start, bodyStart);
       cursor = bodyStart;
       continue;
@@ -257,9 +271,14 @@ export function renderClozeHtml(html, { reveal = false } = {}) {
   const raw = String(html || '');
   if (!/\{\{c\d+::/i.test(raw)) return raw;
   return replaceBalancedClozeTokens(raw, ({ text, hint }) => {
-    if (reveal) return `<span class="cloze">${renderClozeHtml(text, { reveal: true })}</span>`;
-    const label = String(hint || '').trim() || '...';
-    return `<span class="cloze">[${escapeHtml(stripHtml(label) || '...')}]</span>`;
+    if (reveal) {
+      return `<span class="cloze cloze-revealed">${renderClozeHtml(text, { reveal: true })}</span>`;
+    }
+    const cleanHint = stripHtml(hint || '').trim();
+    if (cleanHint) {
+      return `<span class="cloze cloze-hidden cloze-hint">${escapeHtml(cleanHint)}</span>`;
+    }
+    return `<span class="cloze cloze-hidden"><span class="cloze-fill">${unwrapClozeTokens(text)}</span></span>`;
   });
 }
 
@@ -274,9 +293,13 @@ function occlusionStudyHtml(card, mediaMap, options) {
   const occlusionField = fields[0] == null || fields[0] === ''
     ? (card?.question || '')
     : fields[0];
+  const headerHtml = fields[2] ? rewriteMedia(String(fields[2]), mediaMap, options) : '';
+  const backExtraHtml = fields[3] ? rewriteMedia(String(fields[3]), mediaMap, options) : '';
   return renderOcclusionStudyHtml({
     occlusionField,
-    imageHtml: fieldHtml(card, 1, mediaMap),
+    imageHtml: fieldHtml(card, 1, mediaMap, options),
+    headerHtml,
+    backExtraHtml,
     templateIndex: card?.templateIndex || 0,
     reveal: options.reveal,
     showAnswers: options.showAnswers,
@@ -302,7 +325,7 @@ export function backHtml(card, mediaMap, { dark = false, ...options } = {}) {
   if (usesPrerenderedAnkiHtml(card)) {
     const rawBack = fieldHtml(card, 1, mediaMap, options);
     const rawFront = fieldHtml(card, 0, mediaMap, options);
-    const front = renderClozeHtml(rawFront, { reveal: true });
+    const front = renderClozeHtml(rawFront.replace(/<input\b[^>]*>/gi, ''), { reveal: true });
     const back = renderClozeHtml(rawBack, { reveal: true });
     if (!back) return front;
     const bothCloze = containsClozeMarkup(rawFront) && containsClozeMarkup(rawBack);
@@ -347,10 +370,41 @@ function cardFlagsHtml(flags, dark) {
   return chips ? `<div class="mopiq-flags">${chips}</div>` : '';
 }
 
-function cardCss(theme, { browse = false, viewer = false } = {}) {
+export function sanitizeModelCss(rawCss) {
+  let css = String(rawCss || '').slice(0, 65_536);
+  if (!css.trim()) return '';
+  // Strip comments first so dangerous tokens cannot be split across comments.
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  // Prevent breaking out of <style>.
+  css = css.replace(/<\/?\s*style\b[^>]*>/gi, '').replace(/[<>]/g, '');
+  // Block external imports and legacy script/binding hooks.
+  css = css.replace(/@(?:import|charset|namespace)\b[^;{}]*;?/gi, '');
+  css = css.replace(/\burl\s*\([^)]*\)/gi, 'none');
+  css = css.replace(/\b(?:expression|-moz-binding|behavior)\s*(?:\([^)]*\)|:[^;{}]*)/gi, '');
+  return css.trim();
+}
+
+export function supportsTemplateDarkMode(css) {
+  const lower = String(css || '').toLowerCase();
+  return lower.includes('.night_mode')
+    || lower.includes('.nightmode')
+    || lower.includes('prefers-color-scheme');
+}
+
+function cardCss(theme, { browse = false, viewer = false, respectingTemplateTheme = false } = {}) {
   const t = CARD_THEME[theme];
   const darkOverrides = theme === 'dark'
-    ? `
+    ? (respectingTemplateTheme
+      ? `
+    html, body {
+      background-color: ${t.background};
+      background: ${t.background};
+    }
+    body { color: ${t.text}; }
+    a[href] { color: ${t.link}; }
+    img { background-color: white; }
+    `
+      : `
     html, body, .card {
       background-color: ${t.background};
       background: ${t.background};
@@ -358,12 +412,13 @@ function cardCss(theme, { browse = false, viewer = false } = {}) {
     .card {
       background-color: ${t.background} !important;
       background: ${t.background} !important;
+      color: ${t.text} !important;
     }
     h1, h2, h3, h4, h5, h6 { color: ${t.heading}; line-height: 1.2; }
     p, div, li, ol, ul { color: ${t.text}; }
-    a { color: ${t.link}; }
+    a[href] { color: ${t.link}; }
     img { background-color: white; }
-    `
+    `)
     : '';
   return `
     html, body { margin: 0; padding: 0; background: ${t.background}; height: 100%; }
@@ -382,21 +437,76 @@ function cardCss(theme, { browse = false, viewer = false } = {}) {
       box-sizing: border-box;
     }
     ${browse ? 'p { margin-block-start: 0; margin-block-end: 0; }' : ''}
+    .anki-tts { display: none; }
     img, video { max-width: 100%; max-height: 100%; height: auto; object-fit: contain; }
-    audio { width: 100%; margin: 8px 0; }
     hr {
       border: none;
       border-top: 1px solid ${t.hr};
       margin: 18px 0;
     }
-    code {
-      font-family: Consolas, "courier new", monospace;
-      font-size: 22px;
-      color: ${t.codeText};
-      background-color: ${t.codeBg};
+    a[href] { color: ${t.link}; }
+    table {
+      max-width: 100%;
+      border-collapse: collapse;
+    }
+    td, th {
+      border: 1px solid ${theme === 'dark' ? '#64748B' : '#CBD5E1'};
       padding: 6px;
     }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "courier new", monospace;
+      font-size: 0.9em;
+      color: ${t.codeText};
+      background-color: ${t.codeBg};
+      padding: 2px 6px;
+      border-radius: 5px;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      max-width: 100%;
+      box-sizing: border-box;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: ${theme === 'dark' ? '#334155' : t.codeBg};
+      color: ${theme === 'dark' ? '#f1f5f9' : '#111827'};
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "courier new", monospace;
+      font-size: 0.85em;
+      line-height: 1.45;
+      margin: 12px 0;
+      text-align: left;
+    }
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    details.anki-hint {
+      margin: 4px 0;
+    }
+    summary.anki-hint-toggle {
+      display: inline-block;
+      color: ${t.link};
+      text-decoration: underline;
+      cursor: pointer;
+      list-style: none;
+    }
+    summary.anki-hint-toggle::-webkit-details-marker {
+      display: none;
+    }
+    .anki-hint-body {
+      margin-top: 6px;
+      width: 100%;
+      box-sizing: border-box;
+    }
     input {
+      display: block;
+      box-sizing: border-box;
+      margin-top: 8px;
       font-family: Consolas, "courier new", monospace;
       font-size: 20px;
       padding: 10px;
@@ -412,14 +522,36 @@ function cardCss(theme, { browse = false, viewer = false } = {}) {
     .cloze {
       border-radius: 5px;
       padding: 1px 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
       background-color: ${t.clozeBg};
       border-bottom: 2.5px solid ${t.clozeBorder};
+      line-height: inherit;
+    }
+    .cloze-hidden .cloze-fill,
+    .cloze-hidden .cloze-fill * {
+      visibility: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .cloze-hidden.cloze-hint,
+    .cloze-revealed {
       color: ${t.clozeText};
+    }
+    math {
+      font-size: 1.05em;
+    }
+    math[display="block"] {
+      display: block;
+      margin: 12px auto;
+      max-width: 100%;
+      overflow-x: auto;
     }
     .io-card {
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
       width: 100%;
     }
     .io-frame {
@@ -463,12 +595,13 @@ function cardCss(theme, { browse = false, viewer = false } = {}) {
       opacity: 0;
     }
     .io-toggle {
-      display: block;
-      margin: 16px auto 0;
+      display: inline-block;
+      margin: 14px auto 4px;
       line-height: 1.2;
       padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid ${t.hr};
+      border: 1px solid ${theme === 'dark' ? '#475569' : t.hr};
+      background: transparent;
       color: ${t.text};
       font-size: 15px;
       cursor: pointer;
@@ -507,6 +640,12 @@ function cardCss(theme, { browse = false, viewer = false } = {}) {
       margin: 10px 0;
       line-height: 1.45;
     }
+    .extra-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: ${theme === 'dark' ? '#1E293B' : '#F1F5F9'};
+    }
     .mopiq-media-loading {
       display: inline-block;
       width: min(320px, 100%);
@@ -540,6 +679,7 @@ function cardCss(theme, { browse = false, viewer = false } = {}) {
     .mopiq-emoji { flex: none; font-size: 18px; line-height: 24px; height: 24px; }
     .mopiq-flag > span:not(.mopiq-emoji) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     ${darkOverrides}
+    ${cardAudioCss(theme === 'dark')}
     ${viewer ? `
     html { height: 100%; }
     body {
@@ -560,21 +700,91 @@ function cardCss(theme, { browse = false, viewer = false } = {}) {
   `;
 }
 
-export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = false, flags = [] } = {}) {
+function upgradeLegacyHints(html) {
+  const src = String(html || '');
+  if (!src.includes('anki-hint')) return src;
+  const openRe = /<div\b[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?anki-hint(?:\s[^"]*)?"|'(?:[^']*\s)?anki-hint(?:\s[^']*)?')[^>]*>/gi;
+  let out = '';
+  let cursor = 0;
+  let match;
+  while ((match = openRe.exec(src)) !== null) {
+    out += src.slice(cursor, match.index);
+    const bodyStart = match.index + match[0].length;
+    const tagRe = /<\/?div\b[^>]*>/gi;
+    tagRe.lastIndex = bodyStart;
+    let depth = 1;
+    let endIdx = -1;
+    let endTagLen = 0;
+    let tagMatch;
+    while ((tagMatch = tagRe.exec(src)) !== null) {
+      if (/^<\/div/i.test(tagMatch[0])) {
+        depth -= 1;
+        if (depth === 0) {
+          endIdx = tagMatch.index;
+          endTagLen = tagMatch[0].length;
+          break;
+        }
+      } else {
+        depth += 1;
+      }
+    }
+    if (endIdx === -1) {
+      out += match[0];
+      cursor = bodyStart;
+      continue;
+    }
+    const inner = src.slice(bodyStart, endIdx);
+    out += `<details class="anki-hint"><summary class="anki-hint-toggle">Show hint</summary><div class="anki-hint-body">${inner}</div></details>`;
+    cursor = endIdx + endTagLen;
+    openRe.lastIndex = cursor;
+  }
+  return out + src.slice(cursor);
+}
+
+function sanitizeUnsafeAnchorHrefs(html) {
+  return String(html || '').replace(/<a\b([^>]*)>/gi, (full, attrs) => {
+    const cleaned = String(attrs || '').replace(
+      /\s+href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
+      (attrMatch, dq, sq, bare) => {
+        const raw = decodeHtmlEntities(dq ?? sq ?? bare ?? '').trim();
+        if (!raw) return '';
+        const compact = Array.from(raw).filter((ch) => ch.charCodeAt(0) > 0x20).join('').toLowerCase();
+        if (compact.startsWith('javascript:') || compact.startsWith('vbscript:') || compact.startsWith('data:text/html')) {
+          return '';
+        }
+        return attrMatch;
+      },
+    );
+    return `<a${cleaned}>`;
+  });
+}
+
+export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = false, flags = [], modelCss = '' } = {}) {
   const theme = dark ? 'dark' : 'light';
   const night = dark ? ' night_mode nightMode' : '';
+  const safeModelCss = sanitizeModelCss(modelCss);
+  const respectingTemplateTheme = dark && supportsTemplateDarkMode(safeModelCss);
+  const darkCardSafety = dark && safeModelCss && !respectingTemplateTheme
+    ? `\n  <style>html, body, .card { background: ${CARD_THEME.dark.background} !important; background-color: ${CARD_THEME.dark.background} !important; color: ${CARD_THEME.dark.text} !important; }</style>`
+    : '';
+  const modelStyleTag = safeModelCss
+    ? `\n  <style data-mopiq-model-css>${safeModelCss}</style>${darkCardSafety}\n  <style>${cardAudioCss(dark)}</style>`
+    : '';
+  const normalizedBody = replaceTtsTagsWithPlayers(
+    replaceAudioTagsWithPlayers(sanitizeUnsafeAnchorHrefs(upgradeLegacyHints(bodyHtml))),
+  );
   return `<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="${theme}">
-  <style>${cardCss(theme, { browse, viewer })}</style>
+  <style>${cardCss(theme, { browse, viewer, respectingTemplateTheme })}</style>${modelStyleTag}
 </head>
 <body class="${night.trim()}">
 <div class="card${night}">
 ${cardFlagsHtml(flags, dark)}
-${(dark ? darkCardColors(bodyHtml) : bodyHtml) || `<p>${escapeHtml('')}</p>`}
+${renderMathHtml(dark ? darkCardColors(normalizedBody) : normalizedBody) || `<p>${escapeHtml('')}</p>`}
 </div>
 </body>
 </html>`;

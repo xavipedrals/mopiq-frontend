@@ -199,6 +199,8 @@ function percent(value) {
 export function renderOcclusionStudyHtml({
   occlusionField,
   imageHtml = '',
+  headerHtml = '',
+  backExtraHtml = '',
   templateIndex = 0,
   reveal = false,
   showAnswers = 'Show Answers',
@@ -216,7 +218,7 @@ export function renderOcclusionStudyHtml({
   }).join('');
   const showToggle = reveal && shapes.some((shape) => shape.oi);
   const toggle = showToggle
-    ? `<input class="io-check" id="io-mask-toggle" type="checkbox" checked>`
+    ? '<input class="io-check" id="io-mask-toggle" type="checkbox" checked>'
     : '';
   const toggleLabel = showToggle
     ? `<label class="io-toggle" for="io-mask-toggle">
@@ -224,13 +226,21 @@ export function renderOcclusionStudyHtml({
 <span class="io-show">${escapeHtml(showAnswers)}</span>
 </label>`
     : '';
+  const header = String(headerHtml || '').trim()
+    ? `<div class="io-header">${headerHtml}</div>`
+    : '';
+  const backExtra = reveal && String(backExtraHtml || '').trim()
+    ? `<div class="io-extra">${backExtraHtml}</div>`
+    : '';
   return `<div class="io-card">
+${header}
 ${toggle}
 <div class="io-frame">
 ${imageHtml || ''}
 <div class="io-masks">${masks}</div>
 </div>
 ${toggleLabel}
+${backExtra}
 </div>`;
 }
 

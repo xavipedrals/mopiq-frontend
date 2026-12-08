@@ -169,6 +169,25 @@ export async function fetchDeck(deckId) {
   return cacheDeck(deck);
 }
 
+export async function fetchDeckNoteModelCss(deckId) {
+  if (!deckId) return {};
+  try {
+    const { data, error } = await supabase.rpc('get_deck_note_model_css', {
+      p_deck_id: deckId,
+    });
+    if (error || !Array.isArray(data)) return {};
+    const out = {};
+    for (const row of data) {
+      const id = String(row?.note_model_id || '').trim();
+      const css = typeof row?.css === 'string' ? row.css : '';
+      if (id && css) out[id] = css;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 export async function fetchStudyTimeSummary(deckId) {
   const { data, error } = await supabase.rpc('get_user_deck_study_time_summary', {
     p_deck_id: deckId,

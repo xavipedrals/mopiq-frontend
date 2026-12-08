@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T13:19:16.928Z",
+  "generatedAt": "2026-12-07T16:42:20.905Z",
   "sourceDecks": [
     "Captain Hook Anki Deck.apkg"
   ],
   "counts": {
-    "total": 48,
+    "total": 49,
     "real": 25,
-    "synthetic": 23
+    "synthetic": 24
   },
   "cards": [
     {
@@ -1984,8 +1984,8 @@
           {
             "name": "Image Occlusion",
             "ord": 0,
-            "qfmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
-            "afmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div>{{Back Extra}}</div>"
+            "qfmt": "{{#Header}}<div class=\"io-header\">{{Header}}</div>{{/Header}}<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
+            "afmt": "{{#Header}}<div class=\"io-header\">{{Header}}</div>{{/Header}}<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div class=\"image-occlusion-toggle-container\"><button id=\"toggle\">Toggle Masks</button></div>{{#Back Extra}}<div class=\"io-extra\">{{Back Extra}}</div>{{/Back Extra}}"
           }
         ]
       },
@@ -2070,8 +2070,8 @@
           {
             "name": "Image Occlusion",
             "ord": 0,
-            "qfmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
-            "afmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div>{{Back Extra}}</div>"
+            "qfmt": "{{#Header}}<div class=\"io-header\">{{Header}}</div>{{/Header}}<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
+            "afmt": "{{#Header}}<div class=\"io-header\">{{Header}}</div>{{/Header}}<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div class=\"image-occlusion-toggle-container\"><button id=\"toggle\">Toggle Masks</button></div>{{#Back Extra}}<div class=\"io-extra\">{{Back Extra}}</div>{{/Back Extra}}"
           }
         ]
       },
@@ -2156,8 +2156,8 @@
           {
             "name": "Image Occlusion",
             "ord": 0,
-            "qfmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
-            "afmt": "<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div>{{Back Extra}}</div>"
+            "qfmt": "{{#Header}}<div class=\"io-header\">{{Header}}</div>{{/Header}}<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div>",
+            "afmt": "{{#Header}}<div class=\"io-header\">{{Header}}</div>{{/Header}}<div style=\"display:none\">{{cloze:Occlusion}}</div><div id=\"image-occlusion-container\">{{Image}}<canvas id=\"image-occlusion-canvas\"></canvas></div><div class=\"image-occlusion-toggle-container\"><button id=\"toggle\">Toggle Masks</button></div>{{#Back Extra}}<div class=\"io-extra\">{{Back Extra}}</div>{{/Back Extra}}"
           }
         ]
       },
@@ -2403,13 +2403,14 @@
     {
       "id": "synth-audio-front-and-back",
       "category": "Images & Media",
-      "title": "[SYNTHETIC] Audio [sound:...] on Front & Back across <hr id=answer>",
+      "title": "[SYNTHETIC] Short Audio (<= 5s) [sound:...] on Front & Back across <hr id=answer>",
       "source": "synthetic",
       "sourceDeck": "synthetic",
       "sourceModelId": "9900000000001",
       "ankiVersion": "legacy",
       "features": [
         "audio_sound_tag",
+        "audio_short_compact_player",
         "frontside_hr_answer"
       ],
       "replaceWithRealWhenAvailable": true,
@@ -2444,23 +2445,96 @@
         ]
       },
       "rawFields": [
-        "Listen to the pronunciation: [sound:badf9500cc3efb133cfb.mp3]",
-        "<b>Bonjour</b> — Hello in French [sound:badf9500cc3efb133cfb.mp3]"
+        "Listen to the pronunciation: [sound:9894f8653cfa8f19a07e.wav]",
+        "<b>Bonjour</b> — Hello in French [sound:79fe866c2e9da5353308.wav]"
       ],
       "postgres": {
         "id": "synth-audio-front-and-back",
         "noteModelId": "9900000000001",
         "templateIndex": 0,
         "noteFields": [
-          "Listen to the pronunciation: [sound:badf9500cc3efb133cfb.mp3]",
-          "<b>Bonjour</b> — Hello in French [sound:badf9500cc3efb133cfb.mp3]"
+          "Listen to the pronunciation: [sound:9894f8653cfa8f19a07e.wav]",
+          "<b>Bonjour</b> — Hello in French [sound:79fe866c2e9da5353308.wav]"
         ],
-        "question": "Listen to the pronunciation: [sound:badf9500cc3efb133cfb.mp3]",
-        "answer": "<b>Bonjour</b> — Hello in French [sound:badf9500cc3efb133cfb.mp3]",
+        "question": "Listen to the pronunciation: [sound:9894f8653cfa8f19a07e.wav]",
+        "answer": "<b>Bonjour</b> — Hello in French [sound:79fe866c2e9da5353308.wav]",
         "hasImage": false,
         "hasAudio": true,
         "referencedMedia": [
-          "badf9500cc3efb133cfb.mp3"
+          "9894f8653cfa8f19a07e.wav",
+          "79fe866c2e9da5353308.wav"
+        ]
+      },
+      "expectations": {
+        "forbidRawClozeOnFront": true,
+        "forbidRawClozeOnBack": true,
+        "forbidRawMustache": true,
+        "expectImagesOnFront": 0,
+        "expectImagesOnBack": 0,
+        "expectAudio": true
+      }
+    },
+    {
+      "id": "synth-audio-long-capsule",
+      "category": "Images & Media",
+      "title": "[SYNTHETIC] Long Audio (> 5s, 8.0s) expanded capsule player with seek & speed",
+      "source": "synthetic",
+      "sourceDeck": "synthetic",
+      "sourceModelId": "9900000000001",
+      "ankiVersion": "legacy",
+      "features": [
+        "audio_sound_tag",
+        "audio_long_capsule_player"
+      ],
+      "replaceWithRealWhenAvailable": true,
+      "syntheticReason": "Verifies the > 5s expanded capsule audio player (scrubber + timestamps + 1x speed) on iOS & Android.",
+      "deckName": "Synthetic Anki Corpus",
+      "tags": [
+        "synthetic-anki-corpus"
+      ],
+      "ord": 0,
+      "model": {
+        "id": "9900000000001",
+        "name": "Synthetic Basic",
+        "type": 0,
+        "css": ".card { font-family: -apple-system, sans-serif; font-size: 20px; text-align: left; }",
+        "flds": [
+          {
+            "name": "Front",
+            "ord": 0
+          },
+          {
+            "name": "Back",
+            "ord": 1
+          }
+        ],
+        "tmpls": [
+          {
+            "name": "Card 1",
+            "ord": 0,
+            "qfmt": "{{Front}}",
+            "afmt": "{{FrontSide}}\n\n<hr id=answer>\n\n{{Back}}"
+          }
+        ]
+      },
+      "rawFields": [
+        "Listen to the full 8-second dialogue clip: [sound:5ce4fadfcfc56bf80acf.wav]",
+        "Transcript: <i>L'apprentissage espacé renforce la mémoire à long terme.</i>"
+      ],
+      "postgres": {
+        "id": "synth-audio-long-capsule",
+        "noteModelId": "9900000000001",
+        "templateIndex": 0,
+        "noteFields": [
+          "Listen to the full 8-second dialogue clip: [sound:5ce4fadfcfc56bf80acf.wav]",
+          "Transcript: <i>L'apprentissage espacé renforce la mémoire à long terme.</i>"
+        ],
+        "question": "Listen to the full 8-second dialogue clip: [sound:5ce4fadfcfc56bf80acf.wav]",
+        "answer": "Transcript: <i>L'apprentissage espacé renforce la mémoire à long terme.</i>",
+        "hasImage": false,
+        "hasAudio": true,
+        "referencedMedia": [
+          "5ce4fadfcfc56bf80acf.wav"
         ]
       },
       "expectations": {
@@ -2517,7 +2591,7 @@
       },
       "rawFields": [
         "What reaction is shown here?<br><img src=\"672eaacdadcd2b2798d9.svg\">",
-        "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"badf9500cc3efb133cfb.mp3\"></audio>"
+        "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"79fe866c2e9da5353308.wav\"></audio>"
       ],
       "postgres": {
         "id": "synth-audio-html-tag",
@@ -2525,15 +2599,15 @@
         "templateIndex": 0,
         "noteFields": [
           "What reaction is shown here?<br><img src=\"672eaacdadcd2b2798d9.svg\">",
-          "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"badf9500cc3efb133cfb.mp3\"></audio>"
+          "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"79fe866c2e9da5353308.wav\"></audio>"
         ],
         "question": "What reaction is shown here?<br><img src=\"672eaacdadcd2b2798d9.svg\">",
-        "answer": "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"badf9500cc3efb133cfb.mp3\"></audio>",
+        "answer": "ATP hydrolysis → ADP + P<sub>i</sub><br><audio controls src=\"79fe866c2e9da5353308.wav\"></audio>",
         "hasImage": true,
         "hasAudio": true,
         "referencedMedia": [
           "672eaacdadcd2b2798d9.svg",
-          "badf9500cc3efb133cfb.mp3"
+          "79fe866c2e9da5353308.wav"
         ]
       },
       "expectations": {
@@ -2843,7 +2917,7 @@
         "id": "9900000000004",
         "name": "Synthetic Hint & Conditionals",
         "type": 0,
-        "css": ".card { font-size: 20px; } .extra-box { margin-top: 12px; padding: 10px; border-radius: 8px; background: #f1f5f9; }",
+        "css": ".card { font-size: 20px; } .extra-box { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f1f5f9; } .night_mode .extra-box, .nightMode .extra-box { background: #1e293b; }",
         "flds": [
           {
             "name": "Front",
@@ -2893,7 +2967,7 @@
           "Allosterically activated by fructose-2,6-bisphosphate; inhibited by ATP and citrate.",
           "1"
         ],
-        "question": "Which enzyme catalyzes the rate-limiting step of glycolysis?<br><div class=\"anki-hint\">Starts with PFK...</div>",
+        "question": "Which enzyme catalyzes the rate-limiting step of glycolysis?<br><details class=\"anki-hint\"><summary class=\"anki-hint-toggle\">Show Hint</summary><div class=\"anki-hint-body\">Starts with PFK...</div></details>",
         "answer": "<b>Phosphofructokinase-1 (PFK-1)</b><div class=\"extra-box\"><b>Verified:</b> Allosterically activated by fructose-2,6-bisphosphate; inhibited by ATP and citrate.</div>",
         "hasImage": false,
         "hasAudio": false,
@@ -2929,7 +3003,7 @@
         "id": "9900000000004",
         "name": "Synthetic Hint & Conditionals",
         "type": 0,
-        "css": ".card { font-size: 20px; } .extra-box { margin-top: 12px; padding: 10px; border-radius: 8px; background: #f1f5f9; }",
+        "css": ".card { font-size: 20px; } .extra-box { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f1f5f9; } .night_mode .extra-box, .nightMode .extra-box { background: #1e293b; }",
         "flds": [
           {
             "name": "Front",
@@ -3047,7 +3121,7 @@
           "Spell the capital of Switzerland:",
           "Bern"
         ],
-        "question": "Spell the capital of Switzerland:<br>",
+        "question": "Spell the capital of Switzerland:<br><input type=\"text\" class=\"anki-type-box\" autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"off\">",
         "answer": "<br>Bern",
         "hasImage": false,
         "hasAudio": false,
@@ -3188,7 +3262,7 @@
           "Conjugate <b>ir</b> (present, 1st person singular)",
           "<i>yo</i> <span style='color:#0284c7'><b>voy</b></span>"
         ],
-        "question": "<div class=\"meta\">Languages::Spanish::Verbs · Verbs · Synthetic Special Fields & Filters</div><div>Conjugate <b>ir</b> (present, 1st person singular)</div>",
+        "question": "<div class=\"meta\">Languages::Spanish::Verbs · Verbs · Synthetic Special Fields & Filters</div><div>Conjugate <b>ir</b> (present, 1st person singular)</div><span class=\"anki-tts\" data-tts-lang=\"en-US\" data-tts-text=\"Conjugate ir (present, 1st person singular)\"></span>",
         "answer": "<div><i>yo</i> <span style='color:#0284c7'><b>voy</b></span></div><div class=\"meta\">Plain: yo voy | Tags: grammar irregular</div>",
         "hasImage": false,
         "hasAudio": false,
@@ -3533,7 +3607,7 @@
           "<a href=\"javascript:alert(1)\">Blocked link</a> &amp; <a href=\"https://docs.ankiweb.net\">Safe Anki Docs link</a>"
         ],
         "question": "Safe question text <img src=\"672eaacdadcd2b2798d9.svg\">",
-        "answer": "<a href=\"\">Blocked link</a> &amp; <a href=\"https://docs.ankiweb.net\">Safe Anki Docs link</a>",
+        "answer": "<a>Blocked link</a> &amp; <a href=\"https://docs.ankiweb.net\">Safe Anki Docs link</a>",
         "hasImage": true,
         "hasAudio": false,
         "referencedMedia": [
@@ -3598,7 +3672,7 @@
         ]
       },
       "rawFields": [
-        "<div>In {{c1::<span style=\"color:#dc2626\"><b>aerobic respiration</b></span>}}, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:badf9500cc3efb133cfb.mp3]</div>",
+        "<div>In {{c1::<span style=\"color:#dc2626\"><b>aerobic respiration</b></span>}}, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:9894f8653cfa8f19a07e.wav]</div>",
         "<div><img src=\"672eaacdadcd2b2798d9.svg\"></div><table><tr><th>Pathway</th><th>Net ATP</th></tr><tr><td>Glycolysis</td><td>2</td></tr><tr><td>Oxidative phos.</td><td>~28</td></tr></table>"
       ],
       "postgres": {
@@ -3606,15 +3680,15 @@
         "noteModelId": "9900000000002",
         "templateIndex": 1,
         "noteFields": [
-          "<div>In {{c1::<span style=\"color:#dc2626\"><b>aerobic respiration</b></span>}}, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:badf9500cc3efb133cfb.mp3]</div>",
+          "<div>In {{c1::<span style=\"color:#dc2626\"><b>aerobic respiration</b></span>}}, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:9894f8653cfa8f19a07e.wav]</div>",
           "<div><img src=\"672eaacdadcd2b2798d9.svg\"></div><table><tr><th>Pathway</th><th>Net ATP</th></tr><tr><td>Glycolysis</td><td>2</td></tr><tr><td>Oxidative phos.</td><td>~28</td></tr></table>"
         ],
-        "question": "<div>In <span style=\"color:#dc2626\"><b>aerobic respiration</b></span>, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:badf9500cc3efb133cfb.mp3]</div>",
-        "answer": "<div>In <span style=\"color:#dc2626\"><b>aerobic respiration</b></span>, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:badf9500cc3efb133cfb.mp3]</div><br>\n<div><img src=\"672eaacdadcd2b2798d9.svg\"></div><table><tr><th>Pathway</th><th>Net ATP</th></tr><tr><td>Glycolysis</td><td>2</td></tr><tr><td>Oxidative phos.</td><td>~28</td></tr></table>",
+        "question": "<div>In <span style=\"color:#dc2626\"><b>aerobic respiration</b></span>, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:9894f8653cfa8f19a07e.wav]</div>",
+        "answer": "<div>In <span style=\"color:#dc2626\"><b>aerobic respiration</b></span>, free energy is \\(\\Delta G^\\circ' = -30.5\\,\\text{kJ/mol}\\) and {{c2::ATP synthase::enzyme}} produces ATP. [sound:9894f8653cfa8f19a07e.wav]</div><br>\n<div><img src=\"672eaacdadcd2b2798d9.svg\"></div><table><tr><th>Pathway</th><th>Net ATP</th></tr><tr><td>Glycolysis</td><td>2</td></tr><tr><td>Oxidative phos.</td><td>~28</td></tr></table>",
         "hasImage": true,
         "hasAudio": true,
         "referencedMedia": [
-          "badf9500cc3efb133cfb.mp3",
+          "9894f8653cfa8f19a07e.wav",
           "672eaacdadcd2b2798d9.svg"
         ]
       },

@@ -166,6 +166,30 @@ describe('occlusion study html', () => {
     assert.equal(answer.includes('io-mask-toggle'), false);
     assert.equal(parseOcclusionShapes(token)[0].shape, 'ellipse');
   });
+
+  it('renders Header on front and back and Back Extra only on back', () => {
+    const front = renderOcclusionStudyHtml({
+      occlusionField: field,
+      imageHtml: '<img src="photo.jpg">',
+      headerHtml: 'Anatomy Regions',
+      backExtraHtml: 'Blue region = Target 1',
+      templateIndex: 0,
+      reveal: false,
+    });
+    assert.match(front, /<div class="io-header">Anatomy Regions<\/div>/);
+    assert.equal(front.includes('Blue region = Target 1'), false);
+
+    const back = renderOcclusionStudyHtml({
+      occlusionField: field,
+      imageHtml: '<img src="photo.jpg">',
+      headerHtml: 'Anatomy Regions',
+      backExtraHtml: 'Blue region = Target 1',
+      templateIndex: 0,
+      reveal: true,
+    });
+    assert.match(back, /<div class="io-header">Anatomy Regions<\/div>/);
+    assert.match(back, /<div class="io-extra">Blue region = Target 1<\/div>/);
+  });
 });
 
 describe('image occlusion note model', () => {

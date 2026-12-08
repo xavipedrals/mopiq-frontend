@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { cardAudioCss, formatAudioRate, formatAudioTime, replaceAudioTagsWithPlayers } from './cardAudioPlayers.js';
 import {
   CARD_THEME,
   backHtml,
@@ -8,6 +9,8 @@ import {
   cardPreviewText,
   frontHtml,
   renderClozeHtml,
+  sanitizeModelCss,
+  supportsTemplateDarkMode,
   usesPrerenderedAnkiHtml,
 } from './cardHtml.js';
 
@@ -54,10 +57,16 @@ describe('cloze study rendering', () => {
       noteFields: ['The {{c1::powerhouse}} of the cell', 'Extra'],
       noteModelId: '777000002',
     };
-    assert.equal(renderClozeHtml('The {{c1::powerhouse}}', { reveal: false }), 'The <span class="cloze">[...]</span>');
-    assert.equal(renderClozeHtml('The {{c1::powerhouse}}', { reveal: true }), 'The <span class="cloze">powerhouse</span>');
-    assert.match(frontHtml(card, {}), /\[&hellip;\]|\[\.\.\.\]/);
-    assert.match(backHtml(card, {}), /powerhouse/);
+    assert.equal(
+      renderClozeHtml('The {{c1::powerhouse}}', { reveal: false }),
+      'The <span class="cloze cloze-hidden"><span class="cloze-fill">powerhouse</span></span>',
+    );
+    assert.equal(
+      renderClozeHtml('The {{c1::powerhouse}}', { reveal: true }),
+      'The <span class="cloze cloze-revealed">powerhouse</span>',
+    );
+    assert.match(frontHtml(card, {}), /<span class="cloze cloze-hidden"><span class="cloze-fill">powerhouse<\/span><\/span>/);
+    assert.match(backHtml(card, {}), /<span class="cloze cloze-revealed">powerhouse<\/span>/);
     assert.match(backHtml(card, {}), /Extra/);
   });
 
@@ -198,10 +207,15 @@ describe('imported custom Anki note models', () => {
     const media = { 'eq.png': 'https://cdn.example/eq.png' };
     const front = frontHtml(clozeWithImage, media);
     const back = backHtml(clozeWithImage, media);
-    assert.equal(front, 'Give the equation: <span class="cloze">[...]</span>');
+    assert.equal(
+      front,
+      'Give the equation: <span class="cloze cloze-hidden"><span class="cloze-fill"><img src="https://cdn.example/eq.png"></span></span>',
+    );
     assert.equal(front.includes('{{c1::'), false);
-    assert.equal(front.includes('eq.png'), false);
-    assert.equal(back, 'Give the equation: <span class="cloze"><img src="https://cdn.example/eq.png"></span><br>Extra note');
+    assert.equal(
+      back,
+      'Give the equation: <span class="cloze cloze-revealed"><img src="https://cdn.example/eq.png"></span><br>Extra note',
+    );
     assert.equal(back.includes('{{c1::'), false);
 
     // Cloze-8d4a6 style wrapped template where answer does not literally substring-match question
@@ -214,10 +228,10 @@ describe('imported custom Anki note models', () => {
     };
     const wFront = frontHtml(wrappedCloze, {});
     const wBack = backHtml(wrappedCloze, {});
-    assert.match(wFront, /<span class="cloze">\[hint text\]<\/span>/);
+    assert.match(wFront, /<span class="cloze cloze-hidden cloze-hint">hint text<\/span>/);
     assert.equal(wFront.includes('Tension within one status'), false);
     assert.equal((wBack.match(/What is Role Strain\?/g) || []).length, 1);
-    assert.match(wBack, /<span class="cloze">Tension within one status<\/span>/);
+    assert.match(wBack, /<span class="cloze cloze-revealed">Tension within one status<\/span>/);
     assert.match(wBack, /one role/);
   });
 
@@ -272,11 +286,131 @@ describe('imported custom Anki note models', () => {
     };
     const f = frontHtml(card, {});
     const b = backHtml(card, {});
-    assert.equal(f, '<span class="cloze">[...]</span>');
+    assert.equal(
+      f,
+      '<span class="cloze cloze-hidden"><span class="cloze-fill">Niels Bohr proposed the Bohr model in 1913</span></span>',
+    );
     assert.equal(b.includes('{{c'), false);
     assert.equal(b.includes('}}'), false);
     assert.match(b, /Niels Bohr proposed/);
     assert.match(b, /the Bohr model/);
     assert.match(b, /in 1913/);
+  });
+
+  it('renders MathJax, legacy LaTeX, mhchem chemistry, and MathJax inside cloze as static MathML', () => {
+    const mathCard = {
+      noteModelId: '777000001',
+      noteFields: [
+        'Einstein: \\(E = mc^2\\) and \\(\\ce{CO2 + H2O <=> H2CO3}\\)',
+        '\\[\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}\\] and [latex]\\frac{a}{b}[/latex]',
+      ],
+    };
+    const doc = cardDocument(backHtml(mathCard, {}));
+    assert.match(doc, /<math xmlns="http:\/\/www\.w3\.org\/1998\/Math\/MathML" display="inline">/);
+    assert.match(doc, /<math xmlns="http:\/\/www\.w3\.org\/1998\/Math\/MathML" display="block">/);
+    assert.match(doc, /∫/);
+    assert.match(doc, /<msqrt>/);
+    assert.match(doc, /⇌/);
+    assert.match(doc, /<mfrac>/);
+    assert.equal(doc.includes('\\(E'), false);
+    assert.equal(doc.includes('[latex]'), false);
+
+    // MathJax inside Cloze where \sqrt{...} ends in }} must NOT prematurely close {{c1::
+    const clozeMath = {
+      noteModelId: '777000002',
+      noteFields: ['The formula is {{c1::\\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\)::formula}}.', ''],
+    };
+    const cFront = frontHtml(clozeMath, {});
+    const cBack = cardDocument(backHtml(clozeMath, {}));
+    assert.equal(cFront, 'The formula is <span class="cloze cloze-hidden cloze-hint">formula</span>.');
+    assert.match(cBack, /<span class="cloze cloze-revealed"><math /);
+    assert.match(cBack, /<mfrac>/);
+    assert.match(cBack, /<msqrt>/);
+    assert.equal(cBack.includes('::formula}}'), false);
+  });
+
+  it('renders collapsible details hints and upgrades legacy anki-hint divs', () => {
+    const modern = cardDocument(
+      'Question<br><details class="anki-hint"><summary class="anki-hint-toggle">Show Hint</summary><div class="anki-hint-body">Starts with PFK...</div></details>',
+      { dark: false },
+    );
+    assert.match(modern, /<details class="anki-hint"><summary class="anki-hint-toggle">Show Hint<\/summary><div class="anki-hint-body">Starts with PFK\.\.\.<\/div><\/details>/);
+    assert.match(modern, /summary\.anki-hint-toggle/);
+
+    const legacy = cardDocument(
+      'Question<br><div class="anki-hint">Starts with <b>PFK</b><div>nested</div></div>',
+      { dark: true },
+    );
+    assert.match(legacy, /<details class="anki-hint"><summary class="anki-hint-toggle">Show hint<\/summary><div class="anki-hint-body">Starts with <b>PFK<\/b><div>nested<\/div><\/div><\/details>/);
+    assert.equal(legacy.includes('<div class="anki-hint">'), false);
+  });
+
+  it('strips empty and javascript: hrefs so blocked links render as inert plain text', () => {
+    const doc = cardDocument(
+      '<a href="">Empty</a> &amp; <a href="javascript:alert(1)">Blocked</a> &amp; <a href="https://docs.ankiweb.net">Safe</a>',
+      { dark: true },
+    );
+    assert.match(doc, /<a>Empty<\/a>/);
+    assert.match(doc, /<a>Blocked<\/a>/);
+    assert.match(doc, /<a href="https:\/\/docs\.ankiweb\.net">Safe<\/a>/);
+    assert.match(doc, /a\[href\] \{ color: #F0F8FF; \}/);
+  });
+
+  it('renders iOS-matching short and long audio players for [sound:...] and <audio> tags', () => {
+    const soundDoc = cardDocument(
+      frontHtml({ question: 'Listen: [sound:clip.wav]', answer: '', noteFields: ['Listen: [sound:clip.wav]', ''] }, { 'clip.wav': 'https://cdn.example/clip.wav' }),
+      { dark: false },
+    );
+    assert.match(soundDoc, /class="play-pause-btn"/);
+    assert.match(soundDoc, /class="anki-audio-compact anki-audio-toggle"/);
+    assert.match(soundDoc, /class="anki-audio-expanded"/);
+    assert.match(soundDoc, /class="anki-audio-rate"/);
+    assert.match(soundDoc, /<audio playsinline preload="metadata" src="https:\/\/cdn\.example\/clip\.wav"><\/audio>/);
+    assert.equal(soundDoc.includes('<audio controls'), false);
+
+    const rawTag = replaceAudioTagsWithPlayers('<audio controls src="https://cdn.example/raw.mp3"></audio>');
+    assert.match(rawTag, /class="play-pause-btn"/);
+    assert.match(rawTag, /src="https:\/\/cdn\.example\/raw\.mp3"/);
+
+    assert.equal(formatAudioTime(0), '0:00');
+    assert.equal(formatAudioTime(8), '0:08');
+    assert.equal(formatAudioTime(65), '1:05');
+    assert.equal(formatAudioRate(1), '1x');
+    assert.equal(formatAudioRate(1.5), '1.5x');
+    assert.equal(formatAudioRate(2), '2x');
+    assert.match(cardAudioCss(false), /#0A7AFF/);
+    assert.match(cardAudioCss(true), /#67E8F9/);
+  });
+
+  it('renders inline 60px anki-tts play buttons and sanitizes note-model CSS safely', () => {
+    const ttsDoc = cardDocument(
+      '<div>Conjugate <b>ir</b></div><span class="anki-tts" data-tts-lang="en-US" data-tts-text="Conjugate ir"></span><hr><div>yo voy</div>',
+      { dark: false },
+    );
+    assert.match(ttsDoc, /class="play-pause-btn anki-tts-btn"/);
+    assert.match(ttsDoc, /data-tts-lang="en-US"/);
+    assert.match(ttsDoc, /data-tts-text="Conjugate ir"/);
+    assert.ok(ttsDoc.indexOf('anki-tts-btn') < ttsDoc.indexOf('<hr>'));
+
+    const cleaned = sanitizeModelCss(
+      '@import url("https://evil.test/x.css"); .callout { background: #eff6ff; background-image: url(https://evil.test/px.png); } </style><script>alert(1)</script> i { color: lightsalmon; }',
+    );
+    assert.equal(cleaned.includes('@import'), false);
+    assert.equal(cleaned.includes('evil.test'), false);
+    assert.equal(cleaned.includes('<script'), false);
+    assert.match(cleaned, /\.callout\s*\{/);
+    assert.match(cleaned, /i\s*\{\s*color:\s*lightsalmon;\s*\}/);
+
+    const nightModel = '.callout { background: #eff6ff; color: #1e3a8a; } .nightMode .callout { background: #1e293b; color: #93c5fd; }';
+    assert.equal(supportsTemplateDarkMode(nightModel), true);
+    const darkNightDoc = cardDocument('<div class="callout">Note</div>', { dark: true, modelCss: nightModel });
+    assert.match(darkNightDoc, /data-mopiq-model-css/);
+    assert.match(darkNightDoc, /\.nightMode \.callout/);
+
+    const lightOnlyModel = '.card { background: white; color: black; } i { color: lightsalmon; }';
+    assert.equal(supportsTemplateDarkMode(lightOnlyModel), false);
+    const darkSafeDoc = cardDocument('<i>5.3</i>', { dark: true, modelCss: lightOnlyModel });
+    assert.match(darkSafeDoc, /i \{ color: lightsalmon; \}/);
+    assert.match(darkSafeDoc, /background: #020617 !important/);
   });
 });
