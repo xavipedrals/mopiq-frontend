@@ -143,6 +143,10 @@
           </div>
         </template>
 
+        <template v-else-if="destination === 'controls'">
+          <ControlsSettings />
+        </template>
+
         <template v-else-if="destination === 'advanced'">
           <div class="debug-list">
             <div class="debug-row">
@@ -264,8 +268,10 @@
 
 <script>
 import TablerIcon from './TablerIcon.vue';
+import ControlsSettings from './ControlsSettings.vue';
 import StudyTutorial from './StudyTutorial.vue';
 import StudyConfirmSheet from './StudyConfirmSheet.vue';
+import { subscribeGamepadStatus } from '../study/gamepadService';
 import { dialogFocus } from '../dialogFocus';
 import { APP_LANGUAGES, localeForProfileSync, setLanguagePreference } from '../i18n';
 import { deleteCurrentAccount, updateUserProfileAnswerFeedback, updateUserProfileLocale, updateUserProfileName } from '../api/mopiq';
@@ -290,11 +296,11 @@ import {
   setDebugUnlimitedStudy,
 } from '../debug/flags';
 
-const DETAIL_IDS = new Set(['profile', 'appearance', 'language', 'answerToast', 'advanced', 'impersonate']);
+const DETAIL_IDS = new Set(['profile', 'appearance', 'language', 'answerToast', 'controls', 'advanced', 'impersonate']);
 
 export default {
   name: 'ProfileSettings',
-  components: { StudyConfirmSheet, StudyTutorial, TablerIcon },
+  components: { ControlsSettings, StudyConfirmSheet, StudyTutorial, TablerIcon },
   directives: { dialogFocus },
   inject: {
     setInspectorOpen: { default: null },
@@ -334,6 +340,7 @@ export default {
       subscriptionError: '',
       toastOptions: ['top', 'bottom', 'hide'],
       pricingEnabled: isLocalDebugHost(),
+      gamepadConnected: false,
     };
   },
   computed: {
@@ -395,6 +402,12 @@ export default {
         { id: 'appearance', icon: 'deviceDesktop', label: this.$t('profile.appearance'), detail: this.appearanceLabel },
         { id: 'language', icon: 'world', label: this.$t('profile.language'), detail: this.languageLabel },
         { id: 'answerToast', icon: 'thumbUp', label: this.$t('study.answerToast'), detail: this.toastLabel },
+        {
+          id: 'controls',
+          icon: 'deviceGamepad',
+          label: this.$t('controls.title'),
+          detail: this.gamepadConnected ? this.$t('controls.statusConnected') : '',
+        },
         { id: 'howItWorks', icon: 'help', label: this.$t('settings.howItWorks') },
         { id: 'support', icon: 'lifebuoy', label: this.$t('common.support') },
       );
@@ -429,6 +442,7 @@ export default {
       if (this.destination === 'appearance') return this.$t('profile.appearance');
       if (this.destination === 'language') return this.$t('profile.language');
       if (this.destination === 'answerToast') return this.$t('study.answerToast');
+      if (this.destination === 'controls') return this.$t('controls.title');
       if (this.destination === 'impersonate') return this.$t('settings.debugImpersonate');
       return this.$t('settings.sectionAdvanced');
     },
@@ -466,10 +480,14 @@ export default {
     this.inspectorReady = Boolean(document.getElementById('browse-inspector'));
     this.onMedia = () => { this.wide = this.media.matches; };
     this.media.addEventListener('change', this.onMedia);
+    this.unsubGamepadStatus = subscribeGamepadStatus((status) => {
+      this.gamepadConnected = status.connected;
+    });
     this.$nextTick(() => this.syncInspector());
   },
   beforeUnmount() {
     this.media?.removeEventListener('change', this.onMedia);
+    this.unsubGamepadStatus?.();
     this.setInspectorOpen?.(false);
   },
   methods: {

@@ -358,8 +358,33 @@ describe('imported custom Anki note models', () => {
     );
     assert.match(doc, /<a>Empty<\/a>/);
     assert.match(doc, /<a>Blocked<\/a>/);
-    assert.match(doc, /<a href="https:\/\/docs\.ankiweb\.net">Safe<\/a>/);
+    assert.match(doc, /<a href="https:\/\/docs\.ankiweb\.net" target="_blank" rel="noopener noreferrer">Safe<\/a>/);
     assert.match(doc, /a\[href\] \{ color: #F0F8FF; \}/);
+  });
+
+  it('opens external card links in a new tab with noopener noreferrer while keeping in-card anchors local', () => {
+    const doc = cardDocument(
+      '<a href="https://example.com/a?x=1&amp;y=2" target="_self" rel="opener" title="see target=_self and rel=foo">Web</a>'
+      + '<a href="//en.wikipedia.org/wiki/Anki">Wiki</a>'
+      + '<a href="mailto:help@example.com">Mail</a>'
+      + '<a href="#footnote-1">Footnote</a>'
+      + '<a name="top"></a>',
+      { dark: false },
+    );
+    assert.match(
+      doc,
+      /<a href="https:\/\/example\.com\/a\?x=1&amp;y=2" title="see target=_self and rel=foo" target="_blank" rel="noopener noreferrer">Web<\/a>/,
+    );
+    assert.match(
+      doc,
+      /<a href="\/\/en\.wikipedia\.org\/wiki\/Anki" target="_blank" rel="noopener noreferrer">Wiki<\/a>/,
+    );
+    assert.match(
+      doc,
+      /<a href="mailto:help@example\.com" target="_blank" rel="noopener noreferrer">Mail<\/a>/,
+    );
+    assert.match(doc, /<a href="#footnote-1">Footnote<\/a>/);
+    assert.match(doc, /<a name="top"><\/a>/);
   });
 
   it('renders iOS-matching short and long audio players for [sound:...] and <audio> tags', () => {

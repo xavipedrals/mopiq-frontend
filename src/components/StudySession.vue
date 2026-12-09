@@ -100,7 +100,7 @@
           <iframe
             ref="cardFrame"
             class="card-frame"
-            sandbox="allow-same-origin"
+            sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             referrerpolicy="no-referrer"
             :srcdoc="shownHtml"
             @load="onQuestionLoaded"
@@ -135,6 +135,7 @@
                 :disabled="!canGoPrevious"
                 @click="goPrevious"
               >
+                <span v-if="showsKeycaps && undoKeycap" class="keycap" aria-hidden="true">{{ undoKeycap }}</span>
                 <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M9 15 4 10l5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M20 20v-6a4 4 0 0 0-4-4H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -142,16 +143,16 @@
                 {{ $t('study.previous') }}
               </button>
               <button type="button" class="show-answer" @click="reveal">
-                <span v-if="showsKeycaps" class="keycap">{{ $t('study.keyboardSpace') }}</span>
+                <span v-if="showsKeycaps && showAnswerKeycap" class="keycap">{{ showAnswerKeycap }}</span>
                 <svg class="eye" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
                   <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/>
                 </svg>
                 {{ $t('study.showAnswer') }}
               </button>
-              <button ref="writeButton" type="button" class="tool-btn write-btn" aria-keyshortcuts="T"
+              <button ref="writeButton" type="button" class="tool-btn write-btn" :aria-keyshortcuts="typeKeycap || undefined"
                 :aria-pressed="typeAnswerMode" @click="toggleWriting">
-                <span v-if="showsKeycaps" class="keycap" aria-hidden="true">T</span>
+                <span v-if="showsKeycaps && typeKeycap" class="keycap" aria-hidden="true">{{ typeKeycap }}</span>
                 <TablerIcon name="keyboard" />
                 {{ $t('study.writeAnswer') }}
               </button>
@@ -167,7 +168,7 @@
                   :class="grade.className"
                   @click="answer(grade.ease)"
                 >
-                  <span v-if="showsKeycaps" class="keycap">{{ grade.digit }}</span>
+                  <span v-if="showsKeycaps && grade.keycap" class="keycap">{{ grade.keycap }}</span>
                   <svg class="face" viewBox="0 0 20 20" aria-hidden="true">
                     <path fill-rule="evenodd" :d="grade.icon"/>
                   </svg>
@@ -176,6 +177,7 @@
               </div>
             </div>
             <button type="button" class="ask-ai-btn" @click="askAiOpen = true">
+              <span v-if="showsKeycaps && askAiKeycap" class="keycap" aria-hidden="true">{{ askAiKeycap }}</span>
               <svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3.2 13.4 8l4.8 1.4L13.4 10.8 12 15.6 10.6 10.8 5.8 9.4 10.6 8 12 3.2z"/>
                 <path d="M18.6 13.2 19.3 15.4 21.5 16.1 19.3 16.8 18.6 19 17.9 16.8 15.7 16.1 17.9 15.4z"/>
@@ -290,7 +292,18 @@ import { reportStudyCard } from '../api/reportCard';
 import { cachedDeckList } from '../api/deckCache';
 import { onSessionChange, getCurrentUser } from '../auth/session';
 import { desktopKeyboardLikely, isKeyboardEvidence, isTypingTarget,
-  readShowStudyKeycaps, studyShortcutAction, writeShowStudyKeycaps } from '../study/keyboardHints';
+  readShowStudyKeycaps, writeShowStudyKeycaps } from '../study/keyboardHints';
+import {
+  STUDY_KEYBOARD_ACTIONS,
+  actionContinuesCheckpoint,
+  matchActionInBindings,
+  readStudyControls,
+  studyActionKeycap,
+  studyActionToGrade,
+  studyGamepadActionForButton,
+  subscribeStudyControls,
+} from '../study/studyControls';
+import { registerGamepadHandler } from '../study/gamepadService';
 import { ankiDayString } from '../study/ankiDay';
 import { bindCardAudioPlayers } from '../study/cardAudioPlayers';
 import { fixCardContrast } from '../study/cardContrast';
@@ -443,14 +456,33 @@ export default {
       targetDeck: null,
       targetFolders: [],
       targetFolderSelectedId: null,
+      controls: readStudyControls(),
+      lastGamepadActionAt: 0,
+      gamepadScrollTimer: null,
+      gamepadScrollDir: 0,
     };
   },
   computed: {
     gradeButtons() {
+      const space = this.$t('study.keyboardSpace');
+      const actionMap = { AGAIN: 'answerAgain', HARD: 'answerHard', GOOD: 'answerGood', EASY: 'answerEasy' };
       return GRADE_BUTTONS.map((grade) => ({
         ...grade,
+        keycap: studyActionKeycap(this.controls.keyboard, actionMap[grade.ease], space),
         label: this.$t(`study.${grade.className}`),
       }));
+    },
+    showAnswerKeycap() {
+      return studyActionKeycap(this.controls.keyboard, 'showAnswer', this.$t('study.keyboardSpace'));
+    },
+    undoKeycap() {
+      return studyActionKeycap(this.controls.keyboard, 'undo', this.$t('study.keyboardSpace'));
+    },
+    typeKeycap() {
+      return studyActionKeycap(this.controls.keyboard, 'typeAnswer', this.$t('study.keyboardSpace'));
+    },
+    askAiKeycap() {
+      return studyActionKeycap(this.controls.keyboard, 'askAI', this.$t('study.keyboardSpace'));
     },
     studyScheme() {
       return this.theme;
@@ -592,6 +624,12 @@ export default {
     this.unsubTheme = subscribeTheme((theme) => {
       this.theme = theme;
     });
+    this.unsubControls = subscribeStudyControls((next) => {
+      this.controls = next;
+    });
+    this.unsubGamepad = registerGamepadHandler((buttonId, pressed) => {
+      this.onGamepadButton(buttonId, pressed);
+    });
     try {
       const deckId = this.$route.params.deckId;
       const studyDay = ankiDayString();
@@ -650,6 +688,9 @@ export default {
     this.cleanupCardAudio?.();
     this.unsubReviewSync?.();
     this.unsubTheme?.();
+    this.unsubControls?.();
+    this.unsubGamepad?.();
+    this.stopGamepadScroll();
     this.clearFeedback();
     this.clearActionToast();
     this.stopTimerTick();
@@ -1196,14 +1237,120 @@ export default {
     },
     onKey(event) {
       if (isKeyboardEvidence(event)) this.keyboardAvailable = true;
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || isTypingTarget(event.target)) return;
       if (this.done || this.leaving || this.limitReached || this.loading || !this.current
-          || this.askAiOpen || this.enjoyOpen || this.checkpointOpen || this.menuOpen || this.sheetOpen) return;
-      const action = studyShortcutAction(event, this.showAnswer);
-      if (!action || (this.writing && action !== 'write')) return;
-      event.preventDefault();
-      if (action === 'reveal') this.reveal();
-      else if (action === 'write') this.toggleWriting();
-      else this.answer(action);
+          || this.askAiOpen || this.enjoyOpen || this.menuOpen || this.sheetOpen) return;
+      const action = matchActionInBindings(event, this.controls.keyboard, STUDY_KEYBOARD_ACTIONS);
+      if (!action) return;
+      if (this.checkpointOpen) {
+        if (!event.repeat && actionContinuesCheckpoint(action)) {
+          event.preventDefault();
+          this.continueAfterCheckpoint();
+        }
+        return;
+      }
+      if (this.writing && action !== 'typeAnswer') return;
+      if (action !== 'typeAnswer' && event.target?.closest?.('button, a, [role="button"]')) return;
+      if (action === 'scrollUp' || action === 'scrollDown') {
+        event.preventDefault();
+        this.scrollCardSurface(action === 'scrollUp' ? -120 : 120);
+        return;
+      }
+      if (event.repeat) return;
+      if (this.dispatchStudyControlAction(action)) {
+        event.preventDefault();
+      }
+    },
+    onGamepadButton(buttonId, pressed) {
+      const action = studyGamepadActionForButton(this.controls.gamepad, buttonId);
+      if (!action) return;
+      if (action === 'scrollUp' || action === 'scrollDown') {
+        const dir = action === 'scrollUp' ? -1 : 1;
+        if (pressed) this.startGamepadScroll(dir);
+        else if (this.gamepadScrollDir === dir) this.stopGamepadScroll();
+        return;
+      }
+      if (!pressed) return;
+      if (this.done || this.leaving || this.limitReached || this.loading || !this.current
+          || this.askAiOpen || this.enjoyOpen || this.menuOpen || this.sheetOpen || this.writing) return;
+      const now = Date.now();
+      if (now - this.lastGamepadActionAt < 200) return;
+      if (this.checkpointOpen) {
+        if (actionContinuesCheckpoint(action)) {
+          this.lastGamepadActionAt = now;
+          this.continueAfterCheckpoint();
+        }
+        return;
+      }
+      if (this.dispatchStudyControlAction(action)) {
+        this.lastGamepadActionAt = now;
+      }
+    },
+    dispatchStudyControlAction(action) {
+      if (action === 'showAnswer') {
+        if (this.showAnswer) return false;
+        this.reveal();
+        return true;
+      }
+      if (action === 'showAnswerOrGood') {
+        if (!this.showAnswer) this.reveal();
+        else this.answer('GOOD');
+        return true;
+      }
+      if (action === 'typeAnswer') {
+        if (this.showAnswer) return false;
+        this.toggleWriting();
+        return true;
+      }
+      if (action === 'undo') {
+        if (!this.canGoPrevious) return false;
+        this.goPrevious();
+        return true;
+      }
+      if (action === 'replayAudio') {
+        return this.replayStudyAudio();
+      }
+      if (action === 'askAI') {
+        if (!this.showAnswer) return false;
+        this.askAiOpen = true;
+        return true;
+      }
+      const grade = studyActionToGrade(action);
+      if (grade) {
+        if (!this.showAnswer) return false;
+        this.answer(grade);
+        return true;
+      }
+      return false;
+    },
+    replayStudyAudio() {
+      const btn = this.$refs.cardFrame?.contentDocument?.querySelector?.('.play-pause-btn');
+      if (!btn) return false;
+      btn.click();
+      return true;
+    },
+    scrollCardSurface(delta) {
+      this.$refs.cardFrame?.contentWindow?.scrollBy?.({ top: delta, behavior: 'smooth' });
+    },
+    startGamepadScroll(dir) {
+      this.stopGamepadScroll();
+      if (this.done || this.leaving || this.loading || !this.current || this.checkpointOpen || this.menuOpen || this.sheetOpen) return;
+      this.gamepadScrollDir = dir;
+      this.scrollCardSurface(dir * 120);
+      this.gamepadScrollTimer = setInterval(() => {
+        if (this.done || this.leaving || this.checkpointOpen || this.menuOpen || this.sheetOpen) {
+          this.stopGamepadScroll();
+          return;
+        }
+        this.scrollCardSurface(dir * 120);
+      }, 140);
+    },
+    stopGamepadScroll() {
+      if (this.gamepadScrollTimer) {
+        clearInterval(this.gamepadScrollTimer);
+        this.gamepadScrollTimer = null;
+      }
+      this.gamepadScrollDir = 0;
     },
   },
 };

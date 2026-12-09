@@ -743,21 +743,48 @@ function upgradeLegacyHints(html) {
   return out + src.slice(cursor);
 }
 
-function sanitizeUnsafeAnchorHrefs(html) {
-  return String(html || '').replace(/<a\b([^>]*)>/gi, (full, attrs) => {
-    const cleaned = String(attrs || '').replace(
-      /\s+href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
-      (attrMatch, dq, sq, bare) => {
-        const raw = decodeHtmlEntities(dq ?? sq ?? bare ?? '').trim();
-        if (!raw) return '';
-        const compact = Array.from(raw).filter((ch) => ch.charCodeAt(0) > 0x20).join('').toLowerCase();
+const NON_EXTERNAL_ANCHOR_SCHEMES = new Set(['about', 'blob', 'data', 'file', 'javascript', 'vbscript']);
+
+function isExternalAnchorHref(raw) {
+  const compact = Array.from(String(raw || '')).filter((ch) => ch.charCodeAt(0) > 0x20).join('');
+  if (!compact || compact.startsWith('#')) return false;
+  if (compact.startsWith('//')) return true;
+  const schemeMatch = /^([a-z][a-z0-9+.-]*):/i.exec(compact);
+  if (!schemeMatch) return false;
+  return !NON_EXTERNAL_ANCHOR_SCHEMES.has(schemeMatch[1].toLowerCase());
+}
+
+function sanitizeCardAnchors(html) {
+  return String(html || '').replace(/<a(?=[\s/>])([^>]*)>/gi, (full, attrs) => {
+    const rawAttrs = String(attrs || '');
+    const parsed = [];
+    const attrRe = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+    let match;
+    let externalHref = false;
+    while ((match = attrRe.exec(rawAttrs)) !== null) {
+      const name = match[1].toLowerCase();
+      const rawValue = match[2] ?? match[3] ?? match[4] ?? '';
+      if (name === 'href') {
+        const decoded = decodeHtmlEntities(rawValue).trim();
+        if (!decoded) continue;
+        const compact = Array.from(decoded).filter((ch) => ch.charCodeAt(0) > 0x20).join('').toLowerCase();
         if (compact.startsWith('javascript:') || compact.startsWith('vbscript:') || compact.startsWith('data:text/html')) {
-          return '';
+          continue;
         }
-        return attrMatch;
-      },
-    );
-    return `<a${cleaned}>`;
+        if (isExternalAnchorHref(decoded)) {
+          externalHref = true;
+        }
+      }
+      parsed.push({ name, raw: match[0] });
+    }
+    const kept = externalHref
+      ? parsed.filter((attr) => attr.name !== 'target' && attr.name !== 'rel')
+      : parsed;
+    if (externalHref) {
+      kept.push({ name: 'target', raw: 'target="_blank"' });
+      kept.push({ name: 'rel', raw: 'rel="noopener noreferrer"' });
+    }
+    return kept.length ? `<a ${kept.map((attr) => attr.raw).join(' ')}>` : '<a>';
   });
 }
 
@@ -777,7 +804,7 @@ export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = 
     ? `\n  <style data-mopiq-font-override>body, .card, .card :not(code):not(pre):not(kbd):not(samp):not(mjx-container):not(mjx-container *):not(math):not(math *):not(svg):not(svg *) { font-family: ${overrideFamily} !important; }</style>`
     : '';
   const normalizedBody = replaceTtsTagsWithPlayers(
-    replaceAudioTagsWithPlayers(sanitizeUnsafeAnchorHrefs(upgradeLegacyHints(bodyHtml))),
+    replaceAudioTagsWithPlayers(sanitizeCardAnchors(upgradeLegacyHints(bodyHtml))),
   );
   return `<!DOCTYPE html>
 <html>

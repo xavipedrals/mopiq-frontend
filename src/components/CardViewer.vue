@@ -73,7 +73,7 @@
               <iframe
                 ref="frame"
                 class="viewer-frame"
-                sandbox="allow-same-origin"
+                sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 referrerpolicy="no-referrer"
                 :srcdoc="shownHtml"
                 :title="$t('deck.viewCard')"
@@ -271,6 +271,12 @@ import {
   viewerCanGoPrevious,
   writeShowAnswers,
 } from '../study/cardViewer';
+import {
+  cardViewerGamepadActionForButton,
+  readStudyControls,
+  subscribeStudyControls,
+} from '../study/studyControls';
+import { registerGamepadHandler } from '../study/gamepadService';
 import { getTheme, getThemePreference, setThemePreference, subscribeTheme } from '../theme/theme';
 import StudyMenuIcon from './StudyMenuIcon.vue';
 
@@ -317,6 +323,8 @@ export default {
       flagsLoading: false,
       flagsBusy: false,
       flagsError: '',
+      controls: readStudyControls(),
+      lastGamepadActionAt: 0,
     };
   },
   computed: {
@@ -400,6 +408,7 @@ export default {
           this.loadMedia();
           this.loadNoteModelCss();
           this.loadFlags();
+          this.syncGamepadRegistration();
           this.$nextTick(() => {
             this.observe();
             this.syncScrollLock();
@@ -407,6 +416,7 @@ export default {
           });
         } else {
           this.menuOpen = false;
+          this.syncGamepadRegistration();
           this.syncScrollLock();
         }
       },
@@ -446,6 +456,7 @@ export default {
       const action = cardViewerShortcutAction(event, {
         menuOpen: this.menuOpen,
         showAnswers: this.showAnswers,
+        bindings: this.controls.cardViewerKeyboard,
       });
       if (!action) return;
       if (action === 'closeMenu') {
@@ -471,10 +482,17 @@ export default {
     this.unsubscribeTheme = subscribeTheme(() => {
       this.themeTick += 1;
     });
+    this.unsubscribeControls = subscribeStudyControls((next) => {
+      this.controls = next;
+    });
+    this.syncGamepadRegistration();
     window.addEventListener('keydown', this.onKey);
     window.addEventListener('resize', this.onReposition);
   },
   beforeUnmount() {
+    this.unregisterGamepad?.();
+    this.unregisterGamepad = null;
+    this.unsubscribeControls?.();
     this.cleanupFrameKey?.();
     this.cleanupFrameKey = null;
     this.cleanupCardAudio?.();
@@ -485,6 +503,32 @@ export default {
     document.documentElement.classList.remove('card-viewer-open');
   },
   methods: {
+    syncGamepadRegistration() {
+      if (this.open && !this.unregisterGamepad) {
+        this.unregisterGamepad = registerGamepadHandler((buttonId, pressed) => {
+          this.onGamepadButton(buttonId, pressed);
+        });
+      } else if (!this.open && this.unregisterGamepad) {
+        this.unregisterGamepad();
+        this.unregisterGamepad = null;
+      }
+    },
+    onGamepadButton(buttonId, pressed) {
+      if (!pressed || !this.open || this.menuOpen || this.hasBlockingModal()) return;
+      const action = cardViewerGamepadActionForButton(
+        this.controls.cardViewerGamepad,
+        this.controls.gamepad?.isEnabled,
+        buttonId,
+      );
+      if (!action) return;
+      if (action === 'showAnswer' && this.showAnswers) return;
+      const now = Date.now();
+      if (now - this.lastGamepadActionAt < 150) return;
+      this.lastGamepadActionAt = now;
+      if (action === 'previousCard') this.step(-1);
+      else if (action === 'nextCard') this.step(1);
+      else if (action === 'showAnswer') this.toggleSide();
+    },
     hasBlockingModal() {
       const root = this.$refs.root;
       const modals = document.querySelectorAll('[aria-modal="true"]');

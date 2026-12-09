@@ -1,3 +1,9 @@
+import {
+  CARD_VIEWER_ACTIONS,
+  defaultCardViewerKeyboardBindings,
+  matchActionInBindings,
+} from './studyControls.js';
+
 export const SHOW_ANSWERS_KEY = 'cardViewer.showAnswers';
 
 export function readShowAnswers(storage) {
@@ -41,7 +47,7 @@ export function isCardViewerTypingTarget(target) {
   );
 }
 
-export function cardViewerShortcutAction(event, { menuOpen = false, showAnswers = false } = {}) {
+export function cardViewerShortcutAction(event, { menuOpen = false, showAnswers = false, bindings = null } = {}) {
   if (!event || event.defaultPrevented || event.isComposing || event.keyCode === 229) return null;
   const typing = isCardViewerTypingTarget(event.target);
   if (event.key === 'Escape') {
@@ -49,12 +55,16 @@ export function cardViewerShortcutAction(event, { menuOpen = false, showAnswers 
     return typing ? null : 'dismiss';
   }
   if (typing || menuOpen) return null;
-  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return null;
-  if (event.key === 'ArrowLeft') return 'previous';
-  if (event.key === 'ArrowRight') return 'next';
-  if (event.code === 'Space' || event.key === ' ') {
+  const activeBindings = bindings || defaultCardViewerKeyboardBindings();
+  const matched = matchActionInBindings(event, activeBindings, CARD_VIEWER_ACTIONS);
+  if (!matched) return null;
+  if (matched === 'previousCard') return 'previous';
+  if (matched === 'nextCard') return 'next';
+  if (matched === 'showAnswer') {
     if (showAnswers) return null;
-    if (event.target?.closest?.(VIEWER_SPACE_BLOCKED_SELECTOR)) return null;
+    if ((event.code === 'Space' || event.key === ' ') && event.target?.closest?.(VIEWER_SPACE_BLOCKED_SELECTOR)) {
+      return null;
+    }
     return event.repeat ? 'consume' : 'toggleSide';
   }
   return null;
