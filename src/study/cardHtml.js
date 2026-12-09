@@ -2,6 +2,7 @@ import { personalFlagChipColors } from './personalFlags.js';
 import { darkCardColors } from './cardColors.js';
 import { renderMathHtml } from './cardMath.js';
 import { cardAudioCss, replaceAudioTagsWithPlayers, replaceTtsTagsWithPlayers } from './cardAudioPlayers.js';
+import { cardFontCssFamily } from './deckSettings.js';
 import {
   containsClozeMarkup,
   WEB_CLOZE_NOTE_MODEL_ID,
@@ -760,7 +761,7 @@ function sanitizeUnsafeAnchorHrefs(html) {
   });
 }
 
-export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = false, flags = [], modelCss = '' } = {}) {
+export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = false, flags = [], modelCss = '', cardFont = 'default' } = {}) {
   const theme = dark ? 'dark' : 'light';
   const night = dark ? ' night_mode nightMode' : '';
   const safeModelCss = sanitizeModelCss(modelCss);
@@ -771,6 +772,10 @@ export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = 
   const modelStyleTag = safeModelCss
     ? `\n  <style data-mopiq-model-css>${safeModelCss}</style>${darkCardSafety}\n  <style>${cardAudioCss(dark)}</style>`
     : '';
+  const overrideFamily = cardFontCssFamily(cardFont);
+  const fontOverrideTag = overrideFamily
+    ? `\n  <style data-mopiq-font-override>body, .card, .card :not(code):not(pre):not(kbd):not(samp):not(mjx-container):not(mjx-container *):not(math):not(math *):not(svg):not(svg *) { font-family: ${overrideFamily} !important; }</style>`
+    : '';
   const normalizedBody = replaceTtsTagsWithPlayers(
     replaceAudioTagsWithPlayers(sanitizeUnsafeAnchorHrefs(upgradeLegacyHints(bodyHtml))),
   );
@@ -780,7 +785,7 @@ export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="${theme}">
-  <style>${cardCss(theme, { browse, viewer, respectingTemplateTheme })}</style>${modelStyleTag}
+  <style>${cardCss(theme, { browse, viewer, respectingTemplateTheme })}</style>${modelStyleTag}${fontOverrideTag}
 </head>
 <body class="${night.trim()}">
 <div class="card${night}">

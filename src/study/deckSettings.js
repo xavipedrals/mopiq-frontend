@@ -76,6 +76,23 @@ export const DECK_PRESETS = [
   },
 ];
 
+export const CARD_FONTS = [
+  { id: 'system', stack: '-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif' },
+  { id: 'rounded', stack: 'ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Helvetica Rounded", system-ui, sans-serif' },
+  { id: 'serif', stack: 'ui-serif, Georgia, "New York", "Times New Roman", serif' },
+  { id: 'monospace', stack: 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace' },
+];
+
+const CARD_FONT_BY_ID = new Map(CARD_FONTS.map((f) => [f.id, f]));
+
+export function normalizeCardFont(value) {
+  return typeof value === 'string' && CARD_FONT_BY_ID.has(value) ? value : 'default';
+}
+
+export function cardFontCssFamily(value) {
+  return CARD_FONT_BY_ID.get(value)?.stack || '';
+}
+
 function cloneExtra(extra) {
   return extra && typeof extra === 'object' ? JSON.parse(JSON.stringify(extra)) : {};
 }
@@ -89,6 +106,7 @@ export function readDeckSettings(extra = {}) {
     showCheckpoints: extra.showCheckpoints !== false,
     autoplayAudio: extra.autoplayAudio === true,
     fixTextContrast: extra.fixTextContrast !== false,
+    cardFont: normalizeCardFont(extra.cardFont),
   };
 }
 
@@ -139,6 +157,7 @@ export function applyDeckSettings(extra, settings = {}) {
   if (settings.showCheckpoints != null) next.showCheckpoints = Boolean(settings.showCheckpoints);
   if (settings.autoplayAudio != null) next.autoplayAudio = Boolean(settings.autoplayAudio);
   if (settings.fixTextContrast != null) next.fixTextContrast = Boolean(settings.fixTextContrast);
+  if (settings.cardFont != null) next.cardFont = normalizeCardFont(settings.cardFont);
   next.listStatsSettingsSyncedAt = new Date().toISOString();
   return next;
 }

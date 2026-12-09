@@ -1,3 +1,5 @@
+import { normalizeCardFont } from './deckSettings.js';
+
 const DEFAULTS = {
   newCardsPerDay: 20,
   maxReviewsPerDay: 200,
@@ -53,5 +55,6 @@ export function parseDeckConfig(extraConfig) {
     showCheckpoints: extra.showCheckpoints !== false,
     autoplayAudio: extra.autoplayAudio === true,
     fixTextContrast: extra.fixTextContrast !== false,
+    cardFont: normalizeCardFont(extra.cardFont),
   };
 }

@@ -498,7 +498,8 @@ export default {
         ? backHtml(this.current, this.mediaMap, { dark, ...labels })
         : frontHtml(this.current, this.mediaMap, labels);
       const modelCss = this.noteModelCssMap[this.current?.noteModelId] || '';
-      return cardDocument(html, { dark, flags: this.currentFlags, modelCss });
+      const cardFont = this.deck?.config?.cardFont || this.deck?.extraConfig?.cardFont || 'default';
+      return cardDocument(html, { dark, flags: this.currentFlags, modelCss, cardFont });
     },
     ttsAutoplayEnabled() {
       return Boolean(this.deck?.config?.autoplayAudio);

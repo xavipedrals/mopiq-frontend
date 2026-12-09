@@ -565,4 +565,19 @@ describe('imported custom Anki note models', () => {
     assert.match(darkSafeDoc, /i \{ color: lightsalmon; \}/);
     assert.match(darkSafeDoc, /background: #020617 !important/);
   });
+
+  it('omits font override by default and appends !important system font override after model CSS when enabled', () => {
+    const modelCss = '.card { font-family: Apple Braille; font-size: 20px; }';
+    const defaultDoc = cardDocument('<div>Test</div>', { dark: false, modelCss });
+    assert.equal(defaultDoc.includes('data-mopiq-font-override'), false);
+
+    const systemDoc = cardDocument('<div>Test</div>', { dark: false, modelCss, cardFont: 'system' });
+    assert.match(systemDoc, /data-mopiq-font-override/);
+    assert.ok(systemDoc.indexOf('data-mopiq-font-override') > systemDoc.indexOf('data-mopiq-model-css'));
+    assert.match(systemDoc, /!important/);
+    assert.match(systemDoc, /:not\(code\):not\(pre\)/);
+
+    const serifDoc = cardDocument('<div>Test</div>', { dark: true, modelCss, cardFont: 'serif' });
+    assert.match(serifDoc, /Georgia/);
+  });
 });

@@ -384,6 +384,7 @@ export default {
         viewer: true,
         flags: this.selectedFlags.map(flag => ({ ...flag, name: flag.labelKey ? this.$t(flag.labelKey) : flag.name })),
         modelCss: this.noteModelCssMap[this.card?.noteModelId] || '',
+        cardFont: this.deck?.config?.cardFont || this.deck?.extraConfig?.cardFont || 'default',
       });
     },
   },

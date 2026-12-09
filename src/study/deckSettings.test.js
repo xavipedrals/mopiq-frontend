@@ -11,6 +11,12 @@ describe('readDeckSettings', () => {
     assert.equal(settings.showCheckpoints, true);
     assert.equal(settings.autoplayAudio, false);
     assert.equal(settings.fixTextContrast, true);
+    assert.equal(settings.cardFont, 'default');
+  });
+
+  it('normalizes unknown cardFont values back to default', () => {
+    assert.equal(readDeckSettings({ cardFont: 'serif' }).cardFont, 'serif');
+    assert.equal(readDeckSettings({ cardFont: 'Comic Sans' }).cardFont, 'default');
   });
 });
 
@@ -27,6 +33,7 @@ describe('applyDeckSettings', () => {
       displayNewCardsInOrder: false,
       showCheckpoints: false,
       fixTextContrast: false,
+      cardFont: 'rounded',
     });
     assert.equal(next.newCardsPerDay, 40);
     assert.equal(next.newCardsConfig.newCardsPerDay, 40);
@@ -35,6 +42,7 @@ describe('applyDeckSettings', () => {
     assert.equal(next.reviewCardsConfig.hardFactor, 1.2);
     assert.equal(next.showCheckpoints, false);
     assert.equal(next.fixTextContrast, false);
+    assert.equal(next.cardFont, 'rounded');
   });
 });
 

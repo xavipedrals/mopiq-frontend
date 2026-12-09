@@ -46,6 +46,28 @@
                 <span :id="`deck-settings-${toggle.key}`" class="row-label"><svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true"><path v-for="(d, i) in settingIcon(toggle.label)" :key="i" :d="d" /></svg>{{ $t(`settings.${toggle.label}`) }}</span>
                 <button type="button" class="ios-switch" :class="{ on: $data[toggle.key] }" role="switch" :aria-checked="$data[toggle.key]" :aria-labelledby="`deck-settings-${toggle.key}`" :disabled="saving" @click="$data[toggle.key] = !$data[toggle.key]"><i></i></button>
               </div>
+              <div class="setting-row font-override-row">
+                <div class="font-override-head">
+                  <span id="deck-settings-overrideCardFont" class="row-label"><svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true"><path v-for="(d, i) in settingIcon('overrideCardFont')" :key="i" :d="d" /></svg>{{ $t('settings.overrideCardFont') }}</span>
+                  <button type="button" class="ios-switch" :class="{ on: overrideCardFont }" role="switch" :aria-checked="overrideCardFont" aria-labelledby="deck-settings-overrideCardFont" :disabled="saving" @click="toggleCardFontOverride"><i></i></button>
+                </div>
+                <div v-if="overrideCardFont" class="font-chip-group" role="radiogroup" :aria-label="$t('settings.overrideCardFont')">
+                  <button
+                    v-for="font in cardFonts"
+                    :key="font.id"
+                    type="button"
+                    class="font-chip"
+                    :class="{ on: selectedCardFont === font.id }"
+                    role="radio"
+                    :aria-checked="selectedCardFont === font.id"
+                    :style="{ fontFamily: font.stack }"
+                    :disabled="saving"
+                    @click="selectedCardFont = font.id"
+                  >
+                    {{ $t(`settings.cardFont_${font.id}`) }}
+                  </button>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -94,7 +116,7 @@ import { AUTOMATIC_TOPIC, createTopicSuggestionModel } from '../study/deckTopicS
 import { getCurrentUser } from '../auth/session';
 import { deleteOwnedDeck, resetDeckProgress, saveDeckSettings } from '../api/mopiq';
 import { parseDeckConfig } from '../study/deckConfig';
-import { DECK_PRESETS, readDeckSettings } from '../study/deckSettings';
+import { CARD_FONTS, DECK_PRESETS, readDeckSettings } from '../study/deckSettings';
 import { getDisplayDeckTopic, sidebarTablerIconUrl } from '../utils';
 import DeckTopicsPicker from './DeckTopicsPicker.vue';
 import StudyConfirmSheet from './StudyConfirmSheet.vue';
@@ -150,6 +172,12 @@ const SETTING_ICONS = {
     'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
     'M12 17a5 5 0 0 0 0 -10v10',
   ],
+  overrideCardFont: [
+    'M4 20l4.5 -14l4.5 14',
+    'M5.5 15h6',
+    'M15.5 15.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0',
+    'M20.5 13v7',
+  ],
   topic: [
     'M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
     'M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3',
@@ -182,6 +210,7 @@ export default {
   data() {
     return {
       presets: DECK_PRESETS,
+      cardFonts: CARD_FONTS,
       toggleOptions: [
         { key: 'shuffle', label: 'shuffle' },
         { key: 'showCheckpoints', label: 'checkpoints' },
@@ -195,6 +224,8 @@ export default {
       showCheckpoints: true,
       autoplayAudio: false,
       fixTextContrast: true,
+      overrideCardFont: false,
+      selectedCardFont: 'system',
       topicId: 'other',
       topicChanged: false,
       topicDraft: 'other',
@@ -269,6 +300,8 @@ export default {
       this.showCheckpoints = settings.showCheckpoints;
       this.autoplayAudio = settings.autoplayAudio;
       this.fixTextContrast = settings.fixTextContrast;
+      this.overrideCardFont = settings.cardFont !== 'default';
+      this.selectedCardFont = settings.cardFont !== 'default' ? settings.cardFont : 'system';
       this.topicId = deck.personalTopicKey ?? deck.topic?.imageName ?? 'other';
       this.topicChanged = false;
       this.name = deck.name || '';
@@ -278,6 +311,9 @@ export default {
       this.confirmKind = '';
       this.confirmError = '';
       this.acting = false;
+    },
+    toggleCardFontOverride() {
+      this.overrideCardFont = !this.overrideCardFont;
     },
     settingIcon(name) {
       return SETTING_ICONS[name] || [];
@@ -409,6 +445,7 @@ export default {
           showCheckpoints: this.showCheckpoints,
           autoplayAudio: this.autoplayAudio,
           fixTextContrast: this.fixTextContrast,
+          cardFont: this.overrideCardFont ? this.selectedCardFont : 'default',
           ...(this.topicChanged ? { topic: this.topicId } : {}),
           name,
         });
@@ -465,6 +502,12 @@ h3 { margin: 0 0 10px 4px; font-size: 14px; font-weight: 650; color: var(--text)
 .ios-switch.on { background: var(--green); }
 .ios-switch i { position: absolute; top: 2px; left: 2px; width: 25px; height: 25px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px var(--search-shadow); transition: transform .18s ease; }
 .ios-switch.on i { transform: translateX(19px); }
+.font-override-row { flex-direction: column; align-items: stretch; gap: 10px; }
+.font-override-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
+.font-chip-group { display: flex; flex-wrap: wrap; gap: 8px; padding-inline-start: 30px; padding-bottom: 2px; }
+.font-chip { padding: 7px 13px; border: 1px solid var(--empty-bar); border-radius: 999px; background: var(--inset-bg); color: var(--title); font-size: 13.5px; font-weight: 500; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+.font-chip:hover { border-color: var(--blue-button); }
+.font-chip.on { background: var(--blue-button); border-color: var(--blue-button); color: var(--button-text, #fff); font-weight: 600; }
 .danger-block { margin-top: 24px; }
 .danger-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 12px 16px; border: 0; background: transparent; color: var(--title); font: inherit; font-size: 14px; text-align: start; cursor: pointer; }
 .danger-link + .danger-link { border-top: 1px solid var(--empty-bar); }
