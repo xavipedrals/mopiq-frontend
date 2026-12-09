@@ -17,6 +17,12 @@ const SHORT_PAUSE_ICON =
   + '<path class="anki-audio-pause-foreground" d="M34.9609-19.6777C32.8613-19.6777 31.9336-20.752 31.9336-22.3633L31.9336-48.1934C31.9336-49.8047 32.8613-50.8789 34.9609-50.8789L38.8184-50.8789C40.8691-50.8789 41.7969-49.8047 41.7969-48.1934L41.7969-22.3633C41.7969-20.752 40.8691-19.6777 38.8184-19.6777ZM53.8086-19.6777C51.7578-19.6777 50.7812-20.752 50.7812-22.3633L50.7812-48.1934C50.7812-49.8047 51.7578-50.8789 53.8086-50.8789L57.666-50.8789C59.668-50.8789 60.5957-49.8047 60.5957-48.1934L60.5957-22.3633C60.5957-20.752 59.668-19.6777 57.666-19.6777Z"></path>'
   + '</g>';
 
+const LOADING_SPINNER_SVG =
+  '<circle class="anki-audio-tint-track" cx="30" cy="30" r="28.25"></circle>'
+  + '<g class="anki-audio-tint-rotator">'
+  + '<circle class="anki-audio-tint-arc" cx="30" cy="30" r="28.25"></circle>'
+  + '</g>';
+
 function escapeAttr(value) {
   return String(value || '')
     .replace(/&/g, '&amp;')
@@ -45,6 +51,7 @@ export function audioPlayerHtml(url) {
     + '<svg class="anki-audio-control" viewBox="0 0 60 60" aria-hidden="true">'
     + `<g class="anki-audio-icon-play">${SHORT_PLAY_ICON}</g>`
     + `<g class="anki-audio-icon-pause">${SHORT_PAUSE_ICON}</g>`
+    + LOADING_SPINNER_SVG
     + '<g transform="rotate(-90 30 30)">'
     + '<circle class="anki-audio-ring-track" cx="30" cy="30" r="27.5"></circle>'
     + '<circle class="anki-audio-ring-progress" cx="30" cy="30" r="27.5"></circle>'
@@ -56,6 +63,7 @@ export function audioPlayerHtml(url) {
     + '<svg class="anki-audio-expanded-icon" viewBox="0 0 60 60" aria-hidden="true">'
     + `<g class="anki-audio-icon-play">${SHORT_PLAY_ICON}</g>`
     + `<g class="anki-audio-icon-pause">${SHORT_PAUSE_ICON}</g>`
+    + LOADING_SPINNER_SVG
     + '</svg>'
     + '</button>'
     + '<div class="anki-audio-expanded-mid">'
@@ -86,6 +94,7 @@ export function ttsPlayerHtml(language, text) {
     + '<svg class="anki-audio-control" viewBox="0 0 60 60" aria-hidden="true">'
     + `<g class="anki-audio-icon-play">${SHORT_PLAY_ICON}</g>`
     + `<g class="anki-audio-icon-pause">${SHORT_PAUSE_ICON}</g>`
+    + LOADING_SPINNER_SVG
     + '<g transform="rotate(-90 30 30)">'
     + '<circle class="anki-audio-ring-track" cx="30" cy="30" r="27.5"></circle>'
     + '<circle class="anki-audio-ring-progress" cx="30" cy="30" r="27.5"></circle>'
@@ -122,10 +131,27 @@ export function replaceTtsTagsWithPlayers(html) {
   });
 }
 
+export function pendingAudioPlayerHtml() {
+  return (
+    '<div class="play-pause-btn is-loading" role="group" aria-label="Audio player" aria-busy="true" data-audio-pending="1">'
+    + '<div class="anki-audio-compact anki-audio-toggle" role="button" tabindex="-1" aria-label="Loading audio" aria-pressed="false">'
+    + '<svg class="anki-audio-control" viewBox="0 0 60 60" aria-hidden="true">'
+    + `<g class="anki-audio-icon-play">${SHORT_PLAY_ICON}</g>`
+    + `<g class="anki-audio-icon-pause">${SHORT_PAUSE_ICON}</g>`
+    + LOADING_SPINNER_SVG
+    + '</svg>'
+    + '</div>'
+    + '</div>'
+  );
+}
+
 export function replaceAudioTagsWithPlayers(html) {
   const src = String(html || '');
   if (!/<audio\b/i.test(src)) return src;
   return src.replace(/<audio\b([^>]*)>([\s\S]*?)<\/audio>/gi, (full, attrs, inner) => {
+    if (/\bdata-audio-pending\s*=\s*(?:"1"|'1')/i.test(String(attrs || ''))) {
+      return pendingAudioPlayerHtml();
+    }
     const direct = String(attrs || '').match(/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
     const nested = String(inner || '').match(/<source\b[^>]*\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
     const url = (direct?.[1] ?? direct?.[2] ?? nested?.[1] ?? nested?.[2] ?? '').trim();
@@ -187,9 +213,76 @@ export function cardAudioCss(dark) {
     }
     .anki-audio-compact:active .anki-audio-control { transform: scale(0.92); }
     .anki-audio-play-background,
-    .anki-audio-pause-background { fill: ${dark ? '#67E8F9' : '#0A7AFF'}; }
+    .anki-audio-pause-background {
+      fill: ${dark ? '#67E8F9' : '#0A7AFF'};
+      transition: fill 0.24s ease, opacity 0.24s ease;
+    }
     .anki-audio-play-foreground,
-    .anki-audio-pause-foreground { fill: ${dark ? '#083344' : '#FFFFFF'}; }
+    .anki-audio-pause-foreground {
+      fill: ${dark ? '#083344' : '#FFFFFF'};
+      transition: fill 0.24s ease, opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anki-audio-tint-track,
+    .anki-audio-tint-arc {
+      fill: none;
+      stroke-linecap: round;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .anki-audio-tint-track {
+      stroke: ${dark ? 'rgba(103, 232, 249, 0.22)' : 'rgba(10, 122, 255, 0.18)'};
+      stroke-width: 2.6;
+    }
+    .anki-audio-tint-arc {
+      stroke: ${dark ? '#67E8F9' : '#0A7AFF'};
+      stroke-width: 3.2;
+      stroke-dasharray: 52 177.5;
+    }
+    .anki-audio-tint-rotator {
+      transform-box: view-box;
+      transform-origin: 30px 30px;
+    }
+    .play-pause-btn.is-loading .anki-audio-icon-play {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .play-pause-btn.is-loading .anki-audio-icon-pause,
+    .play-pause-btn.is-loading .anki-audio-ring-track,
+    .play-pause-btn.is-loading .anki-audio-ring-progress {
+      opacity: 0;
+    }
+    .play-pause-btn.is-loading .anki-audio-play-background {
+      fill: ${dark ? 'rgba(103, 232, 249, 0.14)' : 'rgba(10, 122, 255, 0.11)'};
+    }
+    .play-pause-btn.is-loading .anki-audio-play-foreground {
+      fill: ${dark ? '#67E8F9' : '#0A7AFF'};
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: anki-audio-tint-breathe 1.3s ease-in-out infinite;
+    }
+    .play-pause-btn.is-loading .anki-audio-tint-track,
+    .play-pause-btn.is-loading .anki-audio-tint-arc {
+      opacity: 1;
+    }
+    .play-pause-btn.is-loading .anki-audio-tint-rotator {
+      animation: anki-audio-tint-spin 0.98s linear infinite;
+    }
+    .play-pause-btn.is-loading .anki-audio-tint-arc {
+      animation: anki-audio-tint-dash 1.38s ease-in-out infinite;
+    }
+    @keyframes anki-audio-tint-spin {
+      from { transform: rotate(-90deg); }
+      to { transform: rotate(270deg); }
+    }
+    @keyframes anki-audio-tint-dash {
+      0% { stroke-dasharray: 28 177.5; stroke-dashoffset: 0; }
+      50% { stroke-dasharray: 86 177.5; stroke-dashoffset: -38; }
+      100% { stroke-dasharray: 28 177.5; stroke-dashoffset: -177.5; }
+    }
+    @keyframes anki-audio-tint-breathe {
+      0%, 100% { transform: scale(0.82); opacity: 0.42; }
+      50% { transform: scale(0.90); opacity: 0.86; }
+    }
     .anki-audio-ring-track,
     .anki-audio-ring-progress {
       fill: none;
@@ -353,9 +446,6 @@ export function cardAudioCss(dark) {
       flex-direction: column;
       gap: 6px;
     }
-    .anki-tts-btn.is-loading .anki-audio-control {
-      opacity: 0.65;
-    }
     .anki-tts-btn.is-unavailable .anki-audio-play-background {
       fill: ${dark ? '#475569' : '#94A3B8'};
     }
@@ -371,12 +461,19 @@ export function cardAudioCss(dark) {
       .anki-audio-control,
       .anki-audio-icon-play,
       .anki-audio-icon-pause,
+      .anki-audio-play-background,
+      .anki-audio-play-foreground,
+      .anki-audio-tint-track,
+      .anki-audio-tint-arc,
       .anki-audio-ring-track,
       .anki-audio-ring-progress,
       .anki-audio-seek-track,
       .anki-audio-seek-thumb,
       .anki-audio-expanded-play,
       .anki-audio-rate { transition: none !important; }
+      .play-pause-btn.is-loading .anki-audio-play-foreground,
+      .play-pause-btn.is-loading .anki-audio-tint-rotator,
+      .play-pause-btn.is-loading .anki-audio-tint-arc { animation-duration: 3.2s !important; }
     }
   `;
 }
@@ -466,7 +563,25 @@ export function bindCardAudioPlayers(
     if (seek) seek.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
   }
 
+  function setControlLoading(btn, loading) {
+    btn.classList.toggle('is-loading', loading);
+    btn.setAttribute('aria-busy', loading ? 'true' : 'false');
+    if (loading) {
+      btn.classList.remove('is-playing');
+      btn.setAttribute('aria-pressed', 'false');
+    }
+    const playing = btn.classList.contains('is-playing');
+    for (const toggle of btn.querySelectorAll('.anki-audio-toggle')) {
+      toggle.setAttribute('aria-label', loading ? 'Loading audio' : (playing ? 'Pause' : 'Play'));
+      toggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+  }
+
   function setControlPlaying(btn, playing) {
+    if (playing) {
+      btn.classList.remove('is-loading');
+      btn.setAttribute('aria-busy', 'false');
+    }
     btn.classList.toggle('is-playing', playing);
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     for (const toggle of btn.querySelectorAll('.anki-audio-toggle')) {
@@ -475,8 +590,36 @@ export function bindCardAudioPlayers(
     }
   }
 
+  function startPlayback(btn, audio) {
+    applyStoredRate(btn, audio);
+    const needsBuffer = typeof audio.readyState === 'number' && audio.readyState < 3;
+    if (needsBuffer) {
+      setControlLoading(btn, true);
+    } else {
+      setControlPlaying(btn, true);
+    }
+    const result = audio.play?.();
+    if (result && typeof result.then === 'function') {
+      result.then(() => {
+        if (disposed) return;
+        const ready = typeof audio.readyState !== 'number' || audio.readyState >= 3;
+        if (!audio.paused && !audio.ended && ready) {
+          setControlPlaying(btn, true);
+          startProgressLoop();
+        }
+      }).catch(() => {
+        if (!disposed) {
+          setControlLoading(btn, false);
+          setControlPlaying(btn, false);
+        }
+      });
+    }
+    if (!needsBuffer) startProgressLoop();
+  }
+
   function resetControl(btn, audio) {
-    btn.classList.remove('is-playing', 'has-progress');
+    btn.classList.remove('is-playing', 'is-loading', 'has-progress');
+    btn.setAttribute('aria-busy', 'false');
     setControlPlaying(btn, false);
     if (audio) {
       try { audio.currentTime = 0; } catch { /* ignore unready seek */ }
@@ -551,29 +694,22 @@ export function bindCardAudioPlayers(
     const runId = ++ttsGeneration;
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
     ttsAbort = controller;
-    btn.classList.add('is-loading');
+    setControlLoading(btn, true);
     setTtsStatus(btn, '', false);
     try {
       const url = await ttsLoader(clip, { signal: controller?.signal });
       if (disposed || runId !== ttsGeneration) return;
-      btn.classList.remove('is-loading');
       if (!url) {
+        setControlLoading(btn, false);
         setTtsStatus(btn, 'Audio unavailable', true);
         return;
       }
       audio.src = url;
       btn.setAttribute('data-tts-loaded', '1');
-      setControlPlaying(btn, true);
-      const result = audio.play?.();
-      if (result && typeof result.catch === 'function') {
-        result.catch(() => {
-          if (!disposed) setControlPlaying(btn, false);
-        });
-      }
-      startProgressLoop();
+      startPlayback(btn, audio);
     } catch (err) {
       if (disposed || runId !== ttsGeneration || err?.name === 'AbortError') return;
-      btn.classList.remove('is-loading');
+      setControlLoading(btn, false);
       const rateLimited = err?.status === 429 || err?.code === 'rate_limited';
       setTtsStatus(btn, rateLimited ? 'Audio limit reached' : 'Audio unavailable', true);
     }
@@ -582,20 +718,27 @@ export function bindCardAudioPlayers(
   function toggleAt(btn) {
     const audio = btn.querySelector('audio');
     if (!audio) return;
-    if (btn.classList.contains('anki-tts-btn') && btn.classList.contains('is-loading')) {
+    if (btn.classList.contains('anki-tts-btn') && btn.classList.contains('is-loading')
+      && btn.getAttribute('data-tts-loaded') !== '1') {
       if (ttsAbort) {
         ttsAbort.abort();
         ttsAbort = null;
       }
       ttsGeneration += 1;
-      btn.classList.remove('is-loading');
+      setControlLoading(btn, false);
+      return;
+    }
+    if (btn.classList.contains('is-loading')) {
+      audio.pause();
+      setControlLoading(btn, false);
+      setControlPlaying(btn, false);
       return;
     }
     const isUnloadedTts = btn.classList.contains('anki-tts-btn') && btn.getAttribute('data-tts-loaded') !== '1';
     const shouldPlay = isUnloadedTts || audio.paused;
     for (const otherBtn of buttons) {
       if (otherBtn === btn) continue;
-      otherBtn.classList.remove('is-loading');
+      setControlLoading(otherBtn, false);
       const otherAudio = otherBtn.querySelector('audio');
       if (otherAudio) {
         otherAudio.pause();
@@ -607,15 +750,7 @@ export function bindCardAudioPlayers(
       return;
     }
     if (shouldPlay) {
-      applyStoredRate(btn, audio);
-      setControlPlaying(btn, true);
-      const result = audio.play?.();
-      if (result && typeof result.catch === 'function') {
-        result.catch(() => {
-          if (!disposed) setControlPlaying(btn, false);
-        });
-      }
-      startProgressLoop();
+      startPlayback(btn, audio);
     } else {
       audio.pause();
       setControlPlaying(btn, false);
@@ -632,6 +767,7 @@ export function bindCardAudioPlayers(
   }
 
   for (const btn of buttons) {
+    if (btn.getAttribute('data-audio-pending') === '1') continue;
     const audio = btn.querySelector('audio');
     if (!audio) continue;
     resetControl(btn, null);
@@ -639,6 +775,32 @@ export function bindCardAudioPlayers(
 
     listen(audio, 'loadedmetadata', () => applyLongLayout(btn, audio));
     listen(audio, 'durationchange', () => applyLongLayout(btn, audio));
+    listen(audio, 'waiting', () => {
+      if (!audio.paused && !audio.ended) setControlLoading(btn, true);
+    });
+    listen(audio, 'playing', () => {
+      setControlPlaying(btn, true);
+      startProgressLoop();
+    });
+    listen(audio, 'canplay', () => {
+      const pendingTts = btn.classList.contains('anki-tts-btn') && btn.getAttribute('data-tts-loaded') !== '1';
+      if (btn.classList.contains('is-loading') && !pendingTts && !audio.paused && !audio.ended) {
+        setControlPlaying(btn, true);
+        startProgressLoop();
+      }
+    });
+    listen(audio, 'pause', () => {
+      const pendingTts = btn.classList.contains('anki-tts-btn') && btn.getAttribute('data-tts-loaded') !== '1';
+      if (btn.classList.contains('is-loading') && !pendingTts) setControlLoading(btn, false);
+    });
+    listen(audio, 'error', () => {
+      setControlLoading(btn, false);
+      setControlPlaying(btn, false);
+    });
+    listen(audio, 'abort', () => {
+      setControlLoading(btn, false);
+      setControlPlaying(btn, false);
+    });
     listen(audio, 'ended', () => resetControl(btn, audio));
 
     listen(btn, 'click', (e) => e.stopPropagation());

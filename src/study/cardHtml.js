@@ -103,7 +103,8 @@ function rewriteMedia(html, mediaMap, { mediaPending = false } = {}) {
   if (!html) return '';
   let next = html.replace(/\[sound:([^\]]+)\]/gi, (_, file) => {
     const url = resolveMediaUrl(file, mediaMap);
-    return url ? `<audio controls src="${url}"></audio>` : '';
+    if (url) return `<audio controls src="${url}"></audio>`;
+    return mediaPending ? '<audio data-audio-pending="1"></audio>' : '';
   });
   next = next.replace(/<img\b([^>]*?)>/gi, (tag, attrs) => {
     const srcMatch = attrs.match(/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);

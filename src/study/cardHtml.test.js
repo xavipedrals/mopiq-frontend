@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { cardAudioCss, formatAudioRate, formatAudioTime, replaceAudioTagsWithPlayers } from './cardAudioPlayers.js';
+import {
+  bindCardAudioPlayers,
+  cardAudioCss,
+  formatAudioRate,
+  formatAudioTime,
+  replaceAudioTagsWithPlayers,
+} from './cardAudioPlayers.js';
 import {
   CARD_THEME,
   backHtml,
@@ -372,6 +378,14 @@ describe('imported custom Anki note models', () => {
     assert.match(rawTag, /class="play-pause-btn"/);
     assert.match(rawTag, /src="https:\/\/cdn\.example\/raw\.mp3"/);
 
+    const pendingDoc = cardDocument(
+      frontHtml({ question: 'Listen: [sound:clip.wav]', answer: '', noteFields: ['Listen: [sound:clip.wav]', ''] }, {}, { mediaPending: true }),
+      { dark: false },
+    );
+    assert.match(pendingDoc, /class="play-pause-btn is-loading"/);
+    assert.match(pendingDoc, /data-audio-pending="1"/);
+    assert.match(pendingDoc, /class="anki-audio-tint-arc"/);
+
     assert.equal(formatAudioTime(0), '0:00');
     assert.equal(formatAudioTime(8), '0:08');
     assert.equal(formatAudioTime(65), '1:05');
@@ -380,6 +394,144 @@ describe('imported custom Anki note models', () => {
     assert.equal(formatAudioRate(2), '2x');
     assert.match(cardAudioCss(false), /#0A7AFF/);
     assert.match(cardAudioCss(true), /#67E8F9/);
+    assert.match(soundDoc, /class="anki-audio-tint-track"/);
+    assert.match(soundDoc, /class="anki-audio-tint-arc"/);
+    assert.match(cardAudioCss(false), /\.play-pause-btn\.is-loading \.anki-audio-play-background/);
+    assert.match(cardAudioCss(false), /rgba\(10, 122, 255, 0\.11\)/);
+    assert.match(cardAudioCss(true), /rgba\(103, 232, 249, 0\.14\)/);
+    assert.match(cardAudioCss(false), /@keyframes anki-audio-tint-spin/);
+    assert.match(cardAudioCss(false), /@keyframes anki-audio-tint-breathe/);
+  });
+
+  it('toggles is-loading while downloading audio or generating TTS and transitions to playing', async () => {
+    function makeEl(classes = [], attrs = {}) {
+      const classSet = new Set(classes);
+      const attrMap = new Map(Object.entries(attrs));
+      const listeners = new Map();
+      return {
+        classList: {
+          add: (...names) => names.forEach((n) => classSet.add(n)),
+          remove: (...names) => names.forEach((n) => classSet.delete(n)),
+          contains: (n) => classSet.has(n),
+          toggle: (n, force) => {
+            const next = typeof force === 'boolean' ? force : !classSet.has(n);
+            if (next) classSet.add(n); else classSet.delete(n);
+            return next;
+          },
+        },
+        getAttribute: (k) => (attrMap.has(k) ? attrMap.get(k) : null),
+        setAttribute: (k, v) => attrMap.set(k, String(v)),
+        addEventListener: (ev, fn) => {
+          if (!listeners.has(ev)) listeners.set(ev, new Set());
+          listeners.get(ev).add(fn);
+        },
+        removeEventListener: (ev, fn) => listeners.get(ev)?.delete(fn),
+        dispatch: (ev, payload = { preventDefault() {}, stopPropagation() {} }) => {
+          for (const fn of listeners.get(ev) || []) fn(payload);
+        },
+      };
+    }
+
+    // 1. Regular downloaded audio (readyState < 3 -> loading -> playing -> waiting -> loading -> cancel)
+    const audioEl = Object.assign(makeEl(), {
+      readyState: 1,
+      paused: true,
+      ended: false,
+      currentTime: 0,
+      duration: 3,
+      play() {
+        this.paused = false;
+        return Promise.resolve();
+      },
+      pause() {
+        this.paused = true;
+      },
+    });
+    const toggleEl = makeEl(['anki-audio-compact', 'anki-audio-toggle']);
+    const downloadBtn = Object.assign(makeEl(['play-pause-btn']), {
+      querySelector: (sel) => (sel === 'audio' ? audioEl : null),
+      querySelectorAll: (sel) => (sel === '.anki-audio-toggle' ? [toggleEl] : []),
+    });
+
+    // 2. TTS audio (generating via ttsLoader -> loading -> playing)
+    let resolveTts;
+    const ttsAudio = Object.assign(makeEl(), {
+      readyState: 4,
+      paused: true,
+      ended: false,
+      currentTime: 0,
+      duration: 2,
+      src: '',
+      play() {
+        this.paused = false;
+        return Promise.resolve();
+      },
+      pause() {
+        this.paused = true;
+      },
+    });
+    const ttsToggle = makeEl(['anki-audio-compact', 'anki-audio-toggle']);
+    const ttsBtn = Object.assign(
+      makeEl(['play-pause-btn', 'anki-tts-btn'], {
+        'data-tts-lang': 'es-ES',
+        'data-tts-text': 'la madrugada',
+        'data-tts-loaded': '0',
+      }),
+      {
+        querySelector: (sel) => (sel === 'audio' ? ttsAudio : null),
+        querySelectorAll: (sel) => (sel === '.anki-audio-toggle' ? [ttsToggle] : []),
+      },
+    );
+
+    const fakeDoc = {
+      defaultView: null,
+      querySelectorAll: (sel) => (sel === '.play-pause-btn' ? [downloadBtn, ttsBtn] : []),
+      getElementById: () => null,
+      querySelector: () => null,
+    };
+
+    const cleanup = bindCardAudioPlayers(fakeDoc, {
+      ttsLoader: () => new Promise((resolve) => { resolveTts = resolve; }),
+    });
+
+    try {
+      // Tap downloading audio when readyState < 3 -> enters is-loading
+      toggleEl.dispatch('click');
+      assert.equal(downloadBtn.classList.contains('is-loading'), true);
+      assert.equal(downloadBtn.classList.contains('is-playing'), false);
+      assert.equal(downloadBtn.getAttribute('aria-busy'), 'true');
+
+      // Browser finishes buffering and emits playing -> exits is-loading, enters is-playing
+      audioEl.readyState = 4;
+      audioEl.dispatch('playing');
+      assert.equal(downloadBtn.classList.contains('is-loading'), false);
+      assert.equal(downloadBtn.classList.contains('is-playing'), true);
+
+      // Network stall mid-playback -> waiting re-enters is-loading
+      audioEl.dispatch('waiting');
+      assert.equal(downloadBtn.classList.contains('is-loading'), true);
+      assert.equal(downloadBtn.classList.contains('is-playing'), false);
+
+      // Tapping while buffering cancels playback and clears is-loading
+      toggleEl.dispatch('click');
+      assert.equal(downloadBtn.classList.contains('is-loading'), false);
+      assert.equal(audioEl.paused, true);
+
+      // Tap TTS -> enters is-loading while generating
+      ttsToggle.dispatch('click');
+      assert.equal(ttsBtn.classList.contains('is-loading'), true);
+      assert.equal(ttsBtn.getAttribute('aria-busy'), 'true');
+
+      // TTS finishes generating -> transitions to is-playing
+      resolveTts('blob:tts-ready');
+      await Promise.resolve();
+      await Promise.resolve();
+      assert.equal(ttsBtn.classList.contains('is-loading'), false);
+      assert.equal(ttsBtn.classList.contains('is-playing'), true);
+      assert.equal(ttsAudio.src, 'blob:tts-ready');
+    } finally {
+      cleanup();
+    }
   });
 
   it('renders inline 60px anki-tts play buttons and sanitizes note-model CSS safely', () => {
