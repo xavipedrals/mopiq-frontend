@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { cardDocument } from './cardHtml.js';
 import {
   SHOW_ANSWERS_KEY,
+  cardViewerShortcutAction,
   readShowAnswers,
   relativeReviewLabel,
   replacementAfterRemoval,
@@ -67,5 +68,56 @@ describe('card viewer document', () => {
     assert.match(html, /margin-top: auto !important/);
     assert.match(html, /margin-bottom: auto !important/);
     assert.equal(html.includes('font-size: 14pt'), false);
+  });
+});
+
+describe('card viewer keyboard shortcuts', () => {
+  it('maps Left/Right arrows to previous/next and Space to toggleSide', () => {
+    assert.equal(cardViewerShortcutAction({ key: 'ArrowLeft' }), 'previous');
+    assert.equal(cardViewerShortcutAction({ key: 'ArrowRight' }), 'next');
+    assert.equal(cardViewerShortcutAction({ code: 'Space', key: ' ' }), 'toggleSide');
+    assert.equal(cardViewerShortcutAction({ code: 'Space', key: ' ', repeat: true }), 'consume');
+  });
+
+  it('disables Space when showAnswers is always on, while keeping arrows active', () => {
+    assert.equal(cardViewerShortcutAction({ code: 'Space', key: ' ' }, { showAnswers: true }), null);
+    assert.equal(cardViewerShortcutAction({ key: 'ArrowLeft' }, { showAnswers: true }), 'previous');
+    assert.equal(cardViewerShortcutAction({ key: 'ArrowRight' }, { showAnswers: true }), 'next');
+  });
+
+  it('ignores shortcuts while typing, when modifiers are held, or when a menu is open', () => {
+    const inputTarget = { tagName: 'INPUT', closest: () => ({}) };
+    assert.equal(cardViewerShortcutAction({ key: 'ArrowLeft', target: inputTarget }), null);
+    assert.equal(cardViewerShortcutAction({ code: 'Space', key: ' ', target: inputTarget }), null);
+    assert.equal(cardViewerShortcutAction({ key: 'Escape', target: inputTarget }), null);
+    assert.equal(cardViewerShortcutAction({ key: 'Escape', target: inputTarget }, { menuOpen: true }), 'closeMenu');
+
+    for (const mod of ['ctrlKey', 'metaKey', 'altKey', 'shiftKey']) {
+      assert.equal(cardViewerShortcutAction({ key: 'ArrowLeft', [mod]: true }), null);
+      assert.equal(cardViewerShortcutAction({ code: 'Space', key: ' ', [mod]: true }), null);
+    }
+
+    assert.equal(cardViewerShortcutAction({ key: 'ArrowRight' }, { menuOpen: true }), null);
+    assert.equal(cardViewerShortcutAction({ code: 'Space', key: ' ' }, { menuOpen: true }), null);
+    assert.equal(cardViewerShortcutAction({ key: 'Escape' }, { menuOpen: true }), 'closeMenu');
+    assert.equal(cardViewerShortcutAction({ key: 'Escape' }), 'dismiss');
+    assert.equal(cardViewerShortcutAction({ key: 'ArrowLeft', defaultPrevented: true }), null);
+  });
+
+  it('allows Space from card list rows and hint button, but not from other buttons or links', () => {
+    const cardOpenRow = {
+      closest(selector) {
+        if (selector.includes('input')) return null;
+        return selector.includes('button:not(.card-open)') ? null : {};
+      },
+    };
+    const toolbarButton = {
+      closest(selector) {
+        if (selector.includes('input')) return null;
+        return selector.includes('button:not(.card-open)') ? {} : null;
+      },
+    };
+    assert.equal(cardViewerShortcutAction({ code: 'Space', key: ' ', target: cardOpenRow }), 'toggleSide');
+    assert.equal(cardViewerShortcutAction({ code: 'Space', key: ' ', target: toolbarButton }), null);
   });
 });

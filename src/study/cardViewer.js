@@ -27,6 +27,39 @@ export function viewerCanGoNext(index, loadedCount, hasMore) {
   return index + 1 < loadedCount || Boolean(hasMore);
 }
 
+const VIEWER_TYPING_SELECTOR = 'input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="textbox"]';
+const VIEWER_SPACE_BLOCKED_SELECTOR = 'button:not(.card-open):not(.hint), a, [role="button"], summary';
+
+export function isCardViewerTypingTarget(target) {
+  return Boolean(
+    target
+    && (
+      target.isContentEditable
+      || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+      || target.closest?.(VIEWER_TYPING_SELECTOR)
+    )
+  );
+}
+
+export function cardViewerShortcutAction(event, { menuOpen = false, showAnswers = false } = {}) {
+  if (!event || event.defaultPrevented || event.isComposing || event.keyCode === 229) return null;
+  const typing = isCardViewerTypingTarget(event.target);
+  if (event.key === 'Escape') {
+    if (menuOpen) return 'closeMenu';
+    return typing ? null : 'dismiss';
+  }
+  if (typing || menuOpen) return null;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return null;
+  if (event.key === 'ArrowLeft') return 'previous';
+  if (event.key === 'ArrowRight') return 'next';
+  if (event.code === 'Space' || event.key === ' ') {
+    if (showAnswers) return null;
+    if (event.target?.closest?.(VIEWER_SPACE_BLOCKED_SELECTOR)) return null;
+    return event.repeat ? 'consume' : 'toggleSide';
+  }
+  return null;
+}
+
 // Same window test as the iOS card viewer: a wide, landscape-enough pane
 // puts previous and next beside the card.
 export function usesWideCardViewer(width, height) {

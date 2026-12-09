@@ -263,6 +263,7 @@ import { canRequestCardTts, createCardTtsCache } from '../study/cardTtsPlayer';
 import { backHtml, cardDocument, frontHtml } from '../study/cardHtml';
 import { cardEditableOnWeb, extractMediaFilenames } from '../study/cardFields';
 import {
+  cardViewerShortcutAction,
   readShowAnswers,
   relativeReviewLabel,
   usesWideCardViewer,
@@ -441,22 +442,25 @@ export default {
   },
   created() {
     this.onKey = (event) => {
-      if (!this.open) return;
-      const typing = event.target?.closest?.('input, textarea, select, [contenteditable="true"]');
-      if (event.key === 'Escape') {
-        if (this.menuOpen) {
-          event.preventDefault();
-          this.closeMenu();
-          return;
-        }
-        if (!typing) this.dismiss();
+      if (!this.open || this.hasBlockingModal()) return;
+      const action = cardViewerShortcutAction(event, {
+        menuOpen: this.menuOpen,
+        showAnswers: this.showAnswers,
+      });
+      if (!action) return;
+      if (action === 'closeMenu') {
+        event.preventDefault();
+        this.closeMenu();
         return;
       }
-      if (typing || this.menuOpen) return;
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault();
-        this.step(event.key === 'ArrowLeft' ? -1 : 1);
+      if (action === 'dismiss') {
+        this.dismiss();
+        return;
       }
+      event.preventDefault();
+      if (action === 'previous') this.step(-1);
+      else if (action === 'next') this.step(1);
+      else if (action === 'toggleSide') this.toggleSide();
     };
     this.onReposition = () => {
       if (this.menuOpen) this.positionMenu();
@@ -471,6 +475,8 @@ export default {
     window.addEventListener('resize', this.onReposition);
   },
   beforeUnmount() {
+    this.cleanupFrameKey?.();
+    this.cleanupFrameKey = null;
     this.cleanupCardAudio?.();
     this.observer?.disconnect();
     this.unsubscribeTheme?.();
@@ -479,6 +485,14 @@ export default {
     document.documentElement.classList.remove('card-viewer-open');
   },
   methods: {
+    hasBlockingModal() {
+      const root = this.$refs.root;
+      const modals = document.querySelectorAll('[aria-modal="true"]');
+      for (const modal of modals) {
+        if (modal !== root) return true;
+      }
+      return false;
+    },
     dismiss() {
       this.menuOpen = false;
       this.$emit('dismiss');
@@ -656,6 +670,11 @@ export default {
       if (doc.__mopiqViewerBound) return;
       try {
         doc.__mopiqViewerBound = true;
+        this.cleanupFrameKey?.();
+        doc.addEventListener('keydown', this.onKey);
+        this.cleanupFrameKey = () => {
+          try { doc.removeEventListener('keydown', this.onKey); } catch { /* frame navigated away */ }
+        };
         let startX = 0;
         let startY = 0;
         let tracking = false;
