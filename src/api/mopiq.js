@@ -56,11 +56,13 @@ import {
 import { buildOcclusionCards } from '../study/imageOcclusion';
 import {
   ANKI_IMPORT_BUCKET,
+  applyDynamicAnkiLimits,
   ankiSizeErrorCode,
   bucketForSource,
   edgeForSource,
   fileMatchesSource,
   fileTooLarge,
+  formatAnkiLimit,
   MAGIC_IMPORT_BUCKET,
   magicImportObjectPath,
   mapImportJob,
@@ -846,6 +848,41 @@ function encodeTusMeta(value) {
   return btoa(binary);
 }
 
+function patchTusChunk(uploadUrl, headers, chunk, onChunkProgress) {
+  if (typeof XMLHttpRequest !== 'function') {
+    return fetch(uploadUrl, { method: 'PATCH', headers, body: chunk }).then(async (res) => ({
+      ok: res.ok,
+      status: res.status,
+      uploadOffset: res.headers.get('upload-offset'),
+      text: res.ok ? '' : await res.text().catch(() => `HTTP ${res.status}`),
+    }));
+  }
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PATCH', uploadUrl, true);
+    for (const [key, value] of Object.entries(headers)) {
+      xhr.setRequestHeader(key, value);
+    }
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.loaded >= 0) {
+        onChunkProgress?.(Math.min(chunk.size, event.loaded));
+      }
+    };
+    xhr.onload = () => {
+      const ok = xhr.status >= 200 && xhr.status < 300;
+      resolve({
+        ok,
+        status: xhr.status,
+        uploadOffset: xhr.getResponseHeader('upload-offset'),
+        text: ok ? '' : (xhr.responseText || `HTTP ${xhr.status}`),
+      });
+    };
+    xhr.onerror = () => reject(new Error('Upload interrupted'));
+    xhr.onabort = () => reject(new Error('Upload cancelled'));
+    xhr.send(chunk);
+  });
+}
+
 async function uploadResumableToStorage(bucket, storagePath, file, onProgress) {
   const token = await getAccessToken();
   if (!token) throw new MagicImportError('Sign in to import cards');
@@ -888,25 +925,28 @@ async function uploadResumableToStorage(bucket, storagePath, file, onProgress) {
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
         const authToken = (await getAccessToken()) || token;
-        const patchRes = await fetch(uploadUrl, {
-          method: 'PATCH',
-          headers: {
-            Authorization: `Bearer ${authToken}`,
-            apikey: supabaseAnonKey,
-            'Tus-Resumable': '1.0.0',
-            'Upload-Offset': String(offset),
-            'Content-Type': 'application/offset+octet-stream',
-          },
-          body: chunk,
+        const patchHeaders = {
+          Authorization: `Bearer ${authToken}`,
+          apikey: supabaseAnonKey,
+          'Tus-Resumable': '1.0.0',
+          'Upload-Offset': String(offset),
+          'Content-Type': 'application/offset+octet-stream',
+        };
+        const patchRes = await patchTusChunk(uploadUrl, patchHeaders, chunk, (chunkLoaded) => {
+          onProgress?.({ loaded: Math.min(offset + chunkLoaded, file.size), total: file.size });
         });
         if (patchRes.ok) {
-          const nextOffset = Number(patchRes.headers.get('upload-offset'));
+          const nextOffset = Number(patchRes.uploadOffset);
           offset = Number.isFinite(nextOffset) && nextOffset > offset ? nextOffset : end;
-          onProgress?.({ loaded: Math.min(offset, file.size), total: file.size });
+          onProgress?.({
+            loaded: Math.min(offset, file.size),
+            total: file.size,
+            done: offset >= file.size,
+          });
           uploaded = true;
           break;
         }
-        lastError = await patchRes.text().catch(() => `HTTP ${patchRes.status}`);
+        lastError = patchRes.text || `HTTP ${patchRes.status}`;
         if (patchRes.status >= 400 && patchRes.status < 500 && patchRes.status !== 409 && patchRes.status !== 429) {
           break;
         }
@@ -939,12 +979,177 @@ async function uploadResumableToStorage(bucket, storagePath, file, onProgress) {
   }
 }
 
+const GCS_DEFAULT_CHUNK_BYTES = 8 * 1024 * 1024;
+
+function parseGcsRangeNextOffset(rangeHeader) {
+  const match = /bytes=0-(\d+)/i.exec(String(rangeHeader || ''));
+  if (!match) return null;
+  const lastByte = Number(match[1]);
+  return Number.isFinite(lastByte) && lastByte >= 0 ? lastByte + 1 : null;
+}
+
+function putGcsChunk(uploadUrl, headers, chunk, onChunkProgress) {
+  if (typeof XMLHttpRequest === 'undefined') {
+    return fetch(uploadUrl, { method: 'PUT', headers, body: chunk }).then(async (res) => ({
+      status: res.status,
+      range: res.headers.get('range'),
+      text: (res.ok || res.status === 308) ? '' : await res.text().catch(() => `HTTP ${res.status}`),
+    }));
+  }
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', uploadUrl, true);
+    for (const [key, value] of Object.entries(headers)) {
+      xhr.setRequestHeader(key, value);
+    }
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.loaded >= 0) {
+        onChunkProgress?.(Math.min(chunk.size, event.loaded));
+      }
+    };
+    xhr.onload = () => {
+      const ok = (xhr.status >= 200 && xhr.status < 300) || xhr.status === 308;
+      resolve({
+        status: xhr.status,
+        range: xhr.getResponseHeader('range'),
+        text: ok ? '' : (xhr.responseText || `HTTP ${xhr.status}`),
+      });
+    };
+    xhr.onerror = () => reject(new Error('Upload interrupted'));
+    xhr.onabort = () => reject(new Error('Upload cancelled'));
+    xhr.send(chunk);
+  });
+}
+
+async function queryGcsUploadOffset(uploadUrl, totalBytes) {
+  try {
+    const res = await fetch(uploadUrl, {
+      method: 'PUT',
+      headers: {
+        'Content-Range': `bytes */${totalBytes}`,
+      },
+    });
+    if (res.status >= 200 && res.status < 300) return totalBytes;
+    if (res.status === 308) {
+      return parseGcsRangeNextOffset(res.headers.get('range')) ?? 0;
+    }
+  } catch {
+    // Ignore probe errors; caller will retry from current offset.
+  }
+  return null;
+}
+
+async function uploadResumableToGcs(uploadUrl, file, contentType, chunkSizeBytes, onProgress) {
+  const quantum = 256 * 1024;
+  const rawChunk = Number(chunkSizeBytes) || GCS_DEFAULT_CHUNK_BYTES;
+  const chunkSize = Math.max(quantum, Math.floor(rawChunk / quantum) * quantum);
+  onProgress?.({ loaded: 0, total: file.size });
+
+  let offset = 0;
+  while (offset < file.size) {
+    const end = Math.min(offset + chunkSize, file.size);
+    const chunk = file.slice(offset, end);
+    let uploaded = false;
+    let lastError = '';
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const res = await putGcsChunk(
+          uploadUrl,
+          {
+            'Content-Type': contentType,
+            'Content-Range': `bytes ${offset}-${end - 1}/${file.size}`,
+          },
+          chunk,
+          (chunkLoaded) => {
+            onProgress?.({ loaded: Math.min(offset + chunkLoaded, file.size), total: file.size });
+          },
+        );
+        if (res.status >= 200 && res.status < 300) {
+          offset = file.size;
+          onProgress?.({ loaded: file.size, total: file.size, done: true });
+          uploaded = true;
+          break;
+        }
+        if (res.status === 308) {
+          const next = parseGcsRangeNextOffset(res.range);
+          offset = next !== null && next > offset ? next : end;
+          onProgress?.({ loaded: Math.min(offset, file.size), total: file.size, done: offset >= file.size });
+          uploaded = true;
+          break;
+        }
+        lastError = res.text || `HTTP ${res.status}`;
+        if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) {
+          break;
+        }
+        const synced = await queryGcsUploadOffset(uploadUrl, file.size);
+        if (synced !== null && synced >= 0 && synced <= file.size) {
+          offset = synced;
+          onProgress?.({ loaded: Math.min(offset, file.size), total: file.size, done: offset >= file.size });
+          if (offset >= end) {
+            uploaded = true;
+            break;
+          }
+        }
+      } catch (err) {
+        lastError = err instanceof Error ? err.message : 'Upload interrupted';
+      }
+      await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+    }
+    if (!uploaded) {
+      throw new MagicImportError(lastError || 'Could not upload this file', { code: 'upload_failed' });
+    }
+  }
+}
+
+async function requestAnkiUploadSession(jobId, file, contentType) {
+  const token = await getAccessToken();
+  if (!token) return null;
+  try {
+    const res = await fetch(`${supabaseUrl.replace(/\/$/, '')}/functions/v1/create_import_upload_session_v1`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        apikey: supabaseAnonKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        kind: 'apkg',
+        jobId,
+        fileName: file.name,
+        fileSizeBytes: file.size,
+        contentType,
+      }),
+    });
+    if (!res.ok) {
+      if (res.status === 400) {
+        const data = await res.json().catch(() => ({}));
+        if (data?.code === 'anki_file_too_large_free' || data?.code === 'file_too_large' || data?.code === 'file_type') {
+          throw new MagicImportError(data?.error || 'Could not upload this file', { code: data.code });
+        }
+      }
+      return null;
+    }
+    return await res.json().catch(() => null);
+  } catch (err) {
+    if (err instanceof MagicImportError) throw err;
+    return null;
+  }
+}
+
 async function uploadMagicSource(userId, file, bucket = MAGIC_IMPORT_BUCKET, onProgress = null) {
   const jobId = crypto.randomUUID();
   const storagePath = magicImportObjectPath(userId, jobId, file.name);
-  if (bucket === ANKI_IMPORT_BUCKET && file.size > TUS_CHUNK_BYTES) {
-    await uploadResumableToStorage(bucket, storagePath, file, onProgress);
-    return { jobId, storagePath };
+  if (bucket === ANKI_IMPORT_BUCKET) {
+    const contentType = file.type || 'application/octet-stream';
+    const session = await requestAnkiUploadSession(jobId, file, contentType);
+    if (session?.provider === 'gcs' && session.uploadUrl && session.storagePath) {
+      await uploadResumableToGcs(session.uploadUrl, file, contentType, session.chunkSizeBytes, onProgress);
+      return { jobId, storagePath: session.storagePath };
+    }
+    if (file.size > TUS_CHUNK_BYTES) {
+      await uploadResumableToStorage(bucket, storagePath, file, onProgress);
+      return { jobId, storagePath };
+    }
   }
   onProgress?.({ loaded: 0, total: file.size });
   const { error } = await supabase.storage.from(bucket).upload(storagePath, file, {
@@ -952,7 +1157,7 @@ async function uploadMagicSource(userId, file, bucket = MAGIC_IMPORT_BUCKET, onP
     contentType: file.type || undefined,
   });
   if (error) throw new MagicImportError(error.message || 'Could not upload this file', { code: 'upload_failed' });
-  onProgress?.({ loaded: file.size, total: file.size });
+  onProgress?.({ loaded: file.size, total: file.size, done: true });
   return { jobId, storagePath };
 }
 
@@ -990,6 +1195,21 @@ async function deckFromImport(started, { name, topic, existingDeckId }) {
   return prependCachedDeck(deck);
 }
 
+let ankiLimitsLoaded = false;
+
+export async function refreshAnkiImportLimits() {
+  if (ankiLimitsLoaded) return;
+  try {
+    const { data, error } = await supabase.rpc('get_anki_import_limits_v1');
+    if (!error && data && typeof data === 'object') {
+      applyDynamicAnkiLimits(data);
+      ankiLimitsLoaded = true;
+    }
+  } catch {
+    // Keep built-in defaults if offline or RPC not deployed yet.
+  }
+}
+
 export async function fetchMagicImportJob(jobId) {
   const shared = await supabase.rpc('get_ai_generation_job_v1', { p_job_id: jobId });
   if (!shared.error && shared.data) return mapImportJob(shared.data);
@@ -1010,6 +1230,7 @@ export async function startMagicImport({
   generationInstructions = '',
   targetSubdeckId = null,
   isPremium = false,
+  keepStudyProgress = true,
   onUploadProgress = null,
 } = {}) {
   if (!deckId && isPersonalDeckTopic(topic) && !await supportsPersonalDeckTopics()) throw new Error('Personal topics unavailable');
@@ -1054,10 +1275,11 @@ export async function startMagicImport({
       throw new MagicImportError('That file type is not supported for this import', { code: 'file_type' });
     }
     if (source === 'anki') {
+      await refreshAnkiImportLimits();
       const sizeCode = ankiSizeErrorCode(file.size, isPremium);
       if (sizeCode === 'anki_file_too_large_free') {
         throw new MagicImportError(
-          'Free accounts can import .apkg files up to 80 MB. Upgrade to Mopiq Plus to import files up to 3 GB.',
+          `Free accounts can import .apkg files up to ${formatAnkiLimit(false)}. Upgrade to Mopiq Plus to import files up to ${formatAnkiLimit(true)}.`,
           { code: sizeCode },
         );
       }
@@ -1072,7 +1294,11 @@ export async function startMagicImport({
     const uploaded = await uploadMagicSource(userId, file, bucketForSource(source), onUploadProgress);
     body.jobId = uploaded.jobId;
     body.storagePath = uploaded.storagePath;
-    if (source !== 'anki') body.sourceKind = source;
+    if (source === 'anki') {
+      body.keepStudyProgress = keepStudyProgress !== false;
+    } else {
+      body.sourceKind = source;
+    }
   }
 
   let started;

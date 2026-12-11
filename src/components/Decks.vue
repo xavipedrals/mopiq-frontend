@@ -10,21 +10,25 @@
     >
       <button type="button" class="sheet-backdrop" :aria-label="$t('common.close')" @click="closeCreate"></button>
       <section class="sheet" :class="sheetClass">
-        <header class="sheet-header">
+        <header class="sheet-header" :class="{ 'has-status-pill': Boolean(magicStatusPill) }">
           <button
             type="button"
             class="sheet-nav glass-action glass-action--icon"
-            :aria-label="isRootPage ? $t('common.close') : $t('common.back')"
+            :aria-label="showCloseNav ? $t('common.close') : $t('common.back')"
             :disabled="saving"
             @click="onNav"
           >
-            <svg v-if="isRootPage" viewBox="0 0 24 24" aria-hidden="true">
+            <svg v-if="showCloseNav" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
             <svg v-else viewBox="0 0 24 24" aria-hidden="true">
               <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
+          <span v-if="magicStatusPill" class="sheet-status-pill" :class="`tone-${magicStatusPill.tone}`">
+            <span class="sheet-status-dot" aria-hidden="true"></span>
+            <span>{{ magicStatusPill.label }}</span>
+          </span>
         </header>
 
         <div class="sheet-page">
@@ -167,6 +171,7 @@
               :is-premium="isPremium"
               @busy="saving = $event"
               @layout="magicLayout = $event"
+              @status-pill="magicStatusPill = $event"
               @queued="onMagicQueued"
               @background="onMagicBackground"
               @done="onMagicDone"
@@ -241,6 +246,7 @@ export default {
       appOnlyNameKey: 'decks.magicAiPrompt',
       magicSource: 'aiPrompt',
       magicLayout: '',
+      magicStatusPill: null,
       storeUrl: APP_STORE_URL,
     };
   },
@@ -257,6 +263,12 @@ export default {
     isRootPage() {
       return this.page === 'options';
     },
+    isAnkiProgressLayout() {
+      return this.page === 'magicImport' && this.magicLayout === 'anki-progress';
+    },
+    showCloseNav() {
+      return this.isRootPage || this.isAnkiProgressLayout;
+    },
     titleId() {
       return {
         options: 'add-deck-title',
@@ -270,6 +282,7 @@ export default {
     },
     sheetClass() {
       if (this.page === 'magicImport' && this.magicLayout === 'pdf-pages') return 'sheet-pdf';
+      if (this.isAnkiProgressLayout) return 'sheet-anki-progress';
       return {
         options: 'sheet-options',
         magic: 'sheet-magic',
@@ -308,7 +321,10 @@ export default {
       if (['setName', 'pickTopic', 'spreadsheet'].includes(page)) {
         if (this.automaticTopic) this._topicModel?.nameChanged(this.name);
       } else this._topicModel?.cancel();
-      if (page !== 'magicImport') this.magicLayout = '';
+      if (page !== 'magicImport') {
+        this.magicLayout = '';
+        this.magicStatusPill = null;
+      }
       this.formError = '';
       this.$nextTick(() => {
         if (page === 'setName') this.$refs.nameInput?.focus();
@@ -339,6 +355,7 @@ export default {
       this.saving = false;
       this.appOnlyNameKey = 'decks.magicAiPrompt';
       this.magicLayout = '';
+      this.magicStatusPill = null;
     },
     go(page) {
       if (this.saving) return;
@@ -347,7 +364,7 @@ export default {
     },
     onNav() {
       if (this.saving) return;
-      if (this.isRootPage) this.closeCreate();
+      if (this.isRootPage || this.isAnkiProgressLayout) this.closeCreate();
       else this.pages = this.pages.slice(0, -1);
     },
     onEscape() {
@@ -556,12 +573,74 @@ export default {
 .sheet-wide { width: min(560px, 100%); }
 .sheet-pdf { width: min(920px, 100%); }
 .sheet-magic, .sheet-topics { width: min(520px, 100%); }
+.sheet-anki-progress {
+  width: min(444px, 100%);
+  height: min(568px, 92vh);
+  border-radius: 28px;
+}
+.sheet-anki-progress .sheet-page {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0 22px;
+}
+.sheet-anki-progress .step {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+}
 .sheet-header {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   padding: 14px 20px 0;
   flex: 0 0 auto;
+}
+.sheet-header.has-status-pill {
+  justify-content: space-between;
+  padding: 16px 18px 0;
+}
+.sheet-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--blue-button) 12%, transparent);
+  color: var(--blue-button);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.sheet-status-pill.tone-import {
+  background: color-mix(in srgb, var(--stat-indigo, #5856D6) 12%, transparent);
+  color: var(--stat-indigo, #5856D6);
+}
+.sheet-status-pill.tone-done {
+  background: var(--quiz-green-soft, #DCFCE7);
+  color: var(--quiz-green, #16A34A);
+}
+.sheet-status-pill.tone-error {
+  background: var(--quiz-red-soft, #FEE2E2);
+  color: var(--error, #DC2626);
+}
+.sheet-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: sheet-pill-pulse 1.4s ease-in-out infinite;
+}
+.sheet-status-pill.tone-done .sheet-status-dot,
+.sheet-status-pill.tone-error .sheet-status-dot {
+  animation: none;
+}
+@keyframes sheet-pill-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-status-dot { animation: none; }
 }
 .sheet-nav {
   display: inline-flex;

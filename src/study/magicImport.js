@@ -6,9 +6,19 @@ export const MAX_PROMPT_CHARS = 2000;
 export const MIN_NOTES_CHARS = 200;
 export const MAX_NOTES_CHARS = 400_000;
 export const MAX_IMPORT_BYTES = 100 * 1024 * 1024;
-export const MAX_ANKI_BYTES_FREE = 80 * 1024 * 1024;
+export const MAX_ANKI_BYTES_FREE = 500 * 1024 * 1024;
 export const MAX_ANKI_BYTES_PREMIUM = 3 * 1024 * 1024 * 1024;
 export const MAX_ANKI_BYTES = MAX_ANKI_BYTES_FREE;
+
+let runtimeFreeApkgBytes = MAX_ANKI_BYTES_FREE;
+let runtimePremiumApkgBytes = MAX_ANKI_BYTES_PREMIUM;
+
+export function applyDynamicAnkiLimits(limits) {
+  const freeBytes = Number(limits?.free?.max_apkg_bytes);
+  const premBytes = Number(limits?.premium?.max_apkg_bytes);
+  if (Number.isFinite(freeBytes) && freeBytes > 0) runtimeFreeApkgBytes = Math.floor(freeBytes);
+  if (Number.isFinite(premBytes) && premBytes > 0) runtimePremiumApkgBytes = Math.floor(premBytes);
+}
 
 // Tabler Icons (MIT), outline set. https://tabler.io/icons
 const ICONS = {
@@ -136,17 +146,25 @@ export function bucketForSource(sourceId) {
 }
 
 export function ankiMaxBytes(isPremium = false) {
-  return isPremium ? MAX_ANKI_BYTES_PREMIUM : MAX_ANKI_BYTES_FREE;
+  return isPremium ? runtimePremiumApkgBytes : runtimeFreeApkgBytes;
 }
 
 export function formatAnkiLimit(isPremium = false) {
-  return isPremium ? '3 GB' : '80 MB';
+  const bytes = ankiMaxBytes(isPremium);
+  const gb = 1024 * 1024 * 1024;
+  const mb = 1024 * 1024;
+  if (bytes >= gb) {
+    const v = bytes / gb;
+    return Number.isInteger(v) ? `${v} GB` : `${v.toFixed(1)} GB`;
+  }
+  const v = bytes / mb;
+  return Number.isInteger(v) ? `${v} MB` : `${v.toFixed(0)} MB`;
 }
 
 export function ankiSizeErrorCode(size, isPremium = false) {
   const bytes = Number(size);
-  if (bytes > MAX_ANKI_BYTES_PREMIUM) return 'file_too_large';
-  if (!isPremium && bytes > MAX_ANKI_BYTES_FREE) return 'anki_file_too_large_free';
+  if (bytes > runtimePremiumApkgBytes) return 'file_too_large';
+  if (!isPremium && bytes > runtimeFreeApkgBytes) return 'anki_file_too_large_free';
   return '';
 }
 
@@ -227,6 +245,90 @@ export function formatAnkiFileSize(bytes) {
   if (value >= 1024 * 1024) return `${(value / (1024 * 1024)).toFixed(1)} MB`;
   if (value >= 1024) return `${Math.max(1, Math.round(value / 1024))} KB`;
   return `${Math.round(value)} B`;
+}
+
+export function formatUploadSizePair(loadedBytes, totalBytes) {
+  const total = Number(totalBytes);
+  if (!Number.isFinite(total) || total <= 0) return '';
+  const loaded = Math.max(0, Math.min(total, Number(loadedBytes) || 0));
+  if (total >= 1024 * 1024 * 1024) {
+    const unit = 1024 * 1024 * 1024;
+    return `${(loaded / unit).toFixed(1)} / ${(total / unit).toFixed(1)} GB`;
+  }
+  if (total >= 1024 * 1024) {
+    const unit = 1024 * 1024;
+    return `${(loaded / unit).toFixed(1)} / ${(total / unit).toFixed(1)} MB`;
+  }
+  if (total >= 1024) {
+    const unit = 1024;
+    return `${Math.round(loaded / unit)} / ${Math.max(1, Math.round(total / unit))} KB`;
+  }
+  return `${Math.round(loaded)} / ${Math.round(total)} B`;
+}
+
+export function formatUploadSpeed(bytesPerSecond) {
+  const bps = Number(bytesPerSecond);
+  if (!Number.isFinite(bps) || bps <= 0) return '';
+  if (bps >= 1024 * 1024) return `${(bps / (1024 * 1024)).toFixed(1)} MB/s`;
+  if (bps >= 1024) return `${Math.max(1, Math.round(bps / 1024))} KB/s`;
+  return `${Math.max(1, Math.round(bps))} B/s`;
+}
+
+export function formatEtaShort(seconds) {
+  const sec = Number(seconds);
+  if (!Number.isFinite(sec) || sec <= 0) return '';
+  const rounded = Math.max(1, Math.round(sec));
+  if (rounded < 60) return `~${rounded}s`;
+  const mins = Math.floor(rounded / 60);
+  const remSec = rounded % 60;
+  if (mins >= 60) {
+    const hrs = Math.floor(mins / 60);
+    const remMin = mins % 60;
+    return remMin > 0 ? `~${hrs}h ${remMin}m` : `~${hrs}h`;
+  }
+  return remSec >= 10 ? `~${mins}m ${remSec}s` : `~${mins}m`;
+}
+
+export function createUploadSpeedTracker({ windowMs = 4000, minElapsedMs = 350 } = {}) {
+  let samples = [];
+  let smoothedBps = 0;
+
+  return {
+    reset() {
+      samples = [];
+      smoothedBps = 0;
+    },
+    update(loadedBytes, totalBytes, nowMs = Date.now()) {
+      const loaded = Math.max(0, Number(loadedBytes) || 0);
+      const total = Math.max(0, Number(totalBytes) || 0);
+      const last = samples[samples.length - 1];
+      // Reset window on retry/rewind so speed stays honest.
+      if (last && loaded < last.loaded) {
+        samples = [];
+        smoothedBps = 0;
+      }
+      if (!last || loaded > last.loaded || nowMs - last.timeMs >= 250) {
+        samples.push({ timeMs: nowMs, loaded });
+      }
+      const cutoff = nowMs - windowMs;
+      while (samples.length > 2 && samples[1].timeMs <= cutoff) {
+        samples.shift();
+      }
+      const oldest = samples[0];
+      const elapsedMs = oldest ? nowMs - oldest.timeMs : 0;
+      const deltaBytes = oldest ? loaded - oldest.loaded : 0;
+      if (elapsedMs >= minElapsedMs && deltaBytes > 0) {
+        const instantBps = (deltaBytes * 1000) / elapsedMs;
+        smoothedBps = smoothedBps > 0 ? (smoothedBps * 0.65 + instantBps * 0.35) : instantBps;
+      }
+      const remainingBytes = Math.max(0, total - loaded);
+      const etaSeconds = smoothedBps > 0 && remainingBytes > 0 ? remainingBytes / smoothedBps : 0;
+      return {
+        bytesPerSecond: smoothedBps,
+        etaSeconds,
+      };
+    },
+  };
 }
 
 export function backgroundsPromptDeck({ source, deckId, jobId, status } = {}) {

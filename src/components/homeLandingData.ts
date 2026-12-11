@@ -278,7 +278,7 @@ export const FAQ_ITEMS: FaqEntry[] = [
       [
         {
           type: 'text',
-          text: 'Yes. Export a deck from Anki as an .apkg file (up to 80 MB) and import it into Mopiq, in the app or on the web. Your cards come across, including images, cloze cards and image occlusion, so you can keep studying the decks you already have.',
+          text: 'Yes. Export a deck from Anki as an .apkg file (up to 500 MB) and import it into Mopiq, in the app or on the web. Your cards come across, including images, cloze cards and image occlusion, so you can keep studying the decks you already have.',
         },
       ],
     ],

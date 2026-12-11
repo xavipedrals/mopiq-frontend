@@ -23,6 +23,23 @@
         @continue="submitPdf"
       />
     </template>
+    <AnkiImportProgress
+      v-else-if="showAnkiProgress"
+      :phase="ankiFlowPhase"
+      :failed-step="ankiFailedStep"
+      :file-name="ankiFileName || file?.name || ''"
+      :file-size-bytes="ankiFileSize || file?.size || 0"
+      :upload-loaded="uploadLoaded"
+      :upload-total="uploadTotal"
+      :upload-speed-bps="ankiUploadSpeedBps"
+      :upload-eta-seconds="ankiUploadEtaSeconds"
+      :import-progress="progress"
+      :inserted-cards="ankiInsertedCards"
+      :deck-name="ankiCompletedDeck?.name || name"
+      :error-message="formError"
+      @open-deck="openCompletedAnkiDeck"
+      @retry="retryAnkiImport"
+    />
     <div v-else-if="showFileUploading" class="import-wait" aria-live="polite" aria-busy="true">
       <span class="pdf-spin" aria-hidden="true"></span>
       <p id="add-deck-import-title" class="wait-title">{{ file?.name || $t('decks.magicWorking') }}</p>
@@ -176,6 +193,7 @@ import { trimGenerationInstructions } from '../study/sharedGeneration';
 import { fetchDeck, fetchMagicImportJob, startMagicImport } from '../api/mopiq';
 import { removeCachedDeck } from '../api/deckCache';
 import DeckTopicsPicker from './DeckTopicsPicker.vue';
+import AnkiImportProgress from './AnkiImportProgress.vue';
 import AnkiImportReview from './AnkiImportReview.vue';
 import PdfPageSelector from './PdfPageSelector.vue';
 import GenerationFocusControl from './GenerationFocusControl.vue';
@@ -192,6 +210,7 @@ import {
   acceptForSource,
   ankiSizeErrorCode,
   backgroundsPromptDeck,
+  createUploadSpeedTracker,
   fileMatchesSource,
   fileTooLarge,
   formatAnkiFileSize,
@@ -251,7 +270,7 @@ const ERROR_KEYS = {
 
 export default {
   name: 'MagicImportPanel',
-  components: { AnkiImportReview, DeckTopicsPicker, PdfPageSelector, GenerationFocusControl, ImportPreparation },
+  components: { AnkiImportProgress, AnkiImportReview, DeckTopicsPicker, PdfPageSelector, GenerationFocusControl, ImportPreparation },
   props: {
     source: { type: String, required: true },
     deckId: { type: String, default: '' },
@@ -259,7 +278,7 @@ export default {
     backgroundExistingDeck: { type: Boolean, default: false },
     isPremium: { type: Boolean, default: false },
   },
-  emits: ['busy', 'queued', 'done', 'background', 'layout', 'submitted'],
+  emits: ['busy', 'queued', 'done', 'background', 'layout', 'status-pill', 'submitted'],
   data() {
     return {
       sharedGenerationEnabled,
@@ -269,6 +288,15 @@ export default {
       text: '',
       file: null,
       keepStudyProgress: true,
+      ankiFlowPhase: '',
+      ankiFailedStep: '',
+      ankiFileName: '',
+      ankiFileSize: 0,
+      ankiUploadSpeedBps: 0,
+      ankiUploadEtaSeconds: 0,
+      ankiInsertedCards: 0,
+      ankiCompletedDeck: null,
+      ankiSpeedTracker: createUploadSpeedTracker(),
       photos: [],
       photoReading: false,
       fileGlyph: FILE_GLYPH,
@@ -352,6 +380,25 @@ export default {
     pdfBusy() {
       return this.pdfPhase === 'opening' || this.pdfPhase === 'uploading';
     },
+    showAnkiProgress() {
+      return this.source === 'anki' && Boolean(this.ankiFlowPhase);
+    },
+    ankiStatusPill() {
+      if (!this.showAnkiProgress) return null;
+      if (this.ankiFlowPhase === 'uploading') {
+        return { tone: 'upload', label: this.$t('decks.ankiStepUploading') };
+      }
+      if (this.ankiFlowPhase === 'unpacking' || this.ankiFlowPhase === 'importing') {
+        return { tone: 'import', label: this.$t('decks.ankiStepImporting') };
+      }
+      if (this.ankiFlowPhase === 'done') {
+        return { tone: 'done', label: this.$t('decks.ankiStepDone') };
+      }
+      return { tone: 'error', label: this.$t('decks.ankiStepError') };
+    },
+    ankiPhaseBusy() {
+      return this.showAnkiProgress && ['uploading', 'unpacking', 'importing'].includes(this.ankiFlowPhase);
+    },
     showFileUploading() {
       return this.busy && !this.polling && this.isFileSource && this.source !== 'photo' && !this.pdfBusy && !this.officePhase;
     },
@@ -372,7 +419,24 @@ export default {
   watch: {
     pdfPhase(phase) {
       const wide = phase === 'opening' || phase === 'pages' || phase === 'uploading';
-      this.$emit('layout', wide ? 'pdf-pages' : '');
+      this.$emit('layout', wide ? 'pdf-pages' : (this.showAnkiProgress ? 'anki-progress' : ''));
+    },
+    showAnkiProgress(active) {
+      if (active) {
+        this.$emit('layout', 'anki-progress');
+      } else {
+        const wide = this.pdfPhase === 'opening' || this.pdfPhase === 'pages' || this.pdfPhase === 'uploading';
+        this.$emit('layout', wide ? 'pdf-pages' : '');
+      }
+    },
+    ankiStatusPill: {
+      immediate: true,
+      handler(pill) {
+        this.$emit('status-pill', pill);
+      },
+    },
+    ankiPhaseBusy(active) {
+      this.$emit('busy', this.busy || active);
     },
   },
   beforeUnmount() {
@@ -381,12 +445,37 @@ export default {
     this.revokePdfThumbnails();
     this.revokePhotoUrls();
     this.stopPoll();
+    this.$emit('status-pill', null);
   },
   methods: {
     trimInstructions: trimGenerationInstructions,
     setBusy(value) {
       this.busy = value;
-      this.$emit('busy', value);
+      this.$emit('busy', value || this.ankiPhaseBusy);
+    },
+    openCompletedAnkiDeck() {
+      if (!this.ankiCompletedDeck && !this.resultDeckId) return;
+      this.$emit('done', this.ankiCompletedDeck || { id: this.resultDeckId });
+    },
+    retryAnkiImport() {
+      this.stopPoll();
+      this.ankiFlowPhase = '';
+      this.ankiFailedStep = '';
+      this.ankiFileName = '';
+      this.ankiFileSize = 0;
+      this.ankiUploadSpeedBps = 0;
+      this.ankiUploadEtaSeconds = 0;
+      this.ankiInsertedCards = 0;
+      this.ankiCompletedDeck = null;
+      this.ankiSpeedTracker.reset();
+      this.file = null;
+      this.name = '';
+      this.formError = '';
+      this.progress = 0;
+      this.uploadLoaded = 0;
+      this.uploadTotal = 0;
+      this.jobId = '';
+      this.resultDeckId = '';
     },
     messageFor(error) {
       const key = ERROR_KEYS[error?.code];
@@ -477,7 +566,7 @@ export default {
         if (sizeCode === 'anki_file_too_large_free') {
           this.formError = this.messageFor({
             code: sizeCode,
-            message: 'Free accounts can import .apkg files up to 80 MB. Upgrade to Mopiq Plus to import files up to 3 GB.',
+            message: `Free accounts can import .apkg files up to ${formatAnkiLimit(false)}. Upgrade to Mopiq Plus to import files up to ${formatAnkiLimit(true)}.`,
           });
           this.file = null;
           return;
@@ -707,6 +796,21 @@ export default {
         return;
       }
       this.formError = '';
+      const isAnki = this.source === 'anki';
+      if (isAnki) {
+        this.ankiSpeedTracker.reset();
+        this.ankiFileName = this.file?.name || '';
+        this.ankiFileSize = this.file?.size || 0;
+        this.ankiUploadSpeedBps = 0;
+        this.ankiUploadEtaSeconds = 0;
+        this.ankiInsertedCards = 0;
+        this.ankiFailedStep = '';
+        this.ankiCompletedDeck = null;
+        this.uploadLoaded = 0;
+        this.uploadTotal = this.file?.size || 0;
+        this.progress = 0;
+        this.ankiFlowPhase = 'uploading';
+      }
       let payload = {
         source: this.source,
         deckId: this.deckId,
@@ -718,9 +822,18 @@ export default {
         pages: usesPdfPagePicker(this.source) ? sortedPdfPages(this.pdfPageSelection) : null,
         generationInstructions: this.generationInstructions,
         isPremium: this.isPremium,
-        onUploadProgress: ({ loaded, total }) => {
+        keepStudyProgress: this.keepStudyProgress,
+        onUploadProgress: ({ loaded, total, done }) => {
           this.uploadLoaded = loaded;
           this.uploadTotal = total;
+          if (isAnki) {
+            const metrics = this.ankiSpeedTracker.update(loaded, total);
+            this.ankiUploadSpeedBps = metrics.bytesPerSecond;
+            this.ankiUploadEtaSeconds = metrics.etaSeconds;
+            if (done && this.ankiFlowPhase === 'uploading') {
+              this.ankiFlowPhase = 'unpacking';
+            }
+          }
         },
       };
       if (this.isOfficeSource) {
@@ -760,6 +873,12 @@ export default {
         const view = importJobView(started);
         if (view.finished || !started.jobId) {
           const deck = started.deck || await fetchDeck(started.deckId).catch(() => ({ id: started.deckId }));
+          if (isAnki) {
+            this.ankiCompletedDeck = deck;
+            this.ankiInsertedCards = Number(deck?.cardCount) || Number(started.insertedCards) || 0;
+            this.ankiFlowPhase = 'done';
+            return;
+          }
           this.$emit('done', deck);
           return;
         }
@@ -777,18 +896,27 @@ export default {
           });
           return;
         }
+        if (isAnki) {
+          this.ankiFlowPhase = view.progress > 0 ? 'importing' : 'unpacking';
+        }
         this.polling = true;
-        this.progress = 0;
+        this.progress = view.progress || 0;
         this.timer = window.setInterval(() => this.poll(), POLL_INTERVAL_MS);
         this.poll();
       } catch (error) {
         this.formError = this.messageFor(error);
+        if (isAnki) {
+          this.ankiFailedStep = this.ankiFlowPhase === 'uploading' ? 'upload' : 'import';
+          this.ankiFlowPhase = 'error';
+        }
         if (error?.deckId) this.$emit('queued', { id: error.deckId });
       } finally {
         this.officePhase = '';
         this.starting = false;
-        this.uploadLoaded = 0;
-        this.uploadTotal = 0;
+        if (!isAnki) {
+          this.uploadLoaded = 0;
+          this.uploadTotal = 0;
+        }
         this.setBusy(false);
         if (this.pdfPhase === 'uploading') {
           this.pdfPhase = this.formError ? 'pages' : 'progress';
@@ -807,6 +935,14 @@ export default {
         observePdfProgress(this.jobId, job);
         const view = importJobView(job);
         this.progress = view.progress;
+        if (this.source === 'anki') {
+          if (Number(job?.insertedCards) > 0) {
+            this.ankiInsertedCards = Number(job.insertedCards);
+          }
+          if (view.progress > 0 && this.ankiFlowPhase === 'unpacking') {
+            this.ankiFlowPhase = 'importing';
+          }
+        }
         if (!view.finished && !view.failed) return;
         this.stopPoll();
         if (view.failed) {
@@ -815,13 +951,28 @@ export default {
             this.$emit('queued', null);
           }
           this.formError = this.messageFor({ code: job?.errorCode, message: job?.errorMessage });
+          if (this.source === 'anki') {
+            this.ankiFailedStep = 'import';
+            this.ankiFlowPhase = 'error';
+          }
           return;
         }
         const deck = await fetchDeck(this.resultDeckId).catch(() => ({ id: this.resultDeckId }));
+        if (this.source === 'anki') {
+          this.$emit('queued', deck);
+          this.ankiCompletedDeck = deck;
+          this.ankiInsertedCards = Number(deck?.cardCount) || Number(job?.insertedCards) || this.ankiInsertedCards || 0;
+          this.ankiFlowPhase = 'done';
+          return;
+        }
         this.$emit('done', deck);
       } catch (error) {
         this.stopPoll();
         this.formError = error.message || this.$t('decks.magicProgressFailed');
+        if (this.source === 'anki') {
+          this.ankiFailedStep = 'import';
+          this.ankiFlowPhase = 'error';
+        }
       }
     },
   },
@@ -829,7 +980,7 @@ export default {
 </script>
 
 <style scoped>
-.magic-form { display: flex; flex-direction: column; gap: 14px; }
+.magic-form { display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; }
 .page-title {
   margin: 0;
   font-size: 1.5rem;

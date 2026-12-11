@@ -6,10 +6,14 @@ import {
   ankiSizeErrorCode,
   backgroundsPromptDeck,
   bucketForSource,
+  createUploadSpeedTracker,
   fileMatchesSource,
   fileTooLarge,
   formatAnkiFileSize,
   formatAnkiLimit,
+  formatEtaShort,
+  formatUploadSizePair,
+  formatUploadSpeed,
   importJobView,
   isFileDropSource,
   MAGIC_IMPORT_BUCKET,
@@ -127,7 +131,7 @@ describe('magic import input checks', () => {
     assert.equal(fileMatchesSource('anki', 'deck.apkg'), true);
     assert.equal(bucketForSource('anki'), ANKI_IMPORT_BUCKET);
     assert.equal(bucketForSource('pdf'), MAGIC_IMPORT_BUCKET);
-    assert.equal(formatAnkiLimit(false), '80 MB');
+    assert.equal(formatAnkiLimit(false), '500 MB');
     assert.equal(formatAnkiLimit(true), '3 GB');
     assert.equal(usesAnkiImportReview('anki'), true);
     assert.equal(usesAnkiImportReview('pdf'), false);
@@ -156,5 +160,37 @@ describe('magic import input checks', () => {
     assert.equal(audioPath.endsWith('.mp3'), true);
     assert.equal(audioPath.split('/').pop().length <= 80, true);
     assert.equal(fileMatchesSource('audioFile', audioPath), true);
+  });
+
+  it('formats upload byte pairs, speed, ETA, and rolling speed telemetry', () => {
+    const MB = 1024 * 1024;
+    const GB = 1024 * MB;
+    assert.equal(formatUploadSizePair(85.8 * MB, 204.3 * MB), '85.8 / 204.3 MB');
+    assert.equal(formatUploadSizePair(1.2 * GB, 2.5 * GB), '1.2 / 2.5 GB');
+    assert.equal(formatUploadSizePair(512 * 1024, 900 * 1024), '512 / 900 KB');
+    assert.equal(formatUploadSizePair(300 * MB, 200 * MB), '200.0 / 200.0 MB');
+    assert.equal(formatUploadSizePair(0, 0), '');
+
+    assert.equal(formatUploadSpeed(8.8 * MB), '8.8 MB/s');
+    assert.equal(formatUploadSpeed(640 * 1024), '640 KB/s');
+    assert.equal(formatUploadSpeed(0), '');
+
+    assert.equal(formatEtaShort(13.4), '~13s');
+    assert.equal(formatEtaShort(62), '~1m');
+    assert.equal(formatEtaShort(135), '~2m 15s');
+    assert.equal(formatEtaShort(3660), '~1h 1m');
+    assert.equal(formatEtaShort(0), '');
+
+    const tracker = createUploadSpeedTracker({ windowMs: 4000, minElapsedMs: 300 });
+    const total = 100 * MB;
+    assert.deepEqual(tracker.update(0, total, 1000), { bytesPerSecond: 0, etaSeconds: 0 });
+    assert.deepEqual(tracker.update(2 * MB, total, 1200), { bytesPerSecond: 0, etaSeconds: 0 });
+    const mid = tracker.update(10 * MB, total, 2000);
+    assert.ok(mid.bytesPerSecond > 9 * MB && mid.bytesPerSecond < 11 * MB);
+    assert.ok(mid.etaSeconds > 8 && mid.etaSeconds < 10);
+
+    // Rewind on chunk retry resets rolling speed cleanly.
+    const rewound = tracker.update(6 * MB, total, 2200);
+    assert.deepEqual(rewound, { bytesPerSecond: 0, etaSeconds: 0 });
   });
 });
