@@ -313,6 +313,8 @@ import {
   cardDocument,
   cardPlainText,
   frontHtml,
+  preloadCardImageUrls,
+  revealIoEnhancedFrames,
 } from '../study/cardHtml';
 import { applyQuota, FREE_CARD_DAILY_LIMIT, isDailyLimitReached } from '../study/freeStudyQuota';
 import { applyAnswer, formatInterval, previewIntervals } from '../study/scheduler';
@@ -686,6 +688,7 @@ export default {
     window.removeEventListener('keydown', this.onKey);
     window.removeEventListener('beforeunload', this.onBeforeUnload);
     this.cleanupCardAudio?.();
+    this.cleanupIoReveal?.();
     this.unsubReviewSync?.();
     this.unsubTheme?.();
     this.unsubControls?.();
@@ -704,9 +707,12 @@ export default {
     bindCardAudio() {
       this.cleanupCardAudio?.();
       this.cleanupCardAudio = null;
+      this.cleanupIoReveal?.();
+      this.cleanupIoReveal = null;
       const doc = this.$refs.cardFrame?.contentDocument;
       if (!doc) return;
       try {
+        this.cleanupIoReveal = revealIoEnhancedFrames(doc, { allowUnmaskedFallback: this.showAnswer });
         if (this.fixTextContrastEnabled) {
           fixCardContrast(doc, { dark: this.theme === 'dark' });
         }
@@ -826,10 +832,16 @@ export default {
         this.mediaLoading = false;
         return;
       }
+      const preloadNames = [
+        ...activeNames,
+        ...upcomingCards.slice(0, 3).flatMap((card) => extractMediaFilenames(card)),
+      ].filter((name) => /\.(?:svg|webp|png|jpe?g|gif|avif)$/i.test(name));
+      const preloadNow = (map) => preloadCardImageUrls(preloadNames.map((name) => map?.[name]));
       const activeMissing = activeNames.filter((name) => !this.mediaMap[name]);
       const anyMissing = allNeeded.filter((name) => !this.mediaMap[name]);
       if (!anyMissing.length) {
         this.mediaLoading = false;
+        preloadNow(this.mediaMap);
         return;
       }
       const request = this.mediaRequest = (this.mediaRequest || 0) + 1;
@@ -839,6 +851,7 @@ export default {
           onUpdate: (partial) => {
             if (request !== this.mediaRequest || deckId !== this.deck?.id) return;
             this.mediaMap = { ...this.mediaMap, ...partial };
+            preloadNow(this.mediaMap);
             if (activeNames.every((name) => Boolean(this.mediaMap[name]))) {
               this.mediaLoading = false;
             }
@@ -846,6 +859,7 @@ export default {
         });
         if (request !== this.mediaRequest || deckId !== this.deck?.id) return;
         this.mediaMap = { ...this.mediaMap, ...merged };
+        preloadNow(this.mediaMap);
       } catch {
         // Keep any already-resolved URLs in mediaMap.
       } finally {

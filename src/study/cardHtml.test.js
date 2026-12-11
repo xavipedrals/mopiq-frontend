@@ -15,6 +15,7 @@ import {
   cardPreviewText,
   frontHtml,
   renderClozeHtml,
+  revealIoEnhancedFrames,
   sanitizeModelCss,
   supportsTemplateDarkMode,
   usesPrerenderedAnkiHtml,
@@ -187,6 +188,108 @@ describe('imported custom Anki note models', () => {
     assert.match(back, /Left ventricle/);
     const darkDoc = cardDocument(front, { dark: true });
     assert.match(darkDoc, /\.io-enhanced-mask img[\s\S]*background: transparent !important/);
+    assert.match(darkDoc, /class="io-enhanced-frame io-mask-pending"/);
+    assert.match(darkDoc, /\.io-enhanced-frame\.io-mask-pending \.io-enhanced-base/);
+  });
+
+  it('keeps IO Enhanced frames hidden while mask URL is still pending and skips gating when mask is empty', () => {
+    const card = {
+      noteModelId: '1601234567890',
+      noteFields: ['id', 'Header', '<img src="base.jpg">', '<img src="qmask.svg">'],
+      question: '<div class="io-enhanced-frame"><div class="io-enhanced-base"><img src="base.jpg"></div><div class="io-enhanced-mask"><img src="qmask.svg"></div></div>',
+      answer: '<div class="io-enhanced-frame"><div class="io-enhanced-base"><img src="base.jpg"></div><div class="io-enhanced-mask"></div></div>',
+    };
+    // Shared base image already cached in mediaMap while per-card mask URL is still fetching.
+    const pendingFront = frontHtml(card, { 'base.jpg': 'https://cdn.example/base.jpg' }, { mediaPending: true });
+    const pendingDoc = cardDocument(pendingFront);
+    assert.match(pendingDoc, /class="io-enhanced-frame io-mask-pending io-mask-loading"/);
+
+    // Unmasked answer side (empty .io-enhanced-mask) must NOT be hidden.
+    const unmaskedBack = backHtml(card, { 'base.jpg': 'https://cdn.example/base.jpg' });
+    const unmaskedDoc = cardDocument(unmaskedBack);
+    assert.doesNotMatch(unmaskedDoc, /class="[^"]*io-mask-pending/);
+  });
+
+  it('reveals IO Enhanced frames only after mask image loads and decodes, never leaking on front error', async () => {
+    function makeMockImg({ complete = false, naturalWidth = 0, decodeOk = true } = {}) {
+      const listeners = new Map();
+      const img = {
+        complete,
+        naturalWidth,
+        naturalHeight: naturalWidth,
+        addEventListener(type, fn) {
+          listeners.set(type, fn);
+        },
+        removeEventListener(type) {
+          listeners.delete(type);
+        },
+        decode() {
+          return decodeOk ? Promise.resolve() : Promise.reject(new Error('decode failed'));
+        },
+        trigger(type, size = 400) {
+          this.complete = true;
+          this.naturalWidth = type === 'load' ? size : 0;
+          this.naturalHeight = this.naturalWidth;
+          listeners.get(type)?.();
+        },
+      };
+      return img;
+    }
+
+    function makeMockFrame(initialClasses, maskImg, baseImg) {
+      const set = new Set(initialClasses);
+      return {
+        isConnected: true,
+        classList: {
+          contains: (c) => set.has(c),
+          add: (c) => set.add(c),
+          remove: (c) => set.delete(c),
+        },
+        querySelectorAll(sel) {
+          if (sel === '.io-enhanced-mask img') return maskImg ? [maskImg] : [];
+          if (sel === '.io-enhanced-base img') return baseImg ? [baseImg] : [];
+          return [];
+        },
+      };
+    }
+
+    // 1. Base already loaded, mask still downloading -> stays hidden until mask fires load.
+    const base1 = makeMockImg({ complete: true, naturalWidth: 800 });
+    const mask1 = makeMockImg({ complete: false, naturalWidth: 0 });
+    const frame1 = makeMockFrame(['io-enhanced-frame', 'io-mask-pending'], mask1, base1);
+    revealIoEnhancedFrames({ querySelectorAll: () => [frame1] }, { allowUnmaskedFallback: false });
+    await Promise.resolve();
+    assert.equal(frame1.classList.contains('io-mask-pending'), true);
+    mask1.trigger('load', 800);
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(frame1.classList.contains('io-mask-pending'), false);
+    assert.equal(frame1.classList.contains('io-mask-ready'), true);
+
+    // 2. Mask fails to load on front -> stays hidden (no answer leak).
+    const base2 = makeMockImg({ complete: true, naturalWidth: 800 });
+    const mask2 = makeMockImg({ complete: false, naturalWidth: 0 });
+    const frame2 = makeMockFrame(['io-enhanced-frame', 'io-mask-pending'], mask2, base2);
+    revealIoEnhancedFrames({ querySelectorAll: () => [frame2] }, { allowUnmaskedFallback: false });
+    mask2.trigger('error');
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(frame2.classList.contains('io-mask-pending'), true);
+    assert.equal(frame2.classList.contains('io-mask-error'), true);
+
+    // 3. Mask fails on back -> allowUnmaskedFallback reveals the answer.
+    const base3 = makeMockImg({ complete: true, naturalWidth: 800 });
+    const mask3 = makeMockImg({ complete: false, naturalWidth: 0 });
+    const frame3 = makeMockFrame(['io-enhanced-frame', 'io-mask-pending'], mask3, base3);
+    revealIoEnhancedFrames({ querySelectorAll: () => [frame3] }, { allowUnmaskedFallback: true });
+    mask3.trigger('error');
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(frame3.classList.contains('io-mask-pending'), false);
+    assert.equal(frame3.classList.contains('io-mask-ready'), true);
+
+    // 4. Frame still waiting for mask signed URL (io-mask-loading) stays hidden.
+    const frame4 = makeMockFrame(['io-enhanced-frame', 'io-mask-pending', 'io-mask-loading'], null, base1);
+    revealIoEnhancedFrames({ querySelectorAll: () => [frame4] }, { allowUnmaskedFallback: true });
+    await new Promise((r) => setTimeout(r, 0));
+    assert.equal(frame4.classList.contains('io-mask-pending'), true);
   });
 
   it('preserves pre-rendered ordinal-aware multi-cloze HTML for custom Anki models', () => {

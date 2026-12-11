@@ -216,6 +216,19 @@ export function usesPdfPagePicker(source) {
   return source === 'pdf';
 }
 
+export function usesAnkiImportReview(source) {
+  return source === 'anki';
+}
+
+export function formatAnkiFileSize(bytes) {
+  const value = Number(bytes);
+  if (!Number.isFinite(value) || value < 0) return '';
+  if (value >= 1024 * 1024 * 1024) return `${(value / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+  if (value >= 1024 * 1024) return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+  if (value >= 1024) return `${Math.max(1, Math.round(value / 1024))} KB`;
+  return `${Math.round(value)} B`;
+}
+
 export function backgroundsPromptDeck({ source, deckId, jobId, status } = {}) {
   if (source !== 'aiPrompt' || deckId || !jobId) return false;
   return importJobView({ status: status || 'queued' }).phase === 'active';

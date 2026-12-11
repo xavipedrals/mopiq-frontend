@@ -115,6 +115,23 @@
       </button>
       <p v-if="photoReading" class="drop-hint">{{ $t('decks.photoReading') }}</p>
     </div>
+    <template v-else-if="isAnkiReview">
+      <input
+        ref="fileInput"
+        class="file-input"
+        type="file"
+        :accept="accept"
+        :disabled="busy || polling"
+        @change="onFile"
+      >
+      <AnkiImportReview
+        v-model:keep-study-progress="keepStudyProgress"
+        :file-name="file.name"
+        :file-size-label="ankiFileSizeLabel"
+        :busy="busy || polling"
+        @change-file="pickFile"
+      />
+    </template>
     <div
       v-else
       class="file-drop"
@@ -159,6 +176,7 @@ import { trimGenerationInstructions } from '../study/sharedGeneration';
 import { fetchDeck, fetchMagicImportJob, startMagicImport } from '../api/mopiq';
 import { removeCachedDeck } from '../api/deckCache';
 import DeckTopicsPicker from './DeckTopicsPicker.vue';
+import AnkiImportReview from './AnkiImportReview.vue';
 import PdfPageSelector from './PdfPageSelector.vue';
 import GenerationFocusControl from './GenerationFocusControl.vue';
 import ImportPreparation from './ImportPreparation.vue';
@@ -176,11 +194,13 @@ import {
   backgroundsPromptDeck,
   fileMatchesSource,
   fileTooLarge,
+  formatAnkiFileSize,
   formatAnkiLimit,
   importJobView,
   isFileDropSource,
   MAGIC_SOURCES,
   POLL_INTERVAL_MS,
+  usesAnkiImportReview,
   usesPdfPagePicker,
   validateNotes,
   validatePrompt,
@@ -231,7 +251,7 @@ const ERROR_KEYS = {
 
 export default {
   name: 'MagicImportPanel',
-  components: { DeckTopicsPicker, PdfPageSelector, GenerationFocusControl, ImportPreparation },
+  components: { AnkiImportReview, DeckTopicsPicker, PdfPageSelector, GenerationFocusControl, ImportPreparation },
   props: {
     source: { type: String, required: true },
     deckId: { type: String, default: '' },
@@ -248,6 +268,7 @@ export default {
       topicId: 'other',
       text: '',
       file: null,
+      keepStudyProgress: true,
       photos: [],
       photoReading: false,
       fileGlyph: FILE_GLYPH,
@@ -296,6 +317,12 @@ export default {
     showContinue() {
       return !this.isFileSource || this.source === 'photo';
     },
+    isAnkiReview() {
+      return usesAnkiImportReview(this.source) && Boolean(this.file);
+    },
+    ankiFileSizeLabel() {
+      return this.file ? formatAnkiFileSize(this.file.size) : '';
+    },
     titleKey() {
       if (this.source === 'paste') return 'decks.pasteNotesTitle';
       if (this.source === 'youtube') return 'decks.youtubeLinkTitle';
@@ -303,6 +330,7 @@ export default {
     },
     bodyKey() {
       if (this.source === 'paste' || this.source === 'youtube') return '';
+      if (this.isAnkiReview) return 'decks.ankiReviewSubtitle';
       if (this.source === 'anki') return 'decks.magicAnkiBody';
       if (this.isFileSource) return 'decks.magicDragSubtitle';
       if (this.source === 'aiPrompt') return 'decks.magicPromptBody';
@@ -469,6 +497,9 @@ export default {
       this.name = next.name.replace(/\.[^.]+$/, '').slice(0, 120);
       if (usesPdfPagePicker(this.source)) {
         this.openSelectedPdf();
+        return;
+      }
+      if (usesAnkiImportReview(this.source)) {
         return;
       }
       this.starting = true;

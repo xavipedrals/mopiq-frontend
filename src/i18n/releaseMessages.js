@@ -1,4 +1,5 @@
 import { streakMessages } from './streakMessages.js';
+import { ankiImportReviewMessages } from './ankiImportReviewMessages.js';
 
 // Study UI copy shared with iOS 2.2.7, plus web-specific session messages.
 export const releaseMessages = {
@@ -1268,5 +1269,7 @@ export function extendReleaseMessages(locale, catalog) {
   const result = { ...catalog };
   for (const [group, messages] of Object.entries(extra)) result[group] = { ...catalog[group], ...messages };
   if (streakMessages[locale]) result.streak = streakMessages[locale];
+  const ankiReview = ankiImportReviewMessages[locale] || ankiImportReviewMessages.en;
+  result.decks = { ...result.decks, ...ankiReview };
   return result;
 }

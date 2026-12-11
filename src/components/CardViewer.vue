@@ -260,7 +260,7 @@ import { localeTag } from '../i18n';
 import { bindCardAudioPlayers } from '../study/cardAudioPlayers';
 import { fixCardContrast } from '../study/cardContrast';
 import { canRequestCardTts, createCardTtsCache } from '../study/cardTtsPlayer';
-import { backHtml, cardDocument, frontHtml } from '../study/cardHtml';
+import { backHtml, cardDocument, frontHtml, preloadCardImageUrls, revealIoEnhancedFrames } from '../study/cardHtml';
 import { cardEditableOnWeb, extractMediaFilenames } from '../study/cardFields';
 import {
   cardViewerShortcutAction,
@@ -496,6 +496,7 @@ export default {
     this.cleanupFrameKey?.();
     this.cleanupFrameKey = null;
     this.cleanupCardAudio?.();
+    this.cleanupIoReveal?.();
     this.observer?.disconnect();
     this.unsubscribeTheme?.();
     window.removeEventListener('keydown', this.onKey);
@@ -697,7 +698,10 @@ export default {
       if (!doc) return;
       this.cleanupCardAudio?.();
       this.cleanupCardAudio = null;
+      this.cleanupIoReveal?.();
+      this.cleanupIoReveal = null;
       try {
+        this.cleanupIoReveal = revealIoEnhancedFrames(doc, { allowUnmaskedFallback: this.revealed });
         if (this.fixTextContrastEnabled) {
           fixCardContrast(doc, { dark: getTheme() === 'dark' });
         }
@@ -768,6 +772,12 @@ export default {
       }
       const neighborNames = neighborCards.flatMap((c) => extractMediaFilenames(c));
 
+      const preloadUrls = (names, map) => preloadCardImageUrls(
+        names
+          .filter((name) => /\.(?:svg|webp|png|jpe?g|gif|avif)$/i.test(name))
+          .map((name) => map?.[name]),
+      );
+
       if (!activeNames.length) {
         this.mediaLoading = false;
         if (neighborNames.length) prefetchMediaUrlsForFiles(deckId, neighborNames);
@@ -777,6 +787,7 @@ export default {
       const missingActive = activeNames.filter((name) => !this.mediaMap[name]);
       if (!missingActive.length) {
         this.mediaLoading = false;
+        preloadUrls([...activeNames, ...neighborNames], this.mediaMap);
         if (neighborNames.length) prefetchMediaUrlsForFiles(deckId, neighborNames);
         return;
       }
@@ -788,10 +799,12 @@ export default {
           onUpdate: (partial) => {
             if (request !== this.mediaRequest || deckId !== this.deck?.id) return;
             this.mediaMap = { ...this.mediaMap, ...partial };
+            preloadUrls([...activeNames, ...neighborNames], this.mediaMap);
           },
         });
         if (request !== this.mediaRequest || deckId !== this.deck?.id) return;
         this.mediaMap = { ...this.mediaMap, ...merged };
+        preloadUrls([...activeNames, ...neighborNames], this.mediaMap);
         this.mediaDeckId = deckId;
       } catch {
         // Keep any already-resolved URLs in mediaMap.

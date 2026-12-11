@@ -617,6 +617,17 @@ function cardCss(theme, { browse = false, viewer = false, respectingTemplateThem
       max-width: 100%;
       line-height: 0;
     }
+    .io-enhanced-frame.io-mask-pending {
+      min-width: min(320px, 100%);
+      min-height: 140px;
+      border-radius: 12px;
+      background: ${theme === 'dark' ? 'rgba(148, 163, 184, 0.16)' : 'rgba(148, 163, 184, 0.18)'};
+    }
+    .io-enhanced-frame.io-mask-pending .io-enhanced-base,
+    .io-enhanced-frame.io-mask-pending .io-enhanced-mask {
+      visibility: hidden;
+      opacity: 0;
+    }
     .io-enhanced-base img {
       display: block;
       max-width: 100%;
@@ -788,6 +799,170 @@ function sanitizeCardAnchors(html) {
   });
 }
 
+function findMatchingDivEnd(src, bodyStart) {
+  const tagRe = /<\/?div\b[^>]*>/gi;
+  tagRe.lastIndex = bodyStart;
+  let depth = 1;
+  let tagMatch;
+  while ((tagMatch = tagRe.exec(src)) !== null) {
+    if (/^<\/div/i.test(tagMatch[0])) {
+      depth -= 1;
+      if (depth === 0) {
+        return { endIdx: tagMatch.index, endTagLen: tagMatch[0].length };
+      }
+    } else {
+      depth += 1;
+    }
+  }
+  return null;
+}
+
+function addClassToOpenTag(openTag, extraClasses) {
+  const classes = extraClasses.filter(Boolean);
+  if (!classes.length) return openTag;
+  const classAttrRe = /\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i;
+  const match = classAttrRe.exec(openTag);
+  if (!match) {
+    return openTag.replace(/>$/, ` class="${classes.join(' ')}">`);
+  }
+  const existing = (match[1] ?? match[2] ?? '').split(/\s+/).filter(Boolean);
+  for (const cls of classes) {
+    if (!existing.includes(cls)) existing.push(cls);
+  }
+  return openTag.replace(classAttrRe, `class="${existing.join(' ')}"`);
+}
+
+function annotateIoEnhancedFrames(html) {
+  const src = String(html || '');
+  if (!src.includes('io-enhanced-frame')) return src;
+  const openRe = /<div\b[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?io-enhanced-frame(?:\s[^"]*)?"|'(?:[^']*\s)?io-enhanced-frame(?:\s[^']*)?')[^>]*>/gi;
+  const maskOpenRe = /<div\b[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?io-enhanced-mask(?:\s[^"]*)?"|'(?:[^']*\s)?io-enhanced-mask(?:\s[^']*)?')[^>]*>/gi;
+  let out = '';
+  let cursor = 0;
+  let match;
+  while ((match = openRe.exec(src)) !== null) {
+    out += src.slice(cursor, match.index);
+    const bodyStart = match.index + match[0].length;
+    const end = findMatchingDivEnd(src, bodyStart);
+    if (!end) {
+      out += match[0];
+      cursor = bodyStart;
+      continue;
+    }
+    const inner = src.slice(bodyStart, end.endIdx);
+    let hasMaskImg = false;
+    let hasMaskLoading = false;
+    maskOpenRe.lastIndex = 0;
+    let maskMatch;
+    while ((maskMatch = maskOpenRe.exec(inner)) !== null) {
+      const maskBodyStart = maskMatch.index + maskMatch[0].length;
+      const maskEnd = findMatchingDivEnd(inner, maskBodyStart);
+      if (!maskEnd) break;
+      const maskInner = inner.slice(maskBodyStart, maskEnd.endIdx);
+      if (/\bmopiq-media-loading\b/.test(maskInner)) {
+        hasMaskLoading = true;
+      }
+      if (/<img\b[^>]*\bsrc\s*=\s*(?:"[^"]+"|'[^']+')/i.test(maskInner)) {
+        hasMaskImg = true;
+      }
+      maskOpenRe.lastIndex = maskEnd.endIdx + maskEnd.endTagLen;
+    }
+    const extraClasses = hasMaskLoading
+      ? ['io-mask-pending', 'io-mask-loading']
+      : (hasMaskImg ? ['io-mask-pending'] : []);
+    out += addClassToOpenTag(match[0], extraClasses);
+    out += inner;
+    out += src.slice(end.endIdx, end.endIdx + end.endTagLen);
+    cursor = end.endIdx + end.endTagLen;
+    openRe.lastIndex = cursor;
+  }
+  return out + src.slice(cursor);
+}
+
+function waitForImageReady(img) {
+  return new Promise((resolve) => {
+    const finalize = () => {
+      const hasSize = img.naturalWidth > 0 || img.naturalHeight > 0;
+      if (!hasSize) {
+        resolve(false);
+        return;
+      }
+      if (typeof img.decode === 'function') {
+        img.decode().then(
+          () => resolve(true),
+          () => resolve(img.naturalWidth > 0 || img.naturalHeight > 0),
+        );
+      } else {
+        resolve(true);
+      }
+    };
+    if (img.complete) {
+      finalize();
+      return;
+    }
+    const onLoad = () => {
+      img.removeEventListener('error', onError);
+      finalize();
+    };
+    const onError = () => {
+      img.removeEventListener('load', onLoad);
+      resolve(false);
+    };
+    img.addEventListener('load', onLoad, { once: true });
+    img.addEventListener('error', onError, { once: true });
+  });
+}
+
+export function revealIoEnhancedFrames(doc, { allowUnmaskedFallback = false } = {}) {
+  if (!doc || typeof doc.querySelectorAll !== 'function') return () => {};
+  let cancelled = false;
+  const frames = [...doc.querySelectorAll('.io-enhanced-frame.io-mask-pending')];
+  for (const frame of frames) {
+    if (frame.classList.contains('io-mask-loading')) continue;
+    const maskImgs = [...frame.querySelectorAll('.io-enhanced-mask img')];
+    if (!maskImgs.length) {
+      frame.classList.remove('io-mask-pending');
+      frame.classList.add('io-mask-ready');
+      continue;
+    }
+    const baseImgs = [...frame.querySelectorAll('.io-enhanced-base img')];
+    Promise.all([
+      Promise.all(maskImgs.map(waitForImageReady)),
+      Promise.all(baseImgs.map((img) => waitForImageReady(img).catch(() => false))),
+    ]).then(([maskResults]) => {
+      if (cancelled || frame.isConnected === false) return;
+      if (maskResults.every(Boolean) || allowUnmaskedFallback) {
+        frame.classList.remove('io-mask-pending');
+        frame.classList.add('io-mask-ready');
+      } else {
+        frame.classList.add('io-mask-error');
+      }
+    });
+  }
+  return () => {
+    cancelled = true;
+  };
+}
+
+const PRELOADED_IMAGE_URLS = new Set();
+const MAX_PRELOADED_IMAGE_URLS = 128;
+
+export function preloadCardImageUrls(urls = []) {
+  if (typeof Image === 'undefined') return;
+  for (const raw of urls) {
+    const url = String(raw || '').trim();
+    if (!url || !/^https?:\/\//i.test(url) || PRELOADED_IMAGE_URLS.has(url)) continue;
+    if (PRELOADED_IMAGE_URLS.size >= MAX_PRELOADED_IMAGE_URLS) {
+      const oldest = PRELOADED_IMAGE_URLS.values().next().value;
+      if (oldest) PRELOADED_IMAGE_URLS.delete(oldest);
+    }
+    PRELOADED_IMAGE_URLS.add(url);
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.src = url;
+  }
+}
+
 export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = false, flags = [], modelCss = '', cardFont = 'default' } = {}) {
   const theme = dark ? 'dark' : 'light';
   const night = dark ? ' night_mode nightMode' : '';
@@ -803,8 +978,10 @@ export function cardDocument(bodyHtml, { dark = false, browse = false, viewer = 
   const fontOverrideTag = overrideFamily
     ? `\n  <style data-mopiq-font-override>body, .card, .card :not(code):not(pre):not(kbd):not(samp):not(mjx-container):not(mjx-container *):not(math):not(math *):not(svg):not(svg *) { font-family: ${overrideFamily} !important; }</style>`
     : '';
-  const normalizedBody = replaceTtsTagsWithPlayers(
-    replaceAudioTagsWithPlayers(sanitizeCardAnchors(upgradeLegacyHints(bodyHtml))),
+  const normalizedBody = annotateIoEnhancedFrames(
+    replaceTtsTagsWithPlayers(
+      replaceAudioTagsWithPlayers(sanitizeCardAnchors(upgradeLegacyHints(bodyHtml))),
+    ),
   );
   return `<!DOCTYPE html>
 <html>

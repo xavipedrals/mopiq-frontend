@@ -8,6 +8,7 @@ import {
   bucketForSource,
   fileMatchesSource,
   fileTooLarge,
+  formatAnkiFileSize,
   formatAnkiLimit,
   importJobView,
   isFileDropSource,
@@ -20,6 +21,7 @@ import {
   MAX_ANKI_BYTES_FREE,
   MAX_ANKI_BYTES_PREMIUM,
   sourcesForExistingDeck,
+  usesAnkiImportReview,
   validateNotes,
   validatePrompt,
   validateYouTubeUrl,
@@ -127,6 +129,12 @@ describe('magic import input checks', () => {
     assert.equal(bucketForSource('pdf'), MAGIC_IMPORT_BUCKET);
     assert.equal(formatAnkiLimit(false), '80 MB');
     assert.equal(formatAnkiLimit(true), '3 GB');
+    assert.equal(usesAnkiImportReview('anki'), true);
+    assert.equal(usesAnkiImportReview('pdf'), false);
+    assert.equal(formatAnkiFileSize(24.6 * 1024 * 1024), '24.6 MB');
+    assert.equal(formatAnkiFileSize(820 * 1024), '820 KB');
+    assert.equal(formatAnkiFileSize(1.5 * 1024 * 1024 * 1024), '1.5 GB');
+    assert.equal(formatAnkiFileSize(512), '512 B');
     assert.equal(fileTooLarge('anki', MAX_ANKI_BYTES + 1), true);
     assert.equal(ankiMaxBytes(false), MAX_ANKI_BYTES_FREE);
     assert.equal(ankiMaxBytes(true), MAX_ANKI_BYTES_PREMIUM);
