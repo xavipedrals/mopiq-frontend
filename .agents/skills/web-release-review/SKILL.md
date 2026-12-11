@@ -1,39 +1,52 @@
 ---
 name: web-release-review
 description: >-
-  Runs a dual Antigravity + Codex website release review on Mopiq web
-  (anki-frontend) checking diff bugs, unit tests, read-only TypeScript checks,
-  14-locale i18n coverage, Supabase/Firebase backend compatibility, ship checks,
-  and Sentry errors, then compares both reports, verifies findings against real
-  code/tools to catch hallucinations, and recommends the best course of action.
-  Use only when the user explicitly asks to run the website/web release review
-  or invokes web-release-review.
+  Runs Mopiq web's (anki-frontend) immediate-deploy release pipeline: Phase A
+  performs a read-only pre-deploy gate (dual Antigravity + Codex inspection for
+  diff bugs, critical-system boundaries, diff-to-telemetry observability,
+  14-locale i18n, Supabase/Firebase deploy-order compatibility, and Sentry
+  errors cross-checked with SENTRY_FIXES.md, plus coordinator-owned lint:check,
+  unit tests, read-only type-check, temp-dir production Vite build, and
+  Playwright smoke tests) ending in a Deploy / Hold verdict; Phase B, only
+  after explicit user approval, builds and deploys to Firebase Hosting
+  (https://mopiq.app) and runs immediate live smoke + Sentry verification. Use
+  only when the user explicitly asks to run the web/website release review or
+  deploy pipeline, or invokes web-release-review.
 disable-model-invocation: true
 ---
 
-# Website Release Review (Dual Antigravity + Codex)
+# Website Release Gate & Guided Immediate Deploy (Dual Antigravity + Codex)
 
-## Gate & Hard Boundary
+Web (`anki-frontend`) deploys directly to `https://mopiq.app` (Firebase project `anki-e894e`) with **no store review or staged rollout**. This skill splits into two strictly separated phases:
 
-- If the current user message did not explicitly ask to run this review, stop and do nothing. Explicit asks are `/web-release-review`, "run the web release review", "run the website release review", or a direct request to use `web-release-review`.
+- **Phase A — Pre-Deploy Gate (strictly read-only):** Dual Antigravity + Codex diff/contract/observability review + coordinator-owned local checks (`lint:check`, unit tests, read-only `vue-tsc`, temp-dir production Vite build, Playwright public smoke) → `Deploy` / `Deploy with warnings` / `Hold` verdict.
+- **Phase B — Guided Deploy & Live Smoke (explicit approval required):** Only after the user explicitly replies to deploy, runs `npm run build && firebase deploy --only hosting`, verifies live HTTP headers/rewrites + live Playwright smoke against `https://mopiq.app`, and checks Sentry for immediate regressions.
+
+## Gate & Hard Boundaries
+
+- If the current user message did not explicitly ask to run this review/deploy pipeline, stop and do nothing. Explicit asks are `/web-release-review`, "run the web release review", "prepare a web deploy", or a direct request to use `web-release-review`.
 - Do not start because the user asked a general question about the website, bugs, i18n, or deployments.
-- **Read-only only.** Neither the coordinator nor either reviewer may edit repository files, fix bugs, run `npm run lint` (`--fix`) or `npm run build`, stage (`git add`), commit, push, apply migrations, or deploy.
+- **Phase A is strictly read-only.** Neither the coordinator nor either reviewer may edit repository files, fix bugs, run `npm run lint` (`--fix`), overwrite `dist/`, stage (`git add`), commit, push, apply migrations, or deploy anything. Keep temp build outputs and logs under `/tmp`.
+- **Never deploy without explicit user approval after Phase A.** Never deploy on a `Hold` verdict. Never run `supabase db push`, `supabase functions deploy`, or `firebase deploy --only functions` here.
+- **Never stage (`git add`), commit, or push** unless the user explicitly asks in that conversation.
 
-## Workflow
+---
+
+## Phase A — Read-Only Pre-Deploy Gate
 
 Run all steps from the chat the user spawned.
 
 ### 1. Prepare the identical review prompt
 
-Run the preparation script once (sandboxed) to resolve the baseline (`releases/*` > tag > `origin/main` ahead > `HEAD` working tree, or explicit `--base`) and render one shared prompt file under `/tmp`:
+Run the preparation script once (sandboxed) to resolve the deploy baseline (`web-deploy-*` tag > git tag > `origin/main` ahead > dirty working tree > `HEAD~1`, or explicit `--base`) and render one shared prompt file under `/tmp`:
 
 ```bash
 python3 /Users/xavierpedralscamprubi/iosProjects/anki-server/anki-frontend/.agents/skills/web-release-review/scripts/prepare_review.py --repo /Users/xavierpedralscamprubi/iosProjects/anki-server/anki-frontend
 ```
 
-If the user specified an explicit comparison ref/commit, append `--base <ref>`. If the script fails, stop and report the error.
+If the user specified an explicit comparison ref/commit (for example, the SHA of the last deploy), append `--base <ref>`. If the script fails, stop and report the error.
 
-Read the rendered `<prompt_file>` printed by the script so you have its exact verbatim text.
+Read the rendered `<prompt_file>` printed by the script so you have its exact verbatim text. Also record the initial `git status --short` output so you can verify at the end of Phase A that repository files and staging state were not changed.
 
 ### 2. Run Antigravity and Codex in parallel on the exact same prompt
 
@@ -52,7 +65,43 @@ In the **same turn**, launch both independent reviewers with the **exact same `<
    ```
    Try sandboxed first; if blocked because Codex needs `~/.codex/auth.json` and network access, retry the exact same command with `BypassSandbox: true` and identical `toolSummary`.
 
-After launching both, **stop calling tools** and wait for reactive wakeup. Do not poll. If one finishes before the other, wait for the second notification before comparing.
+After launching both, run the coordinator-owned pre-deploy checks once (or wait for both reviewers first if you prefer sequential execution):
+
+### 2b. Coordinator-owned pre-deploy verification (once, read-only)
+
+Run these commands in `/Users/xavierpedralscamprubi/iosProjects/anki-server/anki-frontend` without modifying repository files or `dist/`:
+
+1. **ESLint & critical-system boundaries (read-only)**:
+   ```bash
+   npm run lint:check
+   ```
+2. **Unit tests**:
+   ```bash
+   npm test
+   ```
+3. **Read-only TypeScript check** (avoids writing `.tsbuildinfo`):
+   ```bash
+   npx vue-tsc -p tsconfig.app.json --composite false --incremental false --noEmit
+   ```
+4. **Temp-dir production Vite build check** (verifies Rollup bundling and `vite.config.ts` production guards without touching `dist/` or uploading Sentry sourcemaps):
+   ```bash
+   env -u SENTRY_AUTH_TOKEN npx vite build --outDir /tmp/mopiq-web-build-check && rm -rf /tmp/mopiq-web-build-check
+   ```
+5. **Local Playwright public smoke tests** (public signup + light/dark canvas + languages + media/pricing specs; does NOT create live accounts or touch Paddle sandbox):
+   ```bash
+   npm run test:e2e
+   ```
+   - Report failures or environment blockers accurately; never modify code or tests to make a check pass.
+   - If the diff significantly changes account lifecycle or Paddle billing, note in your warnings whether the opt-in live suites (`npm run test:e2e:live` or `npm run test:e2e:paddle-sandbox`) should be run before deploying — do not run them automatically without user approval.
+6. **Pre-release Production APKG E2E Gate (Release-only — never run in ordinary dev)**:
+   - Run the live production APKG import + browse/search + card viewer + study E2E gate against the production Firebase/Supabase/Cloud Run backend (uses the shared `e2e/anki-rendering/Mopiq-Anki-Rendering-Corpus.apkg` by default, overridable via `E2E_APKG_PATH`, and deletes its temporary deck from production in `finally`):
+     ```bash
+     npm run test:e2e:release-prod
+     ```
+   - Requires `E2E_ANKI_EMAIL` + `E2E_ANKI_PASSWORD`, `E2E_STORAGE_STATE`, or `E2E_MANUAL_LOGIN=1` (pass `E2E_BASE_URL=https://mopiq.app` in Phase B to re-verify live Hosting after deploy).
+   - Any failure here is a **Blocker** (`Hold`); if production test credentials are not provided in the environment, request them or flag this check as **Unverified / Blocked** rather than silently skipping.
+
+Wait for both reviewers and any background check to finish before comparing (do not poll).
 
 ### 3. Collect both reports
 
@@ -70,22 +119,71 @@ Do NOT blindly trust either report. Directly verify findings before recommending
    - **Codex only**
    - **Disputed** (different severity or conflicting root cause)
 2. **Verify against ground truth**:
-   - Inspect the exact referenced `file:line`, `git diff`, `vite.config.ts`, `firebase.json`, and Supabase/Firebase backend files directly for every finding (especially single-reviewer findings, blockers, and disagreements).
-   - Re-run `check_web_i18n.mjs`, `npm test`, or `npx vue-tsc -p tsconfig.app.json --composite false --incremental false --noEmit` if either reviewer disagreed on localization, test, or type-check findings.
-   - Cross-check any Sentry claim (or cover Sentry if Codex lacked Sentry MCP) directly via `sentry_sentry` MCP (`xavier-pedrals-camprubi` / `mopiq-web`). Do not keep a duplicate "Sentry unavailable" warning from Codex if Antigravity/coordinator successfully checked Sentry!
-   - Confirm each finding is genuinely in scope of the release diff (or an active backend/production blocker), not an untouched pre-existing nit or hallucinated symbol/line.
+   - Inspect the exact referenced `file:line`, `git diff`, `vite.config.ts`, `firebase.json`, `src/main.ts`, `src/analytics.js`, `SENTRY_FIXES.md`, and Supabase/Firebase backend files directly for every finding (especially single-reviewer findings, blockers, and disagreements).
+   - Re-run `check_web_i18n.mjs` if either reviewer disagreed on localization gaps.
+   - Cross-check any Sentry claim (or cover Sentry if Codex lacked Sentry MCP) directly via `sentry_sentry` MCP (`xavier-pedrals-camprubi` / `mopiq-web`) and `SENTRY_FIXES.md`. Do not keep a duplicate "Sentry unavailable" warning from Codex if Antigravity/coordinator successfully checked Sentry!
+   - Confirm each finding is genuinely in scope of the deploy diff (or an active backend/production blocker), not an untouched pre-existing nit or hallucinated symbol/line — including diff→telemetry warnings (omit expected offline, user-cancelled, or benign empty states).
+   - Fold confirmed failures or blockers from Step 2b (`lint:check`, unit tests, type-check, temp prod build, Playwright smoke) into verified findings without duplicating reviewer findings.
+   - Verify final `git status --short` matches the initial snapshot from Step 1 so Phase A left all repository files and staging state untouched.
    - Mark each finding **Verified**, **Refuted / Hallucinated** (with exact counter-evidence), or **Unverified / Blocked**.
 
-### 5. Present the final synthesis in this chat
+### 5. Present Phase A Verdict & Wait for Deploy Approval
 
-Respond directly in the user's spawned chat with a concise, decision-ready report:
+Respond directly in this chat with a concise, decision-ready report:
 
-1. **Verdict & Best Course of Action**: Clear recommendation (`Ship`, `Ship with warnings`, or `Hold — fix blockers first`) and prioritized concrete actions (including required backend deployment order if unapplied migrations/functions were flagged), based ONLY on verified findings.
-2. **Verified Findings** (ordered Blocker → Bug → Warning; omit empty categories; tag each with `[Both]`, `[Antigravity]`, or `[Codex]`):
+1. **Verdict & Deploy Order**: Clear recommendation (`Deploy`, `Deploy with warnings`, or `Hold — fix blockers first`), noting:
+   - Any Supabase migrations/Edge Functions or Firebase Functions that **must** be deployed *before* web goes live.
+   - Whether uncommitted working-tree files would be included in `npm run build`.
+   - Whether `SENTRY_AUTH_TOKEN` is set for production sourcemap upload.
+2. **Verified Findings** (ordered Blocker → Bug → Warning; omit empty categories; tag each with `[Both]`, `[Antigravity]`, `[Codex]`, or `[Coordinator]`):
    - `- **Blocker — Title** [Source] (`path:line`) — verified impact and recommended fix/action.`
 3. **Reviewer Comparison & Verification Notes** (keep brief):
-   - Key differences between Antigravity and Codex (unique verified catches, resolved severity disagreements).
-   - Any **Refuted / Hallucinated** claims discarded during verification, with 1-line counter-evidence.
-   - Any checks genuinely blocked across both reviewers and coordinator.
+   - Unique verified catches, resolved disagreements, discarded **Refuted / Hallucinated** claims (with 1-line counter-evidence), and any genuinely blocked checks.
+4. **Approval Gate**:
+   - If verdict is `Hold`, stop and list the blockers to fix first.
+   - If verdict is `Deploy` or `Deploy with warnings`, show the exact Phase B command (`npm run build && firebase deploy --only hosting` to `https://mopiq.app`) and ask explicitly: **"Reply to proceed with deploying to `https://mopiq.app` and running live smoke checks, or stop here if you'll deploy manually."**
 
-If both reviewers and verification find nothing actionable, state clearly that both reviewers agreed the release is clean, or reply concisely with `Ship — no unresolved issues found.`
+**Stop here and wait for the user's explicit reply.**
+
+---
+
+## Phase B — Guided Immediate Deploy & Live Smoke (Only After Explicit User Approval)
+
+Run Phase B **only** when the user explicitly confirms deployment in their reply.
+
+### 6. Build & deploy to Firebase Hosting (`--only hosting`)
+
+Run from `/Users/xavierpedralscamprubi/iosProjects/anki-server/anki-frontend`:
+
+```bash
+npm run build && firebase deploy --only hosting
+```
+
+- Always pass `--only hosting` so Firebase Functions or rules are never deployed unintentionally.
+- Record the deployed commit SHA (`git rev-parse --short HEAD`) and UTC timestamp.
+- Never claim the deploy succeeded without verifying `Deploy complete!` from Firebase CLI.
+
+### 7. Immediate live smoke & Sentry check
+
+Right after `firebase deploy --only hosting` completes:
+
+1. **Live HTTP headers & rewrites check** (read-only):
+   ```bash
+   curl -sfI https://mopiq.app/
+   curl -sfI https://mopiq.app/.well-known/apple-app-site-association
+   curl -sfI https://mopiq.app/offer/
+   ```
+   Confirm `200`, `Content-Type: application/json` on `apple-app-site-association`, and `Cache-Control: no-store` + `X-Robots-Tag: noindex, nofollow` on `/offer/`.
+2. **Live Playwright public smoke against production** (read-only; creates no accounts):
+   ```bash
+   E2E_BASE_URL=https://mopiq.app npx playwright test e2e/landing.spec.ts --project=chromium
+   ```
+3. **Sentry quick check**: query `mopiq-web` via `sentry_sentry` MCP for any immediate post-deploy error spike.
+
+### 8. Final deploy handoff
+
+Report concisely:
+- Deployed revision (`<sha>` at `<UTC timestamp>`, plus whether working-tree edits were included) and live smoke results (`curl` headers + live Playwright `landing.spec.ts` + Sentry check).
+- Reminder of instant rollback path if needed (`Firebase Console → Hosting → Release history → Roll back`).
+- If any `SENTRY_FIXES.md` rows were `attempted` in this deploy, remind the user (or offer) to update them to `deployed` with the UTC timestamp.
+- Offer to create a lightweight local baseline tag (e.g. `git tag web-deploy-YYYYMMDD-HHMM`) if the user wants the next `web-release-review` run to diff cleanly from this exact deploy (do not create or push tags without asking).

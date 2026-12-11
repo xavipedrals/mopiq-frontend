@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare an identical rendered Website release-review prompt for Antigravity and Codex."""
+"""Prepare an identical rendered Website pre-deploy review prompt for Antigravity and Codex."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def parse_kv(output: str) -> dict[str, str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Resolve web release baseline and render the shared review prompt."
+        description="Resolve web deploy baseline and render the shared review prompt."
     )
     parser.add_argument(
         "--repo",
@@ -83,6 +83,8 @@ def main() -> None:
         "{{COMPARE_SUMMARY}}": info["compare"],
         "{{COMMITTED_COUNT}}": info["committed_delta"],
         "{{WORKING_TREE_DIRTY}}": info["working_tree_dirty"],
+        "{{LAST_HOSTING_CACHE}}": info.get("last_hosting_deploy_cache", "none"),
+        "{{SENTRY_ENV_STATUS}}": info.get("sentry_env", "unknown"),
         "{{SUPABASE_REPO}}": str(args.supabase_repo.resolve()),
         "{{FIREBASE_REPO}}": str(args.firebase_repo.resolve()),
     }
@@ -108,6 +110,8 @@ def main() -> None:
         "head_info": info["head"],
         "committed_count": int(info["committed_delta"]),
         "working_tree_dirty": info["working_tree_dirty"] == "yes",
+        "last_hosting_deploy_cache": info.get("last_hosting_deploy_cache", "none"),
+        "sentry_env": info.get("sentry_env", "unknown"),
         "prompt_file": str(prompt_file),
         "codex_output": str(codex_output),
     }
@@ -122,6 +126,8 @@ def main() -> None:
     print(f"head: {info['head']}")
     print(f"committed_delta: {info['committed_delta']}")
     print(f"working_tree_dirty: {info['working_tree_dirty']}")
+    print(f"last_hosting_deploy_cache: {info.get('last_hosting_deploy_cache', 'none')}")
+    print(f"sentry_env: {info.get('sentry_env', 'unknown')}")
 
 
 if __name__ == "__main__":

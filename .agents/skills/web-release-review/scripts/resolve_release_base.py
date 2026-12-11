@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Smart release-baseline resolver for Mopiq web (anki-frontend)."""
+"""Smart release-baseline resolver for Mopiq web (anki-frontend) immediate deploys."""
 
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -26,28 +28,23 @@ def repo_root(start: Path) -> Path:
     return Path(git(start, "rev-parse", "--show-toplevel").stdout.strip())
 
 
-def version_tuple(branch: str) -> tuple[int, ...] | None:
-    prefix = "releases/"
-    if not branch.startswith(prefix):
-        return None
-    parts = branch[len(prefix) :].split(".")
-    if not parts or any(not part.isdigit() for part in parts):
-        return None
-    return tuple(int(part) for part in parts)
-
-
-def local_release_branches(repo: Path) -> list[str]:
-    out = git(
-        repo,
-        "for-each-ref",
-        "--format=%(refname:short)",
-        "refs/heads/releases/",
-    ).stdout
-    return [line.strip() for line in out.splitlines() if line.strip()]
-
-
 def ref_exists(repo: Path, ref: str) -> bool:
     return git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}", check=False).returncode == 0
+
+
+def latest_web_deploy_tag(repo: Path) -> str | None:
+    proc = git(
+        repo,
+        "tag",
+        "--list",
+        "web-deploy-*",
+        "--sort=-creatordate",
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    tags = [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    return tags[0] if tags else None
 
 
 def resolve_base(repo: Path, explicit: str | None) -> tuple[str, str, str]:
@@ -59,18 +56,13 @@ def resolve_base(repo: Path, explicit: str | None) -> tuple[str, str, str]:
             raise SystemExit(f"error: explicit base ref '{explicit}' does not exist")
         return explicit, "explicit", f"{explicit} -> {current}"
 
-    current_version = version_tuple(current)
-    if current_version is not None:
-        older: list[tuple[tuple[int, ...], str]] = []
-        for branch in local_release_branches(repo):
-            ver = version_tuple(branch)
-            if ver is not None and ver < current_version and branch != current:
-                older.append((ver, branch))
-        if older:
-            prev_ver, prev_branch = max(older)
-            prev_txt = ".".join(str(p) for p in prev_ver)
-            cur_txt = ".".join(str(p) for p in current_version)
-            return prev_branch, "release-branch", f"{prev_txt} < {cur_txt}"
+    deploy_tag = latest_web_deploy_tag(repo)
+    if deploy_tag:
+        ahead = int(git(repo, "rev-list", "--count", f"{deploy_tag}..HEAD").stdout.strip())
+        if ahead > 0:
+            return deploy_tag, "deploy-tag", f"{deploy_tag} -> {current} ({ahead} commits)"
+        if dirty:
+            return "HEAD", "working-tree-at-deploy-tag", f"HEAD ({deploy_tag}) + working tree"
 
     tag_proc = git(repo, "describe", "--tags", "--abbrev=0", "HEAD", check=False)
     if tag_proc.returncode == 0:
@@ -101,6 +93,30 @@ def resolve_base(repo: Path, explicit: str | None) -> tuple[str, str, str]:
     raise SystemExit("error: could not resolve a comparison base ref")
 
 
+def last_hosting_cache_info(repo: Path) -> str:
+    fb_dir = repo / ".firebase"
+    if not fb_dir.is_dir():
+        return "none"
+    caches = sorted(fb_dir.glob("hosting.*.cache"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if not caches:
+        return "none"
+    ts = datetime.fromtimestamp(caches[0].stat().st_mtime, tz=timezone.utc)
+    return ts.strftime("%Y-%m-%d %H:%M UTC")
+
+
+def sentry_env_status(repo: Path) -> str:
+    env_file = repo / ".env.production.local"
+    keys: set[str] = set()
+    if env_file.is_file():
+        for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+            stripped = line.strip()
+            if stripped and not stripped.startswith("#") and "=" in stripped:
+                keys.add(stripped.split("=", 1)[0].strip())
+    has_dsn = "VITE_SENTRY_DSN" in keys or bool(os.environ.get("VITE_SENTRY_DSN"))
+    has_token = "SENTRY_AUTH_TOKEN" in keys or bool(os.environ.get("SENTRY_AUTH_TOKEN"))
+    return f"VITE_SENTRY_DSN={'set' if has_dsn else 'missing'}, SENTRY_AUTH_TOKEN={'set' if has_token else 'unset'}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Resolve release comparison baseline for Mopiq web."
@@ -124,6 +140,8 @@ def main() -> None:
     base_sha = git(repo, "rev-parse", "--short", base_ref).stdout.strip()
     committed_count = git(repo, "rev-list", "--count", f"{base_ref}..HEAD").stdout.strip()
     dirty = bool(git(repo, "status", "--short").stdout.strip())
+    hosting_cache = last_hosting_cache_info(repo)
+    sentry_status = sentry_env_status(repo)
 
     print(f"repo: {repo}")
     print(f"current: {current}")
@@ -134,6 +152,8 @@ def main() -> None:
     print(f"compare: {summary}")
     print(f"committed_delta: {committed_count}")
     print(f"working_tree_dirty: {'yes' if dirty else 'no'}")
+    print(f"last_hosting_deploy_cache: {hosting_cache}")
+    print(f"sentry_env: {sentry_status}")
 
 
 if __name__ == "__main__":
