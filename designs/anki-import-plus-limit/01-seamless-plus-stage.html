@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design 1 — Seamless Plus Stage (Limit Meter)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 0 8px;
+  }
+
+  /* Compact preview controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--secondary, #eef2f7);
+    border: 1px solid var(--border, rgba(15, 23, 42, 0.1));
+    gap: 2px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground, #64748b);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .seg button.active {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #0f172a);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  }
+
+  /* Mopiq Modal Surface (exact AnkiImportProgress geometry) */
+  .modal {
+    --m-bg: #ffffff;
+    --m-sub: #f8fafc;
+    --m-inset: #f1f5f9;
+    --m-border: rgba(15, 23, 42, 0.09);
+    --m-title: #1e293d;
+    --m-text: #475569;
+    --m-muted: #64748b;
+    --m-track: #e2e8f0;
+    --m-blue: #0a7aff;
+    --m-indigo: #5856d6;
+    --m-purple: #8b5cf6;
+    --m-plus-grad: linear-gradient(125deg, #0a7aff 0%, #5856d6 55%, #9333ea 100%);
+    --m-plus-soft: rgba(88, 86, 214, 0.11);
+    --m-plus-ring: rgba(88, 86, 214, 0.24);
+    --m-green: #16a34a;
+    --m-green-soft: #dcfce7;
+    --m-amber: #b45309;
+    --m-amber-soft: #fef3c7;
+    --m-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.26), 0 0 0 1px rgba(15, 23, 42, 0.06);
+
+    width: min(444px, 100%);
+    background: var(--m-bg);
+    color: var(--m-title);
+    border-radius: 26px;
+    box-shadow: var(--m-shadow);
+    padding: 18px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .modal[data-theme="dark"] {
+    --m-bg: #111827;
+    --m-sub: #1a2436;
+    --m-inset: #1f2b3f;
+    --m-border: rgba(255, 255, 255, 0.09);
+    --m-title: #f8fafc;
+    --m-text: #cbd5e1;
+    --m-muted: #94a3b8;
+    --m-track: #334155;
+    --m-plus-soft: rgba(129, 140, 248, 0.18);
+    --m-plus-ring: rgba(129, 140, 248, 0.34);
+    --m-green: #4ade80;
+    --m-green-soft: rgba(74, 222, 128, 0.16);
+    --m-amber: #fcd34d;
+    --m-amber-soft: rgba(245, 158, 11, 0.18);
+    --m-shadow: 0 24px 56px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+
+  .topbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--m-border);
+    background: var(--m-sub);
+    color: var(--m-text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--m-plus-soft);
+    color: var(--m-indigo);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .modal[data-theme="dark"] .step-pill {
+    color: #c7d2fe;
+  }
+  .step-pill svg { width: 13px; height: 13px; }
+
+  /* C3 Duotone Burst in Mopiq Plus Gradient (same silhouette as AnkiImportProgress) */
+  .hero {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    display: grid;
+    place-items: center;
+    margin: 4px 0 10px;
+  }
+  .hero svg { width: 88px; height: 88px; overflow: visible; }
+  .spin-slow {
+    transform-origin: 40px 40px;
+    animation: gentle-spin 22s linear infinite;
+  }
+
+  .title {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--m-title);
+  }
+  .subtitle {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--m-text);
+    max-width: 344px;
+  }
+
+  .file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--m-inset);
+    color: var(--m-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .file-chip svg { width: 15px; height: 15px; color: var(--m-blue); flex: 0 0 auto; }
+  .file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-meta { color: var(--m-muted); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+
+  /* Limit Meter Card — replaces the 2-row red error box */
+  .meter-card {
+    width: 100%;
+    border-radius: 18px;
+    background: var(--m-sub);
+    border: 1px solid var(--m-border);
+    padding: 15px 16px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .meter-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .meter-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--m-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .meter-value {
+    font-size: 14px;
+    font-weight: 750;
+    color: var(--m-title);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bar-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .bar-tier { display: inline-flex; align-items: center; gap: 6px; color: var(--m-text); }
+  .dot-free { width: 7px; height: 7px; border-radius: 50%; background: var(--m-muted); }
+  .dot-plus { width: 7px; height: 7px; border-radius: 50%; background: var(--m-indigo); }
+  .bar-cap { color: var(--m-muted); font-variant-numeric: tabular-nums; }
+  .bar-cap.plus { color: var(--m-indigo); font-weight: 700; }
+  .modal[data-theme="dark"] .bar-cap.plus { color: #a5b4fc; }
+
+  .track {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--m-track);
+    overflow: hidden;
+  }
+  .fill-free {
+    height: 100%;
+    border-radius: inherit;
+    background: #94a3b8;
+  }
+  .fill-plus {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--m-plus-grad);
+  }
+  .overflow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 12px;
+    background: var(--m-plus-soft);
+    color: var(--m-indigo);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .modal[data-theme="dark"] .overflow-badge { color: #c7d2fe; }
+  .overflow-badge svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+  .actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .cta-primary {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--m-plus-grad);
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px -6px rgba(88, 86, 214, 0.55);
+  }
+  .cta-secondary {
+    width: 100%;
+    height: 40px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--m-muted);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .cta-secondary:hover { color: var(--m-title); }
+
+  @keyframes gentle-spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls" role="toolbar" aria-label="Preview controls">
+    <div class="seg" id="scenario-seg">
+      <button type="button" class="active" data-scenario="cards">Card limit (7,001 cards)</button>
+      <button type="button" data-scenario="size">File size limit (680 MB)</button>
+    </div>
+    <div class="seg" id="theme-seg">
+      <button type="button" class="active" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+
+  <section class="modal" id="modal" data-theme="light" aria-labelledby="d1-title">
+    <div class="topbar">
+      <button type="button" class="close-btn" aria-label="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="step-pill">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.2L21 10.5l-5 4.2 1.6 6.3L12 17.6 6.4 21 8 14.7l-5-4.2 6.4-2.3L12 2z"/></svg>
+        Mopiq Plus feature
+      </span>
+    </div>
+
+    <div class="hero" aria-hidden="true">
+      <svg viewBox="0 0 80 80" fill="none">
+        <defs>
+          <linearGradient id="d1-g" x1="14" y1="10" x2="66" y2="70" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3B82F6"/>
+            <stop offset="55%" stop-color="#6366F1"/>
+            <stop offset="100%" stop-color="#A855F7"/>
+          </linearGradient>
+          <filter id="d1-sh" x="-20%" y="-20%" width="140%" height="145%">
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5856D6" flood-opacity="0.32"/>
+          </filter>
+        </defs>
+        <g class="spin-slow" opacity="0.24">
+          <path transform="translate(40 40) rotate(30) scale(1.08) translate(-40 -40)" d="M74.60,40.00 L74.44,41.50 L73.99,42.97 L73.26,44.38 L72.30,45.70 L71.17,46.91 L69.94,48.02 L68.68,49.04 L67.44,49.99 L66.29,50.89 L65.27,51.78 L64.41,52.71 L63.73,53.70 L63.21,54.79 L62.84,55.99 L62.57,57.32 L62.37,58.77 L62.17,60.31 L61.92,61.92 L61.57,63.54 L61.08,65.13 L60.42,66.61 L59.57,67.95 L58.52,69.08 L57.30,69.96 L55.92,70.58 L54.42,70.92 L52.84,70.99 L51.22,70.82 L49.60,70.45 L48.02,69.94 L46.51,69.36 L45.07,68.76 L43.71,68.21 L42.43,67.78 L41.20,67.50 L40.00,67.40 L38.80,67.50 L37.57,67.78 L36.29,68.21 L34.93,68.76 L33.49,69.36 L31.98,69.94 L30.40,70.45 L28.78,70.82 L27.16,70.99 L25.58,70.92 L24.08,70.58 L22.70,69.96 L21.48,69.08 L20.43,67.95 L19.58,66.61 L18.92,65.13 L18.43,63.54 L18.08,61.92 L17.83,60.31 L17.63,58.77 L17.43,57.32 L17.16,55.99 L16.79,54.79 L16.27,53.70 L15.59,52.71 L14.73,51.78 L13.71,50.89 L12.56,49.99 L11.32,49.04 L10.06,48.02 L8.83,46.91 L7.70,45.70 L6.74,44.38 L6.01,42.97 L5.56,41.50 L5.40,40.00 L5.56,38.50 L6.01,37.03 L6.74,35.62 L7.70,34.30 L8.83,33.09 L10.06,31.98 L11.32,30.96 L12.56,30.01 L13.71,29.11 L14.73,28.22 L15.59,27.29 L16.27,26.30 L16.79,25.21 L17.16,24.01 L17.43,22.68 L17.63,21.23 L17.83,19.69 L18.08,18.08 L18.43,16.46 L18.92,14.87 L19.58,13.39 L20.43,12.05 L21.48,10.92 L22.70,10.04 L24.08,9.42 L25.58,9.08 L27.16,9.01 L28.78,9.18 L30.40,9.55 L31.98,10.06 L33.49,10.64 L34.93,11.24 L36.29,11.79 L37.57,12.22 L38.80,12.50 L40.00,12.60 L41.20,12.50 L42.43,12.22 L43.71,11.79 L45.07,11.24 L46.51,10.64 L48.02,10.06 L49.60,9.55 L51.22,9.18 L52.84,9.01 L54.42,9.08 L55.92,9.42 L57.30,10.04 L58.52,10.92 L59.57,12.05 L60.42,13.39 L61.08,14.87 L61.57,16.46 L61.92,18.08 L62.17,19.69 L62.37,21.23 L62.57,22.68 L62.84,24.01 L63.21,25.21 L63.73,26.30 L64.41,27.29 L65.27,28.22 L66.29,29.11 L67.44,30.01 L68.68,30.96 L69.94,31.98 L71.17,33.09 L72.30,34.30 L73.26,35.62 L73.99,37.03 L74.44,38.50 Z" fill="#6366F1"/>
+        </g>
+        <g filter="url(#d1-sh)">
+          <path d="M74.60,40.00 L74.44,41.50 L73.99,42.97 L73.26,44.38 L72.30,45.70 L71.17,46.91 L69.94,48.02 L68.68,49.04 L67.44,49.99 L66.29,50.89 L65.27,51.78 L64.41,52.71 L63.73,53.70 L63.21,54.79 L62.84,55.99 L62.57,57.32 L62.37,58.77 L62.17,60.31 L61.92,61.92 L61.57,63.54 L61.08,65.13 L60.42,66.61 L59.57,67.95 L58.52,69.08 L57.30,69.96 L55.92,70.58 L54.42,70.92 L52.84,70.99 L51.22,70.82 L49.60,70.45 L48.02,69.94 L46.51,69.36 L45.07,68.76 L43.71,68.21 L42.43,67.78 L41.20,67.50 L40.00,67.40 L38.80,67.50 L37.57,67.78 L36.29,68.21 L34.93,68.76 L33.49,69.36 L31.98,69.94 L30.40,70.45 L28.78,70.82 L27.16,70.99 L25.58,70.92 L24.08,70.58 L22.70,69.96 L21.48,69.08 L20.43,67.95 L19.58,66.61 L18.92,65.13 L18.43,63.54 L18.08,61.92 L17.83,60.31 L17.63,58.77 L17.43,57.32 L17.16,55.99 L16.79,54.79 L16.27,53.70 L15.59,52.71 L14.73,51.78 L13.71,50.89 L12.56,49.99 L11.32,49.04 L10.06,48.02 L8.83,46.91 L7.70,45.70 L6.74,44.38 L6.01,42.97 L5.56,41.50 L5.40,40.00 L5.56,38.50 L6.01,37.03 L6.74,35.62 L7.70,34.30 L8.83,33.09 L10.06,31.98 L11.32,30.96 L12.56,30.01 L13.71,29.11 L14.73,28.22 L15.59,27.29 L16.27,26.30 L16.79,25.21 L17.16,24.01 L17.43,22.68 L17.63,21.23 L17.83,19.69 L18.08,18.08 L18.43,16.46 L18.92,14.87 L19.58,13.39 L20.43,12.05 L21.48,10.92 L22.70,10.04 L24.08,9.42 L25.58,9.08 L27.16,9.01 L28.78,9.18 L30.40,9.55 L31.98,10.06 L33.49,10.64 L34.93,11.24 L36.29,11.79 L37.57,12.22 L38.80,12.50 L40.00,12.60 L41.20,12.50 L42.43,12.22 L43.71,11.79 L45.07,11.24 L46.51,10.64 L48.02,10.06 L49.60,9.55 L51.22,9.18 L52.84,9.01 L54.42,9.08 L55.92,9.42 L57.30,10.04 L58.52,10.92 L59.57,12.05 L60.42,13.39 L61.08,14.87 L61.57,16.46 L61.92,18.08 L62.17,19.69 L62.37,21.23 L62.57,22.68 L62.84,24.01 L63.21,25.21 L63.73,26.30 L64.41,27.29 L65.27,28.22 L66.29,29.11 L67.44,30.01 L68.68,30.96 L69.94,31.98 L71.17,33.09 L72.30,34.30 L73.26,35.62 L73.99,37.03 L74.44,38.50 Z" fill="url(#d1-g)"/>
+          <path d="M40 24.5l3.1 8.8 8.9 3.2-8.9 3.2-3.1 8.8-3.1-8.8-8.9-3.2 8.9-3.2L40 24.5z" fill="#FFFFFF"/>
+          <circle cx="53.5" cy="27.5" r="2.2" fill="#FFFFFF" opacity="0.88"/>
+        </g>
+      </svg>
+    </div>
+
+    <h2 id="d1-title" class="title">This deck needs Mopiq Plus</h2>
+    <p id="d1-sub" class="subtitle">Your Anki package is bigger than the Free plan limit, but Mopiq Plus can import and sync it in full.</p>
+
+    <div class="file-chip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+      <span class="file-name" id="d1-file">Captain Hook Anki Deck.apkg</span>
+      <span class="file-meta" id="d1-meta">271.2 MB</span>
+    </div>
+
+    <div class="meter-card">
+      <div class="meter-head">
+        <span class="meter-label" id="d1-metric-label">Cards in this deck</span>
+        <span class="meter-value" id="d1-metric-val">7,001 cards</span>
+      </div>
+
+      <div class="bar-block">
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="bar-tier"><span class="dot-free"></span>Free plan</span>
+            <span class="bar-cap" id="d1-free-cap">Up to 2,000 cards</span>
+          </div>
+          <div class="track"><div class="fill-free" id="d1-free-bar" style="width: 14%"></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="bar-tier"><span class="dot-plus"></span>Mopiq Plus</span>
+            <span class="bar-cap plus" id="d1-plus-cap">Up to 25,000 cards</span>
+          </div>
+          <div class="track"><div class="fill-plus" style="width: 100%"></div></div>
+        </div>
+      </div>
+
+      <div class="overflow-badge" id="d1-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span id="d1-note-text">Fits easily on Mopiq Plus — with all images, audio, and cloud sync included.</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="cta-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.2L21 10.5l-5 4.2 1.6 6.3L12 17.6 6.4 21 8 14.7l-5-4.2 6.4-2.3L12 2z"/></svg>
+        Upgrade to Mopiq Plus
+      </button>
+      <button type="button" class="cta-secondary">Choose a smaller file</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  const scenarios = {
+    cards: {
+      title: 'This deck needs Mopiq Plus',
+      sub: 'Your Anki package has 7,001 cards — more than the Free plan allows. Upgrade to Plus to import it in full.',
+      file: 'Captain Hook Anki Deck.apkg',
+      meta: '271.2 MB',
+      label: 'Cards in this deck',
+      val: '7,001 cards',
+      freeCap: 'Up to 2,000 cards',
+      plusCap: 'Up to 25,000 cards',
+      freeBar: '14%',
+      note: 'Fits easily on Mopiq Plus — with all images, audio, and cloud sync included.',
+    },
+    size: {
+      title: 'This file needs Mopiq Plus',
+      sub: 'Your Anki package is 680 MB — larger than the Free plan upload limit. Upgrade to Plus to import files up to 3 GB.',
+      file: 'AnKing_Overhaul_Media.apkg',
+      meta: '680 MB',
+      label: 'Package size',
+      val: '680 MB',
+      freeCap: 'Up to 500 MB',
+      plusCap: 'Up to 3 GB',
+      freeBar: '22%',
+      note: 'Fits easily on Mopiq Plus — with up to 3 GB packages and 25,000 cards per deck.',
+    },
+  };
+
+  function applyScenario(key) {
+    const s = scenarios[key];
+    document.getElementById('d1-title').textContent = s.title;
+    document.getElementById('d1-sub').textContent = s.sub;
+    document.getElementById('d1-file').textContent = s.file;
+    document.getElementById('d1-meta').textContent = s.meta;
+    document.getElementById('d1-metric-label').textContent = s.label;
+    document.getElementById('d1-metric-val').textContent = s.val;
+    document.getElementById('d1-free-cap').textContent = s.freeCap;
+    document.getElementById('d1-plus-cap').textContent = s.plusCap;
+    document.getElementById('d1-free-bar').style.width = s.freeBar;
+    document.getElementById('d1-note-text').textContent = s.note;
+  }
+
+  document.querySelectorAll('#scenario-seg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#scenario-seg button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyScenario(btn.dataset.scenario);
+    });
+  });
+
+  document.querySelectorAll('#theme-seg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#theme-seg button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('modal').dataset.theme = btn.dataset.theme;
+    });
+  });
+
+  applyScenario('cards');
+</script>
+</body>
+</html>

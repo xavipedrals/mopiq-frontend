@@ -1,8 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const sandboxMode = process.env.E2E_PADDLE_SANDBOX === '1';
+const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1';
 const externalBaseURL = process.env.E2E_BASE_URL;
-const baseURL = externalBaseURL || (sandboxMode ? 'http://127.0.0.1:4174' : 'http://127.0.0.1:4173');
+// GCS staging bucket CORS allows http://127.0.0.1:5173 (plus https://mopiq.app).
+const localPort = sandboxMode ? 4174 : (ankiLiveMode ? 5173 : 4173);
+const baseURL = externalBaseURL || `http://127.0.0.1:${localPort}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -11,7 +14,7 @@ export default defineConfig({
   retries: 0,
   workers: 1,
   timeout: 60_000,
-  globalTimeout: 10 * 60_000,
+  globalTimeout: ankiLiveMode ? 25 * 60_000 : 10 * 60_000,
   expect: { timeout: 15_000 },
   outputDir: 'test-results',
   reporter: [['list', { printSteps: true }], ['html', { open: 'never' }]],
@@ -46,9 +49,15 @@ export default defineConfig({
     {
       name: 'anki-import',
       testMatch: '**/anki-import.live.spec.ts',
-      timeout: 600_000,
-      // Auth responses contain bearer tokens. Keep them out of trace/video files.
-      use: { trace: 'off', video: 'off' },
+      timeout: 900_000,
+      // Auth responses contain bearer tokens; keep them out of traces.
+      // Video records screen pixels only (password fields stay masked).
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: 'no-preference',
+      },
     },
     {
       name: 'anki-rendering-web',
@@ -59,8 +68,8 @@ export default defineConfig({
   ],
   webServer: (externalBaseURL || process.env.E2E_NO_WEBSERVER === '1') ? undefined : {
     command: sandboxMode
-      ? 'npm run dev -- --mode sandbox --host 127.0.0.1 --port 4174 --strictPort'
-      : 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
+      ? `npm run dev -- --mode sandbox --host 127.0.0.1 --port ${localPort} --strictPort`
+      : `npm run dev -- --host 127.0.0.1 --port ${localPort} --strictPort`,
     url: baseURL,
     reuseExistingServer: !process.env.CI && !sandboxMode,
     timeout: 60_000,

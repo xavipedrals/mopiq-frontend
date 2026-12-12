@@ -9,15 +9,31 @@ export const MAX_IMPORT_BYTES = 100 * 1024 * 1024;
 export const MAX_ANKI_BYTES_FREE = 500 * 1024 * 1024;
 export const MAX_ANKI_BYTES_PREMIUM = 3 * 1024 * 1024 * 1024;
 export const MAX_ANKI_BYTES = MAX_ANKI_BYTES_FREE;
+export const MAX_ANKI_CARDS_FREE = 2_000;
+export const MAX_ANKI_CARDS_PREMIUM = 25_000;
+export const MAX_ANKI_MEDIA_FREE = 1_000;
+export const MAX_ANKI_MEDIA_PREMIUM = 20_000;
 
 let runtimeFreeApkgBytes = MAX_ANKI_BYTES_FREE;
 let runtimePremiumApkgBytes = MAX_ANKI_BYTES_PREMIUM;
+let runtimeFreeCards = MAX_ANKI_CARDS_FREE;
+let runtimePremiumCards = MAX_ANKI_CARDS_PREMIUM;
+let runtimeFreeMedia = MAX_ANKI_MEDIA_FREE;
+let runtimePremiumMedia = MAX_ANKI_MEDIA_PREMIUM;
 
 export function applyDynamicAnkiLimits(limits) {
   const freeBytes = Number(limits?.free?.max_apkg_bytes);
   const premBytes = Number(limits?.premium?.max_apkg_bytes);
+  const freeCards = Number(limits?.free?.max_cards_per_deck);
+  const premCards = Number(limits?.premium?.max_cards_per_deck);
+  const freeMedia = Number(limits?.free?.max_media_files);
+  const premMedia = Number(limits?.premium?.max_media_files);
   if (Number.isFinite(freeBytes) && freeBytes > 0) runtimeFreeApkgBytes = Math.floor(freeBytes);
   if (Number.isFinite(premBytes) && premBytes > 0) runtimePremiumApkgBytes = Math.floor(premBytes);
+  if (Number.isFinite(freeCards) && freeCards > 0) runtimeFreeCards = Math.floor(freeCards);
+  if (Number.isFinite(premCards) && premCards > 0) runtimePremiumCards = Math.floor(premCards);
+  if (Number.isFinite(freeMedia) && freeMedia > 0) runtimeFreeMedia = Math.floor(freeMedia);
+  if (Number.isFinite(premMedia) && premMedia > 0) runtimePremiumMedia = Math.floor(premMedia);
 }
 
 // Tabler Icons (MIT), outline set. https://tabler.io/icons
@@ -149,16 +165,114 @@ export function ankiMaxBytes(isPremium = false) {
   return isPremium ? runtimePremiumApkgBytes : runtimeFreeApkgBytes;
 }
 
-export function formatAnkiLimit(isPremium = false) {
-  const bytes = ankiMaxBytes(isPremium);
+export function formatAnkiBytesCap(bytes) {
+  const value = Number(bytes);
+  if (!Number.isFinite(value) || value <= 0) return '';
   const gb = 1024 * 1024 * 1024;
   const mb = 1024 * 1024;
-  if (bytes >= gb) {
-    const v = bytes / gb;
+  if (value >= gb) {
+    const v = value / gb;
     return Number.isInteger(v) ? `${v} GB` : `${v.toFixed(1)} GB`;
   }
-  const v = bytes / mb;
-  return Number.isInteger(v) ? `${v} MB` : `${v.toFixed(0)} MB`;
+  const v = value / mb;
+  return Number.isInteger(v) ? `${v} MB` : `${Math.max(1, Math.round(v))} MB`;
+}
+
+export function formatAnkiLimit(isPremium = false) {
+  return formatAnkiBytesCap(ankiMaxBytes(isPremium));
+}
+
+function parseHumanBytes(text) {
+  const match = String(text || '').match(/(\d+(?:\.\d+)?)\s*(GB|MB)/i);
+  if (!match) return 0;
+  const amount = Number(match[1]);
+  if (!Number.isFinite(amount) || amount <= 0) return 0;
+  const unit = match[2].toUpperCase() === 'GB' ? 1024 * 1024 * 1024 : 1024 * 1024;
+  return Math.round(amount * unit);
+}
+
+function parseIntegerTokens(text) {
+  const matches = String(text || '').match(/\b\d{1,3}(?:,\d{3})+\b|\b\d{3,}\b/g) || [];
+  return matches
+    .map((token) => Number(token.replace(/,/g, '')))
+    .filter((n) => Number.isFinite(n) && n > 0);
+}
+
+function clampFreeBarPercent(freeLimit, plusLimit) {
+  if (!Number.isFinite(freeLimit) || !Number.isFinite(plusLimit) || plusLimit <= 0) return 14;
+  const raw = Math.round((freeLimit / plusLimit) * 100);
+  return Math.max(12, Math.min(82, raw));
+}
+
+/**
+ * Classifies a Free-tier Anki import limit error into structured display data for the
+ * Mopiq Plus upgrade screen. Returns null for non-Free-limit errors (so fatal errors keep
+ * the normal error UI).
+ */
+export function resolveAnkiPlusLimit({ code = '', message = '', fileSizeBytes = 0, maxBytes = 0 } = {}) {
+  const normalizedCode = String(code || '').trim();
+  const text = String(message || '').trim();
+
+  if (normalizedCode === 'anki_file_too_large_free') {
+    const parsedMax = Number(maxBytes);
+    const upToMatch = text.match(/up to\s+(\d+(?:\.\d+)?\s*(?:GB|MB))/i);
+    const plusMatch = text.match(/(?:plus|pro)[^.]*?(\d+(?:\.\d+)?\s*(?:GB|MB))/i);
+    const freeLimit = (Number.isFinite(parsedMax) && parsedMax > 0 ? Math.floor(parsedMax) : 0)
+      || (upToMatch ? parseHumanBytes(upToMatch[1]) : 0)
+      || runtimeFreeApkgBytes;
+    const plusLimit = (plusMatch ? parseHumanBytes(plusMatch[1]) : 0) || runtimePremiumApkgBytes;
+    const actual = Number(fileSizeBytes);
+    return {
+      kind: 'file_size',
+      actualValue: Number.isFinite(actual) && actual > 0 ? Math.floor(actual) : null,
+      freeLimit,
+      plusLimit: Math.max(plusLimit, freeLimit),
+      freeBarPercent: clampFreeBarPercent(freeLimit, Math.max(plusLimit, freeLimit)),
+    };
+  }
+
+  if (normalizedCode === 'anki_too_many_free') {
+    const hasMatch = text.match(/has\s+([\d,]+)\s+cards/i);
+    const upToMatches = [...text.matchAll(/up to\s+([\d,]+)\s+cards/gi)];
+    const nums = parseIntegerTokens(text);
+    const actualValue = hasMatch
+      ? Number(hasMatch[1].replace(/,/g, ''))
+      : (nums.find((n) => n > runtimeFreeCards) || null);
+    const freeLimit = upToMatches[0]
+      ? Number(upToMatches[0][1].replace(/,/g, ''))
+      : runtimeFreeCards;
+    const plusLimit = upToMatches[1]
+      ? Number(upToMatches[1][1].replace(/,/g, ''))
+      : runtimePremiumCards;
+    return {
+      kind: 'cards',
+      actualValue: Number.isFinite(actualValue) && actualValue > 0 ? actualValue : null,
+      freeLimit: freeLimit > 0 ? freeLimit : runtimeFreeCards,
+      plusLimit: Math.max(plusLimit > 0 ? plusLimit : runtimePremiumCards, freeLimit),
+      freeBarPercent: clampFreeBarPercent(freeLimit, Math.max(plusLimit, freeLimit)),
+    };
+  }
+
+  if (normalizedCode === 'anki_too_many_media_free' || normalizedCode === 'anki_media_too_many_free') {
+    const hasMatch = text.match(/has\s+([\d,]+)\s+(?:media|files)/i);
+    const upToMatches = [...text.matchAll(/up to\s+([\d,]+)\s+(?:media|files)/gi)];
+    const actualValue = hasMatch ? Number(hasMatch[1].replace(/,/g, '')) : null;
+    const freeLimit = upToMatches[0]
+      ? Number(upToMatches[0][1].replace(/,/g, ''))
+      : runtimeFreeMedia;
+    const plusLimit = upToMatches[1]
+      ? Number(upToMatches[1][1].replace(/,/g, ''))
+      : runtimePremiumMedia;
+    return {
+      kind: 'media',
+      actualValue: Number.isFinite(actualValue) && actualValue > 0 ? actualValue : null,
+      freeLimit: freeLimit > 0 ? freeLimit : runtimeFreeMedia,
+      plusLimit: Math.max(plusLimit > 0 ? plusLimit : runtimePremiumMedia, freeLimit),
+      freeBarPercent: clampFreeBarPercent(freeLimit, Math.max(plusLimit, freeLimit)),
+    };
+  }
+
+  return null;
 }
 
 export function ankiSizeErrorCode(size, isPremium = false) {

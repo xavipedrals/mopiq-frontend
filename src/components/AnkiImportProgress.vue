@@ -115,6 +115,37 @@
           </g>
         </svg>
       </div>
+
+      <!-- Mopiq Plus Required: Design 1 Option B (C3 Duotone Burst + Mopiq Mark + Plus) -->
+      <div class="badge-slot plus-c3">
+        <svg class="c3-svg" viewBox="0 0 80 80" fill="none">
+          <defs>
+            <linearGradient id="anki-c3-plus" x1="14" y1="10" x2="66" y2="70" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="55%" stop-color="#6366F1" />
+              <stop offset="100%" stop-color="#A855F7" />
+            </linearGradient>
+            <filter id="anki-c3-sh-p" x="-20%" y="-20%" width="140%" height="145%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5856D6" flood-opacity="0.32" />
+            </filter>
+          </defs>
+          <g class="spin-slow" opacity="0.24">
+            <path
+              transform="translate(40 40) rotate(30) scale(1.08) translate(-40 -40)"
+              :d="c3DonePath"
+              fill="#6366F1"
+            />
+          </g>
+          <g filter="url(#anki-c3-sh-p)">
+            <path :d="c3DonePath" fill="url(#anki-c3-plus)" />
+            <g transform="translate(20.5 26.5) scale(0.75)">
+              <path :d="mopiqMarkPath" fill="#FFFFFF" />
+            </g>
+            <circle cx="60.5" cy="19.5" r="10.5" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.4" />
+            <path d="M60.5 15.2 V23.8 M56.2 19.5 H64.8" stroke="#5856D6" stroke-width="2.6" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
     </div>
 
     <h2 id="add-deck-import-title" class="ap-title">{{ titleText }}</h2>
@@ -137,8 +168,46 @@
       <span v-if="fileSizeLabel" class="file-size">{{ fileSizeLabel }}</span>
     </div>
 
+    <!-- Design 1B Limit Meter Card when Free tier limit is exceeded -->
+    <div v-if="isPlusRequired" class="meter-card">
+      <div class="meter-head">
+        <span class="meter-label">{{ plusMetricLabel }}</span>
+        <span v-if="plusMetricValue" class="meter-value">{{ plusMetricValue }}</span>
+      </div>
+
+      <div class="bar-block">
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="bar-tier"><span class="dot-free" aria-hidden="true"></span>{{ $t('decks.ankiPlusFreeTier') }}</span>
+            <span class="bar-cap">{{ plusFreeCapLabel }}</span>
+          </div>
+          <div class="track">
+            <div class="fill-free" :style="{ width: `${plusFreeBarPercent}%` }"></div>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="bar-tier"><span class="dot-plus" aria-hidden="true"></span>{{ $t('decks.ankiPlusTier') }}</span>
+            <span class="bar-cap plus">{{ plusTierCapLabel }}</span>
+          </div>
+          <div class="track">
+            <div class="fill-plus" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <path d="m9 11 3 3L22 4" />
+        </svg>
+        <span>{{ plusFitsNote }}</span>
+      </div>
+    </div>
+
     <!-- Compact 2-Row Status Card -->
-    <div class="status-card">
+    <div v-else class="status-card">
       <!-- Row 1: Upload to cloud -->
       <div class="s-row" :class="row1Class">
         <div class="s-head">
@@ -223,8 +292,25 @@
       </div>
     </div>
 
-    <!-- Fixed-Height Footer Slot -->
-    <div class="footer-slot">
+    <!-- Footer Slot -->
+    <div v-if="isPlusRequired" class="plus-actions">
+      <button
+        v-if="canUpgrade"
+        type="button"
+        class="cta-plus"
+        @click="$emit('upgrade')"
+      >
+        {{ $t('decks.ankiPlusUpgradeCta') }}
+      </button>
+      <button
+        type="button"
+        :class="canUpgrade ? 'cta-secondary' : 'cta-btn'"
+        @click="$emit('retry')"
+      >
+        {{ $t('decks.ankiPlusChooseSmaller') }}
+      </button>
+    </div>
+    <div v-else class="footer-slot">
       <div v-if="phase === 'uploading'" class="reassure">
         <svg
           width="14"
@@ -263,6 +349,7 @@
 
 <script>
 import {
+  formatAnkiBytesCap,
   formatAnkiFileSize,
   formatEtaShort,
   formatUploadSizePair,
@@ -271,11 +358,12 @@ import {
 
 const C3_DONE_PATH = 'M74.60,40.00 L74.44,41.50 L73.99,42.97 L73.26,44.38 L72.30,45.70 L71.17,46.91 L69.94,48.02 L68.68,49.04 L67.44,49.99 L66.29,50.89 L65.27,51.78 L64.41,52.71 L63.73,53.70 L63.21,54.79 L62.84,55.99 L62.57,57.32 L62.37,58.77 L62.17,60.31 L61.92,61.92 L61.57,63.54 L61.08,65.13 L60.42,66.61 L59.57,67.95 L58.52,69.08 L57.30,69.96 L55.92,70.58 L54.42,70.92 L52.84,70.99 L51.22,70.82 L49.60,70.45 L48.02,69.94 L46.51,69.36 L45.07,68.76 L43.71,68.21 L42.43,67.78 L41.20,67.50 L40.00,67.40 L38.80,67.50 L37.57,67.78 L36.29,68.21 L34.93,68.76 L33.49,69.36 L31.98,69.94 L30.40,70.45 L28.78,70.82 L27.16,70.99 L25.58,70.92 L24.08,70.58 L22.70,69.96 L21.48,69.08 L20.43,67.95 L19.58,66.61 L18.92,65.13 L18.43,63.54 L18.08,61.92 L17.83,60.31 L17.63,58.77 L17.43,57.32 L17.16,55.99 L16.79,54.79 L16.27,53.70 L15.59,52.71 L14.73,51.78 L13.71,50.89 L12.56,49.99 L11.32,49.04 L10.06,48.02 L8.83,46.91 L7.70,45.70 L6.74,44.38 L6.01,42.97 L5.56,41.50 L5.40,40.00 L5.56,38.50 L6.01,37.03 L6.74,35.62 L7.70,34.30 L8.83,33.09 L10.06,31.98 L11.32,30.96 L12.56,30.01 L13.71,29.11 L14.73,28.22 L15.59,27.29 L16.27,26.30 L16.79,25.21 L17.16,24.01 L17.43,22.68 L17.63,21.23 L17.83,19.69 L18.08,18.08 L18.43,16.46 L18.92,14.87 L19.58,13.39 L20.43,12.05 L21.48,10.92 L22.70,10.04 L24.08,9.42 L25.58,9.08 L27.16,9.01 L28.78,9.18 L30.40,9.55 L31.98,10.06 L33.49,10.64 L34.93,11.24 L36.29,11.79 L37.57,12.22 L38.80,12.50 L40.00,12.60 L41.20,12.50 L42.43,12.22 L43.71,11.79 L45.07,11.24 L46.51,10.64 L48.02,10.06 L49.60,9.55 L51.22,9.18 L52.84,9.01 L54.42,9.08 L55.92,9.42 L57.30,10.04 L58.52,10.92 L59.57,12.05 L60.42,13.39 L61.08,14.87 L61.57,16.46 L61.92,18.08 L62.17,19.69 L62.37,21.23 L62.57,22.68 L62.84,24.01 L63.21,25.21 L63.73,26.30 L64.41,27.29 L65.27,28.22 L66.29,29.11 L67.44,30.01 L68.68,30.96 L69.94,31.98 L71.17,33.09 L72.30,34.30 L73.26,35.62 L73.99,37.03 L74.44,38.50 Z';
 const C3_ERR_PATH = 'M64.40,52.90 Q64.40,64.40 52.90,64.40 L27.10,64.40 Q15.60,64.40 15.60,52.90 L15.60,27.10 Q15.60,15.60 27.10,15.60 L52.90,15.60 Q64.40,15.60 64.40,27.10 Z';
+const MOPIQ_MARK_PATH = 'M51.96,21.05 C51.66,24.52 49.54,26.91 46.38,28.13 C45.80,28.35 45.22,28.55 44.63,28.75 C44.48,29.74 44.41,30.74 44.41,31.74 C44.41,33.91 43.99,36.92 41.38,37.44 C39.23,37.87 37.25,36.04 35.58,34.98 C34.15,34.07 32.64,33.27 31.08,32.59 C29.73,32.01 28.30,31.48 27.30,30.41 C27.14,30.25 27.00,30.07 26.87,29.88 C23.47,31.28 19.10,29.85 16.62,27.31 C13.65,27.83 10.40,27.73 7.48,27.05 C4.23,26.28 1.28,24.03 0.36,20.77 C-0.43,17.96 0.10,14.86 1.63,12.39 C2.79,10.53 4.51,9.04 6.57,8.27 C6.86,8.17 7.15,8.08 7.45,8.02 C7.83,5.54 9.38,3.26 11.52,1.93 C13.86,0.48 16.85,0.16 19.48,0.97 C20.19,1.19 20.86,1.48 21.50,1.84 C21.86,1.50 22.27,1.20 22.69,0.97 C24.38,0.04 26.38,-0.10 28.30,0.06 C30.01,0.20 31.73,0.58 33.22,1.43 C33.72,1.72 34.19,2.06 34.61,2.44 C39.32,0.51 45.14,4.47 47.04,8.70 C47.56,9.86 47.86,11.17 47.82,12.45 C48.16,12.65 48.49,12.88 48.80,13.14 C51.10,15.04 52.22,18.11 51.96,21.05 Z';
 
 export default {
   name: 'AnkiImportProgress',
   props: {
-    phase: { type: String, required: true }, // 'uploading' | 'unpacking' | 'importing' | 'done' | 'error'
+    phase: { type: String, required: true }, // 'uploading' | 'unpacking' | 'importing' | 'done' | 'error' | 'plus_required'
     failedStep: { type: String, default: '' }, // '' | 'upload' | 'import'
     fileName: { type: String, default: '' },
     fileSizeBytes: { type: Number, default: 0 },
@@ -287,18 +375,24 @@ export default {
     insertedCards: { type: Number, default: 0 },
     deckName: { type: String, default: '' },
     errorMessage: { type: String, default: '' },
+    plusLimit: { type: Object, default: null },
+    canUpgrade: { type: Boolean, default: true },
   },
-  emits: ['open-deck', 'retry'],
+  emits: ['open-deck', 'retry', 'upgrade'],
   data() {
     return {
       c3DonePath: C3_DONE_PATH,
       c3ErrPath: C3_ERR_PATH,
+      mopiqMarkPath: MOPIQ_MARK_PATH,
       haloBursting: false,
       checkDrawing: false,
       haloTimer: 0,
     };
   },
   computed: {
+    isPlusRequired() {
+      return this.phase === 'plus_required';
+    },
     isActive() {
       return this.phase === 'uploading' || this.phase === 'unpacking' || this.phase === 'importing';
     },
@@ -312,6 +406,7 @@ export default {
       if (this.phase === 'uploading') return 'upload';
       if (this.isImportingStep) return 'import';
       if (this.phase === 'done') return 'done';
+      if (this.isPlusRequired) return 'plus';
       return 'error';
     },
     effectiveTotalBytes() {
@@ -331,6 +426,7 @@ export default {
       if (this.phase === 'uploading') return this.$t('decks.ankiUploadingTitle');
       if (this.isImportingStep) return this.$t('decks.ankiImportingTitle');
       if (this.phase === 'done') return this.$t('decks.ankiDoneTitle');
+      if (this.isPlusRequired) return this.$t('decks.ankiPlusTitle');
       return this.$t('decks.ankiErrorTitle');
     },
     subtitleText() {
@@ -342,8 +438,59 @@ export default {
           ? this.$t('decks.ankiDoneBodyNamed', { name: cleanName })
           : this.$t('decks.ankiDoneBodyGeneric');
       }
+      if (this.isPlusRequired) return this.$t('decks.ankiPlusBody');
       if (this.failedStep === 'upload') return this.$t('decks.ankiErrorUploadBody');
       return this.$t('decks.ankiErrorImportBody');
+    },
+    plusKind() {
+      return this.plusLimit?.kind || 'file_size';
+    },
+    plusMetricLabel() {
+      if (this.plusKind === 'cards') return this.$t('decks.ankiPlusMetricCards');
+      if (this.plusKind === 'media') return this.$t('decks.ankiPlusMetricMedia');
+      return this.$t('decks.ankiPlusMetricSize');
+    },
+    plusMetricValue() {
+      const actual = this.plusLimit?.actualValue;
+      if (this.plusKind === 'cards') {
+        return actual > 0 ? this.$t('decks.ankiPlusCardsValue', { count: actual.toLocaleString() }) : '';
+      }
+      if (this.plusKind === 'media') {
+        return actual > 0 ? this.$t('decks.ankiPlusMediaValue', { count: actual.toLocaleString() }) : '';
+      }
+      const bytes = actual > 0 ? actual : this.effectiveTotalBytes;
+      return bytes > 0 ? formatAnkiFileSize(bytes) : '';
+    },
+    plusFreeLimitFormatted() {
+      const limit = Number(this.plusLimit?.freeLimit) || 0;
+      if (this.plusKind === 'cards') return this.$t('decks.ankiPlusCardsValue', { count: (limit || 2000).toLocaleString() });
+      if (this.plusKind === 'media') return this.$t('decks.ankiPlusMediaValue', { count: (limit || 1000).toLocaleString() });
+      return formatAnkiBytesCap(limit || 500 * 1024 * 1024);
+    },
+    plusTierLimitFormatted() {
+      const limit = Number(this.plusLimit?.plusLimit) || 0;
+      if (this.plusKind === 'cards') return this.$t('decks.ankiPlusCardsValue', { count: (limit || 25000).toLocaleString() });
+      if (this.plusKind === 'media') return this.$t('decks.ankiPlusMediaValue', { count: (limit || 20000).toLocaleString() });
+      return formatAnkiBytesCap(limit || 3 * 1024 * 1024 * 1024);
+    },
+    plusFreeCapLabel() {
+      return this.$t('decks.ankiPlusUpTo', { limit: this.plusFreeLimitFormatted });
+    },
+    plusTierCapLabel() {
+      return this.$t('decks.ankiPlusUpTo', { limit: this.plusTierLimitFormatted });
+    },
+    plusFreeBarPercent() {
+      const pct = Number(this.plusLimit?.freeBarPercent);
+      return Number.isFinite(pct) && pct > 0 ? pct : 14;
+    },
+    plusFitsNote() {
+      if (this.plusMetricValue) {
+        return this.$t('decks.ankiPlusFitsNote', {
+          actual: this.plusMetricValue,
+          limit: this.plusTierLimitFormatted,
+        });
+      }
+      return this.$t('decks.ankiPlusGenericNote', { limit: this.plusTierLimitFormatted });
     },
     row1Done() {
       return this.isImportingStep || this.phase === 'done' || (this.phase === 'error' && this.failedStep === 'import');
@@ -552,7 +699,8 @@ export default {
 .hero-art[data-hero="upload"] .cube-slot { opacity: 1; transform: translate(0, 0) scale(1); }
 .hero-art[data-hero="import"] .cube-slot { opacity: 1; transform: translate(-44px, -8px) scale(0.9); }
 .hero-art[data-hero="done"] .cube-slot,
-.hero-art[data-hero="error"] .cube-slot {
+.hero-art[data-hero="error"] .cube-slot,
+.hero-art[data-hero="plus"] .cube-slot {
   opacity: 0;
   transform: translate(0, -16px) scale(0.7);
   pointer-events: none;
@@ -660,7 +808,8 @@ export default {
   pointer-events: none;
 }
 .hero-art[data-hero="done"] .done-c3,
-.hero-art[data-hero="error"] .err-c3 {
+.hero-art[data-hero="error"] .err-c3,
+.hero-art[data-hero="plus"] .plus-c3 {
   opacity: 1;
   transform: scale(1);
   transition-delay: 0.08s;
@@ -884,6 +1033,156 @@ export default {
   transition: filter 0.15s ease;
 }
 .cta-btn:hover { filter: brightness(1.04); }
+
+/* Design 1B: Limit Meter Card & Mopiq Plus Actions */
+.meter-card {
+  width: 100%;
+  border-radius: 18px;
+  background: var(--ap-sub-bg);
+  border: 1px solid var(--ap-border);
+  padding: 15px 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.meter-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.meter-value {
+  font-size: 0.88rem;
+  font-weight: 750;
+  color: var(--title);
+  font-variant-numeric: tabular-nums;
+}
+.bar-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.bar-tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+.dot-free {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+.dot-plus {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ap-indigo);
+}
+.bar-cap {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.bar-cap.plus {
+  color: var(--ap-indigo);
+  font-weight: 700;
+}
+.track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ap-track);
+  overflow: hidden;
+}
+.fill-free {
+  height: 100%;
+  border-radius: inherit;
+  background: #94a3b8;
+}
+.fill-plus {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(125deg, #0a7aff 0%, #5856d6 55%, #9333ea 100%);
+}
+.overflow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ap-indigo) 11%, transparent);
+  color: var(--ap-indigo);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.overflow-badge svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+.plus-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+.cta-plus {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(125deg, #0a7aff 0%, #5856d6 55%, #9333ea 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -6px rgba(88, 86, 214, 0.55);
+  transition: filter 0.15s ease;
+}
+.cta-plus:hover { filter: brightness(1.05); }
+.cta-secondary {
+  width: 100%;
+  height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cta-secondary:hover { color: var(--title); }
+
+:global(html[data-theme="dark"]) .bar-cap.plus { color: #a5b4fc; }
+:global(html[data-theme="dark"]) .overflow-badge {
+  background: rgba(129, 140, 248, 0.18);
+  color: #c7d2fe;
+}
 
 @keyframes ap-float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes ap-rise { 0% { transform: translateY(0) scale(0.7); opacity: 0; } 25% { opacity: 0.95; } 100% { transform: translateY(-27px) scale(1); opacity: 0; } }

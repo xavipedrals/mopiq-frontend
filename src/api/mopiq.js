@@ -805,6 +805,7 @@ export class MagicImportError extends Error {
     this.code = details.code || '';
     this.deckId = details.deckId || '';
     this.jobId = details.jobId || '';
+    this.maxBytes = Number(details.maxBytes) || 0;
   }
 }
 
@@ -832,6 +833,7 @@ async function postMagicImport(name, body) {
       code: parsed?.code,
       deckId: parsed?.deckId,
       jobId: parsed?.jobId,
+      maxBytes: parsed?.maxBytes,
     });
   }
   return parsed || {};
@@ -1124,7 +1126,10 @@ async function requestAnkiUploadSession(jobId, file, contentType) {
       if (res.status === 400) {
         const data = await res.json().catch(() => ({}));
         if (data?.code === 'anki_file_too_large_free' || data?.code === 'file_too_large' || data?.code === 'file_type') {
-          throw new MagicImportError(data?.error || 'Could not upload this file', { code: data.code });
+          throw new MagicImportError(data?.error || 'Could not upload this file', {
+            code: data.code,
+            maxBytes: data.maxBytes,
+          });
         }
       }
       return null;

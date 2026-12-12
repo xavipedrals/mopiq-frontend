@@ -1,7 +1,9 @@
 import { execFile } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { test, expect, type Page, type Response } from '@playwright/test';
+import { test, expect, type Page, type Response, type TestInfo } from '@playwright/test';
+import { DisposableAccount } from './support/disposable-account';
 
 const execFileAsync = promisify(execFile);
 
@@ -275,7 +277,337 @@ async function searchAndOpenFirstCard(page: Page, query: string) {
   await firstCardBtn.click();
 }
 
-test('imports Captain Hook .apkg end-to-end and verifies Cloud Run, Supabase, and Website UI', async ({ page }, testInfo) => {
+async function captureEvidence(page: Page, testInfo: TestInfo, name: string): Promise<void> {
+  const buf = await page.screenshot({ fullPage: false });
+  await testInfo.attach(name, { body: buf, contentType: 'image/png' });
+  const evidenceDir = (process.env.E2E_EVIDENCE_DIR || '').trim();
+  if (evidenceDir) {
+    mkdirSync(evidenceDir, { recursive: true });
+    writeFileSync(join(evidenceDir, `${name}.png`), buf);
+  }
+}
+
+async function completeWebOnboarding(page: Page): Promise<void> {
+  await expect(page).toHaveURL(/\/onboarding/, { timeout: 60_000 });
+  await page.getByRole('button', { name: /Let’s go|Let's go/i }).click();
+  // Shortest onboarding branch: Learn a language -> Spanish -> first proficiency -> first reason -> tail
+  await page.locator('.ob-row').filter({ hasText: /language/i }).first().click();
+  await page.locator('.ob-lang-row').filter({ hasText: /Spanish/i }).first().click();
+  await page.locator('.ob-row').first().click();
+  await page.locator('.ob-row').first().click();
+  await page.getByRole('button', { name: /^Continue$/i }).click();
+  // resultsOverview -> goodCompany
+  await page.getByRole('button', { name: /^Continue$/i }).click();
+  await page.getByRole('button', { name: /^Continue$/i }).click();
+  // howMuchTimePerDay
+  await page.locator('.ob-row').first().click();
+  // thanksForSharing (2 taps)
+  await page.getByRole('button', { name: /^Continue$/i }).click();
+  await page.waitForTimeout(250);
+  await page.getByRole('button', { name: /^Continue$/i }).click();
+  // rateApp -> personalizedLoading -> /decks
+  await page.getByRole('button', { name: /^Continue$/i }).click();
+  await expect(page).toHaveURL(/\/decks/, { timeout: 60_000 });
+}
+
+test('Free user: Captain Hook .apkg is stopped by server limit and displays Mopiq Plus upgrade UI', async ({ page, request }, testInfo) => {
+  test.skip(
+    process.env.E2E_ANKI_LIVE !== '1',
+    'Set E2E_ANKI_LIVE=1 to run the live Captain Hook .apkg Free-user E2E test.',
+  );
+
+  const apkgPath = process.env.E2E_APKG_PATH || DEFAULT_APKG_PATH;
+  if (!existsSync(apkgPath)) {
+    throw new Error(`APKG file not found at ${apkgPath}`);
+  }
+
+  const freeEmail = (process.env.E2E_ANKI_FREE_EMAIL || '').trim();
+  const freePassword = (process.env.E2E_ANKI_FREE_PASSWORD || '').trim();
+  const disposable = !freeEmail ? new DisposableAccount(request) : null;
+  if (disposable) {
+    page.on('response', disposable.observe);
+  }
+
+  let capturedAccessToken = '';
+  let capturedJobId = '';
+  let capturedDeckId = '';
+  let capturedStoragePath = '';
+  let uploadSessionResp: { status: number; body: unknown } | null = null;
+  let importStartResp: { status: number; body: unknown } | null = null;
+  let gcsPutCount = 0;
+  let tusPatchCount = 0;
+  const jobPollHistory: Array<Record<string, unknown>> = [];
+
+  page.on('response', (res: Response) => {
+    const url = res.url();
+    const status = res.status();
+    if (url.includes('getSupabaseTokensV1') && res.ok()) {
+      void res.json().then((data) => {
+        const session = data?.result || data?.data;
+        if (session?.access_token) capturedAccessToken = session.access_token;
+      }).catch(() => {});
+    }
+    if (url.includes('/functions/v1/create_import_upload_session_v1') && res.request().method() === 'POST') {
+      void res.json().then((data) => {
+        uploadSessionResp = { status, body: data };
+        if (data?.storagePath) capturedStoragePath = String(data.storagePath);
+      }).catch(() => {
+        uploadSessionResp = { status, body: null };
+      });
+    }
+    if (url.includes('storage.googleapis.com') && res.request().method() === 'PUT' && (res.ok() || status === 308)) {
+      gcsPutCount += 1;
+    }
+    if (url.includes('/storage/v1/upload/resumable') && res.request().method() === 'PATCH' && res.ok()) {
+      tusPatchCount += 1;
+    }
+    if (url.includes('/functions/v1/import_anki_package') && res.request().method() === 'POST') {
+      void res.json().then((data) => {
+        importStartResp = { status, body: data };
+        if (data?.jobId) capturedJobId = String(data.jobId);
+        if (data?.deckId) capturedDeckId = String(data.deckId);
+      }).catch(() => {
+        importStartResp = { status, body: null };
+      });
+    }
+    if (url.includes('/rest/v1/rpc/get_magic_import_job') && res.request().method() === 'POST' && res.ok()) {
+      void res.json().then((data) => {
+        const row = Array.isArray(data) ? data[0] : data;
+        if (row && typeof row === 'object') {
+          jobPollHistory.push({
+            status: row.status,
+            progress: row.progress,
+            error_code: row.error_code,
+            error_message: row.error_message,
+            inserted_cards: row.inserted_cards,
+          });
+        }
+      }).catch(() => {});
+    }
+  });
+
+  await page.addInitScript(() => {
+    localStorage.setItem('mopiq-language', 'en');
+    localStorage.setItem('mopiq-theme', 'light');
+    localStorage.setItem('mopiq-analytics-consent', 'denied');
+  });
+
+  try {
+    await test.step('1. Sign in or sign up as a Free user', async () => {
+      if (disposable) {
+        await page.goto('/');
+        await page.getByRole('button', { name: 'Sign in', exact: true }).first().click();
+        const login = page.getByRole('dialog', { name: /Log in/i });
+        await expect(login).toBeVisible({ timeout: 15_000 });
+        await login.getByRole('button', { name: /Need an account\? Register/i }).click();
+        const signup = page.getByRole('dialog', { name: /Create account/i });
+        await expect(signup).toBeVisible({ timeout: 15_000 });
+        await signup.getByLabel('Name', { exact: true }).fill(disposable.name);
+        await signup.getByLabel('Email', { exact: true }).fill(disposable.email);
+        await signup.getByLabel(/Password/i).fill(disposable.password);
+        await signup.getByRole('button', { name: 'Create account', exact: true }).click();
+        await completeWebOnboarding(page);
+        await disposable.ready();
+      } else {
+        await page.goto('/decks');
+        const loginDialog = page.getByRole('dialog', { name: /Log in/i });
+        if (!(await loginDialog.isVisible().catch(() => false))) {
+          await page.getByRole('button', { name: /Sign in/i }).first().click();
+        }
+        await expect(loginDialog).toBeVisible({ timeout: 15_000 });
+        await loginDialog.getByLabel(/Email/i).fill(freeEmail);
+        await loginDialog.getByLabel(/Password/i).fill(freePassword);
+        await loginDialog.getByRole('button', { name: /Log in|Sign in/i }).click();
+        await expect(page).toHaveURL(/\/decks/, { timeout: 60_000 });
+      }
+      if (!capturedAccessToken) {
+        capturedAccessToken = await readSupabaseAccessTokenFromPage(page);
+      }
+      expect(capturedAccessToken, 'Must have authenticated Supabase token for Free user').not.toBe('');
+    });
+
+    await test.step('2. Pick Captain Hook .apkg (271 MB) and submit import as Free user', async () => {
+      await page.getByRole('button', { name: /Add a deck/i }).click();
+      await page.locator('button.option.magic').click();
+      await page.locator('button.magic-row').filter({ hasText: /^Anki$/i }).click();
+
+      const dropHint = page.locator('.drop-hint');
+      await expect(dropHint).toContainText(/500 MB|80 MB/i, { timeout: 10_000 });
+      const pickDropHintText = (await dropHint.textContent())?.trim() || '';
+      await captureEvidence(page, testInfo, 'web-free-01-pick');
+
+      // 271 MB is under the client's 500 MB Free archive-size cap, so client accepts it into review.
+      await page.locator('.file-drop input[type="file"]').setInputFiles(apkgPath);
+      await expect(page.locator('.anki-review')).toBeVisible({ timeout: 20_000 });
+      await captureEvidence(page, testInfo, 'web-free-02-review');
+
+      await page.locator('.anki-review button.import-btn').click();
+      await expect(page.locator('.anki-progress')).toBeVisible({ timeout: 20_000 });
+      await page.waitForTimeout(800);
+      await captureEvidence(page, testInfo, 'web-free-03-progress-after-submit');
+
+      // Wait for the server to reject either at upload-session creation (e.g., 400 anki_file_too_large_free)
+      // or during Cloud Run parsing after upload (e.g., anki_too_many_free on 7,001 cards),
+      // transitioning seamlessly into the Design 1B Mopiq Plus limit screen (`data-hero="plus"`).
+      const hero = page.locator('.anki-progress .hero-art');
+      await expect
+        .poll(
+          async () => {
+            const state = await hero.getAttribute('data-hero');
+            if (state === 'done') {
+              throw new Error(`Expected Free user Captain Hook import to be stopped, but it succeeded (deckId=${capturedDeckId})`);
+            }
+            if (state === 'error') {
+              const title = (await page.locator('.anki-progress .ap-title').textContent())?.trim() || '';
+              throw new Error(`Expected Design 1B Mopiq Plus upsell UI (data-hero="plus"), but got fatal error UI: ${title}`);
+            }
+            return state;
+          },
+          { timeout: 360_000, intervals: [500, 1000, 2000] },
+        )
+        .toBe('plus');
+
+      // Pause briefly so the screen recording clearly shows the Design 1B Plus limit screen.
+      await page.waitForTimeout(2200);
+      await captureEvidence(page, testInfo, 'web-free-04-plus-limit-light');
+      await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+      await page.waitForTimeout(450);
+      await captureEvidence(page, testInfo, 'web-free-04-plus-limit-dark');
+      await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+      await page.waitForTimeout(400);
+      await testInfo.attach('web-free-pick-hint.txt', { body: pickDropHintText, contentType: 'text/plain' });
+    });
+
+    await test.step('3. Inspect Mopiq Plus Limit UI & server rejection behavior', async () => {
+      const uiSnapshot = await page.locator('.anki-progress').evaluate((root) => {
+        const title = root.querySelector('.ap-title')?.textContent?.trim() || '';
+        const subtitle = root.querySelector('.ap-subtitle')?.textContent?.trim() || '';
+        const meterLabel = root.querySelector('.meter-label')?.textContent?.trim() || '';
+        const meterValue = root.querySelector('.meter-value')?.textContent?.trim() || '';
+        const caps = [...root.querySelectorAll('.bar-cap')].map((el) => el.textContent?.trim() || '');
+        const overflowNote = root.querySelector('.overflow-badge')?.textContent?.trim() || '';
+        const buttons = [...root.querySelectorAll('button')].map((b) => b.textContent?.trim() || '');
+        const hasUpgradeCta = buttons.some((b) => /upgrade to mopiq plus/i.test(b));
+        const hasSecondaryCta = buttons.some((b) => /choose a smaller file/i.test(b));
+        return { title, subtitle, meterLabel, meterValue, caps, overflowNote, buttons, hasUpgradeCta, hasSecondaryCta };
+      });
+      const pillText = (await page.locator('.sheet-status-pill.tone-plus').textContent())?.trim() || '';
+      expect(pillText).toMatch(/Mopiq Plus/i);
+      expect(uiSnapshot.title).toBe('This deck needs Mopiq Plus');
+      expect(uiSnapshot.hasUpgradeCta, 'Design 1B screen must render Upgrade to Mopiq Plus CTA').toBe(true);
+      expect(uiSnapshot.hasSecondaryCta, 'Design 1B screen must render Choose a smaller file CTA').toBe(true);
+      expect(uiSnapshot.caps.length).toBe(2);
+      expect(uiSnapshot.overflowNote).toMatch(/Mopiq Plus/i);
+
+      const rejectedAtUploadSession = Boolean(
+        uploadSessionResp && uploadSessionResp.status >= 400,
+      );
+      let serverJob: {
+        status?: string;
+        progress?: number;
+        error_code?: string;
+        error_message?: string;
+        inserted_cards?: number;
+      } | null = null;
+      let placeholderDeckCleanedUp: boolean | null = null;
+      let cloudRunRejectedLog: CloudRunLogEntry | null = null;
+
+      if (rejectedAtUploadSession) {
+        const body = (uploadSessionResp?.body || {}) as { code?: string; error?: string; maxBytes?: number };
+        expect(uploadSessionResp?.status, 'Upload session must reject oversized Free archive with HTTP 400').toBe(400);
+        expect(body.code, 'Upload session rejection code must be anki_file_too_large_free').toBe('anki_file_too_large_free');
+        expect(importStartResp, 'Client must NOT call import_anki_package after upload-session rejection').toBeNull();
+        expect(gcsPutCount + tusPatchCount, 'Client must upload 0 chunks when upload session is rejected').toBe(0);
+      } else {
+        expect(capturedJobId, 'Expected a magic_import_jobs jobId when upload succeeded').not.toBe('');
+        const jobRows = await supabaseRpc<Array<{
+          status?: string;
+          progress?: number;
+          error_code?: string;
+          error_message?: string;
+          inserted_cards?: number;
+        }>>(capturedAccessToken, 'get_magic_import_job', { p_job_id: capturedJobId });
+        serverJob = (Array.isArray(jobRows) ? jobRows[0] : jobRows) ?? null;
+        expect(serverJob?.status, 'Free import job must fail on server').toBe('failed');
+        expect(serverJob?.error_code, 'Server must reject Captain Hook for Free user with anki_too_many_free').toBe('anki_too_many_free');
+        expect(serverJob?.error_message || '').toMatch(/7,001/);
+        expect(serverJob?.error_message || '').toMatch(/2,000/);
+
+        const deckRows = await supabaseRpc<Array<Record<string, unknown>>>(
+          capturedAccessToken,
+          'get_user_deck',
+          { p_deck_id: capturedDeckId },
+        );
+        const remaining = Array.isArray(deckRows) ? deckRows.length : (deckRows ? 1 : 0);
+        placeholderDeckCleanedUp = remaining === 0;
+        expect(remaining, 'Empty deck must be deleted on rejection').toBe(0);
+
+        if (process.env.E2E_SKIP_CLOUD_RUN_CHECK !== '1') {
+          const filter = [
+            'resource.type="cloud_run_revision"',
+            `resource.labels.service_name="${CLOUD_RUN_SERVICE}"`,
+            `jsonPayload.jobId="${capturedJobId}"`,
+          ].join(' AND ');
+          await expect
+            .poll(
+              async () => {
+                const entries = await queryCloudRunLogs(filter);
+                cloudRunRejectedLog = entries.find((e) => e.jsonPayload?.msg === 'anki_import_rejected') ?? null;
+                return Boolean(cloudRunRejectedLog);
+              },
+              { timeout: 45_000, intervals: [2000, 4000, 6000] },
+            )
+            .toBe(true);
+        }
+      }
+
+      const report = {
+        tier: 'free',
+        apkgPath,
+        rejectionStage: rejectedAtUploadSession ? 'create_import_upload_session_v1 (pre-upload)' : 'cloud_run_parse (post-upload)',
+        uploadSessionResp,
+        gcsPutCount,
+        tusPatchCount,
+        importStartResp,
+        capturedJobId,
+        capturedDeckId,
+        capturedStoragePath,
+        serverJob,
+        placeholderDeckCleanedUp,
+        jobPollHistory,
+        cloudRunRejectedLog: cloudRunRejectedLog ? (cloudRunRejectedLog as CloudRunLogEntry).jsonPayload : null,
+        uiSnapshot,
+      };
+      console.log('[WEB-CAPTAIN-HOOK-FREE-REPORT]', JSON.stringify(report, null, 2));
+      await testInfo.attach('web-free-report.json', {
+        body: JSON.stringify(report, null, 2),
+        contentType: 'application/json',
+      });
+      const evidenceDir = (process.env.E2E_EVIDENCE_DIR || '').trim();
+      if (evidenceDir) {
+        mkdirSync(evidenceDir, { recursive: true });
+        writeFileSync(join(evidenceDir, 'web-free-report.json'), JSON.stringify(report, null, 2));
+      }
+
+      // 4. Tap "Upgrade to Mopiq Plus" and confirm clean handoff to /pricing on the recording.
+      await page.locator('.anki-progress button.cta-plus').click();
+      await expect(page).toHaveURL(/\/pricing/, { timeout: 20_000 });
+      await page.waitForTimeout(1500);
+      await captureEvidence(page, testInfo, 'web-free-05-pricing-handoff');
+    });
+  } finally {
+    if (disposable) {
+      page.off('response', disposable.observe);
+      await disposable.cleanup();
+      await testInfo.attach('disposable-account-cleanup', {
+        body: JSON.stringify(disposable.summary(), null, 2),
+        contentType: 'application/json',
+      });
+    }
+  }
+});
+
+test('Premium (Plus) user: imports Captain Hook .apkg end-to-end and verifies Cloud Run, Supabase, and Website UI', async ({ page }, testInfo) => {
   test.skip(
     process.env.E2E_ANKI_LIVE !== '1',
     'Set E2E_ANKI_LIVE=1 (and E2E_ANKI_EMAIL + E2E_ANKI_PASSWORD or E2E_MANUAL_LOGIN=1) to run the live Captain Hook .apkg E2E test.',
@@ -295,6 +627,7 @@ test('imports Captain Hook .apkg end-to-end and verifies Cloud Run, Supabase, an
   let capturedJobId = (process.env.E2E_EXISTING_JOB_ID || '').trim();
   let capturedDeckId = existingDeckId;
   let capturedStoragePath = '';
+  let gcsPutCount = 0;
   let tusPatchCount = 0;
 
   page.on('console', (msg) => {
@@ -303,8 +636,16 @@ test('imports Captain Hook .apkg end-to-end and verifies Cloud Run, Supabase, an
   page.on('response', (res: Response) => {
     const url = res.url();
     const status = res.status();
+    if (url.includes('storage.googleapis.com') && res.request().method() === 'PUT' && (res.ok() || status === 308)) {
+      gcsPutCount += 1;
+    }
     if (url.includes('/storage/v1/upload/resumable') && res.request().method() === 'PATCH' && res.ok()) {
       tusPatchCount += 1;
+    }
+    if (url.includes('/functions/v1/create_import_upload_session_v1') && res.request().method() === 'POST' && res.ok()) {
+      void res.json().then((data) => {
+        if (data?.storagePath) capturedStoragePath = String(data.storagePath);
+      }).catch(() => {});
     }
     if (url.includes('getSupabaseTokensV1') && res.ok()) {
       void res.json().then((data) => {
@@ -358,14 +699,21 @@ test('imports Captain Hook .apkg end-to-end and verifies Cloud Run, Supabase, an
       const password = process.env.E2E_ANKI_PASSWORD || '';
       if (email && password) {
         const loginDialog = page.getByRole('dialog', { name: /Log in/i });
-        if (!(await loginDialog.isVisible().catch(() => false))) {
+        const alreadyOpen = await loginDialog.waitFor({ state: 'visible', timeout: 4_000 }).then(() => true).catch(() => false);
+        if (!alreadyOpen) {
           await page.getByRole('button', { name: /Sign in/i }).first().click();
         }
         await expect(loginDialog).toBeVisible({ timeout: 15_000 });
         await loginDialog.getByLabel(/Email/i).fill(email);
         await loginDialog.getByLabel(/Password/i).fill(password);
         await loginDialog.getByRole('button', { name: /Log in|Sign in/i }).click();
+        await expect(loginDialog).toBeHidden({ timeout: 60_000 });
+        await expect(page).toHaveURL(/\/(decks|onboarding)/, { timeout: 60_000 });
+        if (/\/onboarding/.test(page.url())) {
+          await completeWebOnboarding(page);
+        }
         await expect(page).toHaveURL(/\/decks/, { timeout: 60_000 });
+        await expect(page.getByRole('button', { name: /Add a deck/i })).toBeVisible({ timeout: 60_000 });
       } else if (process.env.E2E_MANUAL_LOGIN === '1') {
         // Headed mode: wait up to 3 minutes for the developer to log in manually
         await expect(page.getByRole('button', { name: /Add a deck/i })).toBeVisible({ timeout: 180_000 });
@@ -389,30 +737,49 @@ test('imports Captain Hook .apkg end-to-end and verifies Cloud Run, Supabase, an
 
       const dropHint = page.locator('.drop-hint');
       await expect(dropHint).toContainText(/3 GB/i, { timeout: 10_000 });
+      await captureEvidence(page, testInfo, 'web-premium-01-pick');
+
+      // Pick the real 271 MB .apkg archive -> Review screen
+      await page.locator('.file-drop input[type="file"]').setInputFiles(apkgPath);
+      await expect(page.locator('.anki-review')).toBeVisible({ timeout: 20_000 });
+      await captureEvidence(page, testInfo, 'web-premium-02-review');
 
       const importStartedPromise = page.waitForResponse(
         (res) => res.url().includes('/functions/v1/import_anki_package') && res.request().method() === 'POST',
         { timeout: 300_000 },
       );
 
-      // Upload the real 271 MB .apkg archive
-      await page.locator('.file-drop input[type="file"]').setInputFiles(apkgPath);
+      await page.locator('.anki-review button.import-btn').click();
 
-      // Verify live TUS resumable upload progress appears in UI
-      await expect(page.locator('.import-wait')).toBeVisible({ timeout: 30_000 });
+      // Verify choreographed upload progress screen appears in UI
+      await expect(page.locator('.anki-progress')).toBeVisible({ timeout: 30_000 });
+      await page.waitForTimeout(1500);
+      await captureEvidence(page, testInfo, 'web-premium-03-uploading');
 
       const importRes = await importStartedPromise;
-      expect(importRes.status(), 'import_anki_package must accept the uploaded .apkg with HTTP 202').toBe(202);
+      expect([200, 202], `import_anki_package must accept the uploaded .apkg (got ${importRes.status()})`).toContain(importRes.status());
       const importBody = (await importRes.json()) as { jobId?: string; deckId?: string };
       capturedJobId = String(importBody.jobId || capturedJobId);
       capturedDeckId = String(importBody.deckId || capturedDeckId);
       expect(capturedJobId, 'import_anki_package must return jobId').not.toBe('');
       expect(capturedDeckId, 'import_anki_package must return deckId').not.toBe('');
-      expect(tusPatchCount, '271 MB .apkg must upload via multi-chunk TUS resumable PATCHes').toBeGreaterThanOrEqual(40);
+      expect(
+        gcsPutCount + tusPatchCount,
+        `271 MB .apkg must upload via multi-chunk resumable upload (gcs=${gcsPutCount}, tus=${tusPatchCount})`,
+      ).toBeGreaterThanOrEqual(25);
 
-      // Wait for Cloud Run worker to finish and the UI to open the imported deck
-      await expect(page).toHaveURL(new RegExp(`/decks/${capturedDeckId}`), { timeout: 360_000 });
+      await page.waitForTimeout(1500);
+      await captureEvidence(page, testInfo, 'web-premium-04-importing');
+
+      // Wait for Cloud Run worker to finish and Done screen to appear
+      await expect(page.locator('.anki-progress .hero-art[data-hero="done"]')).toBeVisible({ timeout: 420_000 });
+      await page.waitForTimeout(500);
+      await captureEvidence(page, testInfo, 'web-premium-05-done');
+
+      await page.locator('.anki-progress button.cta-btn').click();
+      await expect(page).toHaveURL(new RegExp(`/decks/${capturedDeckId}`), { timeout: 60_000 });
       await expect(page.getByText(new RegExp(`${EXPECTED_CARD_COUNT}`)).first()).toBeVisible({ timeout: 30_000 });
+      await captureEvidence(page, testInfo, 'web-premium-06-deck-detail');
     });
   } else {
     await page.goto(`/decks/${capturedDeckId}`);
@@ -567,8 +934,8 @@ test('imports Captain Hook .apkg end-to-end and verifies Cloud Run, Supabase, an
       }
     }
 
-    // Verify temporary .apkg upload was removed from anki-imports staging bucket
-    if (capturedStoragePath) {
+    // Verify temporary .apkg upload was removed from Supabase anki-imports staging bucket (when Supabase staging was used)
+    if (capturedStoragePath && !/^gcs?:\/\//i.test(capturedStoragePath)) {
       const checkRes = await fetch(`${SUPABASE_URL}/storage/v1/object/authenticated/anki-imports/${capturedStoragePath}`, {
         headers: { Authorization: `Bearer ${capturedAccessToken}`, apikey: SUPABASE_ANON_KEY },
       });

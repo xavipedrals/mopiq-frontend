@@ -24,6 +24,7 @@ import {
   MAX_ANKI_BYTES,
   MAX_ANKI_BYTES_FREE,
   MAX_ANKI_BYTES_PREMIUM,
+  resolveAnkiPlusLimit,
   sourcesForExistingDeck,
   usesAnkiImportReview,
   validateNotes,
@@ -192,5 +193,48 @@ describe('magic import input checks', () => {
     // Rewind on chunk retry resets rolling speed cleanly.
     const rewound = tracker.update(6 * MB, total, 2200);
     assert.deepEqual(rewound, { bytesPerSecond: 0, etaSeconds: 0 });
+  });
+
+  it('classifies Free-tier Anki limits for Mopiq Plus upsell and ignores fatal errors', () => {
+    const MB = 1024 * 1024;
+    const GB = 1024 * MB;
+
+    const liveSizeLimit = resolveAnkiPlusLimit({
+      code: 'anki_file_too_large_free',
+      message: 'Free accounts can import .apkg files up to 80 MB. Upgrade to Plus for files up to 3 GB.',
+      fileSizeBytes: Math.round(271.2 * MB),
+      maxBytes: 80 * MB,
+    });
+    assert.deepEqual(liveSizeLimit, {
+      kind: 'file_size',
+      actualValue: Math.round(271.2 * MB),
+      freeLimit: 80 * MB,
+      plusLimit: 3 * GB,
+      freeBarPercent: 12,
+    });
+
+    const cardLimit = resolveAnkiPlusLimit({
+      code: 'anki_too_many_free',
+      message: 'This deck has 7,001 cards. Free accounts support up to 2,000 cards per deck — upgrade to Plus for up to 25,000 cards.',
+    });
+    assert.deepEqual(cardLimit, {
+      kind: 'cards',
+      actualValue: 7001,
+      freeLimit: 2000,
+      plusLimit: 25000,
+      freeBarPercent: 12,
+    });
+
+    const mediaLimit = resolveAnkiPlusLimit({
+      code: 'anki_too_many_media_free',
+      message: 'This deck has 2,756 media files. Free accounts support up to 1,000 media files.',
+    });
+    assert.equal(mediaLimit.kind, 'media');
+    assert.equal(mediaLimit.actualValue, 2756);
+    assert.equal(mediaLimit.freeLimit, 1000);
+    assert.equal(mediaLimit.plusLimit, 20000);
+
+    assert.equal(resolveAnkiPlusLimit({ code: 'file_too_large', message: 'Max 3 GB' }), null);
+    assert.equal(resolveAnkiPlusLimit({ code: 'upload_failed', message: 'Network reset' }), null);
   });
 });

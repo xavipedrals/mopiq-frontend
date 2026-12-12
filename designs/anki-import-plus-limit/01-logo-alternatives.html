@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design 1 — 3 Logo Alternatives</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 0 8px;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--secondary, #eef2f7);
+    border: 1px solid var(--border, rgba(15, 23, 42, 0.1));
+    gap: 2px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground, #64748b);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .seg button.active {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #0f172a);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  }
+
+  .grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 620px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .opt-card {
+    --m-bg: #ffffff;
+    --m-sub: #f8fafc;
+    --m-border: rgba(15, 23, 42, 0.09);
+    --m-title: #1e293d;
+    --m-text: #475569;
+    --m-muted: #64748b;
+    --m-indigo: #5856d6;
+    --m-plus-soft: rgba(88, 86, 214, 0.11);
+    --m-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.06);
+
+    background: var(--m-bg);
+    color: var(--m-title);
+    border-radius: 24px;
+    box-shadow: var(--m-shadow);
+    padding: 16px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.16s ease;
+  }
+  .grid[data-theme="dark"] .opt-card {
+    --m-bg: #111827;
+    --m-sub: #1a2436;
+    --m-border: rgba(255, 255, 255, 0.09);
+    --m-title: #f8fafc;
+    --m-text: #cbd5e1;
+    --m-muted: #94a3b8;
+    --m-plus-soft: rgba(129, 140, 248, 0.18);
+    --m-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+
+  .opt-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .opt-num {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--m-muted);
+  }
+  .step-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--m-plus-soft);
+    color: var(--m-indigo);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .grid[data-theme="dark"] .step-pill {
+    color: #c7d2fe;
+  }
+  .step-pill svg {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+  }
+
+  .hero {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    display: grid;
+    place-items: center;
+    margin: 6px 0 12px;
+  }
+  .hero svg {
+    width: 96px;
+    height: 96px;
+    overflow: visible;
+  }
+  .spin-slow {
+    transform-origin: 40px 40px;
+    animation: gentle-spin 22s linear infinite;
+  }
+
+  .mock-title {
+    margin: 0 0 4px;
+    font-size: 15.5px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--m-title);
+  }
+  .opt-name {
+    margin: 8px 0 3px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--m-indigo);
+  }
+  .grid[data-theme="dark"] .opt-name {
+    color: #a5b4fc;
+  }
+  .opt-desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--m-muted);
+    max-width: 196px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--m-border);
+    margin: 12px 0 2px;
+  }
+
+  .family-row {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--m-sub);
+    border: 1px solid var(--m-border);
+    font-size: 10.5px;
+    font-weight: 650;
+    color: var(--m-muted);
+  }
+  .mini-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+  }
+  .mini-dot.done { background: #16a34a; }
+  .mini-dot.err { background: #dc2626; }
+  .mini-dot.plus { background: linear-gradient(135deg, #0a7aff, #9333ea); }
+
+  @keyframes gentle-spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls" role="toolbar" aria-label="Theme">
+    <div class="seg" id="theme-seg">
+      <button type="button" class="active" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+
+  <!-- Shared scalloped C3 burst path defined once -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="c3-burst" d="M74.60,40.00 L74.44,41.50 L73.99,42.97 L73.26,44.38 L72.30,45.70 L71.17,46.91 L69.94,48.02 L68.68,49.04 L67.44,49.99 L66.29,50.89 L65.27,51.78 L64.41,52.71 L63.73,53.70 L63.21,54.79 L62.84,55.99 L62.57,57.32 L62.37,58.77 L62.17,60.31 L61.92,61.92 L61.57,63.54 L61.08,65.13 L60.42,66.61 L59.57,67.95 L58.52,69.08 L57.30,69.96 L55.92,70.58 L54.42,70.92 L52.84,70.99 L51.22,70.82 L49.60,70.45 L48.02,69.94 L46.51,69.36 L45.07,68.76 L43.71,68.21 L42.43,67.78 L41.20,67.50 L40.00,67.40 L38.80,67.50 L37.57,67.78 L36.29,68.21 L34.93,68.76 L33.49,69.36 L31.98,69.94 L30.40,70.45 L28.78,70.82 L27.16,70.99 L25.58,70.92 L24.08,70.58 L22.70,69.96 L21.48,69.08 L20.43,67.95 L19.58,66.61 L18.92,65.13 L18.43,63.54 L18.08,61.92 L17.83,60.31 L17.63,58.77 L17.43,57.32 L17.16,55.99 L16.79,54.79 L16.27,53.70 L15.59,52.71 L14.73,51.78 L13.71,50.89 L12.56,49.99 L11.32,49.04 L10.06,48.02 L8.83,46.91 L7.70,45.70 L6.74,44.38 L6.01,42.97 L5.56,41.50 L5.40,40.00 L5.56,38.50 L6.01,37.03 L6.74,35.62 L7.70,34.30 L8.83,33.09 L10.06,31.98 L11.32,30.96 L12.56,30.01 L13.71,29.11 L14.73,28.22 L15.59,27.29 L16.27,26.30 L16.79,25.21 L17.16,24.01 L17.43,22.68 L17.63,21.23 L17.83,19.69 L18.08,18.08 L18.43,16.46 L18.92,14.87 L19.58,13.39 L20.43,12.05 L21.48,10.92 L22.70,10.04 L24.08,9.42 L25.58,9.08 L27.16,9.01 L28.78,9.18 L30.40,9.55 L31.98,10.06 L33.49,10.64 L34.93,11.24 L36.29,11.79 L37.57,12.22 L38.80,12.50 L40.00,12.60 L41.20,12.50 L42.43,12.22 L43.71,11.79 L45.07,11.24 L46.51,10.64 L48.02,10.06 L49.60,9.55 L51.22,9.18 L52.84,9.01 L54.42,9.08 L55.92,9.42 L57.30,10.04 L58.52,10.92 L59.57,12.05 L60.42,13.39 L61.08,14.87 L61.57,16.46 L61.92,18.08 L62.17,19.69 L62.37,21.23 L62.57,22.68 L62.84,24.01 L63.21,25.21 L63.73,26.30 L64.41,27.29 L65.27,28.22 L66.29,29.11 L67.44,30.01 L68.68,30.96 L69.94,31.98 L71.17,33.09 L72.30,34.30 L73.26,35.62 L73.99,37.03 L74.44,38.50 Z"/>
+      <linearGradient id="plus-grad" x1="14" y1="10" x2="66" y2="70" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#3B82F6"/>
+        <stop offset="55%" stop-color="#6366F1"/>
+        <stop offset="100%" stop-color="#A855F7"/>
+      </linearGradient>
+      <filter id="plus-sh" x="-20%" y="-20%" width="140%" height="145%">
+        <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5856D6" flood-opacity="0.32"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="grid" id="grid" data-theme="light">
+    <!-- Option A: Geometric Plus (+) -->
+    <article class="opt-card">
+      <div class="opt-head">
+        <span class="opt-num">Option A</span>
+        <span class="step-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Mopiq Plus
+        </span>
+      </div>
+
+      <div class="hero" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none">
+          <g class="spin-slow" opacity="0.24">
+            <use href="#c3-burst" transform="translate(40 40) rotate(30) scale(1.08) translate(-40 -40)" fill="#6366F1"/>
+          </g>
+          <g filter="url(#plus-sh)">
+            <use href="#c3-burst" fill="url(#plus-grad)"/>
+            <!-- Exact 5.6px rounded stroke matching Done ✓ and Error ! -->
+            <path d="M40 26.8 V53.2 M26.8 40 H53.2" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="mock-title">This deck needs Mopiq Plus</div>
+      <div class="divider"></div>
+      <div class="opt-name">Bold Plus (+)</div>
+      <p class="opt-desc">Matches the exact 5.8px stroke weight of the existing Done and Error badges.</p>
+      <div class="family-row" aria-label="Badge family">
+        <span class="mini-dot done">✓</span>
+        <span class="mini-dot err">!</span>
+        <span class="mini-dot plus">+</span>
+        <span>Native C3 family</span>
+      </div>
+    </article>
+
+    <!-- Option B: Mopiq Brain Mark + Plus -->
+    <article class="opt-card">
+      <div class="opt-head">
+        <span class="opt-num">Option B</span>
+        <span class="step-pill">
+          <svg viewBox="0 0 52 38" fill="currentColor"><path d="M51.96,21.05 C51.66,24.52 49.54,26.91 46.38,28.13 C45.80,28.35 45.22,28.55 44.63,28.75 C44.48,29.74 44.41,30.74 44.41,31.74 C44.41,33.91 43.99,36.92 41.38,37.44 C39.23,37.87 37.25,36.04 35.58,34.98 C34.15,34.07 32.64,33.27 31.08,32.59 C29.73,32.01 28.30,31.48 27.30,30.41 C27.14,30.25 27.00,30.07 26.87,29.88 C23.47,31.28 19.10,29.85 16.62,27.31 C13.65,27.83 10.40,27.73 7.48,27.05 C4.23,26.28 1.28,24.03 0.36,20.77 C-0.43,17.96 0.10,14.86 1.63,12.39 C2.79,10.53 4.51,9.04 6.57,8.27 C6.86,8.17 7.15,8.08 7.45,8.02 C7.83,5.54 9.38,3.26 11.52,1.93 C13.86,0.48 16.85,0.16 19.48,0.97 C20.19,1.19 20.86,1.48 21.50,1.84 C21.86,1.50 22.27,1.20 22.69,0.97 C24.38,0.04 26.38,-0.10 28.30,0.06 C30.01,0.20 31.73,0.58 33.22,1.43 C33.72,1.72 34.19,2.06 34.61,2.44 C39.32,0.51 45.14,4.47 47.04,8.70 C47.56,9.86 47.86,11.17 47.82,12.45 C48.16,12.65 48.49,12.88 48.80,13.14 C51.10,15.04 52.22,18.11 51.96,21.05 Z"/></svg>
+          Mopiq Plus
+        </span>
+      </div>
+
+      <div class="hero" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none">
+          <g class="spin-slow" opacity="0.24">
+            <use href="#c3-burst" transform="translate(40 40) rotate(30) scale(1.08) translate(-40 -40)" fill="#6366F1"/>
+          </g>
+          <g filter="url(#plus-sh)">
+            <use href="#c3-burst" fill="url(#plus-grad)"/>
+            <!-- Official Mopiq mark (logo-small.svg silhouette) centered in white -->
+            <g transform="translate(20.5 26.5) scale(0.75)">
+              <path d="M51.96,21.05 C51.66,24.52 49.54,26.91 46.38,28.13 C45.80,28.35 45.22,28.55 44.63,28.75 C44.48,29.74 44.41,30.74 44.41,31.74 C44.41,33.91 43.99,36.92 41.38,37.44 C39.23,37.87 37.25,36.04 35.58,34.98 C34.15,34.07 32.64,33.27 31.08,32.59 C29.73,32.01 28.30,31.48 27.30,30.41 C27.14,30.25 27.00,30.07 26.87,29.88 C23.47,31.28 19.10,29.85 16.62,27.31 C13.65,27.83 10.40,27.73 7.48,27.05 C4.23,26.28 1.28,24.03 0.36,20.77 C-0.43,17.96 0.10,14.86 1.63,12.39 C2.79,10.53 4.51,9.04 6.57,8.27 C6.86,8.17 7.15,8.08 7.45,8.02 C7.83,5.54 9.38,3.26 11.52,1.93 C13.86,0.48 16.85,0.16 19.48,0.97 C20.19,1.19 20.86,1.48 21.50,1.84 C21.86,1.50 22.27,1.20 22.69,0.97 C24.38,0.04 26.38,-0.10 28.30,0.06 C30.01,0.20 31.73,0.58 33.22,1.43 C33.72,1.72 34.19,2.06 34.61,2.44 C39.32,0.51 45.14,4.47 47.04,8.70 C47.56,9.86 47.86,11.17 47.82,12.45 C48.16,12.65 48.49,12.88 48.80,13.14 C51.10,15.04 52.22,18.11 51.96,21.05 Z" fill="#FFFFFF"/>
+            </g>
+            <!-- Crisp Plus satellite pill -->
+            <circle cx="60.5" cy="19.5" r="10.5" fill="#FFFFFF" stroke="#6366F1" stroke-width="2.4"/>
+            <path d="M60.5 15.2 V23.8 M56.2 19.5 H64.8" stroke="#5856D6" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="mock-title">This deck needs Mopiq Plus</div>
+      <div class="divider"></div>
+      <div class="opt-name">Mopiq Mark + Plus</div>
+      <p class="opt-desc">Uses Mopiq’s own brand silhouette with a crisp + badge—unmistakably yours.</p>
+      <div class="family-row">
+        <span>On-brand identity</span>
+      </div>
+    </article>
+
+    <!-- Option C: Rounded Crown -->
+    <article class="opt-card">
+      <div class="opt-head">
+        <span class="opt-num">Option C</span>
+        <span class="step-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 18.5h17a1 1 0 0 0 1-.9l1.1-9.2a.8.8 0 0 0-1.3-.7l-4.2 3.3-4.3-5.6a1 1 0 0 0-1.6 0l-4.3 5.6-4.2-3.3a.8.8 0 0 0-1.3.7l1.1 9.2a1 1 0 0 0 1 .9Z"/></svg>
+          Mopiq Plus
+        </span>
+      </div>
+
+      <div class="hero" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none">
+          <g class="spin-slow" opacity="0.24">
+            <use href="#c3-burst" transform="translate(40 40) rotate(30) scale(1.08) translate(-40 -40)" fill="#6366F1"/>
+          </g>
+          <g filter="url(#plus-sh)">
+            <use href="#c3-burst" fill="url(#plus-grad)"/>
+            <!-- Soft rounded 3-peak crown -->
+            <path d="M25.6 50.6 H54.4 C55.6 50.6 56.6 49.7 56.8 48.5 L58.6 34.4 C58.8 32.9 57.1 31.9 55.9 32.8 L48.7 38.3 L41.9 28.8 C41.0 27.5 39.0 27.5 38.1 28.8 L31.3 38.3 L24.1 32.8 C22.9 31.9 21.2 32.9 21.4 34.4 L23.2 48.5 C23.4 49.7 24.4 50.6 25.6 50.6 Z" fill="#FFFFFF"/>
+            <rect x="25.5" y="53.6" width="29" height="3.6" rx="1.8" fill="#FFFFFF" opacity="0.88"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="mock-title">This deck needs Mopiq Plus</div>
+      <div class="divider"></div>
+      <div class="opt-name">Premium Crown</div>
+      <p class="opt-desc">Instant universal shorthand for a paid tier—zero AI-sparkle ambiguity.</p>
+      <div class="family-row">
+        <span>Instant upgrade cue</span>
+      </div>
+    </article>
+  </div>
+</div>
+
+<script>
+  const grid = document.getElementById('grid');
+  document.getElementById('theme-seg').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-theme]');
+    if (!btn) return;
+    document.querySelectorAll('#theme-seg button').forEach((b) => b.classList.toggle('active', b === btn));
+    grid.dataset.theme = btn.dataset.theme;
+  });
+</script>
+</body>
+</html>

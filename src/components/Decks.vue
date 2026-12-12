@@ -26,7 +26,16 @@
             </svg>
           </button>
           <span v-if="magicStatusPill" class="sheet-status-pill" :class="`tone-${magicStatusPill.tone}`">
-            <span class="sheet-status-dot" aria-hidden="true"></span>
+            <svg
+              v-if="magicStatusPill.tone === 'plus'"
+              class="sheet-status-mark"
+              viewBox="0 0 52 38"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M51.96,21.05 C51.66,24.52 49.54,26.91 46.38,28.13 C45.80,28.35 45.22,28.55 44.63,28.75 C44.48,29.74 44.41,30.74 44.41,31.74 C44.41,33.91 43.99,36.92 41.38,37.44 C39.23,37.87 37.25,36.04 35.58,34.98 C34.15,34.07 32.64,33.27 31.08,32.59 C29.73,32.01 28.30,31.48 27.30,30.41 C27.14,30.25 27.00,30.07 26.87,29.88 C23.47,31.28 19.10,29.85 16.62,27.31 C13.65,27.83 10.40,27.73 7.48,27.05 C4.23,26.28 1.28,24.03 0.36,20.77 C-0.43,17.96 0.10,14.86 1.63,12.39 C2.79,10.53 4.51,9.04 6.57,8.27 C6.86,8.17 7.15,8.08 7.45,8.02 C7.83,5.54 9.38,3.26 11.52,1.93 C13.86,0.48 16.85,0.16 19.48,0.97 C20.19,1.19 20.86,1.48 21.50,1.84 C21.86,1.50 22.27,1.20 22.69,0.97 C24.38,0.04 26.38,-0.10 28.30,0.06 C30.01,0.20 31.73,0.58 33.22,1.43 C33.72,1.72 34.19,2.06 34.61,2.44 C39.32,0.51 45.14,4.47 47.04,8.70 C47.56,9.86 47.86,11.17 47.82,12.45 C48.16,12.65 48.49,12.88 48.80,13.14 C51.10,15.04 52.22,18.11 51.96,21.05 Z" />
+            </svg>
+            <span v-else class="sheet-status-dot" aria-hidden="true"></span>
             <span>{{ magicStatusPill.label }}</span>
           </span>
         </header>
@@ -175,6 +184,7 @@
               @queued="onMagicQueued"
               @background="onMagicBackground"
               @done="onMagicDone"
+              @upgrade="onMagicUpgrade"
             />
           </div>
 
@@ -264,7 +274,7 @@ export default {
       return this.page === 'options';
     },
     isAnkiProgressLayout() {
-      return this.page === 'magicImport' && this.magicLayout === 'anki-progress';
+      return this.page === 'magicImport' && (this.magicLayout === 'anki-progress' || this.magicLayout === 'anki-plus-limit');
     },
     showCloseNav() {
       return this.isRootPage || this.isAnkiProgressLayout;
@@ -282,6 +292,7 @@ export default {
     },
     sheetClass() {
       if (this.page === 'magicImport' && this.magicLayout === 'pdf-pages') return 'sheet-pdf';
+      if (this.page === 'magicImport' && this.magicLayout === 'anki-plus-limit') return 'sheet-anki-progress sheet-anki-plus-limit';
       if (this.isAnkiProgressLayout) return 'sheet-anki-progress';
       return {
         options: 'sheet-options',
@@ -407,6 +418,10 @@ export default {
     },
     onMagicDone(deck) {
       this.$emit('created', deck);
+    },
+    onMagicUpgrade() {
+      this.closeCreate();
+      this.$router.push('/pricing');
     },
     pickSpreadsheet() {
       this.$refs.fileInput?.click();
@@ -578,6 +593,10 @@ export default {
   height: min(568px, 92vh);
   border-radius: 28px;
 }
+.sheet-anki-progress.sheet-anki-plus-limit {
+  height: auto;
+  max-height: min(92vh, 720px);
+}
 .sheet-anki-progress .sheet-page {
   display: flex;
   flex-direction: column;
@@ -623,6 +642,19 @@ export default {
 .sheet-status-pill.tone-error {
   background: var(--quiz-red-soft, #FEE2E2);
   color: var(--error, #DC2626);
+}
+.sheet-status-pill.tone-plus {
+  background: color-mix(in srgb, var(--stat-indigo, #5856D6) 12%, transparent);
+  color: var(--stat-indigo, #5856D6);
+}
+:global(html[data-theme="dark"]) .sheet-status-pill.tone-plus {
+  background: rgba(129, 140, 248, 0.18);
+  color: #c7d2fe;
+}
+.sheet-status-mark {
+  width: 15px;
+  height: 11px;
+  flex: 0 0 auto;
 }
 .sheet-status-dot {
   width: 7px;

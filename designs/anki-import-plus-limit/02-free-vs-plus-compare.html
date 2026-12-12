@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design 2 — Free vs. Mopiq Plus Comparison Sheet</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 0 8px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--secondary, #eef2f7);
+    border: 1px solid var(--border, rgba(15, 23, 42, 0.1));
+    gap: 2px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground, #64748b);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--card, #ffffff);
+    color: var(--foreground, #0f172a);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  }
+
+  .modal {
+    --m-bg: #ffffff;
+    --m-sub: #f8fafc;
+    --m-inset: #f1f5f9;
+    --m-border: rgba(15, 23, 42, 0.09);
+    --m-title: #1e293d;
+    --m-text: #475569;
+    --m-muted: #64748b;
+    --m-blue: #0a7aff;
+    --m-indigo: #5856d6;
+    --m-plus-bg: linear-gradient(155deg, rgba(10, 122, 255, 0.08) 0%, rgba(139, 92, 246, 0.12) 100%);
+    --m-plus-border: rgba(99, 102, 241, 0.34);
+    --m-plus-grad: linear-gradient(125deg, #2563eb 0%, #6366f1 55%, #9333ea 100%);
+    --m-amber-bg: #fef3c7;
+    --m-amber-fg: #b45309;
+    --m-green: #16a34a;
+    --m-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.26), 0 0 0 1px rgba(15, 23, 42, 0.06);
+
+    width: min(468px, 100%);
+    background: var(--m-bg);
+    color: var(--m-title);
+    border-radius: 26px;
+    box-shadow: var(--m-shadow);
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .modal[data-theme="dark"] {
+    --m-bg: #111827;
+    --m-sub: #1a2436;
+    --m-inset: #1f2b3f;
+    --m-border: rgba(255, 255, 255, 0.09);
+    --m-title: #f8fafc;
+    --m-text: #cbd5e1;
+    --m-muted: #94a3b8;
+    --m-plus-bg: linear-gradient(155deg, rgba(59, 130, 246, 0.16) 0%, rgba(168, 85, 247, 0.18) 100%);
+    --m-plus-border: rgba(129, 140, 248, 0.42);
+    --m-amber-bg: rgba(245, 158, 11, 0.18);
+    --m-amber-fg: #fcd34d;
+    --m-green: #4ade80;
+    --m-shadow: 0 24px 56px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  }
+
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--m-amber-bg);
+    color: var(--m-amber-fg);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .title {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--m-text);
+  }
+  .close-btn {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    border: 1px solid var(--m-border);
+    background: var(--m-sub);
+    color: var(--m-text);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  /* Selected deck strip */
+  .deck-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--m-inset);
+    border: 1px solid var(--m-border);
+  }
+  .pkg-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(10, 122, 255, 0.13);
+    color: var(--m-blue);
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+  }
+  .deck-info { flex: 1 1 auto; min-width: 0; text-align: left; }
+  .deck-name {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .deck-stats {
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: var(--m-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Two-column comparison */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .plan-col {
+    border-radius: 18px;
+    padding: 14px;
+    border: 1px solid var(--m-border);
+    background: var(--m-sub);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+  }
+  .plan-col.plus {
+    background: var(--m-plus-bg);
+    border-color: var(--m-plus-border);
+  }
+  .plan-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .plan-name {
+    font-size: 13.5px;
+    font-weight: 750;
+  }
+  .plan-tag {
+    font-size: 10.5px;
+    font-weight: 750;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--m-inset);
+    color: var(--m-muted);
+  }
+  .plan-col.plus .plan-tag {
+    background: var(--m-plus-grad);
+    color: #ffffff;
+  }
+
+  .spec-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 9px;
+    border-radius: 11px;
+    background: transparent;
+  }
+  .spec-item.hit-free {
+    background: var(--m-amber-bg);
+  }
+  .spec-item.hit-plus {
+    background: rgba(99, 102, 241, 0.14);
+  }
+  .modal[data-theme="dark"] .spec-item.hit-plus {
+    background: rgba(129, 140, 248, 0.22);
+  }
+  .spec-k {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--m-muted);
+  }
+  .spec-item.hit-free .spec-k { color: var(--m-amber-fg); }
+  .spec-v {
+    font-size: 13.5px;
+    font-weight: 750;
+    color: var(--m-title);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .spec-item.hit-free .spec-v { color: var(--m-amber-fg); }
+  .check { color: var(--m-green); flex: 0 0 auto; }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .cta-primary {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--m-plus-grad);
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.55);
+  }
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cta-secondary {
+    border: 0;
+    background: transparent;
+    color: var(--m-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  .cta-secondary:hover { color: var(--m-title); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls" role="toolbar" aria-label="Preview controls">
+    <div class="seg" id="scenario-seg">
+      <button type="button" class="active" data-scenario="cards">Card limit (7,001 cards)</button>
+      <button type="button" data-scenario="size">File size limit (680 MB)</button>
+    </div>
+    <div class="seg" id="theme-seg">
+      <button type="button" class="active" data-theme="light">Light</button>
+      <button type="button" data-theme="dark">Dark</button>
+    </div>
+  </div>
+
+  <section class="modal" id="modal" data-theme="light" aria-labelledby="d2-title">
+    <div class="header">
+      <div class="header-left">
+        <span class="eyebrow" id="d2-eyebrow">Free plan limit reached</span>
+        <h2 id="d2-title" class="title">Import large decks with Mopiq Plus</h2>
+        <p id="d2-sub" class="subtitle">Nothing went wrong with your file — it just exceeds the Free tier cap.</p>
+      </div>
+      <button type="button" class="close-btn" aria-label="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="deck-strip">
+      <div class="pkg-box" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+      </div>
+      <div class="deck-info">
+        <div class="deck-name" id="d2-file">Captain Hook Anki Deck.apkg</div>
+        <div class="deck-stats" id="d2-stats">7,001 cards · 271.2 MB</div>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="plan-col">
+        <div class="plan-head">
+          <span class="plan-name">Free</span>
+          <span class="plan-tag">Current</span>
+        </div>
+        <ul class="spec-list">
+          <li class="spec-item hit-free" id="d2-free-cards">
+            <span class="spec-k">Cards per deck</span>
+            <span class="spec-v">Up to 2,000</span>
+          </li>
+          <li class="spec-item" id="d2-free-size">
+            <span class="spec-k">Max file size</span>
+            <span class="spec-v">Up to 500 MB</span>
+          </li>
+          <li class="spec-item">
+            <span class="spec-k">Media files</span>
+            <span class="spec-v">Up to 1,000</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="plan-col plus">
+        <div class="plan-head">
+          <span class="plan-name">Mopiq Plus</span>
+          <span class="plan-tag">Unlocks deck</span>
+        </div>
+        <ul class="spec-list">
+          <li class="spec-item hit-plus" id="d2-plus-cards">
+            <span class="spec-k">Cards per deck</span>
+            <span class="spec-v">
+              <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Up to 25,000
+            </span>
+          </li>
+          <li class="spec-item" id="d2-plus-size">
+            <span class="spec-k">Max file size</span>
+            <span class="spec-v">
+              <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Up to 3 GB
+            </span>
+          </li>
+          <li class="spec-item">
+            <span class="spec-k">Media files</span>
+            <span class="spec-v">
+              <svg class="check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Up to 20,000
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button type="button" class="cta-primary">Upgrade to Mopiq Plus</button>
+      <div class="cta-row">
+        <button type="button" class="cta-secondary">Choose another file</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  function applyScenario(key) {
+    const isCards = key === 'cards';
+    document.getElementById('d2-eyebrow').textContent = isCards ? 'Exceeds 2,000-card Free limit' : 'Exceeds 500 MB Free limit';
+    document.getElementById('d2-file').textContent = isCards ? 'Captain Hook Anki Deck.apkg' : 'AnKing_Overhaul_Media.apkg';
+    document.getElementById('d2-stats').textContent = isCards ? '7,001 cards · 271.2 MB' : '680 MB · Anki package';
+    document.getElementById('d2-free-cards').classList.toggle('hit-free', isCards);
+    document.getElementById('d2-plus-cards').classList.toggle('hit-plus', isCards);
+    document.getElementById('d2-free-size').classList.toggle('hit-free', !isCards);
+    document.getElementById('d2-plus-size').classList.toggle('hit-plus', !isCards);
+  }
+
+  document.querySelectorAll('#scenario-seg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#scenario-seg button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyScenario(btn.dataset.scenario);
+    });
+  });
+
+  document.querySelectorAll('#theme-seg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#theme-seg button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('modal').dataset.theme = btn.dataset.theme;
+    });
+  });
+</script>
+</body>
+</html>
