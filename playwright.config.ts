@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const sandboxMode = process.env.E2E_PADDLE_SANDBOX === '1';
-const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1';
+const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1' || process.env.E2E_RELEASE_PROD === '1';
 const externalBaseURL = process.env.E2E_BASE_URL;
 // GCS staging bucket CORS allows http://127.0.0.1:5173 (plus https://mopiq.app).
 const localPort = sandboxMode ? 4174 : (ankiLiveMode ? 5173 : 4173);
@@ -58,6 +58,13 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
         reducedMotion: 'no-preference',
       },
+    },
+    {
+      name: 'release-prod',
+      testMatch: '**/release-apkg-prod.live.spec.ts',
+      timeout: 900_000,
+      // Auth responses contain bearer tokens. Keep them out of trace/video files.
+      use: { trace: 'off', video: 'off' },
     },
     {
       name: 'anki-rendering-web',

@@ -12,6 +12,7 @@
     "test:e2e:live": "playwright test --project=account-lifecycle",
     "test:e2e:paddle-sandbox": "E2E_PADDLE_SANDBOX=1 playwright test --project=paddle-sandbox",
     "test:e2e:anki-import": "E2E_ANKI_LIVE=1 playwright test --project=anki-import",
+    "test:e2e:release-prod": "E2E_RELEASE_PROD=1 playwright test --project=release-prod",
     "test:anki-rendering:web": "E2E_NO_WEBSERVER=1 playwright test --project=anki-rendering-web",
     "anki-rendering:gallery": "node --experimental-strip-types e2e/anki-rendering/scripts/build_gallery.mts",
     "anki-rendering:apkg": "python3 e2e/anki-rendering/scripts/export_apkg.py",
