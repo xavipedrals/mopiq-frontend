@@ -1,6 +1,8 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { basename, resolve } from 'node:path';
-import { test, expect, type Page, type Response, type TestInfo } from '@playwright/test';
+import { createHash } from 'node:crypto';
+import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, rmSync, writeSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join, resolve } from 'node:path';
+import { test, expect, type Page, type Request, type Response, type TestInfo } from '@playwright/test';
 import { DisposableAccount } from './support/disposable-account';
 
 const DEFAULT_FREE_OK_APKG_PATH = resolve(
@@ -369,7 +371,7 @@ async function runSuccessfulApkgImportFlow(options: {
   }
 }
 
-test('Pre-release 1/3 (Free — succeeds): small APKG within Free limit imports, browses, studies & cleans up', async ({ page, request }, testInfo) => {
+test('Pre-release 1/4 (Free — succeeds): small APKG within Free limit imports, browses, studies & cleans up', async ({ page, request }, testInfo) => {
   test.skip(
     process.env.E2E_RELEASE_PROD !== '1',
     'Pre-release production E2E test only; run `npm run test:e2e:release-prod` before a web release.',
@@ -395,7 +397,7 @@ test('Pre-release 1/3 (Free — succeeds): small APKG within Free limit imports,
   }
 });
 
-test('Pre-release 2/3 (Free — blocked without paying): Captain Hook APKG over Free limit shows Mopiq Plus upgrade UI', async ({ page, request }, testInfo) => {
+test('Pre-release 2/4 (Free — blocked without paying): Captain Hook APKG over Free limit shows Mopiq Plus upgrade UI', async ({ page, request }, testInfo) => {
   test.skip(
     process.env.E2E_RELEASE_PROD !== '1',
     'Pre-release production E2E test only; run `npm run test:e2e:release-prod` before a web release.',
@@ -540,7 +542,7 @@ test('Pre-release 2/3 (Free — blocked without paying): Captain Hook APKG over 
   }
 });
 
-test('Pre-release 3/3 (Premium — succeeds over Free limit): Captain Hook APKG imports, browses, studies & cleans up', async ({ page }, testInfo) => {
+test('Pre-release 3/4 (Premium — succeeds over Free limit): Captain Hook APKG imports, browses, studies & cleans up', async ({ page }, testInfo) => {
   test.skip(
     process.env.E2E_RELEASE_PROD !== '1',
     'Pre-release production E2E test only; run `npm run test:e2e:release-prod` before a web release.',
@@ -558,4 +560,127 @@ test('Pre-release 3/3 (Premium — succeeds over Free limit): Captain Hook APKG 
     expectMultiChunk: true,
     signIn: () => signInPremiumUser(page),
   });
+});
+
+function createSparseOver3GbFixture(): { dir: string; filePath: string; fileName: string; sizeBytes: number; expectedHash: string } {
+  const sizeBytes = Math.round(4.2 * 1024 * 1024 * 1024); // 4.2 GB (sparse: ~192 KiB on disk)
+  const chunkBytes = 65_536;
+  const fileName = 'Comprehensive_Anatomy_Atlas_4_2GB.apkg';
+  const dir = mkdtempSync(join(tmpdir(), 'mopiq-release-over-3gb-'));
+  const filePath = join(dir, fileName);
+  const head = Buffer.alloc(chunkBytes);
+  const mid = Buffer.alloc(chunkBytes);
+  const tail = Buffer.alloc(chunkBytes);
+  for (let i = 0; i < chunkBytes; i += 1) {
+    head[i] = (i * 31 + 7) & 0xff;
+    mid[i] = (i * 17 + 43) & 0xff;
+    tail[i] = (i * 13 + 97) & 0xff;
+  }
+  const midOffset = Math.floor((sizeBytes - chunkBytes) / 2);
+  const tailOffset = sizeBytes - chunkBytes;
+  const fd = openSync(filePath, 'w');
+  try {
+    writeSync(fd, head, 0, chunkBytes, 0);
+    writeSync(fd, mid, 0, chunkBytes, midOffset);
+    writeSync(fd, tail, 0, chunkBytes, tailOffset);
+  } finally {
+    closeSync(fd);
+  }
+  const hash = createHash('sha256');
+  hash.update(`mopiq-apkg-fp-v1:${sizeBytes}:`);
+  hash.update(head);
+  hash.update(mid);
+  hash.update(tail);
+  return { dir, filePath, fileName, sizeBytes, expectedHash: hash.digest('hex') };
+}
+
+test('Pre-release 4/4 (Premium — blocked over 3 GB hard limit): 4.2 GB APKG shows hard-limit UI and logs content-hashed event', async ({ page }, testInfo) => {
+  test.skip(
+    process.env.E2E_RELEASE_PROD !== '1',
+    'Pre-release production E2E test only; run `npm run test:e2e:release-prod` before a web release.',
+  );
+
+  const fixture = createSparseOver3GbFixture();
+  const threeGb = 3 * 1024 * 1024 * 1024;
+  let uploadSessionCount = 0;
+  let importStartCount = 0;
+  let gcsPutCount = 0;
+  let tusPatchCount = 0;
+  const limitEventPayloads: Array<Record<string, unknown>> = [];
+
+  page.on('request', (req: Request) => {
+    const url = req.url();
+    if (req.method() !== 'POST' && req.method() !== 'PUT' && req.method() !== 'PATCH') return;
+    if (url.includes('/functions/v1/create_import_upload_session_v1')) uploadSessionCount += 1;
+    if (url.includes('/functions/v1/import_anki_package')) importStartCount += 1;
+    if (url.includes('storage.googleapis.com') && req.method() === 'PUT') gcsPutCount += 1;
+    if (url.includes('/storage/v1/upload/resumable') && req.method() === 'PATCH') tusPatchCount += 1;
+    if (url.includes('/rest/v1/rpc/log_apkg_import_limit_event_v1') && req.method() === 'POST') {
+      try {
+        const parsed = req.postDataJSON() as Record<string, unknown>;
+        if (parsed) limitEventPayloads.push(parsed);
+      } catch {
+        // ignore
+      }
+    }
+  });
+
+  await page.addInitScript(() => {
+    localStorage.setItem('mopiq-language', 'en');
+    localStorage.setItem('mopiq-theme', 'light');
+    localStorage.setItem('mopiq-analytics-consent', 'denied');
+  });
+
+  try {
+    await test.step('1. Sign in as Premium user and open Magic Import -> Anki', async () => {
+      await signInPremiumUser(page);
+      await page.getByRole('button', { name: /Add a deck/i }).click();
+      await page.locator('button.option.magic').click();
+      await page.locator('button.magic-row').filter({ hasText: /^Anki$/i }).click();
+      await expect(page.locator('.file-drop')).toBeVisible({ timeout: 15_000 });
+      await expect(page.locator('.drop-hint')).toContainText('3 GB', { timeout: 15_000 });
+    });
+
+    await test.step('2. Select 4.2 GB sparse .apkg -> blocked upfront with hard-limit UI', async () => {
+      await page.locator('.file-drop input[type="file"]').setInputFiles(fixture.filePath);
+      await expect(page.locator('.anki-progress .hero-art')).toHaveAttribute('data-hero', 'too-large', { timeout: 20_000 });
+      await expect(page.locator('.sheet-status-pill.tone-danger')).toContainText('Limit exceeded');
+      await expect(page.locator('.anki-progress .ap-title')).toHaveText('Deck exceeds the 3 GB limit');
+      await expect(page.locator('.anki-progress .limit-metric')).toHaveText('4.2 GB');
+      await expect(page.locator('.anki-progress .limit-over-badge')).toHaveText('1.2 GB over limit');
+      await expect(page.locator('.anki-progress')).toContainText('Max · 3 GB');
+      await expect(page.locator('.anki-progress')).toContainText('Split into multiple decks:');
+      await expect(page.locator('.anki-progress')).toContainText('Trim heavy media:');
+
+      const panelText = (await page.locator('.anki-progress').textContent()) || '';
+      expect(panelText).not.toMatch(/\banki\b/i);
+      await expect(page.locator('.anki-progress button.cta-plus')).toHaveCount(0);
+
+      await testInfo.attach('web-release-prod-premium-over-3gb', { body: await page.screenshot(), contentType: 'image/png' });
+    });
+
+    await test.step('3. Verify zero upload traffic, content-hashed limit RPC, and Choose another file reset', async () => {
+      expect(uploadSessionCount).toBe(0);
+      expect(importStartCount).toBe(0);
+      expect(gcsPutCount).toBe(0);
+      expect(tusPatchCount).toBe(0);
+
+      await expect.poll(() => limitEventPayloads.length, { timeout: 15_000 }).toBeGreaterThanOrEqual(1);
+      const event = limitEventPayloads[0];
+      expect(event.p_platform).toBe('web');
+      expect(event.p_file_name).toBe(fixture.fileName);
+      expect(event.p_file_size_bytes).toBe(fixture.sizeBytes);
+      expect(event.p_content_hash).toBe(fixture.expectedHash);
+      expect(event.p_hash_algorithm).toBe('sha256_sample_v1');
+      expect(event.p_limit_kind).toBe('file_size');
+      expect(event.p_card_count).toBeNull();
+      expect(event.p_max_bytes).toBe(threeGb);
+      expect(event.p_max_cards).toBeNull();
+
+      await page.locator('.anki-progress button.cta').click();
+      await expect(page.locator('.file-drop')).toBeVisible({ timeout: 10_000 });
+    });
+  } finally {
+    rmSync(fixture.dir, { recursive: true, force: true });
+  }
 });

@@ -87,21 +87,22 @@ Run these commands in `/Users/xavierpedralscamprubi/iosProjects/anki-server/anki
    ```bash
    env -u SENTRY_AUTH_TOKEN npx vite build --outDir /tmp/mopiq-web-build-check && rm -rf /tmp/mopiq-web-build-check
    ```
-5. **Local Playwright public smoke tests** (public signup + light/dark canvas + languages + media/pricing specs; does NOT create live accounts or touch Paddle sandbox):
+5. **Local Playwright public smoke tests** (public signup + light/dark canvas + languages + media/pricing + mocked Premium > 3 GB `.apkg` hard-limit `e2e/apkg-over-3gb.spec.ts`; does NOT create live accounts or touch Paddle sandbox):
    ```bash
    npm run test:e2e
    ```
    - Report failures or environment blockers accurately; never modify code or tests to make a check pass.
    - If the diff significantly changes account lifecycle or Paddle billing, note in your warnings whether the opt-in live suites (`npm run test:e2e:live` or `npm run test:e2e:paddle-sandbox`) should be run before deploying — do not run them automatically without user approval.
 6. **Pre-release Production APKG E2E Gate (Mandatory, Release-only — never run in ordinary dev)**:
-   - Run the full 3-scenario live production APKG E2E suite against the production Firebase/Supabase/Cloud Run backend (requires `e2e/anki-rendering/Mopiq-Anki-Rendering-Corpus.apkg`, `~/Downloads/Captain Hook Anki Deck.apkg`, and Premium credentials `E2E_ANKI_EMAIL` + `E2E_ANKI_PASSWORD`, `E2E_STORAGE_STATE`, or `E2E_MANUAL_LOGIN=1`; pass `E2E_BASE_URL=https://mopiq.app` in Phase B to re-verify live Hosting after deploy):
+   - Run the full 4-scenario live production APKG E2E suite against the production Firebase/Supabase/Cloud Run backend (requires `e2e/anki-rendering/Mopiq-Anki-Rendering-Corpus.apkg`, `~/Downloads/Captain Hook Anki Deck.apkg`, and Premium credentials `E2E_ANKI_EMAIL` + `E2E_ANKI_PASSWORD`, `E2E_STORAGE_STATE`, or `E2E_MANUAL_LOGIN=1`; pass `E2E_BASE_URL=https://mopiq.app` in Phase B to re-verify live Hosting after deploy):
      ```bash
      npm run test:e2e:release-prod
      ```
-   - All **3 scenarios** are mandatory before every web release:
+   - All **4 scenarios** are mandatory before every web release:
      1. **Free user — succeeds (within Free limit)**: creates & deletes a disposable Free account, imports `Mopiq-Anki-Rendering-Corpus.apkg` (49 cards), verifies Deck Detail, online `browse_deck_cards_v2` search, Card Viewer, Study 1 card + `bulk_sync` rating persistence, and deletes the temporary deck.
      2. **Free user — blocked without paying (over Free limit)**: creates & deletes a disposable Free account, attempts to import `Captain Hook Anki Deck.apkg` (271.2 MB / 7,001 cards), verifies server rejection (`anki_file_too_large_free` with 0 upload chunks or `anki_too_many_free` with zero leaked deck), verifies the Design 1B Mopiq Plus limit UI (`This deck needs Mopiq Plus`, limit meter card, `Upgrade to Mopiq Plus` → `/pricing`), and deletes the disposable account.
      3. **Premium user — succeeds over Free limit**: signs into the Premium account, imports `Captain Hook Anki Deck.apkg` (271.2 MB / 7,001 cards), verifies multi-chunk resumable upload + Cloud Run import to `Deck imported!`, 7,001 cards, online Browse/Search, Card Viewer, Study 1 card + `bulk_sync` rating persistence, and deletes the temporary deck from production.
+     4. **Premium user — blocked over 3 GB hard limit**: signs into the Premium account, picks a 4.2 GB sparse `.apkg`, verifies the `3 GB` Premium cap and upfront hard-limit screen (`Limit exceeded`, `Deck exceeds the 3 GB limit`, `Split into multiple decks:`, zero Anki mentions, no Plus CTA), verifies 0 upload traffic and `log_apkg_import_limit_event_v1` RPC payload with exact `sha256_sample_v1` content hash, and resets via `Choose another file`.
    - Any failure here is a **Blocker** (`Hold`); if `Captain Hook Anki Deck.apkg` or Premium test credentials are not provided in the environment, request them or flag this check as **Unverified / Blocked** (`Hold`) rather than silently skipping.
 
 Wait for both reviewers and any background check to finish before comparing (do not poll).

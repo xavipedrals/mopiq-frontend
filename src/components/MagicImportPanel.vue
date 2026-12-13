@@ -38,6 +38,7 @@
       :deck-name="ankiCompletedDeck?.name || name"
       :error-message="formError"
       :plus-limit="ankiPlusLimit"
+      :hard-limit="ankiHardLimit"
       :can-upgrade="webPricingEnabled"
       @open-deck="openCompletedAnkiDeck"
       @retry="retryAnkiImport"
@@ -195,7 +196,7 @@ import { loadWebPricingEnabled } from '../pricing/visibility';
 import { sharedGenerationEnabled } from '../api/aiGeneration';
 import { observePdfStart, observePdfProgress, submitAdditionalGeneration } from '../study/generationJobs';
 import { trimGenerationInstructions } from '../study/sharedGeneration';
-import { fetchDeck, fetchMagicImportJob, startMagicImport } from '../api/mopiq';
+import { fetchDeck, fetchMagicImportJob, logApkgImportLimitEvent, refreshAnkiImportLimits, startMagicImport } from '../api/mopiq';
 import { removeCachedDeck } from '../api/deckCache';
 import DeckTopicsPicker from './DeckTopicsPicker.vue';
 import AnkiImportProgress from './AnkiImportProgress.vue';
@@ -213,8 +214,11 @@ import {
 } from '../study/pdfPages';
 import {
   acceptForSource,
+  ankiMaxBytes,
+  ankiMaxCards,
   ankiSizeErrorCode,
   backgroundsPromptDeck,
+  computeApkgContentFingerprint,
   createUploadSpeedTracker,
   fileMatchesSource,
   fileTooLarge,
@@ -224,6 +228,7 @@ import {
   isFileDropSource,
   MAGIC_SOURCES,
   POLL_INTERVAL_MS,
+  resolveAnkiHardLimit,
   resolveAnkiPlusLimit,
   usesAnkiImportReview,
   usesPdfPagePicker,
@@ -304,6 +309,8 @@ export default {
       ankiInsertedCards: 0,
       ankiCompletedDeck: null,
       ankiPlusLimit: null,
+      ankiHardLimit: null,
+      ankiLimitsVersion: 0,
       ankiSpeedTracker: createUploadSpeedTracker(),
       photos: [],
       photoReading: false,
@@ -383,6 +390,7 @@ export default {
     dropHintText() {
       const base = this.$t(this.hintKey);
       if (this.source !== 'anki') return base;
+      void this.ankiLimitsVersion;
       return `${base} · ${formatAnkiLimit(this.isPremium)}`;
     },
     pdfBusy() {
@@ -404,6 +412,9 @@ export default {
       }
       if (this.ankiFlowPhase === 'plus_required') {
         return { tone: 'plus', label: this.$t('decks.ankiStepPlus') };
+      }
+      if (this.ankiFlowPhase === 'too_large') {
+        return { tone: 'error', label: this.$t('decks.ankiStepTooLarge') };
       }
       return { tone: 'error', label: this.$t('decks.ankiStepError') };
     },
@@ -432,9 +443,19 @@ export default {
       loadWebPricingEnabled().then((enabled) => {
         this.webPricingEnabled = enabled;
       });
+      refreshAnkiImportLimits().then(() => {
+        this.ankiLimitsVersion += 1;
+      });
     }
   },
   watch: {
+    source(nextSource) {
+      if (nextSource === 'anki') {
+        refreshAnkiImportLimits().then(() => {
+          this.ankiLimitsVersion += 1;
+        });
+      }
+    },
     pdfPhase(phase) {
       const wide = phase === 'opening' || phase === 'pages' || phase === 'uploading';
       this.$emit('layout', wide ? 'pdf-pages' : this.ankiLayoutName());
@@ -468,7 +489,10 @@ export default {
   methods: {
     ankiLayoutName() {
       if (!this.showAnkiProgress) return '';
-      return this.ankiFlowPhase === 'plus_required' ? 'anki-plus-limit' : 'anki-progress';
+      if (this.ankiFlowPhase === 'plus_required' || this.ankiFlowPhase === 'too_large') {
+        return 'anki-plus-limit';
+      }
+      return 'anki-progress';
     },
     trimInstructions: trimGenerationInstructions,
     setBusy(value) {
@@ -490,6 +514,7 @@ export default {
       this.ankiInsertedCards = 0;
       this.ankiCompletedDeck = null;
       this.ankiPlusLimit = null;
+      this.ankiHardLimit = null;
       this.ankiSpeedTracker.reset();
       this.file = null;
       this.name = '';
@@ -500,7 +525,46 @@ export default {
       this.jobId = '';
       this.resultDeckId = '';
     },
+    recordAnkiHardLimitEvent(file, hardLimit) {
+      void trackProductEvent('apkg_import_too_large_shown');
+      const fileName = file?.name || this.ankiFileName || '';
+      const fileSizeBytes = Number(file?.size) || Number(this.ankiFileSize) || 0;
+      if (fileSizeBytes <= 0) return;
+      const limitKind = hardLimit?.kind === 'cards' ? 'cards' : 'file_size';
+      const cardCount = limitKind === 'cards' ? (hardLimit?.actualValue ?? null) : null;
+      const maxBytes = limitKind === 'file_size' ? (hardLimit?.maxLimit || ankiMaxBytes(true)) : ankiMaxBytes(true);
+      const maxCards = limitKind === 'cards' ? (hardLimit?.maxLimit || ankiMaxCards(true)) : ankiMaxCards(true);
+      void computeApkgContentFingerprint(file).then((contentHash) => logApkgImportLimitEvent({
+        fileName,
+        fileSizeBytes,
+        contentHash,
+        limitKind,
+        cardCount,
+        maxBytes,
+        maxCards,
+      }));
+    },
+    ankiHardSizeErrorMessage(serverMessage = '') {
+      const cleanServer = String(serverMessage || '').trim();
+      if (cleanServer && /\d+\s*(?:GB|MB)/i.test(cleanServer)) return cleanServer;
+      const capLabel = formatAnkiLimit(true);
+      if (!capLabel) return this.$t('decks.magicFileTooLarge');
+      return `${this.$t('decks.magicFileTooLarge')} (${this.$t('decks.ankiPlusUpTo', { limit: capLabel })})`;
+    },
     messageFor(error) {
+      if (this.source === 'anki') {
+        const code = String(error?.code || '').trim();
+        const serverMessage = String(error?.message || '').trim();
+        if (code === 'file_too_large') {
+          return this.ankiHardSizeErrorMessage(serverMessage);
+        }
+        if (
+          serverMessage
+          && ['anki_too_many', 'anki_too_large', 'anki_too_many_media', 'anki_media_too_many'].includes(code)
+        ) {
+          return serverMessage;
+        }
+      }
       const key = ERROR_KEYS[error?.code];
       return key ? this.$t(key) : (error?.message || this.$t('decks.magicProgressFailed'));
     },
@@ -577,7 +641,7 @@ export default {
       event.target.value = '';
       this.acceptFile(next);
     },
-    acceptFile(next) {
+    async acceptFile(next) {
       if (!next || this.busy || this.polling || this.starting || this.pdfBusy) return;
       if (!fileMatchesSource(this.source, next.name)) {
         this.formError = this.$t('decks.magicFileType');
@@ -585,6 +649,8 @@ export default {
         return;
       }
       if (this.source === 'anki') {
+        await refreshAnkiImportLimits();
+        this.ankiLimitsVersion += 1;
         const sizeCode = ankiSizeErrorCode(next.size, this.isPremium);
         if (sizeCode === 'anki_file_too_large_free') {
           this.ankiFileName = next.name;
@@ -598,8 +664,17 @@ export default {
           return;
         }
         if (sizeCode) {
-          this.formError = this.$t('decks.magicFileTooLarge');
+          const hardLimit = resolveAnkiHardLimit({ code: sizeCode, fileSizeBytes: next.size });
+          this.ankiFileName = next.name;
+          this.ankiFileSize = next.size;
+          this.uploadTotal = next.size;
+          this.ankiFailedStep = '';
+          this.ankiPlusLimit = null;
+          this.ankiHardLimit = hardLimit;
+          this.ankiFlowPhase = 'too_large';
+          this.formError = '';
           this.file = null;
+          this.recordAnkiHardLimitEvent(next, hardLimit);
           return;
         }
       } else if (fileTooLarge(this.source, next.size, { isPremium: this.isPremium })) {
@@ -833,6 +908,7 @@ export default {
         this.ankiFailedStep = '';
         this.ankiCompletedDeck = null;
         this.ankiPlusLimit = null;
+        this.ankiHardLimit = null;
         this.uploadLoaded = 0;
         this.uploadTotal = this.file?.size || 0;
         this.progress = 0;
@@ -939,11 +1015,27 @@ export default {
             maxBytes: error?.maxBytes,
           })
           : null;
+        const hardLimit = isAnki && !plusLimit
+          ? resolveAnkiHardLimit({
+            code: error?.code,
+            message: error?.message,
+            fileSizeBytes: this.ankiFileSize || this.file?.size || 0,
+            maxBytes: error?.maxBytes,
+          })
+          : null;
         if (isAnki && plusLimit) {
           this.formError = '';
           this.ankiFailedStep = '';
           this.ankiPlusLimit = plusLimit;
+          this.ankiHardLimit = null;
           this.ankiFlowPhase = 'plus_required';
+        } else if (isAnki && hardLimit) {
+          this.formError = '';
+          this.ankiFailedStep = '';
+          this.ankiPlusLimit = null;
+          this.ankiHardLimit = hardLimit;
+          this.ankiFlowPhase = 'too_large';
+          this.recordAnkiHardLimitEvent(this.file, hardLimit);
         } else {
           this.formError = this.messageFor(error);
           if (isAnki) {
@@ -999,11 +1091,28 @@ export default {
               fileSizeBytes: this.ankiFileSize || this.file?.size || 0,
             })
             : null;
+          const hardLimit = this.source === 'anki' && !plusLimit
+            ? resolveAnkiHardLimit({
+              code: job?.errorCode,
+              message: job?.errorMessage,
+              fileSizeBytes: this.ankiFileSize || this.file?.size || 0,
+            })
+            : null;
           if (this.source === 'anki' && plusLimit) {
             this.formError = '';
             this.ankiFailedStep = '';
             this.ankiPlusLimit = plusLimit;
+            this.ankiHardLimit = null;
             this.ankiFlowPhase = 'plus_required';
+            return;
+          }
+          if (this.source === 'anki' && hardLimit) {
+            this.formError = '';
+            this.ankiFailedStep = '';
+            this.ankiPlusLimit = null;
+            this.ankiHardLimit = hardLimit;
+            this.ankiFlowPhase = 'too_large';
+            this.recordAnkiHardLimitEvent(this.file, hardLimit);
             return;
           }
           this.formError = this.messageFor({ code: job?.errorCode, message: job?.errorMessage });

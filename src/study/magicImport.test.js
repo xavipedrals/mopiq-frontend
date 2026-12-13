@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { ankiImportProgressMessages } from '../i18n/ankiImportProgressMessages.js';
 import {
   ANKI_IMPORT_BUCKET,
   ankiMaxBytes,
+  ankiMaxCards,
+  ankiMaxMedia,
   ankiSizeErrorCode,
+  apkgHardLimitOverflowPercent,
+  applyDynamicAnkiLimits,
   backgroundsPromptDeck,
   bucketForSource,
+  computeApkgContentFingerprint,
   createUploadSpeedTracker,
   fileMatchesSource,
   fileTooLarge,
@@ -24,6 +30,11 @@ import {
   MAX_ANKI_BYTES,
   MAX_ANKI_BYTES_FREE,
   MAX_ANKI_BYTES_PREMIUM,
+  MAX_ANKI_CARDS_FREE,
+  MAX_ANKI_CARDS_PREMIUM,
+  MAX_ANKI_MEDIA_FREE,
+  MAX_ANKI_MEDIA_PREMIUM,
+  resolveAnkiHardLimit,
   resolveAnkiPlusLimit,
   sourcesForExistingDeck,
   usesAnkiImportReview,
@@ -236,5 +247,90 @@ describe('magic import input checks', () => {
 
     assert.equal(resolveAnkiPlusLimit({ code: 'file_too_large', message: 'Max 3 GB' }), null);
     assert.equal(resolveAnkiPlusLimit({ code: 'upload_failed', message: 'Network reset' }), null);
+  });
+
+  it('updates runtime card, media, and byte caps dynamically from backend limits', () => {
+    const GB = 1024 * 1024 * 1024;
+    try {
+      applyDynamicAnkiLimits({
+        free: { max_apkg_bytes: GB, max_cards_per_deck: 3500, max_media_files: 1500 },
+        premium: { max_apkg_bytes: 5 * GB, max_cards_per_deck: 40000, max_media_files: 30000 },
+      });
+      assert.equal(ankiMaxBytes(false), GB);
+      assert.equal(ankiMaxBytes(true), 5 * GB);
+      assert.equal(formatAnkiLimit(false), '1 GB');
+      assert.equal(formatAnkiLimit(true), '5 GB');
+      assert.equal(ankiMaxCards(false), 3500);
+      assert.equal(ankiMaxCards(true), 40000);
+      assert.equal(ankiMaxMedia(false), 1500);
+      assert.equal(ankiMaxMedia(true), 30000);
+      const cardLimit = resolveAnkiPlusLimit({ code: 'anki_too_many_free', message: 'Too many cards' });
+      assert.equal(cardLimit.freeLimit, 3500);
+      assert.equal(cardLimit.plusLimit, 40000);
+    } finally {
+      applyDynamicAnkiLimits({
+        free: {
+          max_apkg_bytes: MAX_ANKI_BYTES_FREE,
+          max_cards_per_deck: MAX_ANKI_CARDS_FREE,
+          max_media_files: MAX_ANKI_MEDIA_FREE,
+        },
+        premium: {
+          max_apkg_bytes: MAX_ANKI_BYTES_PREMIUM,
+          max_cards_per_deck: MAX_ANKI_CARDS_PREMIUM,
+          max_media_files: MAX_ANKI_MEDIA_PREMIUM,
+        },
+      });
+    }
+  });
+
+  it('classifies hard size and card limits for the dedicated over-limit screen', () => {
+    const fourPointTwoGb = Math.round(4.2 * 1024 * 1024 * 1024);
+    const sizeHard = resolveAnkiHardLimit({
+      code: 'file_too_large',
+      fileSizeBytes: fourPointTwoGb,
+    });
+    assert.equal(sizeHard.kind, 'file_size');
+    assert.equal(sizeHard.actualValue, fourPointTwoGb);
+    assert.equal(sizeHard.maxLimit, MAX_ANKI_BYTES_PREMIUM);
+    assert.equal(sizeHard.overValue, fourPointTwoGb - MAX_ANKI_BYTES_PREMIUM);
+    assert.ok(sizeHard.overflowPercent >= 76 && sizeHard.overflowPercent <= 100);
+
+    const cardHard = resolveAnkiHardLimit({
+      code: 'anki_too_many',
+      message: 'This deck has 32,500 cards, which exceeds the maximum limit of 25,000 cards.',
+    });
+    assert.equal(cardHard.kind, 'cards');
+    assert.equal(cardHard.actualValue, 32500);
+    assert.equal(cardHard.maxLimit, 25000);
+    assert.equal(cardHard.overValue, 7500);
+
+    assert.equal(resolveAnkiHardLimit({ code: 'anki_file_too_large_free', fileSizeBytes: 600_000_000 }), null);
+    assert.equal(resolveAnkiHardLimit({ code: 'upload_failed', message: 'Network reset' }), null);
+    assert.ok(apkgHardLimitOverflowPercent(fourPointTwoGb, MAX_ANKI_BYTES_PREMIUM) > 80);
+  });
+
+  it('computes deterministic cross-platform content fingerprints matching iOS and Android vectors', async () => {
+    const smallBytes = Uint8Array.from({ length: 100 }, (_, i) => (i * 31 + 7) & 0xff);
+    const largeBytes = Uint8Array.from({ length: 250_000 }, (_, i) => (i * 31 + 7) & 0xff);
+
+    const smallHash = await computeApkgContentFingerprint(new Blob([smallBytes]));
+    const largeHash = await computeApkgContentFingerprint(new Blob([largeBytes]));
+
+    assert.equal(smallHash, 'd11f7df14d3e16f9311279ab33ea16de90dca94e85a26b85363d4a3ff49fa7ef');
+    assert.equal(largeHash, '9fbf4abcace031ab442d892dec59509ed3db7da745a45a2b53aab12a431dae6f');
+    assert.equal(await computeApkgContentFingerprint(new Blob([])), null);
+  });
+
+  it('does not mention Anki or Anki Desktop in over-limit strings across any locale', () => {
+    for (const [locale, messages] of Object.entries(ankiImportProgressMessages)) {
+      for (const [key, value] of Object.entries(messages)) {
+        if (!key.startsWith('ankiTooLarge') && key !== 'ankiStepTooLarge') continue;
+        assert.equal(
+          /anki/i.test(String(value)),
+          false,
+          `Locale ${locale} key ${key} must not mention Anki: ${value}`,
+        );
+      }
+    }
   });
 });

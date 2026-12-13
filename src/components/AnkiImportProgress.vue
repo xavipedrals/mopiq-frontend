@@ -168,8 +168,58 @@
       <span v-if="fileSizeLabel" class="file-size">{{ fileSizeLabel }}</span>
     </div>
 
+    <!-- Hard-limit Overflow Card when file exceeds 3 GB or 25,000 cards -->
+    <div v-if="isTooLarge" class="hard-limit-card">
+      <div class="hl-head">
+        <span class="hl-metric">{{ hardLimitMetricValue }}</span>
+        <span v-if="hardLimitOverBadge" class="hl-over-pill">{{ hardLimitOverBadge }}</span>
+      </div>
+
+      <div class="hl-bar-wrap">
+        <div class="hl-track">
+          <div class="hl-fill-overflow" :style="{ width: `${hardLimitOverflowPercent}%` }"></div>
+          <div class="hl-fill-allowed" :style="{ width: `${hardLimitMaxMarkerPercent}%` }"></div>
+          <div class="hl-marker" :style="{ insetInlineStart: `${hardLimitMaxMarkerPercent}%` }"></div>
+        </div>
+        <div class="hl-labels">
+          <span>0</span>
+          <span class="hl-max-label" :style="{ insetInlineStart: `${hardLimitMaxMarkerPercent}%` }">
+            {{ $t('decks.ankiTooLargeMaxCap', { limit: hardLimitCapFormatted }) }}
+          </span>
+          <span class="hl-actual-label">{{ hardLimitActualLabel }}</span>
+        </div>
+      </div>
+
+      <div class="hl-divider"></div>
+
+      <div class="hl-tips">
+        <div class="hl-tip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <line x1="20" y1="4" x2="8.12" y2="15.88" />
+            <line x1="14.47" y1="14.48" x2="20" y2="20" />
+            <line x1="8.12" y1="8.12" x2="12" y2="12" />
+          </svg>
+          <p>
+            <strong>{{ $t('decks.ankiTooLargeTipSplitBold') }}</strong>{{ hardLimitSplitTipBody }}
+          </p>
+        </div>
+        <div class="hl-tip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <p>
+            <strong>{{ $t('decks.ankiTooLargeTipMediaBold') }}</strong>{{ $t('decks.ankiTooLargeTipMediaBody') }}
+          </p>
+        </div>
+      </div>
+    </div>
+
     <!-- Design 1B Limit Meter Card when Free tier limit is exceeded -->
-    <div v-if="isPlusRequired" class="meter-card">
+    <div v-else-if="isPlusRequired" class="meter-card">
       <div class="meter-head">
         <span class="meter-label">{{ plusMetricLabel }}</span>
         <span v-if="plusMetricValue" class="meter-value">{{ plusMetricValue }}</span>
@@ -293,7 +343,16 @@
     </div>
 
     <!-- Footer Slot -->
-    <div v-if="isPlusRequired" class="plus-actions">
+    <div v-if="isTooLarge" class="plus-actions">
+      <button
+        type="button"
+        class="cta-btn"
+        @click="$emit('retry')"
+      >
+        {{ $t('decks.ankiChooseAnotherFile') }}
+      </button>
+    </div>
+    <div v-else-if="isPlusRequired" class="plus-actions">
       <button
         v-if="canUpgrade"
         type="button"
@@ -349,6 +408,11 @@
 
 <script>
 import {
+  APKG_HARD_LIMIT_MAX_MARKER_PERCENT,
+  ankiMaxBytes,
+  ankiMaxCards,
+  ankiMaxMedia,
+  apkgHardLimitOverflowPercent,
   formatAnkiBytesCap,
   formatAnkiFileSize,
   formatEtaShort,
@@ -363,7 +427,7 @@ const MOPIQ_MARK_PATH = 'M51.96,21.05 C51.66,24.52 49.54,26.91 46.38,28.13 C45.8
 export default {
   name: 'AnkiImportProgress',
   props: {
-    phase: { type: String, required: true }, // 'uploading' | 'unpacking' | 'importing' | 'done' | 'error' | 'plus_required'
+    phase: { type: String, required: true }, // 'uploading' | 'unpacking' | 'importing' | 'done' | 'error' | 'plus_required' | 'too_large'
     failedStep: { type: String, default: '' }, // '' | 'upload' | 'import'
     fileName: { type: String, default: '' },
     fileSizeBytes: { type: Number, default: 0 },
@@ -376,6 +440,7 @@ export default {
     deckName: { type: String, default: '' },
     errorMessage: { type: String, default: '' },
     plusLimit: { type: Object, default: null },
+    hardLimit: { type: Object, default: null },
     canUpgrade: { type: Boolean, default: true },
   },
   emits: ['open-deck', 'retry', 'upgrade'],
@@ -390,6 +455,9 @@ export default {
     };
   },
   computed: {
+    isTooLarge() {
+      return this.phase === 'too_large';
+    },
     isPlusRequired() {
       return this.phase === 'plus_required';
     },
@@ -426,6 +494,11 @@ export default {
       if (this.phase === 'uploading') return this.$t('decks.ankiUploadingTitle');
       if (this.isImportingStep) return this.$t('decks.ankiImportingTitle');
       if (this.phase === 'done') return this.$t('decks.ankiDoneTitle');
+      if (this.isTooLarge) {
+        return this.hardLimitKind === 'cards'
+          ? this.$t('decks.ankiTooLargeCardsTitle', { limit: this.hardLimitCapFormatted })
+          : this.$t('decks.ankiTooLargeSizeTitle', { limit: this.hardLimitCapFormatted });
+      }
       if (this.isPlusRequired) return this.$t('decks.ankiPlusTitle');
       return this.$t('decks.ankiErrorTitle');
     },
@@ -438,9 +511,66 @@ export default {
           ? this.$t('decks.ankiDoneBodyNamed', { name: cleanName })
           : this.$t('decks.ankiDoneBodyGeneric');
       }
+      if (this.isTooLarge) {
+        return this.hardLimitKind === 'cards'
+          ? this.$t('decks.ankiTooLargeCardsSubtitle', { limit: this.hardLimitCapFormatted })
+          : this.$t('decks.ankiTooLargeSizeSubtitle', { limit: this.hardLimitCapFormatted });
+      }
       if (this.isPlusRequired) return this.$t('decks.ankiPlusBody');
       if (this.failedStep === 'upload') return this.$t('decks.ankiErrorUploadBody');
       return this.$t('decks.ankiErrorImportBody');
+    },
+    hardLimitKind() {
+      return this.hardLimit?.kind === 'cards' ? 'cards' : 'file_size';
+    },
+    hardLimitMaxMarkerPercent() {
+      return APKG_HARD_LIMIT_MAX_MARKER_PERCENT;
+    },
+    hardLimitCapFormatted() {
+      if (this.hardLimitKind === 'cards') {
+        const cap = Number(this.hardLimit?.maxLimit) || ankiMaxCards(true);
+        return cap.toLocaleString();
+      }
+      const cap = Number(this.hardLimit?.maxLimit) || ankiMaxBytes(true);
+      return formatAnkiBytesCap(cap);
+    },
+    hardLimitActualLabel() {
+      const actual = Number(this.hardLimit?.actualValue) || 0;
+      if (this.hardLimitKind === 'cards') {
+        return actual > 0 ? actual.toLocaleString() : `>${this.hardLimitCapFormatted}`;
+      }
+      const bytes = actual > 0 ? actual : this.effectiveTotalBytes;
+      return bytes > 0 ? formatAnkiFileSize(bytes) : `>${this.hardLimitCapFormatted}`;
+    },
+    hardLimitMetricValue() {
+      const actual = Number(this.hardLimit?.actualValue) || 0;
+      if (this.hardLimitKind === 'cards') {
+        return actual > 0
+          ? this.$t('decks.ankiPlusCardsValue', { count: actual.toLocaleString() })
+          : this.hardLimitCapFormatted;
+      }
+      const bytes = actual > 0 ? actual : this.effectiveTotalBytes;
+      return bytes > 0 ? formatAnkiFileSize(bytes) : this.hardLimitCapFormatted;
+    },
+    hardLimitOverBadge() {
+      const over = Number(this.hardLimit?.overValue) || 0;
+      if (over <= 0) return '';
+      const overLabel = this.hardLimitKind === 'cards'
+        ? over.toLocaleString()
+        : formatAnkiFileSize(over);
+      return this.$t('decks.ankiTooLargeOverBadge', { over: overLabel });
+    },
+    hardLimitOverflowPercent() {
+      const pct = Number(this.hardLimit?.overflowPercent);
+      if (Number.isFinite(pct) && pct > 0) return Math.min(100, Math.max(76, pct));
+      const actual = Number(this.hardLimit?.actualValue) || this.effectiveTotalBytes;
+      const limit = Number(this.hardLimit?.maxLimit) || (this.hardLimitKind === 'cards' ? ankiMaxCards(true) : ankiMaxBytes(true));
+      return apkgHardLimitOverflowPercent(actual, limit);
+    },
+    hardLimitSplitTipBody() {
+      return this.hardLimitKind === 'cards'
+        ? this.$t('decks.ankiTooLargeTipSplitCards', { limit: this.hardLimitCapFormatted })
+        : this.$t('decks.ankiTooLargeTipSplitSize', { limit: this.hardLimitCapFormatted });
     },
     plusKind() {
       return this.plusLimit?.kind || 'file_size';
@@ -463,15 +593,15 @@ export default {
     },
     plusFreeLimitFormatted() {
       const limit = Number(this.plusLimit?.freeLimit) || 0;
-      if (this.plusKind === 'cards') return this.$t('decks.ankiPlusCardsValue', { count: (limit || 2000).toLocaleString() });
-      if (this.plusKind === 'media') return this.$t('decks.ankiPlusMediaValue', { count: (limit || 1000).toLocaleString() });
-      return formatAnkiBytesCap(limit || 500 * 1024 * 1024);
+      if (this.plusKind === 'cards') return this.$t('decks.ankiPlusCardsValue', { count: (limit || ankiMaxCards(false)).toLocaleString() });
+      if (this.plusKind === 'media') return this.$t('decks.ankiPlusMediaValue', { count: (limit || ankiMaxMedia(false)).toLocaleString() });
+      return formatAnkiBytesCap(limit || ankiMaxBytes(false));
     },
     plusTierLimitFormatted() {
       const limit = Number(this.plusLimit?.plusLimit) || 0;
-      if (this.plusKind === 'cards') return this.$t('decks.ankiPlusCardsValue', { count: (limit || 25000).toLocaleString() });
-      if (this.plusKind === 'media') return this.$t('decks.ankiPlusMediaValue', { count: (limit || 20000).toLocaleString() });
-      return formatAnkiBytesCap(limit || 3 * 1024 * 1024 * 1024);
+      if (this.plusKind === 'cards') return this.$t('decks.ankiPlusCardsValue', { count: (limit || ankiMaxCards(true)).toLocaleString() });
+      if (this.plusKind === 'media') return this.$t('decks.ankiPlusMediaValue', { count: (limit || ankiMaxMedia(true)).toLocaleString() });
+      return formatAnkiBytesCap(limit || ankiMaxBytes(true));
     },
     plusFreeCapLabel() {
       return this.$t('decks.ankiPlusUpTo', { limit: this.plusFreeLimitFormatted });
@@ -1033,6 +1163,142 @@ export default {
   transition: filter 0.15s ease;
 }
 .cta-btn:hover { filter: brightness(1.04); }
+
+/* Hard-limit (> 3 GB / > 25,000 cards) overflow card */
+.hard-limit-card {
+  width: 100%;
+  border-radius: 18px;
+  background: var(--ap-sub-bg);
+  border: 1px solid var(--ap-border);
+  padding: 15px 16px;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hl-metric {
+  font-size: 1.2rem;
+  font-weight: 750;
+  color: var(--title);
+  font-variant-numeric: tabular-nums;
+}
+.hl-over-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ap-red-soft);
+  color: var(--ap-red);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hl-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.hl-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ap-track);
+  overflow: visible;
+}
+.hl-fill-overflow {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f87171 0%, #ef4444 55%, #dc2626 100%);
+}
+:global(html[dir='rtl']) .hl-fill-overflow {
+  background: linear-gradient(270deg, #f87171 0%, #ef4444 55%, #dc2626 100%);
+}
+.hl-fill-allowed {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  background: #94a3b8;
+}
+.hl-marker {
+  position: absolute;
+  top: -3px;
+  width: 4px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--card-bg);
+  border: 1.4px solid var(--title);
+  box-sizing: border-box;
+}
+:global(html[dir='rtl']) .hl-marker {
+  transform: translateX(50%);
+}
+.hl-labels {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  min-height: 16px;
+}
+.hl-max-label {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+:global(html[dir='rtl']) .hl-max-label {
+  transform: translateX(50%);
+}
+.hl-actual-label {
+  color: var(--ap-red);
+}
+.hl-divider {
+  height: 1px;
+  background: var(--ap-border);
+}
+.hl-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.hl-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.hl-tip svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ap-red);
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+.hl-tip p {
+  margin: 0;
+}
+.hl-tip strong {
+  color: var(--title);
+  font-weight: 650;
+}
 
 /* Design 1B: Limit Meter Card & Mopiq Plus Actions */
 .meter-card {

@@ -56,6 +56,7 @@ import {
 import { buildOcclusionCards } from '../study/imageOcclusion';
 import {
   ANKI_IMPORT_BUCKET,
+  ankiMaxBytes,
   applyDynamicAnkiLimits,
   ankiSizeErrorCode,
   bucketForSource,
@@ -1200,18 +1201,50 @@ async function deckFromImport(started, { name, topic, existingDeckId }) {
   return prependCachedDeck(deck);
 }
 
-let ankiLimitsLoaded = false;
+let ankiLimitsLoadedAt = 0;
+const ANKI_LIMITS_TTL_MS = 5 * 60 * 1000;
 
-export async function refreshAnkiImportLimits() {
-  if (ankiLimitsLoaded) return;
+export async function refreshAnkiImportLimits({ force = false } = {}) {
+  if (!force && ankiLimitsLoadedAt > 0 && Date.now() - ankiLimitsLoadedAt < ANKI_LIMITS_TTL_MS) {
+    return;
+  }
   try {
     const { data, error } = await supabase.rpc('get_anki_import_limits_v1');
     if (!error && data && typeof data === 'object') {
       applyDynamicAnkiLimits(data);
-      ankiLimitsLoaded = true;
+      ankiLimitsLoadedAt = Date.now();
     }
   } catch {
     // Keep built-in defaults if offline or RPC not deployed yet.
+  }
+}
+
+export async function logApkgImportLimitEvent({
+  fileName = '',
+  fileSizeBytes = 0,
+  contentHash = null,
+  limitKind = 'file_size',
+  cardCount = null,
+  maxBytes = null,
+  maxCards = null,
+} = {}) {
+  const bytes = Math.floor(Number(fileSizeBytes));
+  if (!Number.isFinite(bytes) || bytes <= 0) return false;
+  try {
+    const { error } = await supabase.rpc('log_apkg_import_limit_event_v1', {
+      p_platform: 'web',
+      p_file_name: String(fileName || 'unknown.apkg').slice(0, 300),
+      p_file_size_bytes: bytes,
+      p_content_hash: contentHash || null,
+      p_hash_algorithm: contentHash ? 'sha256_sample_v1' : null,
+      p_limit_kind: limitKind || 'file_size',
+      p_card_count: cardCount != null && Number.isFinite(Number(cardCount)) && Number(cardCount) >= 0 ? Math.floor(Number(cardCount)) : null,
+      p_max_bytes: maxBytes != null && Number.isFinite(Number(maxBytes)) && Number(maxBytes) > 0 ? Math.floor(Number(maxBytes)) : null,
+      p_max_cards: maxCards != null && Number.isFinite(Number(maxCards)) && Number(maxCards) > 0 ? Math.floor(Number(maxCards)) : null,
+    });
+    return !error;
+  } catch {
+    return false;
   }
 }
 
@@ -1289,7 +1322,11 @@ export async function startMagicImport({
         );
       }
       if (sizeCode) {
-        throw new MagicImportError('That file is too large', { code: sizeCode });
+        const capLabel = formatAnkiLimit(true);
+        throw new MagicImportError(
+          capLabel ? `That file is too large (max ${capLabel})` : 'That file is too large',
+          { code: sizeCode, maxBytes: ankiMaxBytes(true) },
+        );
       }
     } else if (fileTooLarge(source, file.size, { isPremium })) {
       throw new MagicImportError('That file is too large', { code: 'file_too_large' });

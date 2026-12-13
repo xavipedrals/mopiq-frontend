@@ -165,6 +165,14 @@ export function ankiMaxBytes(isPremium = false) {
   return isPremium ? runtimePremiumApkgBytes : runtimeFreeApkgBytes;
 }
 
+export function ankiMaxCards(isPremium = false) {
+  return isPremium ? runtimePremiumCards : runtimeFreeCards;
+}
+
+export function ankiMaxMedia(isPremium = false) {
+  return isPremium ? runtimePremiumMedia : runtimeFreeMedia;
+}
+
 export function formatAnkiBytesCap(bytes) {
   const value = Number(bytes);
   if (!Number.isFinite(value) || value <= 0) return '';
@@ -273,6 +281,129 @@ export function resolveAnkiPlusLimit({ code = '', message = '', fileSizeBytes = 
   }
 
   return null;
+}
+
+export const APKG_HARD_LIMIT_MAX_MARKER_PERCENT = 66;
+export const APKG_CONTENT_FINGERPRINT_ALGORITHM = 'sha256_sample_v1';
+export const APKG_FINGERPRINT_CHUNK_BYTES = 65_536;
+
+/**
+ * Computes an overflow bar fill percentage where the maximum supported cap sits
+ * at `66%` and values above the cap extend smoothly into the red overflow band.
+ * Mirrors iOS `ApkgHardLimitGaugeLayout.fractions`.
+ */
+export function apkgHardLimitOverflowPercent(actual, limit) {
+  const safeLimit = Math.max(1, Number(limit) || 1);
+  const safeActual = Math.max(0, Number(actual) || 0);
+  const marker = APKG_HARD_LIMIT_MAX_MARKER_PERCENT;
+  if (safeActual <= safeLimit) {
+    const ratio = safeActual / safeLimit;
+    return Math.max(6, Math.round(ratio * marker));
+  }
+  const excessMultiple = Math.min(1, (safeActual - safeLimit) / safeLimit);
+  const curved = Math.sqrt(excessMultiple);
+  const minOverflow = marker + 10;
+  return Math.min(100, Math.round(minOverflow + curved * (100 - minOverflow)));
+}
+
+/**
+ * Classifies a hard-limit `.apkg` rejection (over 3 GB file size or over 25,000 cards)
+ * into structured display data for the dedicated over-limit error view.
+ */
+export function resolveAnkiHardLimit({
+  code = '',
+  message = '',
+  fileSizeBytes = 0,
+  maxBytes = 0,
+  cardCount = 0,
+  maxCards = 0,
+} = {}) {
+  const normalizedCode = String(code || '').trim();
+  const text = String(message || '').trim();
+
+  if (normalizedCode === 'file_too_large' || normalizedCode === 'anki_too_large') {
+    const parsedMax = Number(maxBytes);
+    const capMatch = text.match(/(?:max|up to)\s+(\d+(?:\.\d+)?\s*(?:GB|MB))/i);
+    const maxLimit = (Number.isFinite(parsedMax) && parsedMax > 0 ? Math.floor(parsedMax) : 0)
+      || (capMatch ? parseHumanBytes(capMatch[1]) : 0)
+      || runtimePremiumApkgBytes;
+    const actual = Number(fileSizeBytes);
+    const actualValue = Number.isFinite(actual) && actual > 0 ? Math.floor(actual) : null;
+    const overValue = actualValue && actualValue > maxLimit ? actualValue - maxLimit : null;
+    return {
+      kind: 'file_size',
+      actualValue,
+      maxLimit,
+      overValue,
+      overflowPercent: apkgHardLimitOverflowPercent(actualValue || maxLimit * 1.25, maxLimit),
+    };
+  }
+
+  if (normalizedCode === 'anki_too_many') {
+    const hasMatch = text.match(/has\s+([\d,]+)\s+cards/i);
+    const limitMatch = text.match(/(?:up to|limit of|max(?:imum)?)\s+([\d,]+)\s+cards/i);
+    const nums = parseIntegerTokens(text);
+    const explicitCards = Number(cardCount);
+    const actualValue = (Number.isFinite(explicitCards) && explicitCards > 0 ? Math.floor(explicitCards) : null)
+      || (hasMatch ? Number(hasMatch[1].replace(/,/g, '')) : null)
+      || (nums.find((n) => n > runtimePremiumCards) || null);
+    const explicitMax = Number(maxCards);
+    const maxLimit = (Number.isFinite(explicitMax) && explicitMax > 0 ? Math.floor(explicitMax) : 0)
+      || (limitMatch ? Number(limitMatch[1].replace(/,/g, '')) : 0)
+      || runtimePremiumCards;
+    const overValue = actualValue && actualValue > maxLimit ? actualValue - maxLimit : null;
+    return {
+      kind: 'cards',
+      actualValue,
+      maxLimit,
+      overValue,
+      overflowPercent: apkgHardLimitOverflowPercent(actualValue || maxLimit * 1.25, maxLimit),
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Fast, deterministic cross-platform content fingerprint shared across iOS, Android, and Web.
+ * Hashes `"mopiq-apkg-fp-v1:<byteCount>:"` followed by the full file when
+ * `byteCount <= 3 * 64 KiB`, or `[head 64 KiB | middle 64 KiB | tail 64 KiB]`.
+ */
+export async function computeApkgContentFingerprint(file) {
+  if (!file || typeof file.slice !== 'function') return null;
+  const totalBytes = Math.floor(Number(file.size));
+  if (!Number.isFinite(totalBytes) || totalBytes <= 0) return null;
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle || typeof subtle.digest !== 'function') return null;
+  try {
+    const prefix = new TextEncoder().encode(`mopiq-apkg-fp-v1:${totalBytes}:`);
+    const chunk = APKG_FINGERPRINT_CHUNK_BYTES;
+    const parts = [prefix];
+    if (totalBytes <= chunk * 3) {
+      const buf = await file.slice(0, totalBytes).arrayBuffer();
+      if (buf.byteLength !== totalBytes) return null;
+      parts.push(new Uint8Array(buf));
+    } else {
+      const midOffset = Math.floor((totalBytes - chunk) / 2);
+      const tailOffset = totalBytes - chunk;
+      for (const offset of [0, midOffset, tailOffset]) {
+        const buf = await file.slice(offset, offset + chunk).arrayBuffer();
+        if (buf.byteLength !== chunk) return null;
+        parts.push(new Uint8Array(buf));
+      }
+    }
+    const totalLen = parts.reduce((sum, part) => sum + part.byteLength, 0);
+    const combined = new Uint8Array(totalLen);
+    let cursor = 0;
+    for (const part of parts) {
+      combined.set(part, cursor);
+      cursor += part.byteLength;
+    }
+    const digest = await subtle.digest('SHA-256', combined);
+    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+  } catch {
+    return null;
+  }
 }
 
 export function ankiSizeErrorCode(size, isPremium = false) {
