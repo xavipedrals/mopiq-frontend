@@ -27,3 +27,13 @@ export function isDailyLimitReached(quota, studyDay, localUsed = 0, debugUnlimit
   const applied = applyQuota(localUsed, quota, studyDay, debugUnlimited);
   return !applied.unlimited && applied.remaining <= 0;
 }
+
+export function formatQuotaResetCountdown(now, resetAt) {
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  const resetMs = resetAt instanceof Date ? resetAt.getTime() : Number(resetAt);
+  if (!Number.isFinite(nowMs) || !Number.isFinite(resetMs)) return '';
+  const totalMinutes = Math.max(1, Math.ceil((resetMs - nowMs) / 60000));
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+}

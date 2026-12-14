@@ -790,7 +790,11 @@ export default extendReleaseMessages('de', {
     body: 'Du hast heute {limit} kostenlose Karten gelernt. Upgrade, um ohne Limit weiterzulernen.',
     pricing: 'Zur Preisseite',
     deckStats: 'Stapelstatistiken',
-    note: 'Du kannst auch in der iOS-App upgraden oder morgen wiederkommen.',
+    plusBadge: 'Plus',
+    perkUnlimitedCards: 'Unbegrenzte tägliche Karteikarten-Wiederholungen',
+    perkUnlimitedAi: 'Unbegrenzte KI-Quizze & KI-Erklärungen',
+    perkAllDevices: 'Synchronisiert auf iOS, Android, Mac & Web',
+    resetsIn: 'Gratis-Karten zurückgesetzt in',
   },
   askAi: {
     title: 'KI fragen',

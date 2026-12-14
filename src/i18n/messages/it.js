@@ -790,7 +790,11 @@ export default extendReleaseMessages('it', {
     body: 'Oggi hai studiato {limit} carte gratuite. Passa a Premium per continuare senza limiti.',
     pricing: 'Vai alla pagina dei prezzi',
     deckStats: 'Statistiche del mazzo',
-    note: 'Puoi anche fare l’upgrade nell’app iOS, oppure torna domani.',
+    plusBadge: 'Plus',
+    perkUnlimitedCards: 'Ripassi giornalieri illimitati delle carte',
+    perkUnlimitedAi: 'Quiz IA e spiegazioni Chiedi all’IA illimitati',
+    perkAllDevices: 'Sincronizzato su iOS, Android, Mac e web',
+    resetsIn: 'Nuove carte gratuite tra',
   },
   askAi: {
     title: 'Chiedi all’IA',

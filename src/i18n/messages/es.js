@@ -790,7 +790,11 @@ export default extendReleaseMessages('es', {
     body: 'Has estudiado {limit} tarjetas gratis hoy. Mejora tu plan para seguir sin límites.',
     pricing: 'Ir a la página de precios',
     deckStats: 'Estadísticas del mazo',
-    note: 'También puedes mejorar el plan en la app de iOS, o volver mañana.',
+    plusBadge: 'Plus',
+    perkUnlimitedCards: 'Repasos diarios ilimitados de tarjetas',
+    perkUnlimitedAi: 'Cuestionarios y explicaciones con IA ilimitados',
+    perkAllDevices: 'Sincronizado en iOS, Android, Mac y web',
+    resetsIn: 'Tarjetas gratis en',
   },
   askAi: {
     title: 'Preguntar a la IA',

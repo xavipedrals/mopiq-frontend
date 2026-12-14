@@ -794,7 +794,11 @@ export default extendReleaseMessages('en', {
     body: 'You’ve studied {limit} free cards today. Upgrade to keep studying without limits.',
     pricing: 'Go to pricing page',
     deckStats: 'Deck stats',
-    note: 'You can also upgrade in the iOS app, or come back tomorrow.',
+    plusBadge: 'Plus',
+    perkUnlimitedCards: 'Unlimited daily flashcard reviews',
+    perkUnlimitedAi: 'Unlimited AI quizzes & Ask AI explanations',
+    perkAllDevices: 'Synced across iOS, Android, Mac & web',
+    resetsIn: 'Free cards reset in',
   },
   askAi: {
     title: 'Ask AI',

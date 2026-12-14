@@ -307,7 +307,11 @@ export default {
     "body": "Je hebt vandaag {limit} gratis kaarten bestudeerd. Upgrade om onbeperkt door te gaan.",
     "pricing": "Naar de prijspagina",
     "deckStats": "Deckstatistieken",
-    "note": "Je kunt ook upgraden in de iOS-app of morgen terugkomen."
+    "plusBadge": "Plus",
+    "perkUnlimitedCards": "Onbeperkt dagelijks flashcards oefenen",
+    "perkUnlimitedAi": "Onbeperkte AI-quizzen en AI-uitleg",
+    "perkAllDevices": "Gesynchroniseerd op iOS, Android, Mac en web",
+    "resetsIn": "Gratis kaarten resetten over"
   },
   "askAi": {
     "close": "AI-vraag sluiten",

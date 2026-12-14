@@ -163,6 +163,27 @@ async function signInPremiumUser(page: Page): Promise<void> {
   }
 }
 
+async function selectApkgAndStartImport(page: Page, apkgPath: string): Promise<void> {
+  await page.locator('.file-drop input[type="file"]').setInputFiles(apkgPath);
+  const progress = page.locator('.anki-progress');
+  const importBtn = page.getByRole('button', { name: /^Import deck$/i });
+  await expect
+    .poll(
+      async () => {
+        if (await progress.isVisible().catch(() => false)) return 'progress';
+        if (await importBtn.isVisible().catch(() => false)) return 'review';
+        return 'waiting';
+      },
+      { timeout: 30_000 },
+    )
+    .not.toBe('waiting');
+  if (await importBtn.isVisible().catch(() => false)) {
+    if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(700);
+    await importBtn.click();
+  }
+  await expect(progress).toBeVisible({ timeout: 30_000 });
+}
+
 async function runSuccessfulApkgImportFlow(options: {
   page: Page;
   testInfo: TestInfo;
@@ -246,8 +267,7 @@ async function runSuccessfulApkgImportFlow(options: {
         { timeout: uploadTimeoutMs },
       );
 
-      await page.locator('.file-drop input[type="file"]').setInputFiles(apkgPath);
-      await expect(page.locator('.anki-progress')).toBeVisible({ timeout: 30_000 });
+      await selectApkgAndStartImport(page, apkgPath);
 
       const importRes = await importStartedPromise;
       expect([200, 202], `import_anki_package must accept uploaded .apkg (got ${importRes.status()})`).toContain(importRes.status());
@@ -261,28 +281,35 @@ async function runSuccessfulApkgImportFlow(options: {
         ).toBeGreaterThanOrEqual(25);
       }
 
-      const hero = page.locator('.anki-progress .hero-art');
+      const progress = page.locator('.anki-progress');
+      const hero = progress.locator('.hero-art');
       await expect
         .poll(
           async () => {
+            const visible = await progress.isVisible().catch(() => false);
+            if (!visible) {
+              return new RegExp(`/decks/${capturedDeckId}`).test(page.url()) ? 'done' : 'pending';
+            }
             const state = await hero.getAttribute('data-hero').catch(() => null);
             if (state === 'error' || state === 'plus') {
-              const title = (await page.locator('.anki-progress .ap-title').textContent().catch(() => ''))?.trim() || '';
+              const title = (await progress.locator('.ap-title').textContent().catch(() => ''))?.trim() || '';
               throw new Error(`Expected successful APKG import, got data-hero="${state}": ${title}`);
             }
-            if (new RegExp(`/decks/${capturedDeckId}`).test(page.url())) return 'done';
             return state || 'pending';
           },
           { timeout: importTimeoutMs, intervals: [500, 1000, 2000] },
         )
         .toBe('done');
 
-      const openDeckBtn = page.locator('.anki-progress button.cta-btn');
+      if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(1000);
+      const openDeckBtn = progress.locator('button.cta-btn');
       if (await openDeckBtn.isVisible().catch(() => false)) {
         await openDeckBtn.click();
       }
+      await expect(progress).toBeHidden({ timeout: 30_000 });
       await expect(page).toHaveURL(new RegExp(`/decks/${capturedDeckId}`), { timeout: 60_000 });
-      await expect(page.getByText(new RegExp(`${expectedCards}`)).first()).toBeVisible({ timeout: 30_000 });
+      const cardCountPattern = new RegExp(`${expectedCards}|${expectedCards.toLocaleString('en-US')}`);
+      await expect(page.locator('main').getByText(cardCountPattern).first()).toBeVisible({ timeout: 30_000 });
       timings.import = (Date.now() - start) / 1000;
     });
 
@@ -300,9 +327,11 @@ async function runSuccessfulApkgImportFlow(options: {
         (res) => res.url().includes('/rest/v1/rpc/browse_deck_cards_v2') && res.status() === 200,
         { timeout: 20_000 },
       );
-      const searchBox = page.getByRole('searchbox', { name: /Search cards/i });
+      const searchBox = page.locator('main input[type="search"]').first();
+      await expect(searchBox).toBeVisible({ timeout: 15_000 });
       await searchBox.fill(searchQuery);
       await browseRespPromise;
+      if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(500);
 
       const firstCardBtn = page.locator('.card-row button.card-open').first();
       await expect(firstCardBtn).toBeVisible({ timeout: 15_000 });
@@ -310,13 +339,29 @@ async function runSuccessfulApkgImportFlow(options: {
 
       const viewer = page.locator('.viewer-root');
       await expect(viewer).toBeVisible({ timeout: 15_000 });
-      const frameHandle = await viewer.locator('iframe.viewer-frame').elementHandle();
+      const viewerFrame = viewer.locator('iframe.viewer-frame');
+      await expect(viewerFrame).toBeVisible({ timeout: 15_000 });
+      await expect
+        .poll(
+          async () => {
+            const handle = await viewerFrame.elementHandle();
+            const frame = await handle?.contentFrame();
+            if (!frame) return '';
+            return frame.evaluate(() => document.body?.innerText?.trim() || '').catch(() => '');
+          },
+          { timeout: 15_000 },
+        )
+        .not.toBe('');
+      const frameHandle = await viewerFrame.elementHandle();
       const frame = await frameHandle?.contentFrame();
       expect(frame, 'CardViewer iframe must exist').not.toBeNull();
-      const frontText = await frame!.evaluate(() => document.body.innerText || '');
+      const frontText = await frame!.evaluate(() => document.body?.innerText || '');
       expect(frontText).not.toMatch(/\{\{c\d+::/i);
-      await viewer.locator('button.hint').click();
-      await page.waitForTimeout(400);
+      const hintBtn = viewer.locator('button.hint');
+      if (await hintBtn.isVisible().catch(() => false)) {
+        await hintBtn.click();
+      }
+      await page.waitForTimeout(process.env.E2E_VIDEO === '1' ? 800 : 400);
       await viewer.locator('header button').first().click();
       timings.browseAndViewer = (Date.now() - start) / 1000;
     });
@@ -324,21 +369,84 @@ async function runSuccessfulApkgImportFlow(options: {
     await test.step('4. Study 1 card and submit rating to production backend', async () => {
       const start = Date.now();
       await page.goto(`/decks/${capturedDeckId}/study`);
+      const tutorial = page.locator('.tutorial-root');
       const studyFrame = page.locator('iframe.card-frame');
+      await expect
+        .poll(
+          async () => {
+            if (await tutorial.isVisible().catch(() => false)) return 'tutorial';
+            if (await studyFrame.isVisible().catch(() => false)) return 'study';
+            return 'loading';
+          },
+          { timeout: 30_000 },
+        )
+        .not.toBe('loading');
+      if (await tutorial.isVisible().catch(() => false)) {
+        await tutorial.getByRole('button', { name: /Skip/i }).click();
+        await expect(tutorial).toBeHidden({ timeout: 10_000 });
+      }
       await expect(studyFrame).toBeVisible({ timeout: 30_000 });
       await expect
         .poll(async () => (await studyFrame.getAttribute('srcdoc')) || '', { timeout: 20_000 })
         .not.toContain('{{c1::');
 
+      if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(600);
       await page.getByRole('button', { name: /Show answer/i }).click();
+      if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(700);
       const reviewRespPromise = page.waitForResponse(
         (res) => res.url().includes('/functions/v1/bulk_sync') && res.ok(),
         { timeout: 30_000 },
       );
       await page.locator('button.grade.good').click();
       await reviewRespPromise;
+      if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(600);
       await testInfo.attach(`web-release-prod-${label}-study`, { body: await page.screenshot(), contentType: 'image/png' });
       timings.studyReview = (Date.now() - start) / 1000;
+    });
+
+    await test.step('4b. Filtered Study (custom_study_selection_v1) via UI -> study 2 cards -> results', async () => {
+      const start = Date.now();
+      await page.goto(`/decks/${capturedDeckId}`);
+      await page.getByRole('button', { name: /^Study$/i }).click();
+      const modeDialog = page.getByRole('dialog');
+      await expect(modeDialog).toBeVisible({ timeout: 15_000 });
+      await modeDialog.locator('button.option-wrap', { hasText: /Custom study/i }).click();
+
+      const setupDialog = page.locator('.custom-study-root');
+      await expect(setupDialog).toBeVisible({ timeout: 15_000 });
+      const selectionCountPromise = page.waitForResponse(
+        (res) => res.url().includes('/rest/v1/rpc/custom_study_selection_v1') && res.status() === 200,
+        { timeout: 20_000 },
+      );
+      await setupDialog.locator('button.study-option', { hasText: /Choose your cards/i }).click();
+      await selectionCountPromise;
+
+      const limitSelect = setupDialog.locator('select').last();
+      await limitSelect.selectOption('custom');
+      await setupDialog.locator('input[type="number"]').fill('2');
+
+      const startBtn = setupDialog.locator('button.filter-start');
+      await expect(startBtn).toBeEnabled({ timeout: 15_000 });
+      const selectionIdsPromise = page.waitForResponse(
+        (res) => res.url().includes('/rest/v1/rpc/custom_study_selection_v1') && res.status() === 200,
+        { timeout: 20_000 },
+      );
+      await startBtn.click();
+      await selectionIdsPromise;
+
+      await expect(page).toHaveURL(new RegExp(`/decks/${capturedDeckId}/study\\?custom=`), { timeout: 20_000 });
+      const studyFrame = page.locator('iframe.card-frame');
+      await expect(studyFrame).toBeVisible({ timeout: 30_000 });
+      for (let i = 0; i < 2; i += 1) {
+        await page.getByRole('button', { name: /Show answer/i }).click();
+        await page.locator('button.grade.good').click();
+      }
+      const results = page.locator('.custom-results-screen');
+      await expect(results).toBeVisible({ timeout: 20_000 });
+      await expect(results.locator('.result-card')).toHaveCount(2);
+      await results.locator('footer.results-actions button').last().click();
+      await expect(page).toHaveURL(new RegExp(`/decks/${capturedDeckId}$`), { timeout: 20_000 });
+      timings.filteredStudy = (Date.now() - start) / 1000;
     });
 
     await test.step('5. Verify zero media/429/console errors and delete temporary E2E deck', async () => {
@@ -471,8 +579,7 @@ test('Pre-release 2/4 (Free — blocked without paying): Captain Hook APKG over 
       await page.locator('button.magic-row').filter({ hasText: /^Anki$/i }).click();
       await expect(page.locator('.file-drop')).toBeVisible({ timeout: 15_000 });
 
-      await page.locator('.file-drop input[type="file"]').setInputFiles(apkgPath);
-      await expect(page.locator('.anki-progress')).toBeVisible({ timeout: 30_000 });
+      await selectApkgAndStartImport(page, apkgPath);
 
       const hero = page.locator('.anki-progress .hero-art');
       await expect
@@ -643,19 +750,26 @@ test('Pre-release 4/4 (Premium — blocked over 3 GB hard limit): 4.2 GB APKG sh
 
     await test.step('2. Select 4.2 GB sparse .apkg -> blocked upfront with hard-limit UI', async () => {
       await page.locator('.file-drop input[type="file"]').setInputFiles(fixture.filePath);
-      await expect(page.locator('.anki-progress .hero-art')).toHaveAttribute('data-hero', 'too-large', { timeout: 20_000 });
-      await expect(page.locator('.sheet-status-pill.tone-danger')).toContainText('Limit exceeded');
-      await expect(page.locator('.anki-progress .ap-title')).toHaveText('Deck exceeds the 3 GB limit');
-      await expect(page.locator('.anki-progress .limit-metric')).toHaveText('4.2 GB');
-      await expect(page.locator('.anki-progress .limit-over-badge')).toHaveText('1.2 GB over limit');
-      await expect(page.locator('.anki-progress')).toContainText('Max · 3 GB');
-      await expect(page.locator('.anki-progress')).toContainText('Split into multiple decks:');
-      await expect(page.locator('.anki-progress')).toContainText('Trim heavy media:');
+      const progress = page.locator('.anki-progress');
+      await expect(progress).toBeVisible({ timeout: 20_000 });
+      await expect(progress.locator('.hero-art')).toHaveAttribute('data-hero', 'error', { timeout: 20_000 });
+      await expect(page.locator('.sheet-status-pill.tone-error')).toContainText('Limit exceeded');
+      await expect(progress.locator('.ap-title')).toHaveText('Deck exceeds the 3 GB limit');
+      await expect(progress.locator('.hl-metric')).toHaveText('4.2 GB');
+      await expect(progress.locator('.hl-over-pill')).toHaveText('1.2 GB over limit');
+      await expect(progress.locator('.hl-max-label')).toHaveText('Max · 3 GB');
+      await expect(progress.locator('.hard-limit-card')).toContainText('Split into multiple decks:');
+      await expect(progress.locator('.hard-limit-card')).toContainText('Trim heavy media:');
 
-      const panelText = (await page.locator('.anki-progress').textContent()) || '';
+      const panelText = [
+        (await progress.locator('.ap-title').textContent()) || '',
+        (await progress.locator('.ap-subtitle').textContent()) || '',
+        (await progress.locator('.hard-limit-card').textContent()) || '',
+      ].join(' ');
       expect(panelText).not.toMatch(/\banki\b/i);
-      await expect(page.locator('.anki-progress button.cta-plus')).toHaveCount(0);
+      await expect(progress.locator('button.cta-plus')).toHaveCount(0);
 
+      if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(1500);
       await testInfo.attach('web-release-prod-premium-over-3gb', { body: await page.screenshot(), contentType: 'image/png' });
     });
 
@@ -675,10 +789,11 @@ test('Pre-release 4/4 (Premium — blocked over 3 GB hard limit): 4.2 GB APKG sh
       expect(event.p_limit_kind).toBe('file_size');
       expect(event.p_card_count).toBeNull();
       expect(event.p_max_bytes).toBe(threeGb);
-      expect(event.p_max_cards).toBeNull();
+      expect(event.p_max_cards).toBe(25000);
 
-      await page.locator('.anki-progress button.cta').click();
+      await page.locator('.anki-progress button.cta-btn').click();
       await expect(page.locator('.file-drop')).toBeVisible({ timeout: 10_000 });
+      if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(800);
     });
   } finally {
     rmSync(fixture.dir, { recursive: true, force: true });

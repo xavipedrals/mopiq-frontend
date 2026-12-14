@@ -307,7 +307,11 @@ export default {
     "body": "你今天已学习 {limit} 张免费卡片。升级即可继续无限学习。",
     "pricing": "前往价格页",
     "deckStats": "牌组统计",
-    "note": "你也可以在 iOS 应用中升级，或明天再来。"
+    "plusBadge": "Plus",
+    "perkUnlimitedCards": "每日无限次闪卡复习",
+    "perkUnlimitedAi": "无限次 AI 测验与询问 AI 解析",
+    "perkAllDevices": "支持 iOS、Android、Mac 与网页同步",
+    "resetsIn": "免费卡片重置倒计时"
   },
   "askAi": {
     "close": "关闭询问 AI",

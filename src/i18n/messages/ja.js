@@ -790,7 +790,11 @@ export default extendReleaseMessages('ja', {
     body: '今日は無料で{limit}枚学習しました。無制限に続けるにはアップグレードしてください。',
     pricing: '料金ページへ',
     deckStats: 'デッキの統計',
-    note: 'iOSアプリでアップグレードするか、明日戻ることもできます。',
+    plusBadge: 'Plus',
+    perkUnlimitedCards: '毎日のフラッシュカード復習が無制限',
+    perkUnlimitedAi: 'AIクイズと「AIに聞く」解説が無制限',
+    perkAllDevices: 'iOS・Android・Mac・Webで同期',
+    resetsIn: '無料カードのリセットまで',
   },
   askAi: {
     title: 'AIに聞く',

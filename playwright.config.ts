@@ -63,8 +63,27 @@ export default defineConfig({
       name: 'release-prod',
       testMatch: '**/release-apkg-prod.live.spec.ts',
       timeout: 900_000,
-      // Auth responses contain bearer tokens. Keep them out of trace/video files.
-      use: { trace: 'off', video: 'off' },
+      // Auth responses contain bearer tokens; keep them out of traces.
+      // Opt-in video (`E2E_VIDEO=1`) records screen pixels only (password fields stay masked).
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '1' ? { mode: 'on', size: { width: 1280, height: 800 } } : 'off',
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '1' ? 'no-preference' : 'reduce',
+      },
+    },
+    {
+      name: 'quota-unlock-prod',
+      testMatch: '**/free-quota-unlock-prod.live.spec.ts',
+      timeout: 240_000,
+      // Auth responses contain bearer tokens; keep them out of traces.
+      // Opt-in video (`E2E_VIDEO=1`) records screen pixels only (password fields stay masked).
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '1' ? { mode: 'on', size: { width: 1280, height: 800 } } : 'off',
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '1' ? 'no-preference' : 'reduce',
+      },
     },
     {
       name: 'anki-rendering-web',

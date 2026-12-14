@@ -307,7 +307,11 @@ export default {
     "body": "Olet opiskellut tänään {limit} ilmaista korttia. Päivitä jatkaaksesi ilman rajoja.",
     "pricing": "Siirry hinnoittelusivulle",
     "deckStats": "Pakan tilastot",
-    "note": "Voit päivittää myös iOS-sovelluksessa tai palata huomenna."
+    "plusBadge": "Plus",
+    "perkUnlimitedCards": "Rajattomat päivittäiset muistikorttikertaukset",
+    "perkUnlimitedAi": "Rajattomat tekoälyvisat ja Kysy tekoälyltä -selitykset",
+    "perkAllDevices": "Synkronoitu iOS-, Android-, Mac- ja verkkoversioissa",
+    "resetsIn": "Ilmaiset kortit nollautuvat"
   },
   "askAi": {
     "close": "Sulje Kysy tekoälyltä",

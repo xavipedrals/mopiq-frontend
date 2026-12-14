@@ -113,7 +113,7 @@
       </div>
     </aside>
     <main class="detail-pane">
-      <router-view v-if="showDetailPane" />
+      <router-view v-if="showDetailPane" :key="detailReloadKey" />
     </main>
     <aside
       id="browse-inspector"
@@ -176,6 +176,7 @@ export default {
       decks: cachedDeckList() || [],
       searchText: '',
       addOpen: false,
+      detailReloadKey: 0,
       avatarFailed: false,
       profile: null,
       storeUrl: APP_STORE_URL,
@@ -288,7 +289,7 @@ export default {
       if (this.rootLibraryVisible) void trackProductEvent('home_viewed');
     },
     openFirstDeck() {
-      if (!this.wideSplit || !this.isListRoute) return;
+      if (!this.wideSplit || !this.isListRoute || this.addOpen) return;
       const first = this.visibleDecks[0];
       if (!first?.id) return;
       if (String(this.$route.params.deckId || '') === String(first.id)) return;
@@ -395,7 +396,11 @@ export default {
     async onDeckCreated(deck) {
       this.addOpen = false;
       this.syncFromCache();
+      const alreadyOnDeck = String(this.$route.params.deckId || '') === String(deck.id);
       await this.$router.push(`/decks/${deck.id}`);
+      if (alreadyOnDeck) {
+        this.detailReloadKey += 1;
+      }
       this.refreshDecks();
     },
   },

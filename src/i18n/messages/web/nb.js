@@ -307,7 +307,11 @@ export default {
     "body": "Du har studert {limit} gratiskort i dag. Oppgrader for å fortsette uten grenser.",
     "pricing": "Gå til prissiden",
     "deckStats": "Kortstokkstatistikk",
-    "note": "Du kan også oppgradere i iOS-appen eller komme tilbake i morgen."
+    "plusBadge": "Plus",
+    "perkUnlimitedCards": "Ubegrensede daglige repetisjoner av flashcards",
+    "perkUnlimitedAi": "Ubegrensede KI-quizer og Spør KI-forklaringer",
+    "perkAllDevices": "Synkronisert på iOS, Android, Mac og nett",
+    "resetsIn": "Gratis kort tilbakestilles om"
   },
   "askAi": {
     "close": "Lukk Spør KI",

@@ -790,7 +790,11 @@ export default extendReleaseMessages('pt', {
     body: 'Estudaste {limit} cartões grátis hoje. Faz upgrade para continuar sem limites.',
     pricing: 'Ir para a página de preços',
     deckStats: 'Estatísticas do baralho',
-    note: 'Também podes fazer upgrade na app iOS, ou voltar amanhã.',
+    plusBadge: 'Plus',
+    perkUnlimitedCards: 'Revisões diárias ilimitadas de cartões',
+    perkUnlimitedAi: 'Quizzes e explicações com IA ilimitados',
+    perkAllDevices: 'Sincronizado em iOS, Android, Mac e web',
+    resetsIn: 'Cartões grátis renovam em',
   },
   askAi: {
     title: 'Perguntar à IA',

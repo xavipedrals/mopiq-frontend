@@ -708,8 +708,9 @@ export function bindCardAudioPlayers(
       btn.setAttribute('data-tts-loaded', '1');
       startPlayback(btn, audio);
     } catch (err) {
-      if (disposed || runId !== ttsGeneration || err?.name === 'AbortError') return;
+      if (disposed || runId !== ttsGeneration) return;
       setControlLoading(btn, false);
+      if (err?.name === 'AbortError') return;
       const rateLimited = err?.status === 429 || err?.code === 'rate_limited';
       setTtsStatus(btn, rateLimited ? 'Audio limit reached' : 'Audio unavailable', true);
     }

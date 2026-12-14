@@ -1012,9 +1012,12 @@ function putGcsChunk(uploadUrl, headers, chunk, onChunkProgress) {
     };
     xhr.onload = () => {
       const ok = (xhr.status >= 200 && xhr.status < 300) || xhr.status === 308;
+      // Read Range from exposed response headers only so CORS buckets without Access-Control-Expose-Headers: Range don't log console errors.
+      const exposedHeaders = xhr.status === 308 ? (xhr.getAllResponseHeaders() || '') : '';
+      const rangeMatch = exposedHeaders.match(/^range:\s*(.+)$/im);
       resolve({
         status: xhr.status,
-        range: xhr.getResponseHeader('range'),
+        range: rangeMatch ? rangeMatch[1].trim() : null,
         text: ok ? '' : (xhr.responseText || `HTTP ${xhr.status}`),
       });
     };
