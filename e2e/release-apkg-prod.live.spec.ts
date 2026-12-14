@@ -1,9 +1,12 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, rmSync, writeSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { test, expect, type Page, type Request, type Response, type TestInfo } from '@playwright/test';
 import { DisposableAccount } from './support/disposable-account';
+
+const DEFAULT_SUPPORT_ENV_PATH = '/Users/xavierpedralscamprubi/iosProjects/mopiq/customScripts/mopiq_support_tools/.env';
+const firebaseSource = readFileSync(new URL('../src/firebaseInit.js', import.meta.url), 'utf8');
 
 const DEFAULT_FREE_OK_APKG_PATH = resolve(
   new URL('./anki-rendering/Mopiq-Anki-Rendering-Corpus.apkg', import.meta.url).pathname,
@@ -23,6 +26,8 @@ function requiredMatch(source: string, pattern: RegExp): string {
 }
 const SUPABASE_URL = requiredMatch(supabaseSource, /supabaseUrl\s*=\s*(?:[^'"\n]*\?\?\s*)?["']([^"']+)/).replace(/\/$/, '');
 const SUPABASE_ANON_KEY = requiredMatch(supabaseSource, /supabaseAnonKey\s*=\s*(?:[^'"\n]*\?\?\s*)?["']([^"']+)/);
+const FIREBASE_API_KEY = requiredMatch(firebaseSource, /apiKey:\s*["']([^"']+)/);
+const FIREBASE_PROJECT_ID = requiredMatch(firebaseSource, /projectId:\s*["']([^"']+)/);
 
 async function supabaseRpc<T>(token: string, fn: string, params: Record<string, unknown>): Promise<T> {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
@@ -797,5 +802,627 @@ test('Pre-release 4/4 (Premium — blocked over 3 GB hard limit): 4.2 GB APKG sh
     });
   } finally {
     rmSync(fixture.dir, { recursive: true, force: true });
+  }
+});
+
+interface DisposablePremiumSession {
+  email: string;
+  password: string;
+  firebaseUid: string;
+  firebaseIdToken: string;
+  supabaseUid: string;
+  supabaseToken: string;
+  cleanup: () => Promise<void>;
+}
+
+function loadOptionalEnvKey(keyName: string): string {
+  const fileVar = process.env[`${keyName}_FILE`]?.trim();
+  if (fileVar) return readFileSync(fileVar, 'utf8').trim();
+  const envVal = process.env[keyName]?.trim();
+  if (envVal) return envVal;
+  const envPath = process.env.MOPIQ_SUPPORT_ENV_PATH || DEFAULT_SUPPORT_ENV_PATH;
+  if (existsSync(envPath)) {
+    for (const raw of readFileSync(envPath, 'utf8').split('\n')) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#') || !line.includes('=')) continue;
+      const idx = line.indexOf('=');
+      if (line.slice(0, idx).trim() === keyName) {
+        return line.slice(idx + 1).trim().replace(/^['"]|['"]$/g, '');
+      }
+    }
+  }
+  return '';
+}
+
+async function createDisposablePremiumProdUser(proxySecret: string): Promise<DisposablePremiumSession> {
+  const email = `mopiq-e2e-core027-web-${Date.now()}-${randomUUID().slice(0, 8)}@example.com`;
+  const password = `Pw!${randomUUID()}a9`;
+  const name = 'Core 027 E2E';
+
+  const fbRes = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_API_KEY}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password, returnSecureToken: true }),
+  });
+  const fb = (await fbRes.json()) as { localId?: string; idToken?: string; error?: { message?: string } };
+  if (!fbRes.ok || !fb.localId || !fb.idToken) {
+    throw new Error(`Firebase signUp failed: ${fb.error?.message || fbRes.status}`);
+  }
+
+  const bridgeRes = await fetch(`https://us-central1-${FIREBASE_PROJECT_ID}.cloudfunctions.net/getSupabaseTokensV1`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${fb.idToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data: {} }),
+  });
+  const bridge = (await bridgeRes.json()) as {
+    result?: { access_token?: string; supabase_uid?: string };
+    data?: { access_token?: string; supabase_uid?: string };
+  };
+  const session = bridge.result || bridge.data;
+  if (!bridgeRes.ok || !session?.access_token || !session?.supabase_uid) {
+    throw new Error(`getSupabaseTokensV1 failed (${bridgeRes.status})`);
+  }
+
+  const sbHeaders = {
+    Authorization: `Bearer ${session.access_token}`,
+    apikey: SUPABASE_ANON_KEY,
+    'Content-Type': 'application/json',
+  };
+
+  await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+    method: 'PUT',
+    headers: sbHeaders,
+    body: JSON.stringify({ data: { mopiq_onboarding_completed: true, name } }),
+  });
+
+  const nowIso = new Date().toISOString();
+  await fetch(`${SUPABASE_URL}/functions/v1/profile-sync`, {
+    method: 'POST',
+    headers: sbHeaders,
+    body: JSON.stringify({
+      name,
+      imageStoragePath: null,
+      experience: 0,
+      level: 1,
+      secondsStudied: 0,
+      daysUsingApp: 1,
+      cardsStudied: 0,
+      avatarNumber: 0,
+      dailyTimeObjective: 'study15minutesPerDay',
+      joinedDate: nowIso,
+      lastUsed: nowIso,
+      isPremium: false,
+      lastDailyBonusClaimed: null,
+      locale: 'en',
+    }),
+  });
+
+  const grantRes = await fetch(`${SUPABASE_URL}/functions/v1/e2e_grant_test_premium_v1`, {
+    method: 'POST',
+    headers: { ...sbHeaders, 'x-e2e-grant-secret': proxySecret },
+    body: JSON.stringify({}),
+  });
+  if (!grantRes.ok) {
+    throw new Error(`e2e_grant_test_premium_v1 failed (${grantRes.status}): ${await grantRes.text()}`);
+  }
+
+  // Wait for RevenueCat webhook to sync `has_paid_access = true` into Supabase.
+  const deadline = Date.now() + 45_000;
+  let paid = false;
+  while (Date.now() < deadline) {
+    const profRes = await fetch(`${SUPABASE_URL}/functions/v1/get_user_profile`, {
+      method: 'GET',
+      headers: sbHeaders,
+    });
+    if (profRes.ok) {
+      const prof = (await profRes.json()) as { has_paid_access?: boolean };
+      if (prof.has_paid_access === true) {
+        paid = true;
+        break;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+  if (!paid) {
+    throw new Error('Timed out waiting for RevenueCat webhook to activate has_paid_access in Supabase');
+  }
+
+  const firebaseIdToken = fb.idToken;
+  const supabaseToken = session.access_token;
+  return {
+    email,
+    password,
+    firebaseUid: fb.localId,
+    firebaseIdToken,
+    supabaseUid: session.supabase_uid,
+    supabaseToken,
+    cleanup: async () => {
+      await fetch(`${SUPABASE_URL}/functions/v1/delete-account`, {
+        method: 'POST',
+        headers: sbHeaders,
+        body: JSON.stringify({}),
+      }).catch(() => {});
+      await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${FIREBASE_API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken: firebaseIdToken }),
+      }).catch(() => {});
+    },
+  };
+}
+
+async function core027WaitForCardsHeading(page: Page, expectedCount: number, label: string): Promise<void> {
+  const expectedText = `All cards (${expectedCount})`;
+  const expectedLocaleText = `All cards (${expectedCount.toLocaleString('en-US')})`;
+  const heading = page.locator('.cards-head h2');
+  await expect
+    .poll(
+      async () => ((await heading.textContent().catch(() => '')) || '').trim(),
+      { timeout: 30_000, message: `CORE-027 (${label}): expected heading "${expectedText}"` },
+    )
+    .toMatch(new RegExp(`^(${expectedText.replace(/[()]/g, '\\$&')}|${expectedLocaleText.replace(/[()]/g, '\\$&')})$`));
+  if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(500);
+}
+
+async function core027SearchAndVerifyCardRenders(page: Page, query: string, kind: string): Promise<void> {
+  const searchBox = page.locator('main input[type="search"]').first();
+  await expect(searchBox).toBeVisible({ timeout: 15_000 });
+  const respPromise = page.waitForResponse(
+    (res) => res.url().includes('/rest/v1/rpc/browse_deck_cards_v2') && res.status() === 200,
+    { timeout: 25_000 },
+  );
+  await searchBox.fill(query);
+  await respPromise;
+  if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(400);
+
+  const firstCard = page.locator('.card-row button.card-open').first();
+  await expect(firstCard, `CORE-027: No card found for ${kind} query "${query}"`).toBeVisible({ timeout: 15_000 });
+  await firstCard.click();
+
+  const viewer = page.locator('.viewer-root');
+  await expect(viewer).toBeVisible({ timeout: 15_000 });
+  const viewerFrame = viewer.locator('iframe.viewer-frame');
+  await expect(viewerFrame).toBeVisible({ timeout: 15_000 });
+
+  await expect
+    .poll(
+      async () => {
+        const handle = await viewerFrame.elementHandle();
+        const frame = await handle?.contentFrame();
+        if (!frame) return 0;
+        return frame
+          .evaluate(() => (document.body?.innerText?.trim().length || 0) + document.querySelectorAll('img').length)
+          .catch(() => 0);
+      },
+      { timeout: 15_000 },
+    )
+    .toBeGreaterThan(0);
+
+  const hintBtn = viewer.locator('button.hint');
+  if (await hintBtn.isVisible().catch(() => false)) {
+    await hintBtn.click();
+    if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(700);
+  }
+
+  await expect
+    .poll(
+      async () => {
+        const handle = await viewerFrame.elementHandle();
+        const frame = await handle?.contentFrame();
+        if (!frame) return false;
+        return frame
+          .evaluate(() => {
+            const imgs = Array.from(document.querySelectorAll('img'));
+            return imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+          })
+          .catch(() => false);
+      },
+      { timeout: 20_000, message: `CORE-027: Embedded image failed to load on ${kind} card` },
+    )
+    .toBe(true);
+
+  if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(600);
+  await viewer.locator('header button').first().click();
+  await expect(viewer).toBeHidden({ timeout: 10_000 });
+
+  const clearBtn = page.locator('button.search-clear').first();
+  const clearResp = page.waitForResponse(
+    (res) => res.url().includes('/rest/v1/rpc/browse_deck_cards_v2') && res.status() === 200,
+    { timeout: 25_000 },
+  );
+  if (await clearBtn.isVisible().catch(() => false)) {
+    await clearBtn.click();
+  } else {
+    await searchBox.fill('');
+  }
+  await clearResp;
+}
+
+async function core027FlagRowCard(page: Page, rowIndex: number, flagName: string): Promise<void> {
+  const rowBtn = page.locator('.card-row button.card-open').nth(rowIndex);
+  await expect(rowBtn).toBeVisible({ timeout: 15_000 });
+  await rowBtn.click();
+
+  const viewer = page.locator('.viewer-root');
+  await expect(viewer).toBeVisible({ timeout: 15_000 });
+
+  const flagBtn = viewer.locator('button.flag-btn');
+  await expect(flagBtn).toBeVisible({ timeout: 10_000 });
+  await flagBtn.click();
+
+  const menu = page.locator('.menu-root .menu-panel');
+  await expect(menu).toBeVisible({ timeout: 15_000 });
+  const item = menu.getByRole('menuitemcheckbox', { name: new RegExp(flagName, 'i') });
+  await expect(item).toBeVisible({ timeout: 15_000 });
+  const saveFlagPromise = page.waitForResponse(
+    (res) => res.url().includes('personal_study') && res.ok(),
+    { timeout: 20_000 },
+  ).catch(() => null);
+  await item.click();
+  await saveFlagPromise;
+  await expect(item).toHaveAttribute('aria-checked', 'true', { timeout: 15_000 });
+  if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(500);
+
+  await page.locator('.menu-root .menu-backdrop').click({ force: true });
+  await expect(menu).toBeHidden({ timeout: 10_000 });
+  await viewer.locator('header button').first().click();
+  await expect(viewer).toBeHidden({ timeout: 10_000 });
+}
+
+async function core027StudyFlaggedCardWithRating(
+  page: Page,
+  deckId: string,
+  flagName: string,
+  rating: 'good' | 'hard',
+): Promise<void> {
+  await page.getByRole('button', { name: /^Study$/i }).click();
+  const modeDialog = page.getByRole('dialog');
+  await expect(modeDialog).toBeVisible({ timeout: 15_000 });
+  await modeDialog.locator('button.option-wrap', { hasText: /Custom study/i }).click();
+
+  const setupDialog = page.locator('.custom-study-root');
+  await expect(setupDialog).toBeVisible({ timeout: 15_000 });
+  await setupDialog.locator('button.study-option', { hasText: /Flagged cards/i }).click();
+
+  const flagRow = setupDialog.locator('label.filter-row', { hasText: new RegExp(flagName, 'i') });
+  await expect(flagRow).toBeVisible({ timeout: 15_000 });
+  const selectionResp = page.waitForResponse(
+    (res) => res.url().includes('/rest/v1/rpc/custom_study_selection_v1') && res.status() === 200,
+    { timeout: 20_000 },
+  );
+  await flagRow.locator('input[role="switch"]').check();
+  await selectionResp;
+
+  await expect(setupDialog.locator('.filter-count')).toContainText('1', { timeout: 15_000 });
+  const startBtn = setupDialog.locator('button.filter-start');
+  await expect(startBtn).toBeEnabled({ timeout: 15_000 });
+  await startBtn.click();
+
+  await expect(page).toHaveURL(new RegExp(`/decks/${deckId}/study\\?custom=`), { timeout: 25_000 });
+  const tutorial = page.locator('.tutorial-root');
+  const studyFrame = page.locator('iframe.card-frame');
+  await expect
+    .poll(
+      async () => {
+        if (await tutorial.isVisible().catch(() => false)) return 'tutorial';
+        if (await studyFrame.isVisible().catch(() => false)) return 'study';
+        return 'loading';
+      },
+      { timeout: 30_000 },
+    )
+    .not.toBe('loading');
+  if (await tutorial.isVisible().catch(() => false)) {
+    await tutorial.getByRole('button', { name: /Skip/i }).click();
+    await expect(tutorial).toBeHidden({ timeout: 10_000 });
+  }
+
+  await expect(studyFrame).toBeVisible({ timeout: 25_000 });
+  if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(500);
+  await page.getByRole('button', { name: /Show answer/i }).click();
+  if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(600);
+
+  const syncResp = page.waitForResponse(
+    (res) => res.url().includes('/functions/v1/bulk_sync') && res.ok(),
+    { timeout: 30_000 },
+  );
+  await page.locator(`button.grade.${rating}`).click();
+  await syncResp;
+
+  const results = page.locator('.custom-results-screen');
+  await expect(results).toBeVisible({ timeout: 20_000 });
+  if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(600);
+  await results.locator('footer.results-actions button').last().click();
+  await expect(page).toHaveURL(new RegExp(`/decks/${deckId}$`), { timeout: 20_000 });
+}
+
+test('Pre-release 5/5 (@CORE-027): Captain Hook APKG import preserves content, searches "appear", and verifies all Browse filters', async ({ page }, testInfo) => {
+  test.skip(
+    process.env.E2E_RELEASE_PROD !== '1' && process.env.E2E_CORE027_PROD !== '1',
+    'Pre-release CORE-027 production E2E test only; run `npm run test:e2e:release-prod` or set E2E_CORE027_PROD=1.',
+  );
+
+  const apkgPath = process.env.E2E_OVER_LIMIT_APKG_PATH || DEFAULT_OVER_LIMIT_APKG_PATH;
+  if (!existsSync(apkgPath)) {
+    throw new Error(`Captain Hook APKG not found at ${apkgPath}`);
+  }
+
+  const badResponses: Array<{ status: number; url: string }> = [];
+  const consoleErrors: string[] = [];
+  let capturedAccessToken = '';
+  let capturedDeckId = '';
+  let deckCleanedUp = false;
+  let disposablePremium: DisposablePremiumSession | null = null;
+
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') consoleErrors.push(msg.text());
+  });
+  page.on('response', (res: Response) => {
+    const url = res.url();
+    const status = res.status();
+    if (url.includes('getSupabaseTokensV1') && res.ok()) {
+      void res.json().then((data) => {
+        const session = data?.result || data?.data;
+        if (session?.access_token) capturedAccessToken = session.access_token;
+      }).catch(() => {});
+    }
+    if (url.includes('/functions/v1/import_anki_package') && res.request().method() === 'POST') {
+      void res.json().then((data) => {
+        if (data?.deckId) capturedDeckId = String(data.deckId);
+      }).catch(() => {});
+    }
+    if (status === 429 || (status >= 400 && url.includes('/storage/v1/object/sign/deck-media/'))) {
+      badResponses.push({ status, url: url.slice(0, 180) });
+    }
+  });
+
+  const hasExplicitCreds = Boolean(
+    (process.env.E2E_ANKI_EMAIL && process.env.E2E_ANKI_PASSWORD)
+      || process.env.E2E_STORAGE_STATE
+      || process.env.E2E_MANUAL_LOGIN === '1',
+  );
+  if (!hasExplicitCreds) {
+    const proxySecret = loadOptionalEnvKey('E2E_GRANT_TEST_PREMIUM_SECRET');
+    if (proxySecret) {
+      disposablePremium = await createDisposablePremiumProdUser(proxySecret);
+    }
+  }
+
+  await page.addInitScript(({ fbUid, sbUid }) => {
+    localStorage.setItem('mopiq-language', 'en');
+    localStorage.setItem('mopiq-theme', 'light');
+    localStorage.setItem('mopiq-analytics-consent', 'denied');
+    if (fbUid) localStorage.setItem(`mopiq.studyTutorial.${fbUid}`, 'complete');
+    if (sbUid) localStorage.setItem(`mopiq.studyTutorial.${sbUid}`, 'complete');
+  }, { fbUid: disposablePremium?.firebaseUid || '', sbUid: disposablePremium?.supabaseUid || '' });
+
+  try {
+    await test.step('1. Sign in as Premium user and confirm Captain Hook is not in library', async () => {
+      if (disposablePremium) {
+        await page.goto('/login');
+        await page.locator('input[type="email"]').fill(disposablePremium.email);
+        await page.locator('input[type="password"]').fill(disposablePremium.password);
+        await page.locator('button[type="submit"]').click();
+        await expect(page).toHaveURL(/\/decks/, { timeout: 60_000 });
+        await expect(page.getByRole('button', { name: /Add a deck/i })).toBeVisible({ timeout: 30_000 });
+        capturedAccessToken = disposablePremium.supabaseToken;
+      } else {
+        await signInPremiumUser(page);
+        if (!capturedAccessToken) capturedAccessToken = await readSupabaseAccessTokenFromPage(page);
+      }
+      expect(capturedAccessToken).not.toBe('');
+      await expect(page.locator('main').getByText(/\.Captain Hook Deck v2/i)).toHaveCount(0);
+    });
+
+    await test.step('2. Import Captain Hook APKG and verify deck, subdecks, and 7,001 cards', async () => {
+      await page.getByRole('button', { name: /Add a deck/i }).click();
+      await page.locator('button.option.magic').click();
+      await page.locator('button.magic-row').filter({ hasText: /^Anki$/i }).click();
+
+      const importStartedPromise = page.waitForResponse(
+        (res) => res.url().includes('/functions/v1/import_anki_package') && res.request().method() === 'POST',
+        { timeout: 420_000 },
+      );
+      await selectApkgAndStartImport(page, apkgPath);
+
+      const importRes = await importStartedPromise;
+      expect([200, 202]).toContain(importRes.status());
+      const importBody = (await importRes.json()) as { deckId?: string };
+      capturedDeckId = String(importBody.deckId || capturedDeckId);
+      expect(capturedDeckId).not.toBe('');
+
+      const progress = page.locator('.anki-progress');
+      const hero = progress.locator('.hero-art');
+      await expect
+        .poll(
+          async () => {
+            if (!(await progress.isVisible().catch(() => false))) {
+              return new RegExp(`/decks/${capturedDeckId}`).test(page.url()) ? 'done' : 'pending';
+            }
+            const state = await hero.getAttribute('data-hero').catch(() => null);
+            if (state === 'error' || state === 'plus') {
+              throw new Error(`Unexpected Captain Hook import state="${state}"`);
+            }
+            return state || 'pending';
+          },
+          { timeout: 480_000, intervals: [500, 1000, 2000] },
+        )
+        .toBe('done');
+
+      if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(800);
+      const openDeckBtn = progress.locator('button.cta-btn');
+      if (await openDeckBtn.isVisible().catch(() => false)) {
+        await openDeckBtn.click();
+      }
+      await expect(page).toHaveURL(new RegExp(`/decks/${capturedDeckId}`), { timeout: 60_000 });
+      await expect(page.locator('main').getByText(/0 - Essential Equations/i).first()).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator('main').getByText(/3 - Mr\. Pankow P\/S/i).first()).toBeVisible({ timeout: 15_000 });
+      await core027WaitForCardsHeading(page, DEFAULT_OVER_LIMIT_EXPECTED_CARDS, 'initial import total');
+    });
+
+    await test.step('3. Verify Basic, Cloze, and Image Occlusion cards render cleanly with embedded images', async () => {
+      await core027SearchAndVerifyCardRenders(page, 'specific rotation', 'Basic');
+      await core027SearchAndVerifyCardRenders(page, 'potential energy of a capacitor', 'Cloze');
+      await core027SearchAndVerifyCardRenders(page, '49c25b05f2dc4678bf7aaf2606a29db7-ao-1', 'Image Occlusion');
+    });
+
+    await test.step('4. Search "appear" (45 cards), flag 2 cards, and study them as Good + Hard', async () => {
+      const searchBox = page.locator('main input[type="search"]').first();
+      const appearResp = page.waitForResponse(
+        (res) => res.url().includes('/rest/v1/rpc/browse_deck_cards_v2') && res.status() === 200,
+        { timeout: 25_000 },
+      );
+      await searchBox.fill('appear');
+      await appearResp;
+      await core027WaitForCardsHeading(page, 45, 'search appear');
+
+      await core027FlagRowCard(page, 0, 'Important');
+      await core027FlagRowCard(page, 1, 'Review later');
+
+      await core027StudyFlaggedCardWithRating(page, capturedDeckId, 'Important', 'good');
+      await core027StudyFlaggedCardWithRating(page, capturedDeckId, 'Review later', 'hard');
+    });
+
+    await test.step('5. Apply every Browse filter individually and in combination with "appear", then restore all 7,001 cards', async () => {
+      const searchBox = page.locator('main input[type="search"]').first();
+      const appearResp = page.waitForResponse(
+        (res) => res.url().includes('/rest/v1/rpc/browse_deck_cards_v2') && res.status() === 200,
+        { timeout: 25_000 },
+      );
+      await searchBox.fill('appear');
+      await appearResp;
+      await core027WaitForCardsHeading(page, 45, 'search appear after study');
+
+      const openFilters = async () => {
+        await page.locator('button.browse-filters').click();
+        const dialog = page.locator('.browse-filter-dialog');
+        await expect(dialog).toBeVisible({ timeout: 15_000 });
+        return dialog;
+      };
+      const closeFilters = async (dialog: ReturnType<Page['locator']>) => {
+        await dialog.locator('button.filter-nav-action').click();
+        await expect(dialog).toBeHidden({ timeout: 10_000 });
+      };
+      const withBrowseWait = async (action: () => Promise<void>) => {
+        const resp = page.waitForResponse(
+          (res) => res.url().includes('/rest/v1/rpc/browse_deck_cards_v2') && res.status() === 200,
+          { timeout: 25_000 },
+        );
+        await action();
+        await resp;
+      };
+
+      // Card Status: Studied (2) & New (43)
+      let dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-segment', { hasText: /^Studied$/i }).click());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 2, 'appear + Studied');
+
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-segment', { hasText: /^New$/i }).click());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 43, 'appear + New');
+
+      // Last Answer: Good (1) & Hard (1)
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-segment', { hasText: /^All$/i }).click());
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /^Good$/i }).locator('input[role="switch"]').check());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 1, 'appear + Good');
+
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /^Good$/i }).locator('input[role="switch"]').uncheck());
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /^Hard$/i }).locator('input[role="switch"]').check());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 1, 'appear + Hard');
+
+      // Flags: Flagged cards only (2) & specific flag Important (1)
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /^Hard$/i }).locator('input[role="switch"]').uncheck());
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /Flagged cards only/i }).locator('input[role="switch"]').check());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 2, 'appear + Flagged only');
+
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /Flagged cards only/i }).locator('input[role="switch"]').uncheck());
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /^Important$/i }).locator('input[role="switch"]').check());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 1, 'appear + Important');
+
+      // Combined: appear + Studied + Good + Important -> 1 card
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-segment', { hasText: /^Studied$/i }).click());
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /^Good$/i }).locator('input[role="switch"]').check());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 1, 'appear + Studied + Good + Important');
+      await testInfo.attach('web-core027-combined-filters', { body: await page.screenshot(), contentType: 'image/png' });
+
+      // Clear filters (keeping "appear") -> 45 cards
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('button.filter-reset').click());
+      await expect(dialog).toBeHidden({ timeout: 10_000 });
+      await core027WaitForCardsHeading(page, 45, 'appear after Clear filters');
+
+      // Contains Image (31) + Subdeck "3 - Mr. Pankow P/S" combined (16) + Subdeck only (18)
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /Contains Image/i }).locator('input[role="switch"]').check());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 31, 'appear + Contains Image');
+
+      dialog = await openFilters();
+      await dialog.locator('button.folder-trigger').click();
+      const folderDialog = page.locator('.folder-picker-dialog');
+      await expect(folderDialog).toBeVisible({ timeout: 15_000 });
+      await folderDialog.locator('button.folder-choice-button', { hasText: /3 - Mr\. Pankow P\/S/i }).first().click();
+      await withBrowseWait(() => folderDialog.locator('button.filter-start').click());
+      await expect(folderDialog).toBeHidden({ timeout: 10_000 });
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 16, 'appear + 3 - Mr. Pankow P/S + Contains Image');
+
+      dialog = await openFilters();
+      await withBrowseWait(() => dialog.locator('label.filter-row', { hasText: /Contains Image/i }).locator('input[role="switch"]').uncheck());
+      await closeFilters(dialog);
+      await core027WaitForCardsHeading(page, 18, 'appear + 3 - Mr. Pankow P/S');
+
+      // Clear subdeck, clear filters, clear search box -> full 7,001 cards restored
+      dialog = await openFilters();
+      await dialog.locator('button.folder-trigger').click();
+      await expect(folderDialog).toBeVisible({ timeout: 15_000 });
+      await folderDialog.locator('header button', { hasText: /^Clear$/i }).click();
+      await withBrowseWait(() => folderDialog.locator('button.filter-start').click());
+      await expect(folderDialog).toBeHidden({ timeout: 10_000 });
+      await withBrowseWait(() => dialog.locator('button.filter-reset').click());
+      await expect(dialog).toBeHidden({ timeout: 10_000 });
+
+      const clearBtn = page.locator('button.search-clear').first();
+      await withBrowseWait(async () => {
+        if (await clearBtn.isVisible().catch(() => false)) {
+          await clearBtn.click();
+        } else {
+          await searchBox.fill('');
+        }
+      });
+      await core027WaitForCardsHeading(page, DEFAULT_OVER_LIMIT_EXPECTED_CARDS, 'restored full deck');
+    });
+
+    await test.step('6. Verify zero media/429/console errors and delete temporary deck', async () => {
+      expect(badResponses, `Unexpected 429/media errors: ${JSON.stringify(badResponses)}`).toHaveLength(0);
+      const nonExternalErrors = consoleErrors.filter((e) => !/quizlet|glogster|bbc\.co\.uk|researchgate/i.test(e));
+      expect(nonExternalErrors, `Unexpected console errors: ${JSON.stringify(nonExternalErrors)}`).toHaveLength(0);
+
+      await page.getByRole('button', { name: /Settings/i }).click();
+      await page.getByRole('button', { name: /Delete deck/i }).click();
+      const confirm = page.getByRole('dialog').last();
+      await confirm.getByRole('button', { name: /Delete/i }).click();
+      await expect(page).toHaveURL(/\/decks$/, { timeout: 30_000 });
+      deckCleanedUp = true;
+    });
+  } finally {
+    if (capturedDeckId && !deckCleanedUp && process.env.E2E_KEEP_DECK !== '1') {
+      const token = capturedAccessToken || (await readSupabaseAccessTokenFromPage(page).catch(() => ''));
+      await deleteDeckFallbackViaBulkSync(token, capturedDeckId);
+    }
+    if (disposablePremium) {
+      await disposablePremium.cleanup();
+    }
   }
 });
