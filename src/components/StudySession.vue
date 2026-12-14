@@ -210,6 +210,14 @@
         action-key="limit.deckStats"
         @dismiss="leave"
       />
+      <GoalReachedModal
+        :open="goalReachedOpen"
+        :bonus-exp="goalReachedBonusExp"
+        :experience="goalReachedExperience"
+        :cards-studied="goalReachedCards"
+        :busy="goalReachedClaiming"
+        @claim="claimDailyBonus"
+      />
       <StudyPickerSheet
         :open="folderPickerOpen"
         :title="$t('study.moveToFolder')"
@@ -279,7 +287,8 @@
 
 <script>
 import { createStudyMilestones } from '../analytics';
-import { fetchAllStudyCards, fetchDeck, fetchDeckList, fetchDeckNoteModelCss, fetchFreeStudyQuota, fetchMediaUrlsForFiles, fetchUserProfile, incrementFreeStudyQuota, deleteDeckCard, moveCardToAnotherDeck, moveCardToSubdeck, requestCardTts, submitReview, updateUserProfileAnswerFeedback } from '../api/mopiq';
+import { claimDailyGoalBonus, fetchAllStudyCards, fetchDeck, fetchDeckList, fetchDeckNoteModelCss, fetchFreeStudyQuota, fetchMediaUrlsForFiles, fetchUserProfile, incrementFreeStudyQuota, deleteDeckCard, moveCardToAnotherDeck, moveCardToSubdeck, requestCardTts, submitReview, updateUserProfileAnswerFeedback } from '../api/mopiq';
+import { dailyGoalBonusExp, isSameAnkiDay } from '../profile/dailyGoal';
 import { fetchCustomStudyCards } from '../api/customStudy';
 import { refreshStudyStreak } from '../api/studyStreak';
 import { createCustomStudyQueue, readCustomStudySnapshot } from '../study/customStudy';
@@ -351,6 +360,7 @@ import StudyStreakReviewBanner from './StudyStreakReviewBanner.vue';
 import StudyCheckpoint from './StudyCheckpoint.vue';
 import StudyConfirmSheet from './StudyConfirmSheet.vue';
 import StudyLimitSheet from './StudyLimitSheet.vue';
+import GoalReachedModal from './GoalReachedModal.vue';
 import StudyMenu from './StudyMenu.vue';
 import StudyPickerSheet from './StudyPickerSheet.vue';
 import StudyReportSheet from './StudyReportSheet.vue';
@@ -372,6 +382,7 @@ export default {
     RobotLoader,
     StudyCheckpoint,
     StudyLimitSheet,
+    GoalReachedModal,
     StudyMenu,
     StudyAnswerToast,
     StudyStreakReviewBanner,
@@ -401,6 +412,13 @@ export default {
       loadError: '',
       saveError: '',
       done: false,
+      goalReachedOpen: false,
+      goalReachedClaiming: false,
+      goalReachedChecked: false,
+      goalReachedBonusExp: 15,
+      goalReachedExperience: 0,
+      goalReachedCards: 0,
+      goalReachedObjective: '',
       limitReached: false,
       quotaUsed: 0,
       quotaUnlimited: false,
@@ -1110,6 +1128,9 @@ export default {
         if (this.customMode) this.pauseTimer();
         this.done = true;
         this.current = null;
+        if (!this.customMode && !this.limitReached && this.studiedUnique > 0) {
+          void this.maybeOpenDailyGoalReached();
+        }
         return;
       }
       this.current = card;
@@ -1117,10 +1138,41 @@ export default {
       this.shownAt = Date.now();
       void this.loadMediaForCurrentAndLookahead();
     },
+    async maybeOpenDailyGoalReached() {
+      if (this.goalReachedChecked || this.customMode || this.limitReached) return;
+      this.goalReachedChecked = true;
+      try {
+        const profile = await fetchUserProfile();
+        if (!this.studyViewActive || !this.done || this.limitReached) return;
+        if (isSameAnkiDay(profile?.lastDailyBonusClaimed)) return;
+        const objective = profile?.dailyTimeObjective || 'study15minutesPerDay';
+        this.goalReachedObjective = objective;
+        this.goalReachedBonusExp = dailyGoalBonusExp(objective);
+        this.goalReachedExperience = Number(profile?.experience) || 0;
+        this.goalReachedCards = Math.max(1, this.studiedUnique);
+        this.goalReachedOpen = true;
+      } catch {
+        // Non-blocking: fall through cleanly to the standard completion screen.
+      }
+    },
+    async claimDailyBonus() {
+      if (this.goalReachedClaiming) return;
+      this.goalReachedClaiming = true;
+      try {
+        await claimDailyGoalBonus(this.goalReachedObjective);
+      } catch {
+        // Never trap the user on the modal if profile-sync transiently fails.
+      } finally {
+        this.goalReachedClaiming = false;
+        this.goalReachedOpen = false;
+      }
+    },
     resetCardUi() {
       this.showAnswer = false;
       this.draftAnswer = '';
       this.typedAnswer = '';
+      this.inlineTypedAnswer = '';
+      this.inlineInputFocused = false;
       this.askAiOpen = false;
       this.focusWriteInput();
     },
@@ -1560,6 +1612,7 @@ html[data-theme='dark'] .board {
   align-items: stretch;
 }
 .tool-btn {
+  position: relative;
   display: flex !important;
   flex-direction: column;
   align-items: center;
@@ -1677,12 +1730,11 @@ html[data-theme='dark'] .board {
   line-height: 23px;
   pointer-events: none;
 }
-.write-btn { position: relative; }
 .write-btn[aria-pressed="true"] {
   background: var(--write-active-bg) !important;
   color: var(--button-text) !important;
 }
-.write-btn .keycap,
+.tool-btn .keycap,
 .grade .keycap {
   top: 8px;
   right: 8px;
@@ -1761,6 +1813,7 @@ html[data-theme='dark'] .board {
   height: 20px;
   fill: currentColor;
   fill-rule: evenodd;
+  stroke: none;
 }
 .grade.again {
   background: var(--grade-again-bg) !important;

@@ -66,3 +66,30 @@ fixing any Sentry issue:
 - Whenever you fix, deploy, or verify a Sentry issue in this repository, add or
   update its row in `SENTRY_FIXES.md` with the Sentry ID, status, commit,
   deployed UTC timestamp, and summary.
+
+## Granting Premium to disposable E2E test users
+
+To make a disposable E2E test account Premium in production, use the Supabase
+Edge Function `POST /functions/v1/e2e_grant_test_premium_v1` (do **not** rely on
+the local `REVENUECAT_SECRET_API_KEY` in `mopiq/customScripts/mopiq_support_tools/.env`,
+which is read-only):
+
+- **Preconditions:** Fresh account (< 10 min old) with a synthetic email matching
+  `/^mopiq-(?:quota|e2e)-[a-z0-9-]+@example\.com$/`, authenticated via its own
+  Supabase JWT (`Authorization: Bearer <token>` + `apikey: <anon_key>`).
+- **Required header:** `x-e2e-grant-secret: <E2E_GRANT_TEST_PREMIUM_SECRET>`.
+  Grants a 1-hour `anki_premium` entitlement via RevenueCat and triggers the real
+  prod `revenuecat_webhook` (poll `get_user_profile` until `has_paid_access === true`).
+- **Getting the secret:** Check `E2E_GRANT_TEST_PREMIUM_SECRET` /
+  `E2E_GRANT_TEST_PREMIUM_SECRET_FILE` in the environment first. If not set, ask
+  the user for it via `request_secret` (`delivery: "file"`) and pass
+  `E2E_GRANT_TEST_PREMIUM_SECRET_FILE=<path>` to the E2E runner. Never print or
+  commit the secret.
+
+## Trimming E2E video recordings
+
+Whenever you generate or share any E2E video recording (Web Playwright `.webm` /
+`.mp4`, Android, or iOS), always run
+`python3 /Users/xavierpedralscamprubi/iosProjects/mopiq/customScripts/trim_simulator_video.py <video.webm> -o <out.mp4>`
+(or `--in-place <file.mp4>`) before sharing/embedding it so dead blank-page
+(`about:blank`) or Home Screen lead-ins are removed automatically.

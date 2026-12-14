@@ -2,38 +2,74 @@
   <div class="split-root" :class="{ 'is-list': isListRoute, 'is-detail': !isListRoute, 'has-inspector': inspectorOpen }">
     <aside class="sidebar" :aria-label="$t('decks.title')">
       <div class="sidebar-top">
-        <div class="profile-and-streak">
-        <router-link
-          :to="profileTo"
-          class="profile-card"
-          :class="{ selected: isProfile }"
-        >
-          <img
-            class="avatar"
-            :src="avatarSrc"
-            alt=""
-            @error="onAvatarError"
-          >
-          <div class="profile-copy">
-            <div class="profile-name">{{ profileName }}</div>
-            <div class="profile-level">{{ $t('profile.level', { level: profileLevel }) }}</div>
+        <template v-if="scopedFolder">
+          <div class="folder-scope-bar" data-testid="library-folder-header">
+            <button
+              type="button"
+              class="folder-back-btn"
+              data-testid="library-folder-back"
+              @click="openFolder(null)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>{{ $t('decks.title') }}</span>
+            </button>
+            <div class="folder-scope-title">
+              <LibraryFolderIcon
+                :emoji="scopedFolder.emoji"
+                :color="scopedFolder.backgroundColor"
+                :pending="scopedFolder.emojiPending || scopedFolder.backgroundColorPending"
+                size="sm"
+              />
+              <span class="folder-scope-name">{{ scopedFolder.name }}</span>
+            </div>
+            <button
+              type="button"
+              class="row-menu-btn"
+              :aria-label="$t('deck.folderActions')"
+              data-testid="library-scoped-folder-actions"
+              :disabled="libraryBusy"
+              @click.stop="openFolderMenu(scopedFolder, $event)"
+            >
+              <StudyMenuIcon name="dotsVertical" />
+            </button>
           </div>
-        </router-link>
-        <StudyStreakPanel v-if="!isPreview" />
-        </div>
-        <a
-          class="download-row"
-          :href="storeUrl"
-          target="_blank"
-          rel="noopener"
-        >
-          <svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="7" y="2.5" width="10" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M12 7.5v6.2M9.6 11.4L12 13.8l2.4-2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M10 18.2h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-          <span>{{ $t('common.downloadApp') }}</span>
-        </a>
+        </template>
+        <template v-else>
+          <div class="profile-and-streak">
+          <router-link
+            :to="profileTo"
+            class="profile-card"
+            :class="{ selected: isProfile }"
+          >
+            <img
+              class="avatar"
+              :src="avatarSrc"
+              alt=""
+              @error="onAvatarError"
+            >
+            <div class="profile-copy">
+              <div class="profile-name">{{ profileName }}</div>
+              <div class="profile-level">{{ $t('profile.level', { level: profileLevel }) }}</div>
+            </div>
+          </router-link>
+          <StudyStreakPanel v-if="!isPreview" />
+          </div>
+          <a
+            class="download-row"
+            :href="storeUrl"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="2.5" width="10" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 7.5v6.2M9.6 11.4L12 13.8l2.4-2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 18.2h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>{{ $t('common.downloadApp') }}</span>
+          </a>
+        </template>
         <label v-if="!isEmptyLibrary" class="search ios-search">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -42,7 +78,8 @@
           <input
             v-model="searchText"
             type="search"
-            :placeholder="$t('decks.search')"
+            data-testid="library-search-input"
+            :placeholder="hasFolders ? $t('library.searchPlaceholder') : $t('decks.search')"
             autocomplete="off"
             autocapitalize="none"
             spellcheck="false"
@@ -51,6 +88,7 @@
             v-if="searchText"
             type="button"
             class="search-clear"
+            data-testid="library-search-clear"
             :aria-label="$t('common.clear')"
             @click="searchText = ''"
           >
@@ -62,7 +100,8 @@
       </div>
       <div class="sidebar-list">
         <p v-if="error" class="error">{{ error }}</p>
-        <div v-else-if="showSkeleton" class="deck-rows" aria-busy="true">
+        <p v-if="libraryError" class="library-banner-error" role="alert">{{ libraryError }}</p>
+        <div v-if="showSkeleton" class="deck-rows" aria-busy="true">
           <div v-for="n in 5" :key="n" class="deck-row skeleton">
             <SkeletonBlock class="topic-icon" w="36px" h="36px" radius="10px" />
             <div class="deck-copy">
@@ -71,44 +110,192 @@
             </div>
           </div>
         </div>
-        <DeckPlaceholder v-else-if="decks.length === 0 && !wideSplit" />
-        <p v-else-if="decks.length === 0" class="empty">{{ $t('decks.emptyTitle') }}</p>
-        <p v-else-if="visibleDecks.length === 0" class="empty">{{ $t('decks.noSearchMatches') }}</p>
-        <div v-else class="deck-rows">
-          <router-link
-            v-for="deck in visibleDecks"
-            :key="deck.id"
-            :to="deckTo(deck.id)"
-            class="deck-row"
-            :class="{ selected: selectedDeckId === deck.id, generating: deck.generationPhase === 'active' }"
-            :aria-busy="deck.generationPhase === 'active' ? 'true' : undefined"
-          >
-            <div
-              class="topic-icon"
-              :class="{ bordered: selectedDeckId === deck.id }"
-              :style="topicIconStyle(deck)"
-            >
-              <span class="topic-glyph" aria-hidden="true" />
-            </div>
-            <div class="deck-copy">
-              <div class="deck-name">{{ deck.name }}</div>
-              <div
-                class="deck-sub"
-                :class="{ generating: deck.generationPhase === 'active', failed: deck.generationPhase === 'failed' }"
+        <DeckPlaceholder v-else-if="isEmptyLibrary && !wideSplit" />
+        <p v-else-if="isEmptyLibrary" class="empty">{{ $t('decks.emptyTitle') }}</p>
+        <div
+          v-else-if="visibleFolders.length === 0 && visibleDecks.length === 0"
+          class="library-empty-state"
+          data-testid="library-empty-state"
+        >
+          <template v-if="isSearching">
+            <p class="empty">{{ $t('library.noResults') }}</p>
+          </template>
+          <template v-else-if="scopedFolder">
+            <div class="empty-folder-card">
+              <div class="empty-folder-glyph" aria-hidden="true">
+                <StudyMenuIcon name="folder" />
+              </div>
+              <p class="empty-folder-title">{{ $t('library.emptyFolder') }}</p>
+              <p class="empty-folder-sub">{{ $t('library.emptyFolderSubtitle', { folder: scopedFolder.name }) }}</p>
+              <button
+                type="button"
+                class="empty-folder-primary"
+                data-testid="library-empty-create-deck"
+                :disabled="libraryBusy"
+                @click="openAddDeckInFolder"
               >
-                <span v-if="deck.generationPhase === 'active'" class="gen-spin" aria-hidden="true"></span>
-                <span class="deck-sub-text">{{ deckSubtitle(deck) }}</span>
+                {{ $t('library.createDeck') }}
+              </button>
+              <button
+                v-if="decksOutsideScopedFolder.length > 0"
+                type="button"
+                class="empty-folder-secondary"
+                data-testid="library-empty-add-existing"
+                :disabled="libraryBusy"
+                @click="openPickDecksForScopedFolder"
+              >
+                {{ $t('library.addExisting') }}
+              </button>
+            </div>
+          </template>
+          <p v-else class="empty">{{ $t('decks.emptyTitle') }}</p>
+        </div>
+        <div v-else class="deck-rows">
+          <template v-if="visibleFolders.length > 0">
+            <div class="library-section-head">
+              <span class="library-section-title">{{ $t('library.folders') }}</span>
+              <button
+                v-if="!scopedFolder && !isSearching"
+                type="button"
+                class="library-section-action"
+                data-testid="library-section-new-folder"
+                :disabled="libraryBusy"
+                @click="openCreateFolder()"
+              >
+                + {{ $t('library.newFolder') }}
+              </button>
+            </div>
+            <div
+              v-for="folder in visibleFolders"
+              :key="`folder:${folder.id}`"
+              class="library-folder-row"
+              :class="{ 'is-drop-target': dropFolderId === folder.id }"
+              :data-testid="`library-folder-${folder.id}`"
+              @contextmenu.prevent="openFolderMenu(folder, $event)"
+              @dragover.prevent="onFolderDragOver(folder)"
+              @dragleave="onFolderDragLeave(folder)"
+              @drop.prevent="onFolderDrop(folder)"
+            >
+              <button
+                type="button"
+                class="library-folder-main"
+                @click="openFolder(folder.id)"
+              >
+                <LibraryFolderIcon
+                  :emoji="folder.emoji"
+                  :color="folder.backgroundColor"
+                  :pending="folder.emojiPending || folder.backgroundColorPending"
+                  :drop-target="dropFolderId === folder.id"
+                  size="row"
+                />
+                <span class="deck-copy">
+                  <span class="folder-name">{{ folder.name }}</span>
+                  <span class="deck-sub"><span class="deck-sub-text">{{ folderSubtitle(folder) }}</span></span>
+                </span>
+              </button>
+              <button
+                type="button"
+                class="row-menu-btn"
+                :aria-label="$t('deck.folderActions')"
+                :data-testid="`library-folder-menu-${folder.id}`"
+                :disabled="libraryBusy"
+                @click.stop="openFolderMenu(folder, $event)"
+              >
+                <StudyMenuIcon name="dotsVertical" />
+              </button>
+              <span class="folder-chevron" aria-hidden="true" @click="openFolder(folder.id)">
+                <StudyMenuIcon name="chevronRight" />
+              </span>
+            </div>
+          </template>
+
+          <template v-if="visibleDecks.length > 0">
+            <div v-if="showDeckSectionHeading" class="library-section-head">
+              <span class="library-section-title">{{ deckSectionHeading }}</span>
+            </div>
+            <div
+              v-for="deck in visibleDecks"
+              :key="deck.id"
+              class="deck-row-wrap"
+            >
+              <div
+                v-if="isSearching && deckParentFolder(deck)"
+                class="deck-parent-folder-tag"
+                :data-testid="`library-deck-folder-tag-${deck.id}`"
+              >
+                <StudyMenuIcon name="folder" />
+                <span>{{ deckParentFolder(deck).name }}</span>
+              </div>
+              <div
+                class="deck-row-shell"
+                :class="{ selected: selectedDeckId === deck.id, dragging: dragDeckId === deck.id }"
+                :draggable="hasFolders && !libraryBusy"
+                :data-testid="`library-deck-${deck.id}`"
+                @dragstart="onDeckDragStart(deck, $event)"
+                @dragend="onDeckDragEnd"
+                @contextmenu.prevent="openDeckMenu(deck, $event)"
+              >
+                <router-link
+                  :to="deckTo(deck.id)"
+                  class="deck-row"
+                  :class="{ selected: selectedDeckId === deck.id, generating: deck.generationPhase === 'active' }"
+                  :aria-busy="deck.generationPhase === 'active' ? 'true' : undefined"
+                >
+                  <div
+                    class="topic-icon"
+                    :class="{ bordered: selectedDeckId === deck.id }"
+                    :style="topicIconStyle(deck)"
+                  >
+                    <span class="topic-glyph" aria-hidden="true" />
+                  </div>
+                  <div class="deck-copy">
+                    <div class="deck-name">{{ deck.name }}</div>
+                    <div
+                      class="deck-sub"
+                      :class="{ generating: deck.generationPhase === 'active', failed: deck.generationPhase === 'failed' }"
+                    >
+                      <span v-if="deck.generationPhase === 'active'" class="gen-spin" aria-hidden="true"></span>
+                      <span class="deck-sub-text">{{ deckSubtitle(deck) }}</span>
+                    </div>
+                  </div>
+                </router-link>
+                <button
+                  v-if="hasFolders"
+                  type="button"
+                  class="row-menu-btn deck-menu-btn"
+                  :aria-label="$t('library.moveToFolder')"
+                  :data-testid="`library-deck-menu-${deck.id}`"
+                  :disabled="libraryBusy"
+                  @click.stop="openDeckMenu(deck, $event)"
+                >
+                  <StudyMenuIcon name="dotsVertical" />
+                </button>
               </div>
             </div>
-          </router-link>
+          </template>
         </div>
       </div>
       <div v-if="!(isEmptyLibrary && isListRoute)" class="sidebar-add">
-        <button type="button" class="add-btn" @click="addOpen = true">
+        <button type="button" class="add-btn" data-testid="library-add-deck" @click="openAddDeckInFolder">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
           {{ $t('decks.addADeck') }}
+        </button>
+        <button
+          v-if="!scopedFolder && !isPreview"
+          type="button"
+          class="new-folder-btn"
+          data-testid="library-new-folder"
+          :title="$t('library.newFolder')"
+          :aria-label="$t('library.newFolder')"
+          :disabled="libraryBusy"
+          @click="openCreateFolder()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5V18a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M12 11v5M9.5 13.5h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
         </button>
       </div>
     </aside>
@@ -124,11 +311,69 @@
     <CreateDeckSheet
       :open="addOpen"
       :is-premium="isPlusUser"
-      @dismiss="addOpen = false"
+      @dismiss="onAddDeckDismiss"
       @created="onDeckCreated"
       @queued="onDeckQueued"
       @background="onDeckBackground"
     />
+    <LibraryFolderSheet
+      :open="folderSheetOpen"
+      :folder="editingFolder"
+      :snapshot="librarySnapshot"
+      :saving="libraryBusy"
+      :server-error="folderSheetError"
+      @dismiss="closeFolderSheet"
+      @save="saveFolderSheet"
+    />
+    <LibraryMoveSheet
+      :open="moveSheetOpen"
+      :mode="moveSheetMode"
+      :decks-to-move="moveTargetDecks"
+      :available-decks="decksOutsideScopedFolder"
+      :folders="activeFolders"
+      :current-folder-id="moveCurrentFolderId"
+      :allows-new-folder="!scopedFolder"
+      :saving="libraryBusy"
+      :error="moveSheetError"
+      @dismiss="closeMoveSheet"
+      @choose-destination="onChooseMoveDestination"
+      @create-folder-for-decks="onCreateFolderForMoveDecks"
+      @confirm-pick-decks="onConfirmPickDecks"
+    />
+    <StudyConfirmSheet
+      :open="Boolean(pendingDeleteFolder)"
+      :title="$t('library.deleteFolder')"
+      :message="$t('library.deleteFolderMessage')"
+      :confirm-label="$t('library.deleteFolder')"
+      :busy="libraryBusy"
+      :error="deleteFolderError"
+      @dismiss="closeDeleteFolder"
+      @confirm="confirmDeleteFolder"
+    />
+    <Teleport to="body">
+      <div v-if="contextMenu" class="lib-menu-root">
+        <button type="button" class="lib-menu-backdrop" :aria-label="$t('common.close')" @click="contextMenu = null"></button>
+        <section class="lib-menu-panel" role="menu" :style="contextMenu.style">
+          <template v-if="contextMenu.kind === 'folder'">
+            <button type="button" class="lib-menu-item" role="menuitem" @click="startRenameFolder(contextMenu.folder)">
+              <span>{{ $t('library.renameFolder') }}</span>
+              <StudyMenuIcon name="edit" />
+            </button>
+            <div class="lib-menu-rule"></div>
+            <button type="button" class="lib-menu-item danger" role="menuitem" @click="askDeleteFolder(contextMenu.folder)">
+              <span>{{ $t('library.deleteFolder') }}</span>
+              <StudyMenuIcon name="trash" />
+            </button>
+          </template>
+          <template v-else-if="contextMenu.kind === 'deck'">
+            <button type="button" class="lib-menu-item" role="menuitem" @click="openMoveForDeck(contextMenu.deck)">
+              <span>{{ $t('library.moveToFolder') }}</span>
+              <StudyMenuIcon name="folder" />
+            </button>
+          </template>
+        </section>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -136,12 +381,32 @@
 import { ANALYTICS_CONSENT_EVENT, trackProductEvent } from '../analytics';
 import CreateDeckSheet from './Decks.vue';
 import DeckPlaceholder from './DeckPlaceholder.vue';
+import LibraryFolderIcon from './LibraryFolderIcon.vue';
+import LibraryFolderSheet from './LibraryFolderSheet.vue';
+import LibraryMoveSheet from './LibraryMoveSheet.vue';
 import SkeletonBlock from './SkeletonBlock.vue';
+import StudyConfirmSheet from './StudyConfirmSheet.vue';
+import StudyMenuIcon from './StudyMenuIcon.vue';
 import StudyStreakPanel from './StudyStreakPanel.vue';
 import { listSharedGenerationJobs } from '../api/aiGeneration';
 import { mapImportJob } from '../study/magicImport';
 import { fetchDeckList, fetchMagicImportJob, fetchUserProfile } from '../api/mopiq';
 import { cachedDeckList } from '../api/deckCache';
+import {
+  createLibraryFolder,
+  deleteLibraryFolder,
+  getCachedLibraryOrganization,
+  loadLibraryOrganization,
+  moveLibraryDecks,
+  renameLibraryFolder,
+  resolveLibraryFolderAppearances,
+} from '../api/libraryOrganization';
+import {
+  LibraryMutationError,
+  deckMatchesLibraryFilter,
+  folderForDeck,
+  foldersMatchingLibraryFilter,
+} from '../study/libraryOrganization';
 import { getCurrentUser } from '../auth/session';
 import {
   bindGenerationUser,
@@ -160,13 +425,23 @@ const WIDE_SPLIT_QUERY = '(min-width: 900px)';
 
 export default {
   name: 'AppSplit',
-  components: { CreateDeckSheet, DeckPlaceholder, SkeletonBlock, StudyStreakPanel },
+  components: {
+    CreateDeckSheet,
+    DeckPlaceholder,
+    LibraryFolderIcon,
+    LibraryFolderSheet,
+    LibraryMoveSheet,
+    SkeletonBlock,
+    StudyConfirmSheet,
+    StudyMenuIcon,
+    StudyStreakPanel,
+  },
   provide() {
     return {
       refreshAppSplit: () => this.refreshDecks(),
       refreshAppProfile: () => this.loadProfile(),
       setInspectorOpen: (open) => { this.inspectorOpen = Boolean(open); },
-      openCreateDeck: () => { this.addOpen = true; },
+      openCreateDeck: () => { this.openAddDeckInFolder(); },
     };
   },
   data() {
@@ -176,6 +451,7 @@ export default {
       decks: cachedDeckList() || [],
       searchText: '',
       addOpen: false,
+      addTargetFolderId: null,
       detailReloadKey: 0,
       avatarFailed: false,
       profile: null,
@@ -183,6 +459,23 @@ export default {
       inspectorOpen: false,
       generationJobs: [],
       wideSplit: window.matchMedia(WIDE_SPLIT_QUERY).matches,
+      librarySnapshot: getCachedLibraryOrganization(),
+      libraryBusy: false,
+      libraryError: '',
+      scopedFolderId: null,
+      folderSheetOpen: false,
+      editingFolder: null,
+      folderSheetError: '',
+      folderSheetPendingDecks: [],
+      moveSheetOpen: false,
+      moveSheetMode: 'move',
+      moveTargetDecks: [],
+      moveSheetError: '',
+      pendingDeleteFolder: null,
+      deleteFolderError: '',
+      contextMenu: null,
+      dragDeckId: null,
+      dropFolderId: null,
     };
   },
   computed: {
@@ -201,21 +494,64 @@ export default {
     selectedDeckId() {
       return this.$route.params.deckId || '';
     },
+    activeFolders() {
+      return this.librarySnapshot?.activeFolders || [];
+    },
+    hasFolders() {
+      return this.activeFolders.length > 0;
+    },
+    scopedFolder() {
+      if (!this.scopedFolderId) return null;
+      return this.activeFolders.find(f => f.id === this.scopedFolderId) || null;
+    },
+    isSearching() {
+      return this.searchText.trim().length > 0;
+    },
     showSkeleton() {
-      return this.pending && this.decks.length === 0;
+      return this.pending && this.decks.length === 0 && this.activeFolders.length === 0;
     },
     isEmptyLibrary() {
-      return !this.pending && !this.error && this.decks.length === 0;
+      return !this.pending && !this.error && this.decks.length === 0 && this.activeFolders.length === 0;
+    },
+    visibleFolders() {
+      if (!this.hasFolders) return [];
+      return foldersMatchingLibraryFilter(this.librarySnapshot, this.scopedFolder?.id || null, this.searchText);
     },
     visibleDecks() {
-      const query = this.searchText.trim().toLowerCase();
-      const decks = query
-        ? this.decks.filter((deck) => (deck.name || '').toLowerCase().includes(query))
-        : this.decks;
-      return decks.map((deck) => ({
+      const decks = this.hasFolders || this.scopedFolder
+        ? this.decks.filter(deck => deckMatchesLibraryFilter(
+          this.librarySnapshot,
+          deck,
+          this.scopedFolder?.id || null,
+          this.searchText,
+        ))
+        : (this.isSearching
+          ? this.decks.filter(deck => (deck.name || '').toLowerCase().includes(this.searchText.trim().toLowerCase()))
+          : this.decks);
+      return decks.map(deck => ({
         ...deck,
         generationPhase: generationPhase(generationForDeck(this.generationJobs, deck.id)),
       }));
+    },
+    showDeckSectionHeading() {
+      return this.isSearching || this.hasFolders || Boolean(this.scopedFolder);
+    },
+    deckSectionHeading() {
+      if (this.isSearching) return this.$t('library.searchResults');
+      if (this.scopedFolder) return this.$t('library.decks');
+      return this.$t('library.notInFolder');
+    },
+    decksOutsideScopedFolder() {
+      if (!this.scopedFolder) return this.decks;
+      return this.decks.filter(deck => folderForDeck(this.librarySnapshot, deck)?.id !== this.scopedFolder.id);
+    },
+    moveCurrentFolderId() {
+      if (this.moveTargetDecks.length === 0) return null;
+      const firstId = folderForDeck(this.librarySnapshot, this.moveTargetDecks[0])?.id || null;
+      const allSame = this.moveTargetDecks.every(
+        deck => (folderForDeck(this.librarySnapshot, deck)?.id || null) === firstId,
+      );
+      return allSame ? firstId : undefined;
     },
     profileName() {
       return this.profile?.name || this.$t('nav.profile');
@@ -237,7 +573,7 @@ export default {
       if (!this.isListRoute) return true;
       if (!this.wideSplit) return false;
       if ((this.pending || this.error) && this.decks.length === 0) return false;
-      return this.visibleDecks.length === 0;
+      return this.visibleDecks.length === 0 && this.decks.length === 0;
     },
   },
   watch: {
@@ -266,7 +602,7 @@ export default {
       return;
     }
     this.loadProfile();
-    await this.refreshDecks();
+    await Promise.all([this.refreshDecks(), this.refreshLibraryOrganization()]);
   },
   mounted() {
     window.addEventListener(ANALYTICS_CONSENT_EVENT, this.trackHome);
@@ -290,7 +626,7 @@ export default {
     },
     openFirstDeck() {
       if (!this.wideSplit || !this.isListRoute || this.addOpen) return;
-      const first = this.visibleDecks[0];
+      const first = this.visibleDecks[0] || this.decks[0];
       if (!first?.id) return;
       if (String(this.$route.params.deckId || '') === String(first.id)) return;
       this.$router.replace(this.deckTo(first.id)).catch(() => {});
@@ -394,14 +730,284 @@ export default {
       });
     },
     async onDeckCreated(deck) {
+      const targetFolderId = this.addTargetFolderId;
       this.addOpen = false;
+      this.addTargetFolderId = null;
       this.syncFromCache();
+      if (targetFolderId && deck?.id && !this.isPreview) {
+        try {
+          this.librarySnapshot = await moveLibraryDecks([deck], targetFolderId);
+        } catch {
+          // Deck creation already succeeded; keep it at root if folder assignment fails.
+        }
+      }
       const alreadyOnDeck = String(this.$route.params.deckId || '') === String(deck.id);
       await this.$router.push(`/decks/${deck.id}`);
       if (alreadyOnDeck) {
         this.detailReloadKey += 1;
       }
-      this.refreshDecks();
+      await Promise.all([this.refreshDecks(), this.refreshLibraryOrganization()]);
+    },
+    onAddDeckDismiss() {
+      this.addOpen = false;
+      this.addTargetFolderId = null;
+    },
+    openAddDeckInFolder() {
+      this.addTargetFolderId = this.scopedFolder?.id || null;
+      this.addOpen = true;
+    },
+    async refreshLibraryOrganization() {
+      if (this.isPreview) return;
+      try {
+        const snapshot = await loadLibraryOrganization({ refresh: true });
+        if (snapshot) {
+          this.librarySnapshot = snapshot;
+          if (this.scopedFolderId && !snapshot.activeFolders.some(f => f.id === this.scopedFolderId)) {
+            this.scopedFolderId = null;
+          }
+          resolveLibraryFolderAppearances((updated) => {
+            this.librarySnapshot = updated;
+          });
+        }
+        this.libraryError = '';
+      } catch {
+        // Keep cached snapshot usable if organization refresh fails transiently.
+      }
+    },
+    deckParentFolder(deck) {
+      return folderForDeck(this.librarySnapshot, deck);
+    },
+    folderSubtitle(folder) {
+      const members = this.decks.filter(d => folderForDeck(this.librarySnapshot, d)?.id === folder.id);
+      const count = members.length;
+      const countLabel = count === 1
+        ? this.$t('library.oneDeck', { count })
+        : this.$t('library.folderDeckCount', { count });
+      if (count === 0) return countLabel;
+      const allStats = members.every(d => d.statsAvailable);
+      if (!allStats) return `${countLabel} · ${this.$t('library.dueUpdating')}`;
+      const due = members.reduce((sum, d) => {
+        const total = d.cardCount || 0;
+        const dDue = total > 0 ? Math.min(d.cardsForToday || 0, total) : (d.cardsForToday || 0);
+        return sum + dDue;
+      }, 0);
+      return `${countLabel} · ${this.$t('library.dueToday', { count: due })}`;
+    },
+    openFolder(folderId) {
+      this.contextMenu = null;
+      this.scopedFolderId = folderId || null;
+      if (folderId) this.searchText = '';
+    },
+    computeMenuStyle(event) {
+      const rect = event?.currentTarget?.getBoundingClientRect?.()
+        || { right: Math.min(380, window.innerWidth - 20), bottom: 160 };
+      const width = Math.min(240, window.innerWidth - 20);
+      const top = Math.min(rect.bottom + 6, window.innerHeight - 140);
+      const left = Math.max(10, Math.min(rect.right - width, window.innerWidth - width - 10));
+      return {
+        top: `${Math.max(10, top)}px`,
+        left: `${left}px`,
+        width: `${width}px`,
+      };
+    },
+    openFolderMenu(folder, event) {
+      if (this.libraryBusy) return;
+      this.contextMenu = {
+        kind: 'folder',
+        folder,
+        style: this.computeMenuStyle(event),
+      };
+    },
+    openDeckMenu(deck, event) {
+      if (this.libraryBusy || !this.hasFolders) return;
+      this.contextMenu = {
+        kind: 'deck',
+        deck,
+        style: this.computeMenuStyle(event),
+      };
+    },
+    openCreateFolder(pendingDecks = []) {
+      this.contextMenu = null;
+      this.editingFolder = null;
+      this.folderSheetError = '';
+      this.folderSheetPendingDecks = pendingDecks;
+      this.folderSheetOpen = true;
+    },
+    startRenameFolder(folder) {
+      this.contextMenu = null;
+      this.editingFolder = folder;
+      this.folderSheetError = '';
+      this.folderSheetPendingDecks = [];
+      this.folderSheetOpen = true;
+    },
+    closeFolderSheet() {
+      if (this.libraryBusy) return;
+      this.folderSheetOpen = false;
+      this.editingFolder = null;
+      this.folderSheetError = '';
+      this.folderSheetPendingDecks = [];
+    },
+    async saveFolderSheet(payload) {
+      this.libraryBusy = true;
+      this.folderSheetError = '';
+      this.libraryError = '';
+      try {
+        if (this.editingFolder) {
+          const result = await renameLibraryFolder(this.editingFolder, payload);
+          this.librarySnapshot = result.snapshot;
+        } else {
+          const result = await createLibraryFolder({
+            ...payload,
+            decks: this.folderSheetPendingDecks,
+          });
+          this.librarySnapshot = result.snapshot;
+        }
+        this.folderSheetOpen = false;
+        this.editingFolder = null;
+        this.folderSheetPendingDecks = [];
+        resolveLibraryFolderAppearances((updated) => {
+          this.librarySnapshot = updated;
+        });
+      } catch (err) {
+        if (err instanceof LibraryMutationError && err.snapshot) {
+          this.librarySnapshot = err.snapshot;
+        }
+        this.folderSheetError = err instanceof LibraryMutationError && err.code === 'name_conflict'
+          ? this.$t('library.duplicateName')
+          : (err?.message || this.$t('library.saveError'));
+      } finally {
+        this.libraryBusy = false;
+      }
+    },
+    askDeleteFolder(folder) {
+      this.contextMenu = null;
+      this.pendingDeleteFolder = folder;
+      this.deleteFolderError = '';
+    },
+    closeDeleteFolder() {
+      if (this.libraryBusy) return;
+      this.pendingDeleteFolder = null;
+      this.deleteFolderError = '';
+    },
+    async confirmDeleteFolder() {
+      if (!this.pendingDeleteFolder) return;
+      const target = this.pendingDeleteFolder;
+      this.libraryBusy = true;
+      this.deleteFolderError = '';
+      try {
+        this.librarySnapshot = await deleteLibraryFolder(target);
+        if (this.scopedFolderId === target.id) this.scopedFolderId = null;
+        this.pendingDeleteFolder = null;
+      } catch (err) {
+        if (err instanceof LibraryMutationError && err.snapshot) {
+          this.librarySnapshot = err.snapshot;
+        }
+        this.deleteFolderError = err?.message || this.$t('library.saveError');
+      } finally {
+        this.libraryBusy = false;
+      }
+    },
+    openMoveForDeck(deck) {
+      this.contextMenu = null;
+      this.moveSheetMode = 'move';
+      this.moveTargetDecks = [deck];
+      this.moveSheetError = '';
+      this.moveSheetOpen = true;
+    },
+    openPickDecksForScopedFolder() {
+      if (!this.scopedFolder) return;
+      this.contextMenu = null;
+      this.moveSheetMode = 'pickDecks';
+      this.moveTargetDecks = [];
+      this.moveSheetError = '';
+      this.moveSheetOpen = true;
+    },
+    closeMoveSheet() {
+      if (this.libraryBusy) return;
+      this.moveSheetOpen = false;
+      this.moveTargetDecks = [];
+      this.moveSheetError = '';
+    },
+    onCreateFolderForMoveDecks() {
+      const decks = [...this.moveTargetDecks];
+      this.moveSheetOpen = false;
+      this.moveTargetDecks = [];
+      this.moveSheetError = '';
+      this.openCreateFolder(decks);
+    },
+    async onChooseMoveDestination(destinationFolderId) {
+      if (this.moveTargetDecks.length === 0) return;
+      this.libraryBusy = true;
+      this.moveSheetError = '';
+      this.libraryError = '';
+      try {
+        this.librarySnapshot = await moveLibraryDecks(this.moveTargetDecks, destinationFolderId);
+        this.moveSheetOpen = false;
+        this.moveTargetDecks = [];
+      } catch (err) {
+        if (err instanceof LibraryMutationError && err.snapshot) {
+          this.librarySnapshot = err.snapshot;
+        }
+        this.moveSheetError = err instanceof LibraryMutationError && err.code === 'folder_deleted'
+          ? this.$t('library.deletedDestination')
+          : (err?.message || this.$t('library.saveError'));
+      } finally {
+        this.libraryBusy = false;
+      }
+    },
+    async onConfirmPickDecks(decks) {
+      if (!this.scopedFolder || decks.length === 0) return;
+      this.libraryBusy = true;
+      this.moveSheetError = '';
+      try {
+        this.librarySnapshot = await moveLibraryDecks(decks, this.scopedFolder.id);
+        this.moveSheetOpen = false;
+      } catch (err) {
+        if (err instanceof LibraryMutationError && err.snapshot) {
+          this.librarySnapshot = err.snapshot;
+        }
+        this.moveSheetError = err?.message || this.$t('library.saveError');
+      } finally {
+        this.libraryBusy = false;
+      }
+    },
+    onDeckDragStart(deck, event) {
+      if (!this.hasFolders || this.libraryBusy) return;
+      this.dragDeckId = deck.id;
+      event.dataTransfer?.setData('text/plain', String(deck.id));
+      if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+    },
+    onDeckDragEnd() {
+      this.dragDeckId = null;
+      this.dropFolderId = null;
+    },
+    onFolderDragOver(folder) {
+      if (!this.dragDeckId || this.libraryBusy) return;
+      this.dropFolderId = folder.id;
+    },
+    onFolderDragLeave(folder) {
+      if (this.dropFolderId === folder.id) this.dropFolderId = null;
+    },
+    async onFolderDrop(folder) {
+      const deckId = this.dragDeckId;
+      this.dragDeckId = null;
+      this.dropFolderId = null;
+      if (!deckId || this.libraryBusy) return;
+      const deck = this.decks.find(d => String(d.id) === String(deckId));
+      if (!deck) return;
+      if (folderForDeck(this.librarySnapshot, deck)?.id === folder.id) return;
+      this.libraryBusy = true;
+      this.libraryError = '';
+      try {
+        this.librarySnapshot = await moveLibraryDecks([deck], folder.id);
+      } catch (err) {
+        if (err instanceof LibraryMutationError && err.snapshot) {
+          this.librarySnapshot = err.snapshot;
+        }
+        this.libraryError = err?.message || this.$t('library.saveError');
+      } finally {
+        this.libraryBusy = false;
+      }
     },
   },
 };
@@ -594,20 +1200,233 @@ html[data-theme="dark"] .topic-icon.bordered {
   text-align: center;
 }
 .error { color: var(--error); }
+.library-banner-error {
+  margin: 8px 18px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--error);
+  font-size: 0.9rem;
+}
+.folder-scope-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 8px;
+  border-bottom: 1px solid var(--split-rule);
+  margin-bottom: 4px;
+}
+.folder-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--blue-button);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 6px 8px 6px 2px;
+  border-radius: 10px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.folder-back-btn:hover { background: var(--list-selected); }
+.folder-back-btn svg { width: 18px; height: 18px; }
+.folder-scope-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.folder-scope-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.library-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px 4px;
+}
+.library-section-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--title);
+}
+.library-section-action {
+  border: 0;
+  background: transparent;
+  color: var(--blue-button);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.library-section-action:hover { background: var(--secondary-btn-bg); }
+.library-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 8px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 14px;
+  transition: background 0.12s ease;
+}
+.library-folder-row:hover { background: var(--list-selected); }
+.library-folder-row.is-drop-target {
+  background: rgba(10, 122, 255, 0.12);
+  outline: 2px dashed var(--blue-button);
+  outline-offset: -2px;
+}
+.library-folder-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.folder-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.folder-chevron {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+  opacity: 0.65;
+  cursor: pointer;
+}
+.folder-chevron :deep(svg) { width: 16px; height: 16px; }
+.deck-row-wrap { display: flex; flex-direction: column; }
+.deck-parent-folder-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 18px 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.deck-parent-folder-tag :deep(svg) { width: 14px; height: 14px; }
+.deck-row-shell {
+  display: flex;
+  align-items: center;
+  margin: 0 8px;
+  border-radius: 13px;
+  transition: background 0.12s ease, opacity 0.15s ease;
+}
+.deck-row-shell:hover,
+.deck-row-shell.selected { background: var(--list-selected); }
+.deck-row-shell.dragging { opacity: 0.5; }
+.deck-row-shell .deck-row {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+}
+.row-menu-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.row-menu-btn:hover { background: var(--inset-bg); color: var(--title); }
+.row-menu-btn:disabled { opacity: 0.4; cursor: default; }
+.row-menu-btn :deep(svg) { width: 18px; height: 18px; }
+.deck-menu-btn { margin-right: 4px; }
+.empty-folder-card {
+  margin: 28px 18px;
+  padding: 24px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.empty-folder-glyph {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--inset-bg);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.empty-folder-glyph :deep(svg) { width: 24px; height: 24px; }
+.empty-folder-title {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--title);
+}
+.empty-folder-sub {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+.empty-folder-primary {
+  width: 100%;
+  max-width: 240px;
+  min-height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-button);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.empty-folder-primary:hover { background: var(--blue-button-hover); }
+.empty-folder-secondary {
+  width: 100%;
+  max-width: 240px;
+  min-height: 40px;
+  border: 1px solid var(--split-rule);
+  border-radius: 999px;
+  background: var(--secondary-btn-bg);
+  color: var(--secondary-btn-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
 .sidebar-add {
   flex: 0 0 auto;
-  padding: 0 18px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--split-rule);
   background: var(--list-bg);
 }
-.sidebar-add::before {
-  content: "";
-  display: block;
-  height: 1px;
-  background: var(--split-rule);
-  margin: 0 -18px 12px;
-}
 .add-btn {
-  width: 100%;
+  flex: 1 1 auto;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -623,6 +1442,68 @@ html[data-theme="dark"] .topic-icon.bordered {
 }
 .add-btn svg { width: 18px; height: 18px; }
 .add-btn:hover { background: var(--blue-button-hover); }
+.new-folder-btn {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border: 1px solid var(--split-rule);
+  border-radius: 999px;
+  background: var(--secondary-btn-bg);
+  color: var(--secondary-btn-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.new-folder-btn svg { width: 20px; height: 20px; }
+.new-folder-btn:hover { background: var(--secondary-btn-hover); }
+.new-folder-btn:disabled { opacity: 0.45; cursor: default; }
+.lib-menu-root {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+.lib-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: transparent;
+}
+.lib-menu-panel {
+  position: fixed;
+  background: var(--card-bg);
+  border: 1px solid var(--split-rule);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+}
+.lib-menu-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--title);
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 500;
+  padding: 9px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+.lib-menu-item:hover { background: var(--list-selected); }
+.lib-menu-item.danger { color: var(--error); }
+.lib-menu-item :deep(svg) { width: 17px; height: 17px; }
+.lib-menu-rule {
+  height: 1px;
+  background: var(--split-rule);
+  margin: 4px 8px;
+}
 .detail-pane {
   flex: 1 1 auto;
   min-width: 0;

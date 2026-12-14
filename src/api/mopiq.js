@@ -19,6 +19,7 @@ import { CARD_BROWSE_FIRST_PAGE, defaultCardBrowseQuery, toBrowseDeckCardsParams
 import { ankiDayEndExclusive, ankiDayStart, ankiDayString, studyDayWireFields, toIso } from '../study/ankiDay';
 import { parseDeckConfig } from '../study/deckConfig';
 import { mapDisplayProfileRow, mapProfileStatisticsRow, mergeHighestStats } from '../profile/mapProfile';
+import { buildDailyBonusProfileSyncPayload, isSameAnkiDay } from '../profile/dailyGoal';
 import { getAvatarImageName, getDeckTopicByPostgresId, getDisplayDeckTopic, isPersonalDeckTopic } from '../utils';
 import { hydratePersonalDeckTopics, savePersonalDeckTopic, supportsPersonalDeckTopics } from './personalDeckTopics';
 import { legacyTopicKey, isLegacyTopicKey } from '../study/personalDeckTopics';
@@ -1650,6 +1651,53 @@ async function withAvatar(profile) {
 
 function getUserProfileUrl() {
   return `${edgeFunctionUrl('get_user_profile')}?allow_missing_profile=1`;
+}
+
+export async function claimDailyGoalBonus(objectiveOverride = '') {
+  const token = await getAccessToken();
+  if (!token) return null;
+  const profileRes = await fetch(getUserProfileUrl(), {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      apikey: supabaseAnonKey,
+    },
+  });
+  if (!profileRes.ok) return null;
+  const payload = await profileRes.json();
+  const row = payload?.profile || {};
+  const existingClaim = row.last_daily_bonus_claimed || row.lastDailyBonusClaimed || null;
+  if (isSameAnkiDay(existingClaim)) {
+    return {
+      alreadyClaimed: true,
+      experience: Number(row.experience) || 0,
+      lastDailyBonusClaimed: existingClaim,
+    };
+  }
+  const sessionUser = getCurrentUser() || {};
+  const { payload: syncBody, bonusExp, updatedExp, updatedLevel, claimedAt } = buildDailyBonusProfileSyncPayload(row, {
+    fallbackName: sessionUser.name || '',
+    objectiveOverride,
+  });
+  const syncRes = await fetch(edgeFunctionUrl('profile-sync'), {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      apikey: supabaseAnonKey,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(syncBody),
+  });
+  if (!syncRes.ok && syncRes.status !== 409) {
+    throw new Error(`profile-sync failed (${syncRes.status})`);
+  }
+  return {
+    alreadyClaimed: false,
+    bonusExp,
+    experience: updatedExp,
+    level: updatedLevel,
+    lastDailyBonusClaimed: claimedAt,
+  };
 }
 
 async function fetchSupabaseDisplayProfile(sessionUser, token) {

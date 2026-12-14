@@ -4,7 +4,9 @@ const sandboxMode = process.env.E2E_PADDLE_SANDBOX === '1';
 const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1'
   || process.env.E2E_RELEASE_PROD === '1'
   || process.env.E2E_QUIZ_100_PROD === '1'
-  || process.env.E2E_CARD_CRUD_PROD === '1';
+  || process.env.E2E_PREMIUM_STUDY_DAY_PROD === '1'
+  || process.env.E2E_CARD_CRUD_PROD === '1'
+  || process.env.E2E_LIBRARY_FOLDERS_PROD === '1';
 const externalBaseURL = process.env.E2E_BASE_URL;
 // GCS staging bucket CORS allows http://127.0.0.1:5173 (plus https://mopiq.app).
 const localPort = sandboxMode ? 4174 : (ankiLiveMode ? 5173 : 4173);
@@ -102,8 +104,30 @@ export default defineConfig({
       },
     },
     {
+      name: 'premium-study-day-prod',
+      testMatch: '**/premium-study-day-complete-prod.live.spec.ts',
+      timeout: 300_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
       name: 'card-crud-prod',
       testMatch: '**/card-crud-postgres-prod.live.spec.ts',
+      timeout: 300_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'library-decks-folders-prod',
+      testMatch: '**/library-decks-folders-prod.live.spec.ts',
       timeout: 300_000,
       use: {
         trace: 'off',

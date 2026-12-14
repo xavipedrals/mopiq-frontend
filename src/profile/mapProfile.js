@@ -27,6 +27,8 @@ export function mapDisplayProfileRow(row = {}, extras = {}) {
     canManageSubscription: extras.canManageSubscription === true,
     locale: row.locale || extras.locale || '',
     answerFeedbackPosition: row.answer_feedback_position || row.answerFeedbackPosition || '',
+    dailyTimeObjective: row.daily_time_objective || row.dailyTimeObjective || 'study15minutesPerDay',
+    lastDailyBonusClaimed: row.last_daily_bonus_claimed || row.lastDailyBonusClaimed || null,
   };
 }
 
@@ -50,6 +52,8 @@ export function mergeHighestStats(base, other) {
     canManageSubscription: Boolean(other.canManageSubscription || base.canManageSubscription),
     locale: base.locale || other.locale || '',
     answerFeedbackPosition: base.answerFeedbackPosition || other.answerFeedbackPosition || '',
+    dailyTimeObjective: other.dailyTimeObjective || base.dailyTimeObjective || 'study15minutesPerDay',
+    lastDailyBonusClaimed: other.lastDailyBonusClaimed || base.lastDailyBonusClaimed || null,
   };
 }
 
