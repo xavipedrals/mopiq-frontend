@@ -63,6 +63,7 @@ def main() -> None:
         default=DEFAULT_FIREBASE_REPO,
         help="Firebase Functions repository path",
     )
+    parser.add_argument("--full", action="store_true", help="Start a fresh review, ignoring prior decisions")
     args = parser.parse_args()
 
     res_cmd = [sys.executable, str(RESOLVER_SCRIPT), "--repo", str(args.repo.resolve())]
@@ -94,7 +95,7 @@ def main() -> None:
 
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path("/tmp") / f"mopiq-release-review-web-{stamp}-{secrets.token_hex(2)}"
-    run_dir.mkdir(parents=True, exist_ok=True)
+    run_dir.mkdir(mode=0o700)
     prompt_file = run_dir / "prompt.md"
     codex_output = run_dir / "codex_report.md"
     meta_file = run_dir / "meta.json"
@@ -116,6 +117,17 @@ def main() -> None:
         "codex_output": str(codex_output),
     }
     meta_file.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+
+    # Use the same release history rules across all three local checkouts.
+    helper = Path("/Users/xavierpedralscamprubi/iosProjects/mopiq/customScripts/release_review_scope.py")
+    if helper.is_file():
+        subprocess.run(
+            [sys.executable, str(helper), str(run_dir), str(args.supabase_repo),
+             str(args.firebase_repo), *(["--full"] if args.full else [])],
+            check=True,
+        )
+    else:
+        print("No shared review history helper. Using full review.", file=sys.stderr)
 
     print(f"run_dir: {run_dir}")
     print(f"prompt_file: {prompt_file}")

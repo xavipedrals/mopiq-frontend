@@ -48,6 +48,8 @@ If the user specified an explicit comparison ref/commit (for example, the SHA of
 
 Read the rendered `<prompt_file>` printed by the script so you have its exact verbatim text. Also record the initial `git status --short` output so you can verify at the end of Phase A that repository files and staging state were not changed.
 
+The shared helper records local file fingerprints under the private run directory. After a completed review for the same checkout, branch and baseline, preparation automatically prefixes RECHECK and supplies changed paths plus prior decisions to both reviewers. Use `--full` for a requested fresh audit, a new release/deploy cycle or an invalid prior scope. With no usable history, review the full release. Follow-up scope limits exploratory review only. Run **all** mandatory checks on the candidate every time.
+
 ### 2. Run Antigravity and Codex in parallel on the exact same prompt
 
 In the **same turn**, launch both independent reviewers with the **exact same `<prompt_file>` contents** (do not add extra hints, biases, or mention the other reviewer):
@@ -114,11 +116,11 @@ Wait for both reviewers and any background check to finish before comparing (do 
 
 When both have finished:
 - Read the Antigravity subagent's report from its message.
-- Read `<codex_output>` (and if Codex failed or timed out, inspect `codex_meta.json` / `codex_stderr.log`, note Codex's failure clearly as a warning, and continue verifying Antigravity's report).
+- Read `<codex_output>` (and if Codex failed or timed out, inspect `codex_meta.json` / `codex_stderr.log`, record the reviewer coverage gap, and continue verifying Antigravity's report).
 
 ### 4. Compare & independently verify (anti-hallucination pass)
 
-Do NOT blindly trust either report. Directly verify findings before recommending action:
+Apply the rendered prompt’s release decision filter again, including to coordinator findings. Independently try to disprove each candidate. Agreement or a file reference alone cannot establish impact. Keep the comparison, refutations and optional coverage gaps in the run directory. Use the same short root-cause ID across runs. Recheck every open item even if neither reviewer mentions it. Preserve explicit user dismissals unless material new evidence warrants reopening.
 
 1. **Normalize & compare** every finding from both reports into:
    - **Agreed** (flagged by both Antigravity and Codex)
@@ -131,22 +133,20 @@ Do NOT blindly trust either report. Directly verify findings before recommending
    - Cross-check any Sentry claim (or cover Sentry if Codex lacked Sentry MCP) directly via `sentry_sentry` MCP (`xavier-pedrals-camprubi` / `mopiq-web`) and `SENTRY_FIXES.md`. Do not keep a duplicate "Sentry unavailable" warning from Codex if Antigravity/coordinator successfully checked Sentry!
    - Confirm each finding is genuinely in scope of the deploy diff (or an active backend/production blocker), not an untouched pre-existing nit or hallucinated symbol/line — including diff→telemetry warnings (omit expected offline, user-cancelled, or benign empty states).
    - Fold confirmed failures or blockers from Step 2b (`lint:check`, unit tests, type-check, temp prod build, Playwright smoke) into verified findings without duplicating reviewer findings.
+   - For every verified bug (and any reproducible bug-type blocker), verify or label as inferred the concrete user-facing **Repro steps** against the actual UI/code flow; if it cannot be reliably reproduced manually (e.g., async/concurrency race, timing-dependent issue, or pure config/contract break), note why briefly instead of guessing.
    - Verify final `git status --short` matches the initial snapshot from Step 1 so Phase A left all repository files and staging state untouched.
    - Mark each finding **Verified**, **Refuted / Hallucinated** (with exact counter-evidence), or **Unverified / Blocked**.
 
-### 5. Present Phase A Verdict & Wait for Deploy Approval
+### 5. Decide and report
 
-Respond directly in this chat with a concise, decision-ready report:
+- **Hold** for any verified blocker, failed mandatory check or unverified required prerequisite. Distinguish actual defects from blocked checks, including setup, test infrastructure and unavailable backend verification. A missing optional tool is a coverage note. Never claim a check passed without evidence.
+- Give a one-line **Deploy** verdict when clear. Reserve **Deploy with warnings** for verified material nonblocking issues. Default to a verdict and one short bullet per actionable root cause. Include every blocker. Aim for under 120 words, expanding only for critical evidence or requested detail.
+- Include impact, evidence (`path:line`, failing check or event) and next action. For product bugs retain one short **Repro steps** line, clearly distinguishing observed from inferred steps. Include decisive static proof for contract issues. On rechecks summarize resolved count and remaining or genuinely new issues. Omit tool chatter, source tags, dismissed items and reviewer comparisons from chat.
+- Include any required deployment order and whether local changes will ship. Keep optional sourcemap status in the private notes. Never claim a publication or upload without verifying it.
 
-1. **Verdict & Deploy Order**: Clear recommendation (`Deploy`, `Deploy with warnings`, or `Hold — fix blockers first`), noting:
-   - Any Supabase migrations/Edge Functions or Firebase Functions that **must** be deployed *before* web goes live.
-   - Whether uncommitted working-tree files would be included in `npm run build`.
-   - Whether `SENTRY_AUTH_TOKEN` is set for production sourcemap upload.
-2. **Verified Findings** (ordered Blocker → Bug → Warning; omit empty categories; tag each with `[Both]`, `[Antigravity]`, `[Codex]`, or `[Coordinator]`):
-   - `- **Blocker — Title** [Source] (`path:line`) — verified impact and recommended fix/action.`
-3. **Reviewer Comparison & Verification Notes** (keep brief):
-   - Unique verified catches, resolved disagreements, discarded **Refuted / Hallucinated** claims (with 1-line counter-evidence), and any genuinely blocked checks.
-4. **Approval Gate**:
+After verification, save a private `<run_dir>/decision.json` for subsequent runs. Use `{"complete":true,"open":[],"dismissed":[],"resolved":[]}` with short entries for each relevant issue (stable ID, affected path, trigger, impact and evidence or dismissal reason). Carry unresolved and previously dismissed decisions forward. Exclude secrets, user data and raw logs. Set complete only for finished reviews of a stable candidate, including a finished Hold. An interrupted run, missing independent review or changing checkout must not become a baseline. History never authorizes release or bypasses a required check.
+
+#### Approval Gate
    - If verdict is `Hold`, stop and list the blockers to fix first.
    - If verdict is `Deploy` or `Deploy with warnings`, show the exact Phase B command (`npm run build && firebase deploy --only hosting` to `https://mopiq.app`) and ask explicitly: **"Reply to proceed with deploying to `https://mopiq.app` and running live smoke checks, or stop here if you'll deploy manually."**
 
