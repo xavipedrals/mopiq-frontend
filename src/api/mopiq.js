@@ -1849,6 +1849,73 @@ export async function requestTextToSpeech(text, language) {
   return response.blob();
 }
 
+export async function requestCardTts(text, language = 'auto', { signal } = {}) {
+  const trimmed = String(text || '').trim();
+  if (!trimmed) {
+    const err = new Error('Audio unavailable');
+    err.code = 'invalid';
+    throw err;
+  }
+  if (trimmed.length > TTS_MAX_CHARS) {
+    const err = new Error('Audio unavailable');
+    err.code = 'too_long';
+    throw err;
+  }
+  const token = await getAccessToken();
+  if (!token) {
+    const err = new Error('Audio unavailable');
+    err.code = 'unavailable';
+    throw err;
+  }
+  let response;
+  try {
+    response = await fetch(edgeFunctionUrl('card_tts_v1'), {
+      method: 'POST',
+      signal,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'audio/mpeg',
+        Authorization: `Bearer ${token}`,
+        apikey: supabaseAnonKey,
+      },
+      body: JSON.stringify({ text: trimmed, language: language || 'auto' }),
+    });
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
+    const err = new Error('Audio unavailable');
+    err.code = 'unavailable';
+    throw err;
+  }
+  if (!response.ok) {
+    if (response.status === 429) {
+      const retryAfter = Number.parseInt(response.headers.get('Retry-After') || '', 10);
+      const err = new Error('Audio limit reached');
+      err.code = 'rate_limited';
+      err.retryAfterSeconds = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 60;
+      throw err;
+    }
+    const err = new Error('Audio unavailable');
+    err.code = response.status === 400 ? 'unsupported' : 'unavailable';
+    throw err;
+  }
+  const contentType = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (contentType !== 'audio/mpeg') {
+    const err = new Error('Audio unavailable');
+    err.code = 'unavailable';
+    throw err;
+  }
+  const blob = await response.blob();
+  const cacheHeader = response.headers.get('X-TTS-Cache') || 'unknown';
+  const providerHeader = response.headers.get('X-TTS-Provider') || 'unknown';
+  const source = cacheHeader === 'HIT'
+    ? 'server-cache (HIT)'
+    : (cacheHeader === 'MISS' ? 'api (MISS)' : cacheHeader);
+  if (typeof console !== 'undefined' && typeof console.debug === 'function') {
+    console.debug(`[CardTTS] source=${source} provider=${providerHeader} lang=${language || 'auto'} bytes=${blob.size}`);
+  }
+  return blob;
+}
+
 function listedDuplicate(card, ids, saved) {
   return {
     id: ids.cardId,

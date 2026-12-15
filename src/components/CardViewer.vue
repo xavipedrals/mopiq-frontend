@@ -311,6 +311,8 @@ export default {
       noteModelCssDeckId: '',
       mediaDeckId: '',
       mediaLoading: false,
+      inlineTypedAnswer: '',
+      cleanupCardTypeInput: null,
       themeTick: 0,
       wide: false,
       slide: '',
@@ -387,9 +389,14 @@ export default {
       void this.themeTick;
       if (!this.card) return '';
       const dark = getTheme() === 'dark';
-      const renderOptions = { ...this.occlusionLabels, mediaPending: this.mediaLoading };
+      const renderOptions = {
+        ...this.occlusionLabels,
+        mediaPending: this.mediaLoading,
+        typeAnswerPlaceholder: this.$t('study.writePlaceholder'),
+        typeAnswerCheckLabel: this.$t('study.showAnswer'),
+      };
       const html = this.revealed
-        ? backHtml(this.card, this.mediaMap, { dark, ...renderOptions })
+        ? backHtml(this.card, this.mediaMap, { dark, typedAnswer: this.inlineTypedAnswer, ...renderOptions })
         : frontHtml(this.card, this.mediaMap, renderOptions);
       return cardDocument(html, {
         dark,
@@ -406,6 +413,7 @@ export default {
       handler(isOpen) {
         if (isOpen) {
           this.revealed = this.showAnswers;
+          this.inlineTypedAnswer = '';
           this.menuOpen = false;
           this.slide = '';
           this.loadMedia();
@@ -431,6 +439,7 @@ export default {
     card(card, previous) {
       if (card?.id !== previous?.id) {
         this.revealed = this.showAnswers;
+        this.inlineTypedAnswer = '';
         this.menuOpen = false;
       }
       if (this.open) {
@@ -500,6 +509,8 @@ export default {
     this.cleanupFrameKey = null;
     this.cleanupCardAudio?.();
     this.cleanupIoReveal?.();
+    this.cleanupCardTypeInput?.();
+    this.cleanupCardTypeInput = null;
     this.observer?.disconnect();
     this.unsubscribeTheme?.();
     window.removeEventListener('keydown', this.onKey);
@@ -558,11 +569,35 @@ export default {
         return;
       }
       if (this.showAnswers) return;
-      this.revealed = !this.revealed;
+      if (!this.revealed) {
+        this.revealInlineTypeAnswer();
+        return;
+      }
+      this.inlineTypedAnswer = '';
+      this.revealed = false;
+    },
+    revealInlineTypeAnswer() {
+      try {
+        const frame = this.$refs.frame;
+        const doc = frame?.contentDocument;
+        const input = doc?.querySelector('input.anki-type-input');
+        if (input) this.inlineTypedAnswer = input.value;
+        if (doc?.activeElement && typeof doc.activeElement.blur === 'function') {
+          doc.activeElement.blur();
+        }
+        if (frame && document.activeElement === frame) {
+          frame.blur();
+        }
+        if (!this.embedded) this.$refs.root?.focus?.();
+      } catch {
+        // Ignore cross-origin iframe access errors.
+      }
+      this.revealed = true;
     },
     toggleShowAnswers() {
       this.showAnswers = !this.showAnswers;
       writeShowAnswers(this.showAnswers, cardViewerStorage());
+      this.inlineTypedAnswer = '';
       this.revealed = this.showAnswers;
       this.closeMenu();
     },
@@ -703,6 +738,8 @@ export default {
       this.cleanupCardAudio = null;
       this.cleanupIoReveal?.();
       this.cleanupIoReveal = null;
+      this.cleanupCardTypeInput?.();
+      this.cleanupCardTypeInput = null;
       try {
         this.cleanupIoReveal = revealIoEnhancedFrames(doc, { allowUnmaskedFallback: this.revealed });
         if (this.fixTextContrastEnabled) {
@@ -715,6 +752,9 @@ export default {
           ttsLoader: (clip, opts) => sharedViewerTtsCache.resolveAudioUrl(clip, opts),
           canRequestTts: canRequestCardTts,
         });
+        if (!this.revealed) {
+          this.cleanupCardTypeInput = this.bindCardTypeInput(doc);
+        }
       } catch {
         // Ignore opaque/cross-origin iframe access errors.
       }
@@ -752,6 +792,43 @@ export default {
       } catch {
         // The hint button still reveals the answer if the frame blocks events.
       }
+    },
+    bindCardTypeInput(doc) {
+      const input = doc.querySelector('input.anki-type-input');
+      if (!input) return null;
+      const keycap = doc.querySelector('button.anki-type-keycap');
+      if (this.inlineTypedAnswer && !input.value) {
+        input.value = this.inlineTypedAnswer;
+      }
+      const syncKeycap = () => {
+        if (keycap) keycap.classList.toggle('is-active', input.value.trim().length > 0);
+      };
+      syncKeycap();
+      const onInput = () => {
+        this.inlineTypedAnswer = input.value;
+        syncKeycap();
+      };
+      const onKeydown = (event) => {
+        if (event.isComposing || event.keyCode === 229) return;
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          this.inlineTypedAnswer = input.value;
+          this.revealInlineTypeAnswer();
+        }
+      };
+      const onKeycapClick = (event) => {
+        event.preventDefault();
+        this.inlineTypedAnswer = input.value;
+        this.revealInlineTypeAnswer();
+      };
+      input.addEventListener('input', onInput);
+      input.addEventListener('keydown', onKeydown);
+      if (keycap) keycap.addEventListener('click', onKeycapClick);
+      return () => {
+        input.removeEventListener('input', onInput);
+        input.removeEventListener('keydown', onKeydown);
+        if (keycap) keycap.removeEventListener('click', onKeycapClick);
+      };
     },
     async loadMedia() {
       const deckId = this.deck?.id;

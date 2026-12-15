@@ -131,6 +131,40 @@ function rewriteMedia(html, mediaMap, { mediaPending = false } = {}) {
   return next;
 }
 
+export function extractCardTtsClips(html) {
+  const raw = String(html || '');
+  if (!raw.includes('anki-tts')) return [];
+  const clips = [];
+  const tagRe = /<span\b([^>]*\bclass\s*=\s*(?:"[^"]*\banki-tts\b[^"]*"|'[^']*\banki-tts\b[^']*')[^>]*)>\s*<\/span>/gi;
+  let match;
+  while ((match = tagRe.exec(raw)) !== null) {
+    const attrs = match[1] || '';
+    const langMatch = attrs.match(/\bdata-tts-lang\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    const textMatch = attrs.match(/\bdata-tts-text\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+    const text = decodeHtmlEntities(textMatch?.[1] ?? textMatch?.[2] ?? '').replace(/\s+/g, ' ').trim();
+    if (!text) continue;
+    const language = decodeHtmlEntities(langMatch?.[1] ?? langMatch?.[2] ?? 'auto').trim() || 'auto';
+    clips.push({
+      id: `${clips.length}:${language}:${text}`,
+      language,
+      text,
+    });
+  }
+  return clips;
+}
+
+export function extractCardTtsBackOnlyClips(backRenderedHtml, frontRenderedHtml) {
+  const allBack = extractCardTtsClips(backRenderedHtml);
+  if (allBack.length === 0) return [];
+  const hrMatch = /<hr\b[^>]*>/i.exec(String(backRenderedHtml || ''));
+  if (hrMatch) {
+    const afterHr = String(backRenderedHtml || '').slice(hrMatch.index + hrMatch[0].length);
+    return extractCardTtsClips(afterHr);
+  }
+  const frontCount = extractCardTtsClips(frontRenderedHtml).length;
+  return frontCount > 0 && allBack.length > frontCount ? allBack.slice(frontCount) : allBack;
+}
+
 export function stripHtml(value) {
   return decodeHtmlEntities(
     String(value || '')
@@ -314,21 +348,260 @@ function cardHr(dark) {
   return `<hr style="border:none;border-top:1px solid ${hr};margin:18px 0;">`;
 }
 
-export function frontHtml(card, mediaMap, options = {}) {
-  if (cardHasImageOcclusion(card)) return occlusionStudyHtml(card, mediaMap, { ...options, reveal: false });
-  if (usesPrerenderedAnkiHtml(card)) {
-    return renderClozeHtml(fieldHtml(card, 0, mediaMap, options), { reveal: false });
-  }
-  return renderClozeHtml(fieldHtml(card, 0, mediaMap, options), { reveal: false });
+const TYPE_CHECK_ICON = '<svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L8.2 14.2L15.8 6.5"/></svg>';
+const TYPE_WRONG_ICON = '<svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
+
+function isTextInputTag(tagHtml) {
+  const typeMatch = String(tagHtml || '').match(/\btype\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+  if (!typeMatch) return true;
+  const rawType = (typeMatch[1] ?? typeMatch[2] ?? typeMatch[3] ?? '').trim().toLowerCase();
+  return rawType === '' || rawType === 'text';
 }
 
-export function backHtml(card, mediaMap, { dark = false, ...options } = {}) {
+export function cardHasInlineTypeInput(card) {
+  const raw = usesPrerenderedAnkiHtml(card)
+    ? (card?.question || '')
+    : (card?.noteFields?.[0] || card?.question || '');
+  if (!/<input\b/i.test(raw)) return false;
+  const matches = raw.match(/<input\b[^>]*>/gi) || [];
+  return matches.some((tag) => isTextInputTag(tag));
+}
+
+function stripInlineTypeInputs(html) {
+  return String(html || '').replace(/<input\b[^>]*>/gi, (tag) => (isTextInputTag(tag) ? '' : tag));
+}
+
+function upgradeInlineTypeInputs(html, { placeholder = 'Type your answer...', checkLabel = 'Show answer' } = {}) {
+  const raw = String(html || '');
+  if (!/<input\b/i.test(raw)) return raw;
+  const safePlaceholder = escapeHtml(placeholder || 'Type your answer...');
+  const safeCheckLabel = escapeHtml(checkLabel || 'Show answer');
+  let replaced = false;
+  return raw.replace(/<input\b[^>]*>/gi, (tag) => {
+    if (!isTextInputTag(tag) || replaced) return tag;
+    replaced = true;
+    return `<div class="anki-type-wrap"><div class="anki-type-input-wrap">`
+      + `<input type="text" class="anki-type-box anki-type-input" placeholder="${safePlaceholder}" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off">`
+      + `<button type="button" class="anki-type-keycap" aria-label="${safeCheckLabel}">↵</button>`
+      + `</div></div>`;
+  });
+}
+
+function normalizeTypeAnswer(value) {
+  return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+export function computeTypeAnswerDiff(typedRaw, expectedRaw) {
+  const a = String(typedRaw || '').trim();
+  const b = String(expectedRaw || '').trim();
+  const m = a.length;
+  const n = b.length;
+  if (m === 0 || n === 0 || m * n > 250_000) {
+    return {
+      typedHtml: m > 0 ? `<span class="diff-wrong">${escapeHtml(a)}</span>` : '',
+      expectedHtml: n > 0 ? `<span class="diff-missing">${escapeHtml(b)}</span>` : '',
+    };
+  }
+  const aLower = a.toLowerCase();
+  const bLower = b.toLowerCase();
+  const stride = n + 1;
+  const dp = new Int32Array((m + 1) * stride);
+  for (let i = m - 1; i >= 0; i -= 1) {
+    const row = i * stride;
+    const nextRow = (i + 1) * stride;
+    for (let j = n - 1; j >= 0; j -= 1) {
+      dp[row + j] = aLower[i] === bLower[j]
+        ? dp[nextRow + j + 1] + 1
+        : Math.max(dp[nextRow + j], dp[row + j + 1]);
+    }
+  }
+  const typedParts = [];
+  const expectedParts = [];
+  let i = 0;
+  let j = 0;
+  while (i < m && j < n) {
+    if (aLower[i] === bLower[j]) {
+      typedParts.push({ marked: false, ch: a[i++] });
+      expectedParts.push({ marked: false, ch: b[j++] });
+    } else if (dp[(i + 1) * stride + j] >= dp[i * stride + j + 1]) {
+      typedParts.push({ marked: true, ch: a[i++] });
+    } else {
+      expectedParts.push({ marked: true, ch: b[j++] });
+    }
+  }
+  while (i < m) typedParts.push({ marked: true, ch: a[i++] });
+  while (j < n) expectedParts.push({ marked: true, ch: b[j++] });
+
+  const renderRuns = (parts, cls) => {
+    let out = '';
+    let k = 0;
+    while (k < parts.length) {
+      const marked = parts[k].marked;
+      let buf = '';
+      while (k < parts.length && parts[k].marked === marked) buf += parts[k++].ch;
+      out += marked ? `<span class="${cls}">${escapeHtml(buf)}</span>` : escapeHtml(buf);
+    }
+    return out;
+  };
+  return {
+    typedHtml: renderRuns(typedParts, 'diff-wrong'),
+    expectedHtml: renderRuns(expectedParts, 'diff-missing'),
+  };
+}
+
+export function buildTypeAnswerResultHtml(typedAnswer, expectedAnswer) {
+  const trimmedTyped = String(typedAnswer || '').trim();
+  const trimmedExpected = String(expectedAnswer || '').trim();
+  if (!trimmedTyped) {
+    return `<div class="anki-type-result anki-type-memory"><div class="anki-type-memory-ans">${escapeHtml(trimmedExpected)}</div></div>`;
+  }
+  if (normalizeTypeAnswer(trimmedTyped) === normalizeTypeAnswer(trimmedExpected)) {
+    return `<div class="anki-type-result anki-type-correct"><div class="anki-type-correct-pill">`
+      + `<span class="anki-type-dot anki-type-dot-ok">${TYPE_CHECK_ICON}</span>`
+      + `<span class="anki-type-pill-text">${escapeHtml(trimmedExpected)}</span>`
+      + `</div></div>`;
+  }
+  const { typedHtml, expectedHtml } = computeTypeAnswerDiff(trimmedTyped, trimmedExpected);
+  return `<div class="anki-type-result anki-type-incorrect"><div class="anki-type-pill-pair">`
+    + `<div class="anki-type-typed-pill"><span class="anki-type-dot anki-type-dot-err">${TYPE_WRONG_ICON}</span>`
+    + `<span class="anki-type-pill-text">${typedHtml}</span></div>`
+    + `<div class="anki-type-connector"></div>`
+    + `<div class="anki-type-expected-pill"><span class="anki-type-dot anki-type-dot-ok">${TYPE_CHECK_ICON}</span>`
+    + `<span class="anki-type-pill-text">${expectedHtml}</span></div>`
+    + `</div></div>`;
+}
+
+function extractTrailingAnswerMedia(html) {
+  const raw = String(html || '');
+  const parts = [];
+  const mediaTags = raw.match(/<img\b[^>]*>|<audio\b[^>]*>[\s\S]*?<\/audio>|<span\b[^>]*\banki-tts\b[^>]*>\s*<\/span>/gi) || [];
+  if (mediaTags.length > 0) {
+    parts.push(`<div class="anki-type-extra">${mediaTags.join('')}</div>`);
+  }
+  return parts.join('');
+}
+
+function findAnswerDivider(backHtmlStr, frontHtmlStr) {
+  const backStr = String(backHtmlStr || '');
+  const answerIdMatch = /<hr\b[^>]*\bid\s*=\s*(?:"answer"|'answer'|answer)(?=[\s>/])[^>]*>/i.exec(backStr);
+  if (answerIdMatch) return answerIdMatch;
+
+  const frontStr = String(frontHtmlStr || '');
+  const frontHrCount = (frontStr.match(/<hr\b[^>]*>/gi) || []).length;
+  const frontPlain = normalizeTypeAnswer(stripHtml(stripInlineTypeInputs(frontStr)));
+  const hrRe = /<hr\b[^>]*>/gi;
+  let seen = 0;
+  let match;
+  while ((match = hrRe.exec(backStr)) !== null) {
+    if (seen < frontHrCount) {
+      seen += 1;
+      continue;
+    }
+    const before = backStr.slice(0, match.index);
+    const beforeHasInput = (before.match(/<input\b[^>]*>/gi) || []).some((tag) => isTextInputTag(tag));
+    const beforePlain = normalizeTypeAnswer(stripHtml(stripInlineTypeInputs(before)));
+    if (beforeHasInput || !frontPlain || beforePlain === frontPlain || beforePlain.startsWith(frontPlain)) {
+      return match;
+    }
+    return null;
+  }
+  return null;
+}
+
+function resolveTypeAnswerExpectedText(card, answerSegment, frontHtmlStr) {
+  const segmentPlain = stripHtml(answerSegment);
+  const normSegment = normalizeTypeAnswer(segmentPlain);
+  const normFront = normalizeTypeAnswer(stripHtml(frontHtmlStr));
+  const fields = Array.isArray(card?.noteFields) ? card.noteFields : [];
+
+  const field1Plain = stripHtml(fields[1] || '');
+  const normField1 = normalizeTypeAnswer(field1Plain);
+  if (
+    field1Plain
+    && normField1 !== normFront
+    && (!normSegment || normSegment === normField1 || normSegment.startsWith(`${normField1} `))
+  ) {
+    return field1Plain;
+  }
+
+  for (let idx = 0; idx < fields.length; idx += 1) {
+    if (idx === 1) continue;
+    const candidate = stripHtml(fields[idx] || '');
+    const normCandidate = normalizeTypeAnswer(candidate);
+    if (!candidate || normCandidate === normFront) continue;
+    if (normSegment === normCandidate || normSegment.startsWith(`${normCandidate} `)) {
+      return candidate;
+    }
+  }
+
+  if (field1Plain && normField1 !== normFront && normSegment.includes(normField1)) {
+    return field1Plain;
+  }
+
+  return segmentPlain || (normField1 !== normFront ? field1Plain : '');
+}
+
+const RICH_NON_MEDIA_TAG_RE = /<(?:a|details|summary|table|ruby|math|ul|ol|blockquote|pre|code|hr)\b/i;
+
+function buildTrailingTypeAnswerContent(answerSegment, expectedText) {
+  const cleaned = stripInlineTypeInputs(answerSegment).trim();
+  if (!cleaned) return '';
+  const normExpected = normalizeTypeAnswer(expectedText);
+  const normSegment = normalizeTypeAnswer(stripHtml(cleaned));
+  if (normSegment === normExpected && !RICH_NON_MEDIA_TAG_RE.test(cleaned)) {
+    return extractTrailingAnswerMedia(cleaned);
+  }
+
+  // Strip a redundant leading plain-text or simple block match of expectedText while preserving all extra HTML.
+  let remainder = cleaned.replace(/^(?:\s|<br\s*\/?>)+/i, '');
+  const blockMatch = remainder.match(/^<(div|p)\b[^>]*>([\s\S]*?)<\/\1>/i);
+  if (blockMatch) {
+    const inner = blockMatch[2] || '';
+    const hasMedia = /<(?:img|audio)\b|\banki-tts\b/i.test(inner);
+    if (!hasMedia && !RICH_NON_MEDIA_TAG_RE.test(inner) && normalizeTypeAnswer(stripHtml(inner)) === normExpected) {
+      remainder = remainder.slice(blockMatch[0].length).replace(/^(?:\s|<br\s*\/?>)+/i, '');
+    }
+  } else {
+    const firstTagIdx = remainder.indexOf('<');
+    const leadingText = firstTagIdx === -1 ? remainder : remainder.slice(0, firstTagIdx);
+    if (leadingText && normalizeTypeAnswer(decodeHtmlEntities(leadingText)) === normExpected) {
+      remainder = (firstTagIdx === -1 ? '' : remainder.slice(firstTagIdx)).replace(/^(?:\s|<br\s*\/?>)+/i, '');
+    }
+  }
+
+  remainder = remainder.trim();
+  return remainder ? `<div class="anki-type-extra">${remainder}</div>` : '';
+}
+
+export function frontHtml(card, mediaMap, options = {}) {
+  if (cardHasImageOcclusion(card)) return occlusionStudyHtml(card, mediaMap, { ...options, reveal: false });
+  const raw = renderClozeHtml(fieldHtml(card, 0, mediaMap, options), { reveal: false });
+  return upgradeInlineTypeInputs(raw, {
+    placeholder: options.typeAnswerPlaceholder,
+    checkLabel: options.typeAnswerCheckLabel,
+  });
+}
+
+export function backHtml(card, mediaMap, { dark = false, typedAnswer = null, ...options } = {}) {
   if (cardHasImageOcclusion(card)) return occlusionStudyHtml(card, mediaMap, { ...options, reveal: true });
   if (usesPrerenderedAnkiHtml(card)) {
     const rawBack = fieldHtml(card, 1, mediaMap, options);
     const rawFront = fieldHtml(card, 0, mediaMap, options);
-    const front = renderClozeHtml(rawFront.replace(/<input\b[^>]*>/gi, ''), { reveal: true });
+    const frontHasInput = cardHasInlineTypeInput(card);
+    const front = renderClozeHtml(stripInlineTypeInputs(rawFront), { reveal: true });
     const back = renderClozeHtml(rawBack, { reveal: true });
+    if (frontHasInput) {
+      const hrMatch = findAnswerDivider(back, rawFront);
+      const rawAnswerSegment = hrMatch ? back.slice(hrMatch.index + hrMatch[0].length) : back;
+      const answerSegment = stripInlineTypeInputs(rawAnswerSegment);
+      const expectedText = resolveTypeAnswerExpectedText(card, answerSegment, front);
+      if (expectedText) {
+        const resultBlock = buildTypeAnswerResultHtml(typedAnswer, expectedText);
+        const extras = buildTrailingTypeAnswerContent(answerSegment, expectedText);
+        const frontSection = hrMatch ? stripInlineTypeInputs(back.slice(0, hrMatch.index)) : front;
+        return frontSection ? `${frontSection}${cardHr(dark)}${resultBlock}${extras}` : `${resultBlock}${extras}`;
+      }
+    }
     if (!back) return front;
     const bothCloze = containsClozeMarkup(rawFront) && containsClozeMarkup(rawBack);
     const frontPlain = stripHtml(front);
@@ -506,17 +779,190 @@ function cardCss(theme, { browse = false, viewer = false, respectingTemplateThem
       box-sizing: border-box;
     }
     input {
+      -webkit-appearance: none;
+      appearance: none;
       display: block;
       box-sizing: border-box;
       margin-top: 8px;
-      font-family: Consolas, "courier new", monospace;
-      font-size: 20px;
-      padding: 10px;
-      width: 90%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      font-size: 16.5px;
+      font-weight: 500;
+      padding: 13px 16px;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 15px;
+      background-color: ${theme === 'dark' ? '#1E293B' : '#FFFFFF'};
+      color: ${theme === 'dark' ? '#F8FAFC' : '#111827'};
+      border: 1.5px solid ${theme === 'dark' ? '#475569' : '#B8C1CE'};
+      box-shadow: ${theme === 'dark' ? '0 3px 10px -2px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35)' : '0 2px 8px -2px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05)'};
+      outline: none;
+    }
+    input:focus {
+      border-color: ${theme === 'dark' ? '#60A5FA' : '#2563EB'};
+      box-shadow: 0 0 0 4px ${theme === 'dark' ? 'rgba(96, 165, 250, 0.25)' : 'rgba(37, 99, 235, 0.18)'};
+    }
+    .anki-type-wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: 14px auto 4px;
+      box-sizing: border-box;
+    }
+    .anki-type-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    input.anki-type-input {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 13px 54px 13px 16px;
+      text-align: left;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input.anki-type-input::placeholder {
+      color: ${theme === 'dark' ? '#94A3B8' : '#7A8394'};
+      font-weight: 400;
+    }
+    .anki-type-keycap {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      right: 10px;
+      padding: 5px 10px;
       border-radius: 8px;
-      background-color: ${t.inputBg};
-      color: ${t.inputText};
-      border: 1px solid ${t.inputBorder};
+      border: 1px solid ${theme === 'dark' ? '#475569' : '#CFD5DF'};
+      background-color: ${theme === 'dark' ? '#334155' : '#F1F3F6'};
+      color: ${theme === 'dark' ? '#CBD5E1' : '#5B6472'};
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .anki-type-keycap.is-active {
+      background-color: ${theme === 'dark' ? '#60A5FA' : '#2563EB'};
+      border-color: ${theme === 'dark' ? '#60A5FA' : '#2563EB'};
+      color: #FFFFFF;
+    }
+    .anki-type-result {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      margin: 12px auto 6px;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    }
+    .anki-type-dot {
+      width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF !important;
+      flex-shrink: 0;
+    }
+    .anki-type-dot-ok {
+      background-color: ${theme === 'dark' ? '#22C55E' : '#16A34A'} !important;
+    }
+    .anki-type-dot-err {
+      background-color: ${theme === 'dark' ? '#EF4444' : '#DC2626'} !important;
+      width: 19px;
+      height: 19px;
+    }
+    .anki-type-pill-text {
+      min-width: 0;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .anki-type-correct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 100%;
+      box-sizing: border-box;
+      background-color: ${theme === 'dark' ? 'rgba(34, 197, 94, 0.14)' : '#EFFDF4'} !important;
+      border: 1px solid ${theme === 'dark' ? 'rgba(74, 222, 128, 0.36)' : '#9BE7B5'};
+      border-radius: 24px;
+      padding: 10px 20px 10px 13px;
+      font-size: 19px;
+      font-weight: 650;
+      color: ${theme === 'dark' ? '#4ADE80' : '#15803D'} !important;
+      line-height: 1.3;
+    }
+    .anki-type-pill-pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+    }
+    .anki-type-typed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      box-sizing: border-box;
+      background-color: ${theme === 'dark' ? '#0F172A' : '#FFFFFF'} !important;
+      border: 1px solid ${theme === 'dark' ? 'rgba(248, 113, 113, 0.36)' : '#F5BCBC'};
+      border-radius: 22px;
+      padding: 6px 15px 6px 9px;
+      font-size: 15px;
+      font-weight: 500;
+      color: ${theme === 'dark' ? '#94A3B8' : '#5B6472'} !important;
+      line-height: 1.35;
+    }
+    .anki-type-connector {
+      width: 1.5px;
+      height: 12px;
+      background-color: ${theme === 'dark' ? '#475569' : '#CFD5DF'} !important;
+    }
+    .anki-type-expected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 100%;
+      box-sizing: border-box;
+      background-color: ${theme === 'dark' ? '#0F172A' : '#FFFFFF'} !important;
+      border: 1.5px solid ${theme === 'dark' ? 'rgba(74, 222, 128, 0.36)' : '#9BE7B5'};
+      border-radius: 24px;
+      padding: 9px 20px 9px 12px;
+      font-size: 19px;
+      font-weight: 650;
+      color: ${theme === 'dark' ? '#F8FAFC' : '#111827'} !important;
+      line-height: 1.3;
+    }
+    .anki-type-result .diff-wrong {
+      background-color: ${theme === 'dark' ? 'rgba(248, 113, 113, 0.25)' : 'rgba(220, 38, 38, 0.17)'};
+      color: ${theme === 'dark' ? '#F87171' : '#B91C1C'};
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+    .anki-type-result .diff-missing {
+      background-color: ${theme === 'dark' ? 'rgba(74, 222, 128, 0.24)' : 'rgba(22, 163, 74, 0.18)'};
+      color: ${theme === 'dark' ? '#4ADE80' : '#15803D'};
+      border-radius: 4px;
+      padding: 0 2px;
+      font-weight: 650;
+    }
+    .anki-type-memory-ans {
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: ${theme === 'dark' ? '#F8FAFC' : '#111827'} !important;
+      text-align: center;
+      line-height: 1.28;
+      word-break: break-word;
+    }
+    .anki-type-extra {
+      margin-top: 10px;
+      text-align: center;
     }
     h1, h2, h3, h4, h5, h6 { line-height: 1.2; margin: 0; }
     .card-title { font-size: 2em; font-weight: 700; line-height: 1.2; }

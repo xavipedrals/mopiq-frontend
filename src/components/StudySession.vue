@@ -469,6 +469,10 @@ export default {
       typeAnswerMode: false,
       draftAnswer: '',
       typedAnswer: '',
+      inlineTypedAnswer: '',
+      inlineInputFocused: false,
+      cleanupCardTypeInput: null,
+      cleanupFrameKey: null,
       askAiOpen: false,
       shownAt: 0,
       remaining: 0,
@@ -593,9 +597,12 @@ export default {
         showAnswers: this.$t('study.occlusionShow'),
         hideAnswers: this.$t('study.occlusionHide'),
         mediaPending: this.mediaLoading,
+        typeAnswerPlaceholder: this.$t('study.writePlaceholder'),
+        typeAnswerCheckLabel: this.$t('study.showAnswer'),
       };
+      const resolvedTypedAnswer = this.inlineTypedAnswer || this.typedAnswer;
       const html = this.showAnswer
-        ? backHtml(this.current, this.mediaMap, { dark, ...labels })
+        ? backHtml(this.current, this.mediaMap, { dark, typedAnswer: resolvedTypedAnswer, ...labels })
         : frontHtml(this.current, this.mediaMap, labels);
       const modelCss = this.noteModelCssMap[this.current?.noteModelId] || '';
       const cardFont = this.deck?.config?.cardFont || this.deck?.extraConfig?.cardFont || 'default';
@@ -629,7 +636,7 @@ export default {
       return this.typeAnswerMode && !this.showAnswer;
     },
     showsKeycaps() {
-      return this.showKeycaps && this.keyboardAvailable && !this.writing && !this.keyboardTyping;
+      return this.showKeycaps && this.keyboardAvailable && !this.writing && !this.keyboardTyping && !this.inlineInputFocused;
     },
     sheetOpen() {
       return this.folderPickerOpen || this.deckPickerOpen || this.targetFolderOpen
@@ -755,6 +762,9 @@ export default {
     window.removeEventListener('beforeunload', this.onBeforeUnload);
     this.cleanupCardAudio?.();
     this.cleanupIoReveal?.();
+    this.cleanupCardTypeInput?.();
+    this.cleanupFrameKey?.();
+    this.cleanupFrameKey = null;
     this.unsubReviewSync?.();
     this.unsubTheme?.();
     this.unsubControls?.();
@@ -775,9 +785,18 @@ export default {
       this.cleanupCardAudio = null;
       this.cleanupIoReveal?.();
       this.cleanupIoReveal = null;
+      this.cleanupCardTypeInput?.();
+      this.cleanupCardTypeInput = null;
+      this.cleanupFrameKey?.();
+      this.cleanupFrameKey = null;
+      this.inlineInputFocused = false;
       const doc = this.$refs.cardFrame?.contentDocument;
       if (!doc) return;
       try {
+        doc.addEventListener('keydown', this.onKey);
+        this.cleanupFrameKey = () => {
+          try { doc.removeEventListener('keydown', this.onKey); } catch { /* frame navigated away */ }
+        };
         this.cleanupIoReveal = revealIoEnhancedFrames(doc, { allowUnmaskedFallback: this.showAnswer });
         if (this.fixTextContrastEnabled) {
           fixCardContrast(doc, { dark: this.theme === 'dark' });
@@ -789,9 +808,55 @@ export default {
           ttsLoader: (clip, opts) => sharedStudyTtsCache.resolveAudioUrl(clip, opts),
           canRequestTts: canRequestCardTts,
         });
+        if (!this.showAnswer) {
+          this.cleanupCardTypeInput = this.bindCardTypeInput(doc);
+        }
       } catch {
         // Ignore opaque/cross-origin iframe access errors.
       }
+    },
+    bindCardTypeInput(doc) {
+      const input = doc.querySelector('input.anki-type-input');
+      if (!input) return null;
+      const keycap = doc.querySelector('button.anki-type-keycap');
+      if (this.inlineTypedAnswer && !input.value) {
+        input.value = this.inlineTypedAnswer;
+      }
+      const syncKeycap = () => {
+        if (keycap) keycap.classList.toggle('is-active', input.value.trim().length > 0);
+      };
+      syncKeycap();
+      const onInput = () => {
+        this.inlineTypedAnswer = input.value;
+        syncKeycap();
+      };
+      const onKeydown = (event) => {
+        if (event.isComposing || event.keyCode === 229) return;
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          this.inlineTypedAnswer = input.value;
+          this.reveal();
+        }
+      };
+      const onFocus = () => { this.inlineInputFocused = true; };
+      const onBlur = () => { this.inlineInputFocused = false; };
+      const onKeycapClick = (event) => {
+        event.preventDefault();
+        this.inlineTypedAnswer = input.value;
+        this.reveal();
+      };
+      input.addEventListener('input', onInput);
+      input.addEventListener('keydown', onKeydown);
+      input.addEventListener('focus', onFocus);
+      input.addEventListener('blur', onBlur);
+      if (keycap) keycap.addEventListener('click', onKeycapClick);
+      return () => {
+        input.removeEventListener('input', onInput);
+        input.removeEventListener('keydown', onKeydown);
+        input.removeEventListener('focus', onFocus);
+        input.removeEventListener('blur', onBlur);
+        if (keycap) keycap.removeEventListener('click', onKeycapClick);
+      };
     },
     onQuestionLoaded() {
       this.bindCardAudio();
@@ -1341,8 +1406,31 @@ export default {
       this.reveal();
     },
     reveal() {
+      try {
+        const frame = this.$refs.cardFrame;
+        const doc = frame?.contentDocument;
+        const input = doc?.querySelector('input.anki-type-input');
+        if (input && input.value.trim()) {
+          this.inlineTypedAnswer = input.value;
+        } else if (this.typedAnswer) {
+          this.inlineTypedAnswer = this.typedAnswer;
+        } else if (input) {
+          this.inlineTypedAnswer = input.value;
+        }
+        if (doc?.activeElement && typeof doc.activeElement.blur === 'function') {
+          doc.activeElement.blur();
+        }
+        if (frame && document.activeElement === frame) {
+          frame.blur();
+        }
+        window.focus?.();
+      } catch {
+        // Ignore cross-origin iframe access errors.
+      }
+      this.inlineInputFocused = false;
       this.showAnswer = true;
       this.draftAnswer = '';
+      this.$nextTick(() => this.updateKeyboardFocus());
     },
     answer(ease) {
       if (!this.current || this.checkpointOpen || this.limitReached || !this.showAnswer) return;

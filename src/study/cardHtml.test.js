@@ -13,6 +13,8 @@ import {
   cardDocument,
   cardPlainText,
   cardPreviewText,
+  extractCardTtsBackOnlyClips,
+  extractCardTtsClips,
   frontHtml,
   renderClozeHtml,
   revealIoEnhancedFrames,
@@ -21,8 +23,10 @@ import {
   usesPrerenderedAnkiHtml,
 } from './cardHtml.js';
 import {
+  canRequestCardTts,
   clearCardTtsCache,
   createCardTtsCache,
+  isSupportedCardTtsLanguage,
 } from './cardTtsPlayer.js';
 
 describe('cardDocument', () => {
@@ -442,6 +446,67 @@ describe('imported custom Anki note models', () => {
     assert.equal(cBack.includes('::formula}}'), false);
   });
 
+  it('extracts anki-tts clips cleanly without leaking into previews and caches resolved audio', async () => {
+    const front = '<div>Conjugate <b>ir</b></div><span class="anki-tts" data-tts-lang="en-US" data-tts-text="Conjugate ir"></span>';
+    const back = `${front}<hr id=answer><div>yo voy</div><span class="anki-tts" data-tts-lang="es-ES" data-tts-text="yo voy"></span>`;
+    assert.deepEqual(extractCardTtsClips(front).map(({ language, text }) => ({ language, text })), [
+      { language: 'en-US', text: 'Conjugate ir' },
+    ]);
+    assert.deepEqual(extractCardTtsBackOnlyClips(back, front).map(({ language, text }) => ({ language, text })), [
+      { language: 'es-ES', text: 'yo voy' },
+    ]);
+    assert.equal(cardPreviewText(front), 'Conjugate ir');
+    assert.equal(isSupportedCardTtsLanguage('en_US'), true);
+    assert.equal(isSupportedCardTtsLanguage('ja_JP'), true);
+    assert.equal(isSupportedCardTtsLanguage('ca_ES'), true);
+    assert.equal(isSupportedCardTtsLanguage('sv_SE'), true);
+    assert.equal(isSupportedCardTtsLanguage('xx_YY'), false);
+    assert.equal(canRequestCardTts({ language: 'en-US', text: 'hello' }), true);
+    assert.equal(canRequestCardTts({ language: 'ca-ES', text: 'Bon dia!' }), true);
+    assert.equal(canRequestCardTts({ language: 'en-US', text: 'a'.repeat(300) }), false);
+    assert.equal(canRequestCardTts({ language: 'xx-YY', text: 'hej' }), false);
+
+    let fetchCount = 0;
+    const origCreate = URL.createObjectURL;
+    const origRevoke = URL.revokeObjectURL;
+    URL.createObjectURL = () => `blob:test-${fetchCount}`;
+    URL.revokeObjectURL = () => {};
+    try {
+      const persistedMap = new Map();
+      const fakeStorage = {
+        async open() {
+          return {
+            async match(url) { return persistedMap.get(url) || undefined; },
+            async put(url, res) { persistedMap.set(url, res); },
+            async delete(url) { persistedMap.delete(url); },
+            async keys() { return Array.from(persistedMap.keys()); },
+          };
+        },
+      };
+      const cache = createCardTtsCache(async () => {
+        fetchCount += 1;
+        return new Blob([new Uint8Array([255, 251, 144, 0])], { type: 'audio/mpeg' });
+      }, { persistentStorage: fakeStorage });
+      const first = await cache.resolveAudioUrl({ language: 'es-ES', text: 'yo voy' });
+      const second = await cache.resolveAudioUrl({ language: 'es_es', text: '  yo voy  ' });
+      assert.equal(first, second);
+      assert.equal(fetchCount, 1);
+      cache.clear();
+
+      // Fresh cache instance after reload reads from persistent Cache Storage with 0 network fetches!
+      const reloaded = createCardTtsCache(async () => {
+        fetchCount += 1;
+        return new Blob([new Uint8Array([255, 251, 144, 0])], { type: 'audio/mpeg' });
+      }, { persistentStorage: fakeStorage });
+      await reloaded.resolveAudioUrl({ language: 'es-ES', text: 'yo voy' });
+      assert.equal(fetchCount, 1);
+      reloaded.clear();
+    } finally {
+      URL.createObjectURL = origCreate;
+      URL.revokeObjectURL = origRevoke;
+    }
+  });
+
   it('renders collapsible details hints and upgrades legacy anki-hint divs', () => {
     const modern = cardDocument(
       'Question<br><details class="anki-hint"><summary class="anki-hint-toggle">Show Hint</summary><div class="anki-hint-body">Starts with PFK...</div></details>',
@@ -696,6 +761,133 @@ describe('imported custom Anki note models', () => {
     const darkSafeDoc = cardDocument('<i>5.3</i>', { dark: true, modelCss: lightOnlyModel });
     assert.match(darkSafeDoc, /i \{ color: lightsalmon; \}/);
     assert.match(darkSafeDoc, /background: #020617 !important/);
+  });
+
+  it('renders inline type-in-the-answer cards with I2 elevated pill input and 1A/E3 answer states', () => {
+    const card = {
+      noteModelId: '9900000000005',
+      noteFields: ['the library', 'la biblioteca'],
+      question: 'the library<br><input type="text" class="anki-type-box" autocomplete="off">',
+      answer: '<br>la biblioteca',
+    };
+
+    const front = frontHtml(card, {}, { typeAnswerPlaceholder: 'Type your answer...' });
+    assert.match(front, /class="anki-type-wrap"/);
+    assert.match(front, /class="anki-type-input-wrap"/);
+    assert.match(front, /class="anki-type-box anki-type-input"/);
+    assert.match(front, /class="anki-type-keycap"/);
+
+    const correctBack = backHtml(card, {}, { typedAnswer: '  LA   biblioteca ' });
+    assert.match(correctBack, /anki-type-correct-pill/);
+    assert.match(correctBack, /la biblioteca/);
+    assert.equal(correctBack.includes('anki-type-typed-pill'), false);
+
+    const incorrectBack = backHtml(card, {}, { typedAnswer: 'la bibliotheca' });
+    assert.match(incorrectBack, /anki-type-pill-pair/);
+    assert.match(incorrectBack, /anki-type-typed-pill/);
+    assert.match(incorrectBack, /anki-type-connector/);
+    assert.match(incorrectBack, /anki-type-expected-pill/);
+    assert.match(incorrectBack, /<span class="diff-wrong">h<\/span>/);
+
+    const emptyBack = backHtml(card, {}, { typedAnswer: '   ' });
+    assert.match(emptyBack, /anki-type-memory/);
+    assert.match(emptyBack, /anki-type-memory-ans">la biblioteca<\/div>/);
+    assert.equal(emptyBack.includes('anki-type-typed-pill'), false);
+    assert.equal(emptyBack.includes('anki-type-correct-pill'), false);
+  });
+
+  it('preserves extra back HTML, handles front <hr> + <hr id=answer>, strips leaked <input>, and localizes keycap aria-label', () => {
+    const richCard = {
+      noteModelId: '9900000000005',
+      noteFields: ['Header<hr>the library', 'la biblioteca', 'Voy a la biblioteca.'],
+      question: 'Header<hr>the library<br><input type="text" class="anki-type-box">',
+      answer: 'Header<hr>the library<br><input type="text" class="anki-type-box"><hr id=answer>la biblioteca<div class="example">Voy a la biblioteca.</div><details class="anki-hint"><summary>Hint</summary>Feminine</details><a href="https://example.com">Ref</a>',
+    };
+
+    const localizedFront = frontHtml(richCard, {}, {
+      typeAnswerPlaceholder: 'Escribe tu respuesta',
+      typeAnswerCheckLabel: 'Mostrar respuesta',
+    });
+    assert.match(localizedFront, /placeholder="Escribe tu respuesta"/);
+    assert.match(localizedFront, /class="anki-type-keycap" aria-label="Mostrar respuesta"/);
+
+    const richBack = backHtml(richCard, {}, { typedAnswer: 'la biblioteca' });
+    assert.match(richBack, /anki-type-correct-pill/);
+    assert.match(richBack, /Header<hr>the library/);
+    assert.equal(richBack.includes('<input'), false);
+    assert.match(richBack, /class="example">Voy a la biblioteca\.<\/div>/);
+    assert.match(richBack, /<details class="anki-hint"><summary>Hint<\/summary>Feminine<\/details>/);
+    assert.match(richBack, /<a href="https:\/\/example\.com">Ref<\/a>/);
+
+    const reversedCard = {
+      noteModelId: '9900000000005',
+      noteFields: ['the library', 'la biblioteca'],
+      question: 'la biblioteca<br><input type="text" class="anki-type-box">',
+      answer: 'la biblioteca<hr id=answer>the library<div class="note">Voy a la biblioteca.</div>',
+    };
+    const reversedBack = backHtml(reversedCard, {}, { typedAnswer: 'the library' });
+    assert.match(reversedBack, /anki-type-correct-pill/);
+    assert.match(reversedBack, /class="note">Voy a la biblioteca\.<\/div>/);
+    assert.equal(reversedBack.includes('anki-type-typed-pill'), false);
+  });
+
+  it('isolates aborted TTS callers so immediate retries and sibling waiters never stick in loading', async () => {
+    const origCreate = URL.createObjectURL;
+    const origRevoke = URL.revokeObjectURL;
+    let urlSeq = 0;
+    URL.createObjectURL = () => `blob:tts-iso-${++urlSeq}`;
+    URL.revokeObjectURL = () => {};
+    try {
+      const calls = [];
+      const cache = createCardTtsCache((_text, _lang, { signal }) => new Promise((resolve, reject) => {
+        calls.push({ signal, resolve, reject });
+        signal?.addEventListener('abort', () => {
+          const err = new Error('Aborted');
+          err.name = 'AbortError';
+          reject(err);
+        }, { once: true });
+      }), { persistentStorage: null });
+
+      const waitForCall = async (expectedCount) => {
+        for (let i = 0; i < 20 && calls.length < expectedCount; i += 1) {
+          await new Promise((r) => setTimeout(r, 0));
+        }
+      };
+
+      // 1. Caller 1 reaches in-flight fetch, aborts, and Caller 2 synchronously requests the same clip.
+      const c1 = new AbortController();
+      const c2 = new AbortController();
+      const p1 = cache.resolveAudioUrl({ language: 'es-ES', text: 'hola' }, { signal: c1.signal });
+      await waitForCall(1);
+      c1.abort();
+      const p2 = cache.resolveAudioUrl({ language: 'es-ES', text: 'hola' }, { signal: c2.signal });
+
+      await assert.rejects(p1, (err) => err?.name === 'AbortError');
+      await waitForCall(2);
+      assert.equal(calls.length, 2);
+      assert.equal(calls[0].signal.aborted, true);
+      assert.equal(calls[1].signal.aborted, false);
+      calls[1].resolve(new Blob([new Uint8Array([1, 2, 3])], { type: 'audio/mpeg' }));
+      const url2 = await p2;
+      assert.equal(url2, 'blob:tts-iso-1');
+
+      // 2. Two concurrent waiters share one fetch; aborting one must not abort the other.
+      const s1 = new AbortController();
+      const s2 = new AbortController();
+      const w1 = cache.resolveAudioUrl({ language: 'fr-FR', text: 'bonjour' }, { signal: s1.signal });
+      const w2 = cache.resolveAudioUrl({ language: 'fr-FR', text: 'bonjour' }, { signal: s2.signal });
+      await waitForCall(3);
+      s1.abort();
+      await assert.rejects(w1, (err) => err?.name === 'AbortError');
+      assert.equal(calls.length, 3);
+      assert.equal(calls[2].signal.aborted, false);
+      calls[2].resolve(new Blob([new Uint8Array([4, 5, 6])], { type: 'audio/mpeg' }));
+      assert.equal(await w2, 'blob:tts-iso-2');
+      cache.clear();
+    } finally {
+      URL.createObjectURL = origCreate;
+      URL.revokeObjectURL = origRevoke;
+    }
   });
 
   it('omits font override by default and appends !important system font override after model CSS when enabled', () => {

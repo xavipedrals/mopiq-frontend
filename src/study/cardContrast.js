@@ -6,6 +6,8 @@ const DEFAULT_SKIP_SELECTOR = [
   '.anki-audio-expanded', '.anki-audio-expanded *',
   '.anki-tts-btn', '.anki-tts-btn *',
   '.anki-hint-toggle', '.anki-hint-toggle *',
+  '.anki-type-wrap', '.anki-type-wrap *',
+  '.anki-type-result', '.anki-type-result *',
   '.io-mask', '.io-mask *',
   '.cloze-hidden .cloze-fill', '.cloze-hidden .cloze-fill *',
 ].join(', ');
