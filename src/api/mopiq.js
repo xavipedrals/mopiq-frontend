@@ -25,6 +25,7 @@ import { hydratePersonalDeckTopics, savePersonalDeckTopic, supportsPersonalDeckT
 import { legacyTopicKey, isLegacyTopicKey } from '../study/personalDeckTopics';
 import { edgeFunctionUrl } from './functionsUrl';
 import { cacheDeck, cacheDeckList, clearDeckCache, orderByLastUsed, prependCachedDeck, removeCachedDeck } from './deckCache';
+import { clearCardTtsCache } from '../study/cardTtsPlayer';
 import { emptyDeckCreatePayload } from './emptyDeck';
 import {
   adoptFromProfileIfNeeded,
@@ -1816,6 +1817,7 @@ export async function deleteCurrentAccount() {
       // Firebase/Supabase sessions may already be gone.
     }
     clearDeckCache();
+    await clearCardTtsCache();
   });
 }
 

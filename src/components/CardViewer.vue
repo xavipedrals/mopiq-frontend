@@ -254,6 +254,7 @@
 
 <script>
 import { fetchDeckNoteModelCss, fetchMediaUrlsForFiles, prefetchMediaUrlsForFiles, requestCardTts } from '../api/mopiq';
+import { getCurrentUser } from '../auth/session';
 import { fetchCardFlags, saveCardFlag } from '../api/personalFlags';
 import { personalFlagColor } from '../study/personalFlags';
 import { localeTag } from '../i18n';
@@ -281,7 +282,9 @@ import { getTheme, getThemePreference, setThemePreference, subscribeTheme } from
 import StudyMenuIcon from './StudyMenuIcon.vue';
 
 const INTERACTIVE = 'a, button, input, textarea, select, audio, video, label, summary, .play-pause-btn';
-const sharedViewerTtsCache = createCardTtsCache(requestCardTts);
+const sharedViewerTtsCache = createCardTtsCache(requestCardTts, {
+  getAccountScope: () => getCurrentUser()?.supabaseUid || '',
+});
 
 export default {
   name: 'CardViewer',

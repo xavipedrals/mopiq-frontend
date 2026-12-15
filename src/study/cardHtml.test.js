@@ -20,6 +20,10 @@ import {
   supportsTemplateDarkMode,
   usesPrerenderedAnkiHtml,
 } from './cardHtml.js';
+import {
+  clearCardTtsCache,
+  createCardTtsCache,
+} from './cardTtsPlayer.js';
 
 describe('cardDocument', () => {
   it('uses the light study text color by default', () => {
@@ -707,5 +711,63 @@ describe('imported custom Anki note models', () => {
 
     const serifDoc = cardDocument('<div>Test</div>', { dark: true, modelCss, cardFont: 'serif' });
     assert.match(serifDoc, /Georgia/);
+  });
+
+  it('scopes Card TTS RAM and persistent caches by account and clears both on clearCardTtsCache', async () => {
+    const origCreate = URL.createObjectURL;
+    const origRevoke = URL.revokeObjectURL;
+    let urlCounter = 0;
+    const revoked = [];
+    URL.createObjectURL = () => `blob:scoped-tts-${++urlCounter}`;
+    URL.revokeObjectURL = (u) => { revoked.push(u); };
+    try {
+      const persistedMap = new Map();
+      const deletedCaches = [];
+      const fakeStorage = {
+        async open() {
+          return {
+            async match(url) { return persistedMap.get(url) || undefined; },
+            async put(url, res) { persistedMap.set(url, res); },
+            async delete(url) { persistedMap.delete(url); },
+            async keys() { return Array.from(persistedMap.keys()); },
+          };
+        },
+        async delete(name) {
+          deletedCaches.push(name);
+          persistedMap.clear();
+          return true;
+        },
+      };
+      let activeUser = 'user-a';
+      let fetchCount = 0;
+      const cache = createCardTtsCache(async () => {
+        fetchCount += 1;
+        return new Blob([new Uint8Array([255, 251, 144, fetchCount])], { type: 'audio/mpeg' });
+      }, { persistentStorage: fakeStorage, getAccountScope: () => activeUser });
+
+      const urlA = await cache.resolveAudioUrl({ language: 'es-ES', text: 'hola' });
+      assert.equal(fetchCount, 1);
+
+      // Switching account must not reuse user-a's RAM or persistent cache entry.
+      activeUser = 'user-b';
+      const urlB = await cache.resolveAudioUrl({ language: 'es-ES', text: 'hola' });
+      assert.equal(fetchCount, 2);
+      assert.notEqual(urlA, urlB);
+      assert.equal(persistedMap.size, 2);
+
+      await clearCardTtsCache({ persistentStorage: fakeStorage });
+      assert.equal(cache.size(), 0);
+      assert.deepEqual(revoked.sort(), [urlA, urlB].sort());
+      assert.deepEqual(deletedCaches, ['mopiq-card-tts-v1']);
+      assert.equal(persistedMap.size, 0);
+
+      // After clear, the same user must fetch fresh instead of hitting stale cache.
+      await cache.resolveAudioUrl({ language: 'es-ES', text: 'hola' });
+      assert.equal(fetchCount, 3);
+      cache.dispose();
+    } finally {
+      URL.createObjectURL = origCreate;
+      URL.revokeObjectURL = origRevoke;
+    }
   });
 });

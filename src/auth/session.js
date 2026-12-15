@@ -17,6 +17,7 @@ import { auth, functions } from '../firebaseInit';
 import { supabase } from '../supabaseInit';
 import { registerWebDevice } from '../api/userDevice';
 import { clearDeckCache } from '../api/deckCache';
+import { clearCardTtsCache } from '../study/cardTtsPlayer';
 import { trackWebLogin } from '../analytics';
 import { isLocalDebugHost } from '../debug/flags';
 import {
@@ -110,6 +111,7 @@ async function loadAccessToken(expectedUid) {
   } else if (session) {
     // Cached Supabase session belongs to a different Firebase user; clear locally
     // before re-bridging so sibling devices are never signed out.
+    await clearCardTtsCache();
     await supabase.auth.signOut({ scope: 'local' });
   }
   await bridgeSupabaseSession(expectedUid);
@@ -220,6 +222,7 @@ onAuthStateChanged(auth, async (user) => {
         await syncCurrentUserFromSupabaseSession(user);
       }
     } else {
+      await clearCardTtsCache();
       await supabase.auth.signOut({ scope: 'local' });
       currentUser = null;
     }
@@ -361,6 +364,7 @@ export async function signInWithImpersonationToken(token) {
   const trimmed = String(token || '').trim();
   if (!trimmed) throw new Error('Paste a custom token.');
   clearDeckCache();
+  await clearCardTtsCache();
   await signInWithCustomToken(auth, trimmed);
   await completeSignIn(false);
 }
@@ -373,6 +377,7 @@ export async function logout() {
   currentUser = null;
   onboardingCompletionCache.clear();
   clearDeckCache();
+  await clearCardTtsCache();
   await firebaseSignOut(auth);
   await supabase.auth.signOut({ scope: 'local' });
   notify();

@@ -1,7 +1,7 @@
 <template>
   <div class="shell study-shell" :class="{ 'custom-results-shell': customMode && done }">
     <div class="container-xl">
-      <div v-if="!done" class="top">
+      <div v-if="showTopBar" class="top">
         <button
           type="button"
           class="study-close glass-action glass-action--icon"
@@ -67,6 +67,10 @@
         <span>{{ saveError }}</span>
         <button type="button" class="text-btn" @click="retrySaves">{{ $t('study.retrySave') }}</button>
       </div>
+      <div v-if="studyMoreError && !loading && !loadError" class="save-banner" role="alert">
+        <span>{{ studyMoreError }}</span>
+        <button type="button" class="text-btn" @click="openStudyMore">{{ $t('studyResults.studyMore') }}</button>
+      </div>
 
       <RobotLoader v-if="loading" :title="$t('study.preparing')" />
       <p v-else-if="loadError" class="error">{{ loadError }}</p>
@@ -85,6 +89,11 @@
         @edit="onCustomResultEdited"
         @remove="customResults = customResults.filter(result => result.id !== $event)"
       />
+      <div v-else-if="showEmptyDone" class="done">
+        <h1>{{ $t('study.doneTitle') }}</h1>
+        <p>{{ $t('study.doneBody') }}</p>
+        <button type="button" class="mopiq-btn" :disabled="leaving" @click="requestLeave">{{ leaving ? $t('study.saving') : $t('study.backToDeck') }}</button>
+      </div>
       <StudyResults
         v-else-if="done"
         :answers="sessionAnswers"
@@ -302,6 +311,7 @@
 </template>
 
 <script>
+import { captureException } from '@sentry/vue';
 import { createStudyMilestones } from '../analytics';
 import { claimDailyGoalBonus, fetchAllStudyCards, fetchDeck, fetchDeckList, fetchDeckNoteModelCss, fetchFreeStudyQuota, fetchMediaUrlsForFiles, fetchUserProfile, incrementFreeStudyQuota, deleteDeckCard, moveCardToAnotherDeck, moveCardToSubdeck, requestCardTts, submitReview, updateUserProfileAnswerFeedback } from '../api/mopiq';
 import { dailyGoalBonusExp, isSameAnkiDay } from '../profile/dailyGoal';
@@ -388,13 +398,17 @@ import CustomStudySetup from './CustomStudySetup.vue';
 import StudyResults from './StudyResults.vue';
 
 const STREAK_MILESTONES = new Set([3, 7, 14, 30, 100]);
-const sharedStudyTtsCache = createCardTtsCache(requestCardTts);
+const sharedStudyTtsCache = createCardTtsCache(requestCardTts, {
+  getAccountScope: () => getCurrentUser()?.supabaseUid || '',
+});
 
 export default {
   name: 'StudySessionPage',
   components: {
     CardEditor,
     CustomStudyResults,
+    CustomStudySetup,
+    StudyResults,
     StudyTutorial,
     EnjoyPrompt,
     AskAISheet,
@@ -422,6 +436,10 @@ export default {
       streakCelebration: null,
       streakMilestone: null,
       studyMoreOpen: false,
+      openingStudyMore: false,
+      startingStudyMore: false,
+      studyMoreRequestId: 0,
+      studyMoreError: '',
       tutorialOpen: false,
       enjoyOpen: false,
       enjoyHandled: false,
@@ -537,6 +555,12 @@ export default {
     },
     currentStreak() {
       return Number(this.streakCelebration?.count || streakSnapshot.value?.state?.current_streak || 0);
+    },
+    showEmptyDone() {
+      return this.done && !this.customMode && this.studiedUnique === 0 && this.sessionAnswers.length === 0;
+    },
+    showTopBar() {
+      return Boolean(this.loadError || !this.done || this.showEmptyDone);
     },
     timerLabel() {
       return formatStudyTimer(this.elapsedSeconds);
@@ -789,23 +813,43 @@ export default {
       this.queue?.recordCard?.(card);
     },
     async openStudyMore() {
-      if (this.leaving || !this.deck?.canStudy) return;
+      if (this.leaving || this.openingStudyMore || this.startingStudyMore || !this.deck?.canStudy) return;
+      this.studyMoreError = '';
       if (this.reviewSync?.pendingCount()) {
-        await Promise.race([
-          this.reviewSync.flush(),
-          new Promise((resolve) => setTimeout(resolve, 4000)),
-        ]);
+        this.openingStudyMore = true;
+        try {
+          await Promise.race([
+            this.reviewSync.flush(),
+            new Promise((resolve) => setTimeout(resolve, 4000)),
+          ]);
+        } finally {
+          this.openingStudyMore = false;
+        }
+        if (this.reviewSync?.pendingCount()) {
+          this.studyMoreError = this.$t('study.retrySave');
+          return;
+        }
       }
       this.studyMoreOpen = true;
     },
     async startStudyMore(snapshotId) {
       this.studyMoreOpen = false;
-      if (!this.deck || !snapshotId) return;
+      this.studyMoreError = '';
+      if (this.leaving || this.startingStudyMore || !this.deck || !snapshotId) return;
+      const requestId = ++this.studyMoreRequestId;
+      this.startingStudyMore = true;
       try {
         const ids = readCustomStudySnapshot(sessionStorage, snapshotId, this.sessionOwner, this.deck.id);
         if (!ids?.length) return;
         const cards = await fetchCustomStudyCards(this.deck.id, ids);
-        if (this.sessionOwner !== getCurrentUser()?.supabaseUid) return;
+        if (
+          !this.studyViewActive
+          || this.leaving
+          || requestId !== this.studyMoreRequestId
+          || this.sessionOwner !== getCurrentUser()?.supabaseUid
+        ) {
+          return;
+        }
         this.customMode = true;
         this.customResults = [];
         this.sessionAnswers = [];
@@ -819,8 +863,15 @@ export default {
         this.queue = createCustomStudyQueue(cards);
         this.nextCard();
         this.resumeTimer();
-      } catch {
-        this.loadError = this.$t('customStudy.error');
+      } catch (error) {
+        if (this.studyViewActive && requestId === this.studyMoreRequestId) {
+          captureException(error);
+          this.studyMoreError = this.$t('customStudy.error');
+        }
+      } finally {
+        if (requestId === this.studyMoreRequestId) {
+          this.startingStudyMore = false;
+        }
       }
     },
     async retryCustomCards() {
@@ -1369,6 +1420,16 @@ export default {
     onKey(event) {
       if (isKeyboardEvidence(event)) this.keyboardAvailable = true;
       if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || isTypingTarget(event.target)) return;
+      if (this.checkpointOpen) {
+        if (this.leaving || this.limitReached || this.loading
+            || this.askAiOpen || this.enjoyOpen || this.menuOpen || this.sheetOpen) return;
+        const action = matchActionInBindings(event, this.controls.keyboard, STUDY_KEYBOARD_ACTIONS);
+        if (action && !event.repeat && actionContinuesCheckpoint(action)) {
+          event.preventDefault();
+          this.continueAfterCheckpoint();
+        }
+        return;
+      }
       if (this.done && !this.customMode && !this.leaving && !this.goalReachedOpen
           && !this.studyMoreOpen && !this.enjoyOpen) {
         if (!event.repeat && (event.key === 'Enter' || event.key === 'Escape')) {
@@ -1382,13 +1443,6 @@ export default {
           || this.askAiOpen || this.enjoyOpen || this.menuOpen || this.sheetOpen) return;
       const action = matchActionInBindings(event, this.controls.keyboard, STUDY_KEYBOARD_ACTIONS);
       if (!action) return;
-      if (this.checkpointOpen) {
-        if (!event.repeat && actionContinuesCheckpoint(action)) {
-          event.preventDefault();
-          this.continueAfterCheckpoint();
-        }
-        return;
-      }
       if (this.writing && action !== 'typeAnswer') return;
       if (action !== 'typeAnswer' && event.target?.closest?.('button, a, [role="button"]')) return;
       if (action === 'scrollUp' || action === 'scrollDown') {
@@ -1411,17 +1465,21 @@ export default {
         return;
       }
       if (!pressed) return;
-      if (this.done || this.leaving || this.limitReached || this.loading || !this.current
-          || this.askAiOpen || this.enjoyOpen || this.menuOpen || this.sheetOpen || this.writing) return;
-      const now = Date.now();
-      if (now - this.lastGamepadActionAt < 200) return;
       if (this.checkpointOpen) {
+        if (this.leaving || this.limitReached || this.loading
+            || this.askAiOpen || this.enjoyOpen || this.menuOpen || this.sheetOpen || this.writing) return;
+        const now = Date.now();
+        if (now - this.lastGamepadActionAt < 200) return;
         if (actionContinuesCheckpoint(action)) {
           this.lastGamepadActionAt = now;
           this.continueAfterCheckpoint();
         }
         return;
       }
+      if (this.done || this.leaving || this.limitReached || this.loading || !this.current
+          || this.askAiOpen || this.enjoyOpen || this.menuOpen || this.sheetOpen || this.writing) return;
+      const now = Date.now();
+      if (now - this.lastGamepadActionAt < 200) return;
       if (this.dispatchStudyControlAction(action)) {
         this.lastGamepadActionAt = now;
       }

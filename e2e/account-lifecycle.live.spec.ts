@@ -69,7 +69,7 @@ test('new visitor signs up, completes first-use study, and deletes their account
     await expect(tutorial).toHaveCount(0);
     await page.getByRole('button', { name: /Show answer$/ }).click();
     await page.locator('button.grade.easy').click();
-    await expect(page.getByRole('heading', { name: 'You’re done for now', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Session complete', exact: true })).toBeVisible();
     await testInfo.attach('first-study-complete', { body: await page.screenshot(), contentType: 'image/png' });
     await page.getByRole('button', { name: 'Close study', exact: true }).click();
     await expect(page.getByRole('heading', { name: deckName, exact: true })).toBeVisible();
