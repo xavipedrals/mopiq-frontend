@@ -94,7 +94,7 @@ function localAnkiStudyDay(now = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-async function createDisposablePremiumProdUser() {
+async function createDisposablePremiumProdUser(requirePremium: boolean) {
   const email = `mopiq-e2e-day-web-${Date.now()}-${randomUUID().slice(0, 8)}@example.com`;
   const password = `Pw!${randomUUID()}a9`;
   const name = 'Premium Day Web';
@@ -161,27 +161,31 @@ async function createDisposablePremiumProdUser() {
     throw new Error(`profile-sync failed (${syncRes.status}): ${await syncRes.text()}`);
   }
 
-  const grant = await grantPremiumEntitlement(fb.localId, sbHeaders);
+  let revokeGrant = async () => {};
+  if (requirePremium) {
+    const grant = await grantPremiumEntitlement(fb.localId, sbHeaders);
+    revokeGrant = grant.revoke;
 
-  await expect
-    .poll(
-      async () => {
-        const pRes = await fetch(`${SUPABASE_URL}/functions/v1/get_user_profile`, { method: 'GET', headers: sbHeaders });
-        if (!pRes.ok) return false;
-        const data = (await pRes.json()) as { has_paid_access?: boolean };
-        return data.has_paid_access === true;
-      },
-      { timeout: 30_000, intervals: [1000, 1500, 2000] },
-    )
-    .toBe(true);
+    await expect
+      .poll(
+        async () => {
+          const pRes = await fetch(`${SUPABASE_URL}/functions/v1/get_user_profile`, { method: 'GET', headers: sbHeaders });
+          if (!pRes.ok) return false;
+          const data = (await pRes.json()) as { has_paid_access?: boolean };
+          return data.has_paid_access === true;
+        },
+        { timeout: 30_000, intervals: [1000, 1500, 2000] },
+      )
+      .toBe(true);
 
-  const studyDay = localAnkiStudyDay();
-  const qRes = await fetch(
-    `${SUPABASE_URL}/functions/v1/free_study_quota?studyDay=${encodeURIComponent(studyDay)}`,
-    { method: 'GET', headers: sbHeaders },
-  );
-  const qData = (await qRes.json()) as { unlimited?: boolean };
-  expect(qData.unlimited, 'Premium user must have unlimited study quota').toBe(true);
+    const studyDay = localAnkiStudyDay();
+    const qRes = await fetch(
+      `${SUPABASE_URL}/functions/v1/free_study_quota?studyDay=${encodeURIComponent(studyDay)}`,
+      { method: 'GET', headers: sbHeaders },
+    );
+    const qData = (await qRes.json()) as { unlimited?: boolean };
+    expect(qData.unlimited, 'Premium user must have unlimited study quota').toBe(true);
+  }
 
   return {
     email,
@@ -191,7 +195,7 @@ async function createDisposablePremiumProdUser() {
     supabaseUid: session.supabase_uid,
     supabaseToken: session.access_token,
     sbHeaders,
-    revokeGrant: grant.revoke,
+    revokeGrant,
   };
 }
 
@@ -303,9 +307,12 @@ test('Prod Premium Full Study Day -> Daily Goal Achieved -> Session Complete (We
     'Production premium study day E2E only; run with E2E_PREMIUM_STUDY_DAY_PROD=1.',
   );
 
-  const user = await createDisposablePremiumProdUser();
+  const CARD_COUNT = Math.max(1, Number(process.env.MOPIQ_E2E_CARD_COUNT || '16'));
+  const REQUIRE_PREMIUM = CARD_COUNT > 12;
+  const MIN_REVIEWS = CARD_COUNT * 2;
+  const MIN_CHECKPOINTS = Math.floor((MIN_REVIEWS - 1) / 10);
+  const user = await createDisposablePremiumProdUser(REQUIRE_PREMIUM);
   let deckId = '';
-  const CARD_COUNT = 16; // 16 new cards * 2 Good learning steps = 32 reviews (> 30 free daily cap)
 
   try {
     const seeded = await seedStudyDayDeck(user.sbHeaders, CARD_COUNT);
@@ -371,8 +378,8 @@ test('Prod Premium Full Study Day -> Daily Goal Achieved -> Session Complete (We
         await page.waitForTimeout(300);
       }
 
-      expect(graded, 'Premium user must grade > 30 reviews across the full study day').toBeGreaterThanOrEqual(32);
-      expect(checkpointsDismissed, 'Should pass through all 3 study checkpoints (every 10 reviews)').toBeGreaterThanOrEqual(3);
+      expect(graded, `User must grade >= ${MIN_REVIEWS} reviews across the study day`).toBeGreaterThanOrEqual(MIN_REVIEWS);
+      expect(checkpointsDismissed, `Should pass through >= ${MIN_CHECKPOINTS} study checkpoints`).toBeGreaterThanOrEqual(MIN_CHECKPOINTS);
       await expect(goalModal, 'Daily goal achieved modal must appear on day completion').toBeVisible({ timeout: 15_000 });
       await expect(goalModal).toContainText('Daily goal achieved');
       await expect(goalModal).toContainText('Memory locked in');
@@ -386,9 +393,12 @@ test('Prod Premium Full Study Day -> Daily Goal Achieved -> Session Complete (We
     await test.step('3. Claim bonus -> reach Session complete & verify Supabase persistence', async () => {
       await page.getByTestId('goal-reached-claim').click();
       await expect(page.getByTestId('goal-reached-modal')).toBeHidden({ timeout: 15_000 });
-      await expect(page.locator('.done')).toBeVisible({ timeout: 15_000 });
-      await expect(page.locator('.done')).toContainText(/done for now/i);
-      await page.waitForTimeout(1000);
+      const resultsScreen = page.getByTestId('study-results');
+      await expect(resultsScreen).toBeVisible({ timeout: 15_000 });
+      await expect(resultsScreen).toContainText(/Session complete/i);
+      await expect(resultsScreen).toContainText(/Daily goal cleared/i);
+      await expect(page.getByTestId('study-results-streak')).toBeVisible({ timeout: 15_000 });
+      await page.waitForTimeout(3000);
       await testInfo.attach('web-prod-session-complete', { body: await page.screenshot(), contentType: 'image/png' });
 
       // Verify profile-sync persisted +15 EXP (165 -> 180) and last_daily_bonus_claimed in prod Supabase.

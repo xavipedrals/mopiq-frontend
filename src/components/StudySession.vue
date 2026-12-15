@@ -1,7 +1,7 @@
 <template>
   <div class="shell study-shell" :class="{ 'custom-results-shell': customMode && done }">
     <div class="container-xl">
-      <div v-if="!(customMode && done)" class="top">
+      <div v-if="!done" class="top">
         <button
           type="button"
           class="study-close glass-action glass-action--icon"
@@ -85,11 +85,20 @@
         @edit="onCustomResultEdited"
         @remove="customResults = customResults.filter(result => result.id !== $event)"
       />
-      <div v-else-if="done" class="done">
-        <h1>{{ $t('study.doneTitle') }}</h1>
-        <p>{{ $t('study.doneBody') }}</p>
-        <button type="button" class="mopiq-btn" :disabled="leaving" @click="requestLeave">{{ leaving ? $t('study.saving') : $t('study.backToDeck') }}</button>
-      </div>
+      <StudyResults
+        v-else-if="done"
+        :answers="sessionAnswers"
+        :unique-studied="studiedUnique"
+        :elapsed-seconds="elapsedSeconds"
+        :deck-title="deck?.name || ''"
+        :current-streak="currentStreak"
+        :streak-milestone="streakMilestone"
+        :can-study-more="Boolean(deck?.canStudy)"
+        :show-keyboard-hints="keyboardAvailable"
+        :leaving="leaving"
+        @done="requestLeave"
+        @study-more="openStudyMore"
+      />
       <div v-else-if="current" class="board">
         <div class="card-stage">
           <StudyAnswerToast
@@ -218,6 +227,13 @@
         :busy="goalReachedClaiming"
         @claim="claimDailyBonus"
       />
+      <CustomStudySetup
+        v-if="deck"
+        :open="studyMoreOpen"
+        :deck="deck"
+        @dismiss="studyMoreOpen = false"
+        @start="startStudyMore"
+      />
       <StudyPickerSheet
         :open="folderPickerOpen"
         :title="$t('study.moveToFolder')"
@@ -290,7 +306,7 @@ import { createStudyMilestones } from '../analytics';
 import { claimDailyGoalBonus, fetchAllStudyCards, fetchDeck, fetchDeckList, fetchDeckNoteModelCss, fetchFreeStudyQuota, fetchMediaUrlsForFiles, fetchUserProfile, incrementFreeStudyQuota, deleteDeckCard, moveCardToAnotherDeck, moveCardToSubdeck, requestCardTts, submitReview, updateUserProfileAnswerFeedback } from '../api/mopiq';
 import { dailyGoalBonusExp, isSameAnkiDay } from '../profile/dailyGoal';
 import { fetchCustomStudyCards } from '../api/customStudy';
-import { refreshStudyStreak } from '../api/studyStreak';
+import { refreshStudyStreak, streakSnapshot } from '../api/studyStreak';
 import { createCustomStudyQueue, readCustomStudySnapshot } from '../study/customStudy';
 import { applyFilteredAnswer, filteredPreviewIntervals } from '../study/filteredScheduling';
 import { tutorialCompleted, completeTutorial } from '../study/studyTips';
@@ -368,7 +384,10 @@ import TablerIcon from './TablerIcon.vue';
 
 import { GRADE_BUTTONS } from '../study/gradeIcons';
 import CustomStudyResults from './CustomStudyResults.vue';
+import CustomStudySetup from './CustomStudySetup.vue';
+import StudyResults from './StudyResults.vue';
 
+const STREAK_MILESTONES = new Set([3, 7, 14, 30, 100]);
 const sharedStudyTtsCache = createCardTtsCache(requestCardTts);
 
 export default {
@@ -401,6 +420,8 @@ export default {
       sessionOwner: null,
       studyViewActive: true,
       streakCelebration: null,
+      streakMilestone: null,
+      studyMoreOpen: false,
       tutorialOpen: false,
       enjoyOpen: false,
       enjoyHandled: false,
@@ -513,6 +534,9 @@ export default {
     elapsedSeconds() {
       const running = this.sessionStartedAt ? Date.now() - this.sessionStartedAt : 0;
       return Math.floor((this.sessionElapsedMs + running) / 1000) + (this.timerTick * 0);
+    },
+    currentStreak() {
+      return Number(this.streakCelebration?.count || streakSnapshot.value?.state?.current_streak || 0);
     },
     timerLabel() {
       return formatStudyTimer(this.elapsedSeconds);
@@ -763,6 +787,41 @@ export default {
     onCustomResultEdited(card) {
       this.customResults = this.customResults.map(result => result.id === card.id ? { ...result, card: { ...result.card, ...card } } : result);
       this.queue?.recordCard?.(card);
+    },
+    async openStudyMore() {
+      if (this.leaving || !this.deck?.canStudy) return;
+      if (this.reviewSync?.pendingCount()) {
+        await Promise.race([
+          this.reviewSync.flush(),
+          new Promise((resolve) => setTimeout(resolve, 4000)),
+        ]);
+      }
+      this.studyMoreOpen = true;
+    },
+    async startStudyMore(snapshotId) {
+      this.studyMoreOpen = false;
+      if (!this.deck || !snapshotId) return;
+      try {
+        const ids = readCustomStudySnapshot(sessionStorage, snapshotId, this.sessionOwner, this.deck.id);
+        if (!ids?.length) return;
+        const cards = await fetchCustomStudyCards(this.deck.id, ids);
+        if (this.sessionOwner !== getCurrentUser()?.supabaseUid) return;
+        this.customMode = true;
+        this.customResults = [];
+        this.sessionAnswers = [];
+        this.studiedUnique = 0;
+        this.streakMilestone = null;
+        this.skippedCustomCards = Math.max(0, ids.length - cards.length);
+        this.uniqueTotal = cards.length;
+        this.sessionElapsedMs = 0;
+        this.done = false;
+        this.showCheckpoints = false;
+        this.queue = createCustomStudyQueue(cards);
+        this.nextCard();
+        this.resumeTimer();
+      } catch {
+        this.loadError = this.$t('customStudy.error');
+      }
     },
     async retryCustomCards() {
       if (this.retryingCustom || this.leaving) return;
@@ -1125,11 +1184,14 @@ export default {
       const card = this.queue.pop();
       this.remaining = this.queue.remaining();
       if (!card) {
-        if (this.customMode) this.pauseTimer();
+        this.pauseTimer();
         this.done = true;
         this.current = null;
         if (!this.customMode && !this.limitReached && this.studiedUnique > 0) {
           void this.maybeOpenDailyGoalReached();
+          if (!this.currentStreak) {
+            void this.reviewSync?.flush?.().then(() => refreshStudyStreak()).catch(() => {});
+          }
         }
         return;
       }
@@ -1250,6 +1312,9 @@ export default {
           if (getCurrentUser()?.supabaseUid === owner) acknowledge(previous.id);
         },
         onStreakCelebration: (celebration) => {
+          if (getCurrentUser()?.supabaseUid === owner && STREAK_MILESTONES.has(celebration.count)) {
+            this.streakMilestone = celebration.count;
+          }
           if (this.studyViewActive && !this.leaving && !this.sheetOpen &&
               !this.menuOpen && !this.checkpointOpen && getCurrentUser()?.supabaseUid === owner) {
             this.streakCelebration = { ...celebration, reviewedAt: reviewedAt.getTime() };
@@ -1304,6 +1369,15 @@ export default {
     onKey(event) {
       if (isKeyboardEvidence(event)) this.keyboardAvailable = true;
       if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || isTypingTarget(event.target)) return;
+      if (this.done && !this.customMode && !this.leaving && !this.goalReachedOpen
+          && !this.studyMoreOpen && !this.enjoyOpen) {
+        if (!event.repeat && (event.key === 'Enter' || event.key === 'Escape')) {
+          if (event.key === 'Enter' && event.target?.closest?.('button, a, [role="button"]')) return;
+          event.preventDefault();
+          this.requestLeave();
+        }
+        return;
+      }
       if (this.done || this.leaving || this.limitReached || this.loading || !this.current
           || this.askAiOpen || this.enjoyOpen || this.menuOpen || this.sheetOpen) return;
       const action = matchActionInBindings(event, this.controls.keyboard, STUDY_KEYBOARD_ACTIONS);
