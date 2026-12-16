@@ -20,7 +20,14 @@
           </button>
         </header>
         <div class="options">
-          <button type="button" class="option-wrap" :disabled="busy" @click="$emit('study')">
+          <button
+            ref="optStudy"
+            type="button"
+            class="option-wrap"
+            :class="{ 'is-nav-focused': focusedOption === 'study' }"
+            :disabled="busy"
+            @click="onClickOption('study')"
+          >
             <span class="banner">{{ $t('deck.studyBanner') }}</span>
             <span class="option study">
               <span class="copy">
@@ -30,7 +37,14 @@
               <img src="/study/study-spaced-rep.png" alt="">
             </span>
           </button>
-          <button type="button" class="option-wrap" :disabled="busy" @click="$emit('quiz')">
+          <button
+            ref="optQuiz"
+            type="button"
+            class="option-wrap"
+            :class="{ 'is-nav-focused': focusedOption === 'quiz' }"
+            :disabled="busy"
+            @click="onClickOption('quiz')"
+          >
             <span class="option quiz">
               <span class="copy">
                 <strong>{{ $t('deck.takeQuiz') }}</strong>
@@ -39,7 +53,23 @@
               <img src="/study/start-quiz.png" alt="">
             </span>
           </button>
-          <button v-if="customEnabled" type="button" class="option-wrap" :disabled="busy" @click="$emit('custom')"><span class="option custom"><span class="copy"><strong>{{ $t('customStudy.title') }}</strong><small>{{ $t('customStudy.buttonBody') }}</small></span><img src="/study/study-custom.png" srcset="/study/study-custom@2x.png 2x, /study/study-custom@3x.png 3x" alt=""></span></button>
+          <button
+            v-if="customEnabled"
+            ref="optCustom"
+            type="button"
+            class="option-wrap"
+            :class="{ 'is-nav-focused': focusedOption === 'custom' }"
+            :disabled="busy"
+            @click="onClickOption('custom')"
+          >
+            <span class="option custom">
+              <span class="copy">
+                <strong>{{ $t('customStudy.title') }}</strong>
+                <small>{{ $t('customStudy.buttonBody') }}</small>
+              </span>
+              <img src="/study/study-custom.png" srcset="/study/study-custom@2x.png 2x, /study/study-custom@3x.png 3x" alt="">
+            </span>
+          </button>
         </div>
       </section>
     </div>
@@ -48,6 +78,15 @@
 
 <script>
 import { dialogFocus } from '../dialogFocus';
+import {
+  DECK_NAV_ACTIONS,
+  deckNavGamepadActionForButton,
+  matchActionInBindings,
+  readStudyControls,
+  stepStudyModeOption,
+  subscribeStudyControls,
+} from '../study/studyControls';
+import { registerGamepadHandler } from '../study/gamepadService';
 
 export default {
   directives: { dialogFocus },
@@ -57,12 +96,135 @@ export default {
     title: { type: String, default: '' },
     busy: { type: Boolean, default: false },
     customEnabled: { type: Boolean, default: import.meta.env.VITE_CUSTOM_STUDY_ENABLED !== 'false' },
+    initialFocusedOption: { type: String, default: null },
   },
   emits: ['dismiss', 'study', 'quiz', 'custom'],
+  data() {
+    return {
+      focusedOption: null,
+      controls: readStudyControls(),
+      openedAt: 0,
+      lastActionAt: 0,
+    };
+  },
+  computed: {
+    availableOptions() {
+      return this.customEnabled ? ['study', 'quiz', 'custom'] : ['study', 'quiz'];
+    },
+  },
+  watch: {
+    open: {
+      immediate: true,
+      handler(isOpen) {
+        if (isOpen) {
+          this.openedAt = Date.now();
+          this.focusedOption = this.initialFocusedOption && this.availableOptions.includes(this.initialFocusedOption)
+            ? this.initialFocusedOption
+            : null;
+          this.attachInputListeners();
+        } else {
+          this.focusedOption = null;
+          this.detachInputListeners();
+        }
+      },
+    },
+  },
+  mounted() {
+    this.unsubControls = subscribeStudyControls((next) => {
+      this.controls = next;
+    });
+    if (this.open) {
+      this.attachInputListeners();
+    }
+  },
+  beforeUnmount() {
+    this.detachInputListeners();
+    this.unsubControls?.();
+  },
   methods: {
     onCancel() {
       if (this.busy) return;
       this.$emit('dismiss');
+    },
+    onClickOption(option) {
+      this.focusedOption = null;
+      this.activateOption(option);
+    },
+    activateOption(option) {
+      if (this.busy) return;
+      if (option === 'study') this.$emit('study');
+      else if (option === 'quiz') this.$emit('quiz');
+      else if (option === 'custom' && this.customEnabled) this.$emit('custom');
+    },
+    attachInputListeners() {
+      if (!this.onKeyBound) {
+        this.onKeyBound = (event) => this.onKey(event);
+        window.addEventListener('keydown', this.onKeyBound, true);
+      }
+      if (!this.unregisterGamepad) {
+        this.unregisterGamepad = registerGamepadHandler((buttonId, pressed) => {
+          this.onGamepadButton(buttonId, pressed);
+        });
+      }
+    },
+    detachInputListeners() {
+      if (this.onKeyBound) {
+        window.removeEventListener('keydown', this.onKeyBound, true);
+        this.onKeyBound = null;
+      }
+      if (this.unregisterGamepad) {
+        this.unregisterGamepad();
+        this.unregisterGamepad = null;
+      }
+    },
+    onKey(event) {
+      if (!this.open || this.busy || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+      if (event.key === 'Tab') {
+        this.focusedOption = null;
+        return;
+      }
+      const action = matchActionInBindings(event, this.controls.deckNavigationKeyboard, DECK_NAV_ACTIONS);
+      if (!action) return;
+      if (action === 'openOrStudy' && !this.focusedOption && event.target?.closest?.('button')) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.repeat && (action === 'openOrStudy' || action === 'back')) return;
+      this.handleNavigationAction(action, 80);
+    },
+    onGamepadButton(buttonId, pressed) {
+      if (!pressed || !this.open || this.busy) return;
+      const action = deckNavGamepadActionForButton(
+        this.controls.deckNavigationGamepad,
+        this.controls.gamepad?.isEnabled,
+        buttonId,
+      );
+      if (!action) return;
+      this.handleNavigationAction(action, 150);
+    },
+    handleNavigationAction(action, minInterval) {
+      const now = Date.now();
+      if (now - this.lastActionAt < minInterval) return;
+      if ((action === 'openOrStudy' || action === 'back') && now - this.openedAt < 150) return;
+      this.lastActionAt = now;
+      if (action === 'previousDeck') {
+        this.focusedOption = stepStudyModeOption('previous', this.availableOptions, this.focusedOption);
+        this.scrollFocusedIntoView();
+      } else if (action === 'nextDeck') {
+        this.focusedOption = stepStudyModeOption('next', this.availableOptions, this.focusedOption);
+        this.scrollFocusedIntoView();
+      } else if (action === 'openOrStudy') {
+        this.activateOption(this.focusedOption || 'study');
+      } else if (action === 'back') {
+        this.onCancel();
+      }
+    },
+    scrollFocusedIntoView() {
+      this.$nextTick(() => {
+        const refMap = { study: this.$refs.optStudy, quiz: this.$refs.optQuiz, custom: this.$refs.optCustom };
+        refMap[this.focusedOption]?.scrollIntoView?.({ block: 'nearest' });
+      });
     },
   },
 };
@@ -232,6 +394,10 @@ html[data-theme="dark"] .option.custom { background:#30240F; border-color:#854D0
 html[data-theme="dark"] .option.custom .copy strong { color:#FEF3C7; }
 html[data-theme="dark"] .option.custom .copy small { color:#FCD34D; }
 .option-wrap:focus-visible,.sheet-close:focus-visible { outline:3px solid var(--blue-button); outline-offset:4px; }
+.option-wrap.is-nav-focused .option {
+  border-color: var(--blue-button);
+  box-shadow: 0 0 0 2px var(--blue-button), 0 6px 18px color-mix(in srgb, var(--blue-button) 32%, transparent);
+}
 @media(max-width:420px) {
   .options { padding-inline:16px; }
   .copy { padding:22px 16px; padding-inline-end:4px; }

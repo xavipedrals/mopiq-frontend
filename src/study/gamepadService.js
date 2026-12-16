@@ -1,9 +1,9 @@
 // Web Gamepad API observer mirroring iOS GamepadInputService.swift:
-// - Routes button press/release events to Settings monitors (highest priority)
-//   or the active Study / Card Viewer handler stack.
+// - Routes button press/release events by priority:
+//   Settings monitors > Study / Card Viewer / Study Sheet handlers > Deck Navigation handlers.
 // - Applies hysteresis to analog triggers (>= 0.5 press, <= 0.25 release).
 // - Polls via requestAnimationFrame only while a controller is connected and
-//   at least one handler or settings monitor is registered.
+//   at least one handler, navigation handler, or settings monitor is registered.
 
 import { GAMEPAD_BUTTONS } from './studyControls.js';
 
@@ -12,6 +12,7 @@ const TRIGGER_RELEASE_THRESHOLD = 0.25;
 
 let nextId = 1;
 const handlers = [];
+const navigationHandlers = [];
 const settingsMonitors = [];
 const statusSubscribers = new Set();
 const pressedStateByPad = new Map();
@@ -56,6 +57,12 @@ function dispatchButton(buttonId, pressed) {
   if (handlers.length > 0) {
     const top = handlers[handlers.length - 1];
     try { top.fn(buttonId, pressed); } catch { /* ignore */ }
+    return;
+  }
+  for (let i = navigationHandlers.length - 1; i >= 0; i -= 1) {
+    try {
+      if (navigationHandlers[i].fn(buttonId, pressed) === true) return;
+    } catch { /* ignore */ }
   }
 }
 
@@ -95,13 +102,17 @@ function pollOnce() {
   notifyStatus();
 }
 
+function hasActiveConsumers() {
+  return handlers.length > 0 || navigationHandlers.length > 0 || settingsMonitors.length > 0;
+}
+
 function syncLoop() {
-  const shouldPoll = (handlers.length > 0 || settingsMonitors.length > 0) && readConnectedGamepads().length > 0;
+  const shouldPoll = hasActiveConsumers() && readConnectedGamepads().length > 0;
   if (shouldPoll && rafId == null && typeof requestAnimationFrame === 'function') {
     const step = () => {
       rafId = null;
       pollOnce();
-      if ((handlers.length > 0 || settingsMonitors.length > 0) && readConnectedGamepads().length > 0) {
+      if (hasActiveConsumers() && readConnectedGamepads().length > 0) {
         rafId = requestAnimationFrame(step);
       }
     };
@@ -147,6 +158,18 @@ export function registerGamepadHandler(fn) {
   return () => {
     const idx = handlers.findIndex((item) => item.id === id);
     if (idx >= 0) handlers.splice(idx, 1);
+    syncLoop();
+  };
+}
+
+export function registerGamepadNavigationHandler(fn) {
+  ensureWindowEvents();
+  const id = nextId++;
+  navigationHandlers.push({ id, fn });
+  syncLoop();
+  return () => {
+    const idx = navigationHandlers.findIndex((item) => item.id === id);
+    if (idx >= 0) navigationHandlers.splice(idx, 1);
     syncLoop();
   };
 }

@@ -265,6 +265,7 @@ import { backHtml, cardDocument, frontHtml, preloadCardImageUrls, revealIoEnhanc
 import { cardEditableOnWeb, extractMediaFilenames } from '../study/cardFields';
 import {
   cardViewerShortcutAction,
+  isCardViewerTypingTarget,
   readShowAnswers,
   relativeReviewLabel,
   usesWideCardViewer,
@@ -273,7 +274,10 @@ import {
   writeShowAnswers,
 } from '../study/cardViewer';
 import {
+  DECK_NAV_ACTIONS,
   cardViewerGamepadActionForButton,
+  deckNavGamepadActionForButton,
+  matchActionInBindings,
   readStudyControls,
   subscribeStudyControls,
 } from '../study/studyControls';
@@ -470,7 +474,19 @@ export default {
         showAnswers: this.showAnswers,
         bindings: this.controls.cardViewerKeyboard,
       });
-      if (!action) return;
+      if (!action) {
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229
+            || isCardViewerTypingTarget(event.target)) {
+          return;
+        }
+        const navAction = matchActionInBindings(event, this.controls.deckNavigationKeyboard, DECK_NAV_ACTIONS);
+        if (navAction === 'back') {
+          event.preventDefault();
+          if (this.menuOpen) this.closeMenu();
+          else this.dismiss();
+        }
+        return;
+      }
       if (action === 'closeMenu') {
         event.preventDefault();
         this.closeMenu();
@@ -535,14 +551,27 @@ export default {
         this.controls.gamepad?.isEnabled,
         buttonId,
       );
-      if (!action) return;
-      if (action === 'showAnswer' && this.showAnswers) return;
-      const now = Date.now();
-      if (now - this.lastGamepadActionAt < 150) return;
-      this.lastGamepadActionAt = now;
-      if (action === 'previousCard') this.step(-1);
-      else if (action === 'nextCard') this.step(1);
-      else if (action === 'showAnswer') this.toggleSide();
+      if (action) {
+        if (action === 'showAnswer' && this.showAnswers) return;
+        const now = Date.now();
+        if (now - this.lastGamepadActionAt < 150) return;
+        this.lastGamepadActionAt = now;
+        if (action === 'previousCard') this.step(-1);
+        else if (action === 'nextCard') this.step(1);
+        else if (action === 'showAnswer') this.toggleSide();
+        return;
+      }
+      const navAction = deckNavGamepadActionForButton(
+        this.controls.deckNavigationGamepad,
+        this.controls.gamepad?.isEnabled,
+        buttonId,
+      );
+      if (navAction === 'back') {
+        const now = Date.now();
+        if (now - this.lastGamepadActionAt < 150) return;
+        this.lastGamepadActionAt = now;
+        this.dismiss();
+      }
     },
     hasBlockingModal() {
       const root = this.$refs.root;

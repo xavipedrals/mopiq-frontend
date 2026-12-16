@@ -169,7 +169,8 @@
               v-for="folder in visibleFolders"
               :key="`folder:${folder.id}`"
               class="library-folder-row"
-              :class="{ 'is-drop-target': dropFolderId === folder.id }"
+              :class="{ 'is-drop-target': dropFolderId === folder.id, 'is-nav-focused': focusedNavItem === `folder:${folder.id}` }"
+              :data-nav-key="`folder:${folder.id}`"
               :data-testid="`library-folder-${folder.id}`"
               @contextmenu.prevent="openFolderMenu(folder, $event)"
               @dragover.prevent="onFolderDragOver(folder)"
@@ -228,7 +229,12 @@
               </div>
               <div
                 class="deck-row-shell"
-                :class="{ selected: selectedDeckId === deck.id, dragging: dragDeckId === deck.id }"
+                :class="{
+                  selected: selectedDeckId === deck.id,
+                  dragging: dragDeckId === deck.id,
+                  'is-nav-focused': focusedNavItem === `deck:${deck.id}`,
+                }"
+                :data-nav-key="`deck:${deck.id}`"
                 :draggable="hasFolders && !libraryBusy"
                 :data-testid="`library-deck-${deck.id}`"
                 @dragstart="onDeckDragStart(deck, $event)"
@@ -240,6 +246,7 @@
                   class="deck-row"
                   :class="{ selected: selectedDeckId === deck.id, generating: deck.generationPhase === 'active' }"
                   :aria-busy="deck.generationPhase === 'active' ? 'true' : undefined"
+                  @click="clearNavFocus"
                 >
                   <div
                     class="topic-icon"
@@ -420,6 +427,16 @@ import { getAvatarImageName, sidebarTablerIconUrl } from '../utils';
 import { getLevelAndPercentage } from '../profile/experience';
 import { isProfilePremium } from '../pricing/entitlements';
 import { APP_STORE_URL } from '../constants';
+import { isCardViewerTypingTarget } from '../study/cardViewer';
+import { registerGamepadNavigationHandler } from '../study/gamepadService';
+import {
+  DECK_NAV_ACTIONS,
+  deckNavGamepadActionForButton,
+  matchActionInBindings,
+  readStudyControls,
+  stepDeckNavFocus,
+  subscribeStudyControls,
+} from '../study/studyControls';
 
 const WIDE_SPLIT_QUERY = '(min-width: 900px)';
 
@@ -442,6 +459,14 @@ export default {
       refreshAppProfile: () => this.loadProfile(),
       setInspectorOpen: (open) => { this.inspectorOpen = Boolean(open); },
       openCreateDeck: () => { this.openAddDeckInFolder(); },
+      registerDeckDetailNav: (controller) => {
+        this.activeDeckDetailNav = controller;
+        return () => {
+          if (this.activeDeckDetailNav === controller) {
+            this.activeDeckDetailNav = null;
+          }
+        };
+      },
     };
   },
   data() {
@@ -476,6 +501,10 @@ export default {
       contextMenu: null,
       dragDeckId: null,
       dropFolderId: null,
+      focusedNavItem: null,
+      controls: readStudyControls(),
+      lastNavActionAt: 0,
+      activeDeckDetailNav: null,
     };
   },
   computed: {
@@ -575,10 +604,30 @@ export default {
       if ((this.pending || this.error) && this.decks.length === 0) return false;
       return this.visibleDecks.length === 0 && this.decks.length === 0;
     },
+    visibleNavItems() {
+      return [
+        ...this.visibleFolders.map((folder) => `folder:${folder.id}`),
+        ...this.visibleDecks.map((deck) => `deck:${deck.id}`),
+      ];
+    },
+    isSidebarNavVisible() {
+      return !this.isProfile && (this.wideSplit || this.isListRoute);
+    },
+    isDetailOnlyNavActive() {
+      return !this.wideSplit && !this.isListRoute && !this.isProfile && Boolean(this.selectedDeckId);
+    },
   },
   watch: {
     rootLibraryVisible(visible) {
       if (visible) this.trackHome();
+    },
+    visibleNavItems(items) {
+      if (this.focusedNavItem && !items.includes(this.focusedNavItem)) {
+        this.focusedNavItem = null;
+      }
+    },
+    isProfile(value) {
+      if (value) this.focusedNavItem = null;
     },
     selectedDeckId() {
       this.inspectorOpen = false;
@@ -612,11 +661,26 @@ export default {
       this.wideSplit = event.matches;
     };
     this.wideMedia.addEventListener('change', this.onWideChange);
+    this.unsubscribeControls = subscribeStudyControls((next) => {
+      this.controls = next;
+    });
+    this.onDeckNavKeyBound = (event) => this.onDeckNavKey(event);
+    window.addEventListener('keydown', this.onDeckNavKeyBound);
+    this.unregisterGamepadNav = registerGamepadNavigationHandler((buttonId, pressed) => (
+      this.onDeckNavGamepad(buttonId, pressed)
+    ));
     this.openFirstDeck();
   },
   beforeUnmount() {
     window.removeEventListener(ANALYTICS_CONSENT_EVENT, this.trackHome);
     this.wideMedia?.removeEventListener('change', this.onWideChange);
+    if (this.onDeckNavKeyBound) {
+      window.removeEventListener('keydown', this.onDeckNavKeyBound);
+      this.onDeckNavKeyBound = null;
+    }
+    this.unregisterGamepadNav?.();
+    this.unregisterGamepadNav = null;
+    this.unsubscribeControls?.();
     this.unsubscribeGenerations?.();
     this.stopGenerationPolling?.();
   },
@@ -795,8 +859,147 @@ export default {
     },
     openFolder(folderId) {
       this.contextMenu = null;
+      this.focusedNavItem = null;
       this.scopedFolderId = folderId || null;
       if (folderId) this.searchText = '';
+    },
+    clearNavFocus() {
+      this.focusedNavItem = null;
+    },
+    hasBlockingModalOrOverlay() {
+      return Boolean(
+        this.addOpen
+        || this.folderSheetOpen
+        || this.moveSheetOpen
+        || this.pendingDeleteFolder
+        || this.contextMenu
+        || this.inspectorOpen
+        || this.activeDeckDetailNav?.hasBlockingSubscreen?.()
+        || document.querySelector('[aria-modal="true"]')
+      );
+    },
+    onDeckNavKey(event) {
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229
+          || isCardViewerTypingTarget(event.target)) {
+        return;
+      }
+      if (this.isProfile || this.hasBlockingModalOrOverlay()) return;
+      if (!this.isSidebarNavVisible && !this.isDetailOnlyNavActive) return;
+      const action = matchActionInBindings(event, this.controls.deckNavigationKeyboard, DECK_NAV_ACTIONS);
+      if (!action) return;
+      if (action === 'openOrStudy') {
+        const target = event.target;
+        const isSidebarRow = Boolean(target?.closest?.('.deck-row, .library-folder-main'));
+        const isOtherInteractive = !isSidebarRow
+          && Boolean(target?.closest?.('button, a, [role="button"], [role="menuitem"], summary'));
+        if (isOtherInteractive) return;
+      }
+      if (event.repeat && (action === 'openOrStudy' || action === 'back')) {
+        event.preventDefault();
+        return;
+      }
+      if (this.dispatchDeckNavAction(action, 80)) {
+        event.preventDefault();
+      }
+    },
+    onDeckNavGamepad(buttonId, pressed) {
+      if (!pressed || this.isProfile || this.hasBlockingModalOrOverlay()) return false;
+      if (!this.isSidebarNavVisible && !this.isDetailOnlyNavActive) return false;
+      const action = deckNavGamepadActionForButton(
+        this.controls.deckNavigationGamepad,
+        this.controls.gamepad?.isEnabled,
+        buttonId,
+      );
+      if (!action) return false;
+      return this.dispatchDeckNavAction(action, 150);
+    },
+    dispatchDeckNavAction(action, minInterval) {
+      const now = Date.now();
+      if (now - this.lastNavActionAt < minInterval) return true;
+      if (this.isDetailOnlyNavActive) {
+        if (action === 'openOrStudy') {
+          this.lastNavActionAt = now;
+          return Boolean(this.activeDeckDetailNav?.openStudyFromControl?.());
+        }
+        if (action === 'back') {
+          this.lastNavActionAt = now;
+          this.$router.push(this.isPreview ? '/dev/split' : '/decks').catch(() => {});
+          return true;
+        }
+        return false;
+      }
+      if (!this.isSidebarNavVisible) return false;
+      if (action === 'previousDeck' || action === 'nextDeck') {
+        if (this.visibleNavItems.length === 0) return false;
+        this.lastNavActionAt = now;
+        const next = stepDeckNavFocus(
+          action === 'nextDeck' ? 'next' : 'previous',
+          this.visibleNavItems,
+          this.focusedNavItem,
+          this.wideSplit ? String(this.selectedDeckId || '') || null : null,
+        );
+        this.focusedNavItem = next;
+        this.scrollNavItemIntoView(next);
+        return true;
+      }
+      if (action === 'openOrStudy') {
+        this.lastNavActionAt = now;
+        return this.handleNavOpenOrStudy();
+      }
+      if (action === 'back') {
+        this.lastNavActionAt = now;
+        return this.handleNavBack();
+      }
+      return false;
+    },
+    handleNavOpenOrStudy() {
+      if (this.focusedNavItem) {
+        if (this.focusedNavItem.startsWith('folder:')) {
+          this.openFolder(this.focusedNavItem.slice('folder:'.length));
+          return true;
+        }
+        if (this.focusedNavItem.startsWith('deck:')) {
+          const deckId = this.focusedNavItem.slice('deck:'.length);
+          if (this.wideSplit && String(this.selectedDeckId) === deckId && this.activeDeckDetailNav) {
+            return Boolean(this.activeDeckDetailNav.openStudyFromControl());
+          }
+          this.$router.push(this.deckTo(deckId)).catch(() => {});
+          return true;
+        }
+      }
+      if (this.wideSplit && this.selectedDeckId && this.activeDeckDetailNav) {
+        return Boolean(this.activeDeckDetailNav.openStudyFromControl());
+      }
+      if (this.visibleNavItems.length > 0) {
+        this.focusedNavItem = this.visibleNavItems[0];
+        this.scrollNavItemIntoView(this.focusedNavItem);
+        return true;
+      }
+      return false;
+    },
+    handleNavBack() {
+      if (this.focusedNavItem) {
+        this.focusedNavItem = null;
+        return true;
+      }
+      if (this.scopedFolderId) {
+        this.openFolder(null);
+        return true;
+      }
+      return false;
+    },
+    scrollNavItemIntoView(key) {
+      if (!key) return;
+      this.$nextTick(() => {
+        const rows = this.$el?.querySelectorAll?.('[data-nav-key]');
+        if (!rows) return;
+        for (const el of rows) {
+          if (el.getAttribute('data-nav-key') === key) {
+            el.scrollIntoView?.({ block: 'nearest' });
+            break;
+          }
+        }
+      });
     },
     computeMenuStyle(event) {
       const rect = event?.currentTarget?.getBoundingClientRect?.()
@@ -1281,6 +1484,10 @@ html[data-theme="dark"] .topic-icon.bordered {
   transition: background 0.12s ease;
 }
 .library-folder-row:hover { background: var(--list-selected); }
+.library-folder-row.is-nav-focused {
+  background: color-mix(in srgb, var(--blue-button) 10%, transparent);
+  box-shadow: inset 0 0 0 2px var(--blue-button);
+}
 .library-folder-row.is-drop-target {
   background: rgba(10, 122, 255, 0.12);
   outline: 2px dashed var(--blue-button);
@@ -1335,6 +1542,12 @@ html[data-theme="dark"] .topic-icon.bordered {
 }
 .deck-row-shell:hover,
 .deck-row-shell.selected { background: var(--list-selected); }
+.deck-row-shell.is-nav-focused {
+  box-shadow: inset 0 0 0 2px var(--blue-button);
+}
+.deck-row-shell.is-nav-focused:not(.selected) {
+  background: color-mix(in srgb, var(--blue-button) 10%, transparent);
+}
 .deck-row-shell.dragging { opacity: 0.5; }
 .deck-row-shell .deck-row {
   flex: 1 1 auto;

@@ -1,111 +1,370 @@
 <template>
-  <Teleport to="body">
-    <div v-if="open" class="sheet-root" role="dialog" aria-modal="true" aria-labelledby="deck-settings-title" @keydown.esc.stop.prevent="onEscape" @keydown.tab="onTab">
-      <button type="button" class="sheet-backdrop" :aria-label="$t('common.close')" @click="onCancel"></button>
-      <section ref="sheet" class="sheet">
-        <header class="sheet-header" :inert="pickerOpen || Boolean(confirmKind)">
-          <button type="button" class="glass-action glass-action--icon" :aria-label="$t('common.close')" :disabled="saving || acting" @click="onCancel"><TablerIcon name="x" /></button>
-          <div class="heading-copy">
-            <h2 id="deck-settings-title">{{ $t('settings.title') }}</h2>
-          </div>
-          <span class="header-spacer" aria-hidden="true"></span>
-        </header>
+  <Teleport v-if="open" :to="teleportTo">
+    <div
+      ref="sheet"
+      class="settings-root"
+      :class="{ embedded, overlay: !embedded }"
+      role="dialog"
+      :aria-modal="embedded ? 'false' : 'true'"
+      aria-labelledby="deck-settings-title"
+      @keydown.esc.stop.prevent="onEscape"
+      @keydown.tab="onTab"
+    >
+      <header class="settings-nav" :inert="pickerOpen || Boolean(confirmKind)">
+        <button
+          type="button"
+          class="glass-action glass-action--icon"
+          :aria-label="$t(embedded ? 'common.close' : 'common.back')"
+          :disabled="saving || acting"
+          @click="onCancel"
+        >
+          <TablerIcon v-if="embedded" name="x" />
+          <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <h2 id="deck-settings-title" class="nav-title">{{ $t('settings.title') }}</h2>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
 
-        <form id="deck-settings-form" class="sheet-body" :inert="pickerOpen || Boolean(confirmKind)" @submit.prevent="save">
+      <form id="deck-settings-form" class="settings-body" :inert="pickerOpen || Boolean(confirmKind)" @submit.prevent="save">
+        <div class="settings-inner">
+          <!-- 1. DECK -->
           <section class="settings-section" aria-labelledby="deck-section-title">
-            <h3 id="deck-section-title">{{ $t('settings.deckSection') }}</h3>
-            <div class="settings-group">
+            <h3 id="deck-section-title" class="section-eyebrow">{{ $t('settings.deckSection') }}</h3>
+            <div class="settings-card">
               <label class="setting-row name-row">
-                <span class="row-label">{{ $t('settings.rename') }}</span>
-                <input v-model="name" type="text" maxlength="120" :placeholder="$t('settings.namePlaceholder')" :disabled="saving" required>
+                <span class="row-label muted-label">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('rename')" :key="i" :d="d" />
+                  </svg>
+                  <span>{{ $t('settings.name') }}</span>
+                </span>
+                <input
+                  v-model="name"
+                  type="text"
+                  class="name-input"
+                  maxlength="120"
+                  :placeholder="$t('settings.namePlaceholder')"
+                  :disabled="saving"
+                  required
+                >
               </label>
-              <button ref="topicTrigger" type="button" class="setting-row topic-trigger" aria-labelledby="deck-settings-topic-label deck-settings-topic-value" aria-haspopup="listbox" :aria-expanded="topicPickerOpen" :disabled="saving" @click="openTopicPicker">
-                <span id="deck-settings-topic-label" class="row-label">{{ $t('settings.topic') }}</span>
+              <button
+                ref="topicTrigger"
+                type="button"
+                class="setting-row topic-trigger"
+                aria-labelledby="deck-settings-topic-label deck-settings-topic-value"
+                aria-haspopup="listbox"
+                :aria-expanded="topicPickerOpen"
+                :disabled="saving"
+                @click="openTopicPicker"
+              >
+                <span id="deck-settings-topic-label" class="row-label">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('topic')" :key="i" :d="d" />
+                  </svg>
+                  <span>{{ $t('settings.topic') }}</span>
+                </span>
                 <span class="topic-value">
-                  <span class="topic-dot" :style="topicDotStyle(selectedTopic)"><span class="topic-glyph" aria-hidden="true" /></span>
-                  <span id="deck-settings-topic-value" class="topic-name">{{ $topic(selectedTopic) }}</span>
+                  <span id="deck-settings-topic-value" class="topic-name" :style="{ color: selectedTopic.color }">
+                    {{ $topic(selectedTopic) }}
+                  </span>
                   <TablerIcon name="chevronRight" class="row-chevron" />
                 </span>
               </button>
             </div>
           </section>
 
+          <!-- 2. STUDY ALGORITHM -->
           <section class="settings-section" aria-labelledby="algorithm-section-title">
-            <h3 id="algorithm-section-title">{{ $t('settings.algorithm') }}</h3>
-            <div class="settings-group">
-              <button ref="presetTrigger" type="button" class="setting-row preset-trigger" aria-haspopup="dialog" :aria-expanded="presetPickerOpen" :disabled="saving" @click="openPresetPicker">
-                <span class="preset-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path v-for="(d, i) in settingIcon(selectedPreset.key)" :key="i" :d="d" /></svg></span>
-                <span class="row-copy"><strong>{{ $t(`settings.${selectedPreset.key}`) }}</strong><small>{{ $t(`settings.${selectedPreset.key}Body`) }}</small></span>
-                <TablerIcon name="chevronRight" class="row-chevron" />
-              </button>
+            <h3 id="algorithm-section-title" class="section-eyebrow">{{ $t('settings.studyAlgorithm') }}</h3>
+            <button
+              ref="presetTrigger"
+              type="button"
+              class="preset-card"
+              aria-haspopup="dialog"
+              :aria-expanded="presetPickerOpen"
+              :disabled="saving"
+              @click="openPresetPicker"
+            >
+              <span class="preset-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path v-for="(d, i) in settingIcon(selectedPreset.key)" :key="i" :d="d" />
+                </svg>
+              </span>
+              <span class="preset-title">{{ $t(`settings.${selectedPreset.key}`) }}</span>
+              <TablerIcon name="chevronRight" class="preset-chevron" />
+            </button>
+
+            <div class="settings-card stack-gap">
               <label class="setting-row daily-row">
-                <span class="row-label"><svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true"><path v-for="(d, i) in settingIcon('newCards')" :key="i" :d="d" /></svg>{{ $t('settings.newCards') }}</span>
-                <input v-model.number="newCardsPerDay" type="number" min="1" max="9999" :disabled="saving" required>
+                <span class="row-label">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('newCards')" :key="i" :d="d" />
+                  </svg>
+                  <span>{{ $t('settings.newCards') }}</span>
+                </span>
+                <input
+                  v-model.number="newCardsPerDay"
+                  type="number"
+                  class="daily-input"
+                  min="1"
+                  max="9999"
+                  :disabled="saving"
+                  required
+                >
               </label>
-              <div v-for="toggle in toggleOptions" :key="toggle.key" class="setting-row">
-                <span :id="`deck-settings-${toggle.key}`" class="row-label"><svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true"><path v-for="(d, i) in settingIcon(toggle.label)" :key="i" :d="d" /></svg>{{ $t(`settings.${toggle.label}`) }}</span>
-                <button type="button" class="ios-switch" :class="{ on: $data[toggle.key] }" role="switch" :aria-checked="$data[toggle.key]" :aria-labelledby="`deck-settings-${toggle.key}`" :disabled="saving" @click="$data[toggle.key] = !$data[toggle.key]"><i></i></button>
+              <div class="setting-row">
+                <span id="deck-settings-shuffle" class="row-label">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('shuffle')" :key="i" :d="d" />
+                  </svg>
+                  <span>{{ $t('settings.shuffle') }}</span>
+                </span>
+                <button
+                  type="button"
+                  class="ios-switch"
+                  :class="{ on: shuffle }"
+                  role="switch"
+                  :aria-checked="shuffle"
+                  aria-labelledby="deck-settings-shuffle"
+                  :disabled="saving"
+                  @click="shuffle = !shuffle"
+                ><i></i></button>
               </div>
-              <div class="setting-row font-override-row">
-                <div class="font-override-head">
-                  <span id="deck-settings-overrideCardFont" class="row-label"><svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true"><path v-for="(d, i) in settingIcon('overrideCardFont')" :key="i" :d="d" /></svg>{{ $t('settings.overrideCardFont') }}</span>
-                  <button type="button" class="ios-switch" :class="{ on: overrideCardFont }" role="switch" :aria-checked="overrideCardFont" aria-labelledby="deck-settings-overrideCardFont" :disabled="saving" @click="toggleCardFontOverride"><i></i></button>
-                </div>
-                <div v-if="overrideCardFont" class="font-chip-group" role="radiogroup" :aria-label="$t('settings.overrideCardFont')">
-                  <button
-                    v-for="font in cardFonts"
-                    :key="font.id"
-                    type="button"
-                    class="font-chip"
-                    :class="{ on: selectedCardFont === font.id }"
-                    role="radio"
-                    :aria-checked="selectedCardFont === font.id"
-                    :style="{ fontFamily: font.stack }"
-                    :disabled="saving"
-                    @click="selectedCardFont = font.id"
-                  >
-                    {{ $t(`settings.cardFont_${font.id}`) }}
-                  </button>
-                </div>
+              <div class="setting-row">
+                <span id="deck-settings-showCheckpoints" class="row-label">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('checkpoints')" :key="i" :d="d" />
+                  </svg>
+                  <span>{{ $t('settings.checkpoints') }}</span>
+                </span>
+                <button
+                  type="button"
+                  class="ios-switch"
+                  :class="{ on: showCheckpoints }"
+                  role="switch"
+                  :aria-checked="showCheckpoints"
+                  aria-labelledby="deck-settings-showCheckpoints"
+                  :disabled="saving"
+                  @click="showCheckpoints = !showCheckpoints"
+                ><i></i></button>
               </div>
             </div>
           </section>
 
-          <div class="danger-block">
-            <button type="button" class="danger-link" :disabled="saving || acting" @click="confirmKind = 'reset'"><TablerIcon name="rotateClockwise" /><span>{{ $t('settings.resetProgress') }}</span><TablerIcon name="chevronRight" class="row-chevron" /></button>
-            <button type="button" class="danger-link destructive" :disabled="saving || acting" @click="confirmKind = 'delete'"><TablerIcon name="trash" /><span>{{ $t('settings.deleteDeck') }}</span><TablerIcon name="chevronRight" class="row-chevron" /></button>
-          </div>
-        </form>
+          <!-- 3. CARD DISPLAY & AUDIO -->
+          <section class="settings-section" aria-labelledby="display-audio-section-title">
+            <h3 id="display-audio-section-title" class="section-eyebrow">{{ $t('settings.cardDisplayAudio') }}</h3>
 
-        <footer class="sheet-actions" :inert="pickerOpen || Boolean(confirmKind)">
+            <div class="preview-card">
+              <div class="preview-header">
+                <span class="preview-eyebrow">{{ $t('settings.previewFront') }}</span>
+                <span class="autoplay-pill" :class="{ on: autoplayAudio }">
+                  <svg class="pill-speaker" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      v-for="(d, i) in settingIcon(autoplayAudio ? 'autoplay' : 'manualAudio')"
+                      :key="i"
+                      :d="d"
+                    />
+                  </svg>
+                  <span class="audio-bars" :class="{ playing: autoplayAudio }" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span>{{ $t(autoplayAudio ? 'settings.previewAutoplay' : 'settings.previewManual') }}</span>
+                </span>
+              </div>
+              <p class="preview-sentence" :class="{ mono: cardFont === 'monospace' }" :style="previewFontStyle">
+                {{ $t('settings.previewSentencePrefix') }}<span class="preview-hl" :class="{ contrast: fixTextContrast }">{{ $t('settings.previewSentenceHighlight') }}</span>{{ $t('settings.previewSentenceSuffix') }}
+              </p>
+            </div>
+
+            <div class="font-picker-card stack-gap" role="radiogroup" :aria-label="$t('settings.overrideCardFont')">
+              <button
+                v-for="font in fontOptions"
+                :key="font.id"
+                type="button"
+                class="font-tile"
+                :class="{ on: cardFont === font.id }"
+                role="radio"
+                :aria-checked="cardFont === font.id"
+                :disabled="saving"
+                @click="cardFont = font.id"
+              >
+                <span class="font-tile-sample" :style="font.stack ? { fontFamily: font.stack } : undefined">Aa</span>
+                <span class="font-tile-label">{{ $t(`settings.cardFontShort_${font.id}`) }}</span>
+              </button>
+            </div>
+
+            <div class="settings-card stack-gap">
+              <div class="setting-row airy-row">
+                <span class="row-label row-label--stacked">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('fixTextContrast')" :key="i" :d="d" />
+                  </svg>
+                  <span class="row-text-stack">
+                    <span id="deck-settings-fixTextContrast" class="row-title">{{ $t('settings.fixTextContrast') }}</span>
+                    <small class="row-subtitle">{{ $t('settings.fixTextContrastSubtitle') }}</small>
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  class="ios-switch"
+                  :class="{ on: fixTextContrast }"
+                  role="switch"
+                  :aria-checked="fixTextContrast"
+                  aria-labelledby="deck-settings-fixTextContrast"
+                  :disabled="saving"
+                  @click="fixTextContrast = !fixTextContrast"
+                ><i></i></button>
+              </div>
+              <div class="setting-row airy-row">
+                <span class="row-label row-label--stacked">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('autoplay')" :key="i" :d="d" />
+                  </svg>
+                  <span class="row-text-stack">
+                    <span id="deck-settings-autoplayAudio" class="row-title">{{ $t('settings.autoplay') }}</span>
+                    <small class="row-subtitle">{{ $t('settings.autoplaySubtitle') }}</small>
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  class="ios-switch"
+                  :class="{ on: autoplayAudio }"
+                  role="switch"
+                  :aria-checked="autoplayAudio"
+                  aria-labelledby="deck-settings-autoplayAudio"
+                  :disabled="saving"
+                  @click="autoplayAudio = !autoplayAudio"
+                ><i></i></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. MANAGE DECK -->
+          <section class="settings-section" aria-labelledby="manage-section-title">
+            <h3 id="manage-section-title" class="section-eyebrow">{{ $t('settings.manageDeck') }}</h3>
+            <div class="settings-card">
+              <button
+                type="button"
+                class="setting-row action-row"
+                :disabled="saving || acting"
+                @click="confirmKind = 'reset'"
+              >
+                <span class="row-label">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('reset')" :key="i" :d="d" />
+                  </svg>
+                  <span>{{ $t('settings.resetProgress') }}</span>
+                </span>
+                <TablerIcon name="chevronRight" class="row-chevron" />
+              </button>
+              <button
+                type="button"
+                class="setting-row action-row destructive"
+                :disabled="saving || acting"
+                @click="confirmKind = 'delete'"
+              >
+                <span class="row-label">
+                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path v-for="(d, i) in settingIcon('delete')" :key="i" :d="d" />
+                  </svg>
+                  <span>{{ $t('settings.deleteDeck') }}</span>
+                </span>
+                <TablerIcon name="chevronRight" class="row-chevron" />
+              </button>
+            </div>
+          </section>
+        </div>
+      </form>
+
+      <footer class="settings-footer" :inert="pickerOpen || Boolean(confirmKind)">
+        <div class="settings-footer-inner">
           <p v-if="error" class="error" role="alert">{{ error }}</p>
-          <button type="submit" form="deck-settings-form" class="glass-action glass-action--accent save-button" :disabled="saving || acting">{{ saving ? $t('common.loading') : $t('common.save') }}</button>
-        </footer>
+          <button type="submit" form="deck-settings-form" class="glass-action glass-action--accent save-button" :disabled="saving || acting">
+            {{ saving ? $t('common.loading') : $t('common.save') }}
+          </button>
+        </div>
+      </footer>
 
-        <div v-if="pickerOpen" class="picker-layer" role="dialog" aria-modal="true" aria-labelledby="deck-settings-picker-title" @keydown.esc.stop.prevent="closePicker">
-          <header class="picker-header">
-            <button type="button" class="glass-action glass-action--icon" :aria-label="$t('common.back')" @click="closePicker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <h3 id="deck-settings-picker-title">{{ $t(topicPickerOpen ? 'decks.selectTagTitle' : 'settings.algorithm') }}</h3>
-            <span class="header-spacer" aria-hidden="true"></span>
-          </header>
-          <div class="picker-list">
-            <DeckTopicsPicker v-if="topicPickerOpen" :model-value="topicDraft" allow-automatic :suggestion="topicSuggestion" labelled-by="deck-settings-picker-title" auto-focus @update:model-value="onTopicPicked" />
-            <div v-else class="preset-list" role="radiogroup" :aria-label="$t('settings.algorithm')">
-              <label v-for="preset in presets" :key="preset.id" class="preset" :class="{ on: Number(presetId) === preset.id }">
+      <!-- Pushed Navigation Sub-views: Change Topic & Choose Learning Algorithm -->
+      <div
+        v-if="pickerOpen"
+        class="picker-layer"
+        role="dialog"
+        :aria-modal="embedded ? 'false' : 'true'"
+        aria-labelledby="deck-settings-picker-title"
+        @keydown.esc.stop.prevent="closePicker"
+      >
+        <header class="settings-nav">
+          <button type="button" class="glass-action glass-action--icon" :aria-label="$t('common.back')" @click="closePicker">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <h3 id="deck-settings-picker-title" class="nav-title">
+            {{ $t(topicPickerOpen ? 'settings.changeTopic' : 'settings.chooseAlgorithm') }}
+          </h3>
+          <span class="header-spacer" aria-hidden="true"></span>
+        </header>
+        <div class="picker-list">
+          <div class="settings-inner">
+            <DeckTopicsPicker
+              v-if="topicPickerOpen"
+              :model-value="topicDraft"
+              allow-automatic
+              :suggestion="topicSuggestion"
+              labelled-by="deck-settings-picker-title"
+              auto-focus
+              @update:model-value="onTopicPicked"
+            />
+            <div v-else class="preset-list" role="radiogroup" :aria-label="$t('settings.chooseAlgorithm')">
+              <label
+                v-for="preset in presets"
+                :key="preset.id"
+                class="preset-option"
+                :class="{ on: Number(presetId) === preset.id }"
+              >
                 <input v-model.number="presetId" type="radio" name="preset" :value="preset.id" @change="closePresetPicker">
-                <span class="preset-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path v-for="(d, i) in settingIcon(preset.key)" :key="i" :d="d" /></svg></span>
-                <span class="row-copy"><strong>{{ $t(`settings.${preset.key}`) }}</strong><small>{{ $t(`settings.${preset.key}Body`) }}</small></span>
-                <span class="radio-mark" aria-hidden="true"><TablerIcon v-if="Number(presetId) === preset.id" name="check" /></span>
+                <div class="preset-option-head">
+                  <span class="preset-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path v-for="(d, i) in settingIcon(preset.key)" :key="i" :d="d" />
+                    </svg>
+                  </span>
+                  <strong class="preset-option-title">{{ $t(`settings.${preset.key}`) }}</strong>
+                  <span class="preset-check" aria-hidden="true">
+                    <TablerIcon v-if="Number(presetId) === preset.id" name="check" />
+                  </span>
+                </div>
+                <span class="preset-bar" aria-hidden="true"></span>
+                <p class="preset-option-body">{{ $t(`settings.${preset.key}Body`) }}</p>
               </label>
             </div>
           </div>
-          <footer v-if="topicPickerOpen" class="sheet-actions">
-            <p v-if="topicError" class="error" role="alert">{{ topicError }}</p>
-            <button type="button" class="glass-action glass-action--accent save-button" :disabled="topicBusy" @click="saveTopicChoice">{{ $t(topicBusy ? 'common.loading' : 'common.save') }}</button>
-          </footer>
         </div>
-      </section>
-      <StudyConfirmSheet :open="Boolean(confirmKind)" :title="confirmTitle" :message="confirmMessage" :confirm-label="confirmLabel" :busy="acting" :error="confirmError" @dismiss="closeConfirm" @confirm="runConfirm" />
+        <footer v-if="topicPickerOpen" class="settings-footer">
+          <div class="settings-footer-inner">
+            <p v-if="topicError" class="error" role="alert">{{ topicError }}</p>
+            <button type="button" class="glass-action glass-action--accent save-button" :disabled="topicBusy" @click="saveTopicChoice">
+              {{ $t(topicBusy ? 'common.loading' : 'common.save') }}
+            </button>
+          </div>
+        </footer>
+      </div>
+
+      <StudyConfirmSheet
+        :open="Boolean(confirmKind)"
+        :title="confirmTitle"
+        :message="confirmMessage"
+        :confirm-label="confirmLabel"
+        :busy="acting"
+        :error="confirmError"
+        @dismiss="closeConfirm"
+        @confirm="runConfirm"
+      />
     </div>
   </Teleport>
 </template>
@@ -117,13 +376,14 @@ import { getCurrentUser } from '../auth/session';
 import { deleteOwnedDeck, resetDeckProgress, saveDeckSettings } from '../api/mopiq';
 import { parseDeckConfig } from '../study/deckConfig';
 import { CARD_FONTS, DECK_PRESETS, readDeckSettings } from '../study/deckSettings';
-import { getDisplayDeckTopic, sidebarTablerIconUrl } from '../utils';
+import { getDisplayDeckTopic } from '../utils';
 import DeckTopicsPicker from './DeckTopicsPicker.vue';
 import StudyConfirmSheet from './StudyConfirmSheet.vue';
 import TablerIcon from './TablerIcon.vue';
 import { isLegacyTopicKey, legacyTopicKey } from '../study/personalDeckTopics';
 
-// Tabler Icons v3.46.0 outline (MIT). Stand-ins for the iPad SF / template glyphs.
+// Outline icon paths matching iOS SF Symbols (releases/2.3.3 redesign).
+// Topic intentionally retains the original tag icon.
 const SETTING_ICONS = {
   general: [
     'M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8',
@@ -159,36 +419,43 @@ const SETTING_ICONS = {
     'M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5',
     'M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3',
   ],
+  // Matches SF Symbol timer
   checkpoints: [
-    'M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666',
-    'M4.012 16.737a2 2 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1',
-    'M11 14l2 2l4 -4',
+    'M9 2h6',
+    'M12 2v3',
+    'M18.5 5.5l1.5 -1.5',
+    'M12 9v5',
+    'M12 5a8 8 0 1 1 -0.01 0',
   ],
+  // Matches SF Symbol speaker.wave.2
   autoplay: [
-    'M15 8a5 5 0 0 1 0 8',
-    'M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5',
+    'M3 9h4l5 -4.5v15l-5 -4.5h-4z',
+    'M15.5 9a4 4 0 0 1 0 6',
+    'M18.5 6.5a7.5 7.5 0 0 1 0 11',
+  ],
+  // Matches SF Symbol speaker.wave.1 (manual audio playback state)
+  manualAudio: [
+    'M3 9h4l5 -4.5v15l-5 -4.5h-4z',
+    'M15.5 9a4 4 0 0 1 0 6',
   ],
   fixTextContrast: [
     'M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0',
     'M12 17a5 5 0 0 0 0 -10v10',
   ],
-  overrideCardFont: [
-    'M4 20l4.5 -14l4.5 14',
-    'M5.5 15h6',
-    'M15.5 15.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0',
-    'M20.5 13v7',
-  ],
+  // Preserved original topic tag icon
   topic: [
-    'M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
-    'M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3',
+    'M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0 -2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58 -6.58a2.426 2.426 0 0 0 0 -3.42z',
+    'M7.5 7.5m-.5 0a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0',
   ],
+  // Matches SF Symbol square.and.pencil
   rename: [
-    'M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4',
-    'M13.5 6.5l4 4',
+    'M11 4h-5a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-5',
+    'M18.3 3.7a1.9 1.9 0 0 1 2.7 2.7l-8.5 8.5l-3.5 .9l.9 -3.5l8.4 -8.6z',
   ],
+  // Matches SF Symbol arrow.counterclockwise
   reset: [
-    'M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4',
-    'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4',
+    'M4 9a8 8 0 1 1 0 7',
+    'M4 4v5h5',
   ],
   delete: [
     'M4 7h16',
@@ -204,18 +471,16 @@ export default {
   components: { DeckTopicsPicker, StudyConfirmSheet, TablerIcon },
   props: {
     open: { type: Boolean, default: false },
+    embedded: { type: Boolean, default: false },
     deck: { type: Object, default: null },
   },
   emits: ['dismiss', 'saved', 'deleted', 'reset'],
   data() {
     return {
       presets: DECK_PRESETS,
-      cardFonts: CARD_FONTS,
-      toggleOptions: [
-        { key: 'shuffle', label: 'shuffle' },
-        { key: 'showCheckpoints', label: 'checkpoints' },
-        { key: 'autoplayAudio', label: 'autoplay' },
-        { key: 'fixTextContrast', label: 'fixTextContrast' },
+      fontOptions: [
+        { id: 'default', stack: '' },
+        ...CARD_FONTS,
       ],
       presetPickerOpen: false,
       presetId: 0,
@@ -224,8 +489,7 @@ export default {
       showCheckpoints: true,
       autoplayAudio: false,
       fixTextContrast: true,
-      overrideCardFont: false,
-      selectedCardFont: 'system',
+      cardFont: 'default',
       topicId: 'other',
       topicChanged: false,
       topicDraft: 'other',
@@ -242,14 +506,25 @@ export default {
     };
   },
   created() {
-    this._topicModel = createTopicSuggestionModel({ classify: classifyDeckTopic, getIdentity: () => getCurrentUser()?.supabaseUid || '', onChange: state => { this.topicSuggestion = state; } });
+    this._topicModel = createTopicSuggestionModel({
+      classify: classifyDeckTopic,
+      getIdentity: () => getCurrentUser()?.supabaseUid || '',
+      onChange: (state) => { this.topicSuggestion = state; },
+    });
   },
   beforeUnmount() { this._topicModel?.cancel(); },
   computed: {
+    teleportTo() {
+      return this.embedded ? '#browse-inspector' : 'body';
+    },
     pickerOpen() { return this.topicPickerOpen || this.presetPickerOpen; },
-    selectedPreset() { return this.presets.find(preset => preset.id === Number(this.presetId)) || this.presets[0]; },
+    selectedPreset() { return this.presets.find((preset) => preset.id === Number(this.presetId)) || this.presets[0]; },
     selectedTopic() {
       return getDisplayDeckTopic(this.topicId);
+    },
+    previewFontStyle() {
+      const match = this.fontOptions.find((f) => f.id === this.cardFont);
+      return match?.stack ? { fontFamily: match.stack } : undefined;
     },
     confirmTitle() {
       if (this.confirmKind === 'delete') return this.$t('settings.deleteTitle');
@@ -275,11 +550,15 @@ export default {
         else this._topicModel?.cancel();
       },
     },
+    'deck.id'() {
+      if (this.open) this.hydrate();
+    },
   },
   methods: {
     onTab(event) {
+      if (this.embedded || !this.$refs.sheet) return;
       const controls = [...this.$refs.sheet.querySelectorAll('button, input')]
-        .filter(control => !control.disabled && !control.closest('[inert]') && control.offsetParent !== null);
+        .filter((control) => !control.disabled && !control.closest('[inert]') && control.offsetParent !== null);
       const first = controls[0];
       const last = controls.at(-1);
       if (event.shiftKey && document.activeElement === first) {
@@ -300,8 +579,7 @@ export default {
       this.showCheckpoints = settings.showCheckpoints;
       this.autoplayAudio = settings.autoplayAudio;
       this.fixTextContrast = settings.fixTextContrast;
-      this.overrideCardFont = settings.cardFont !== 'default';
-      this.selectedCardFont = settings.cardFont !== 'default' ? settings.cardFont : 'system';
+      this.cardFont = settings.cardFont || 'default';
       this.topicId = deck.personalTopicKey ?? deck.topic?.imageName ?? 'other';
       this.topicChanged = false;
       this.name = deck.name || '';
@@ -312,19 +590,8 @@ export default {
       this.confirmError = '';
       this.acting = false;
     },
-    toggleCardFontOverride() {
-      this.overrideCardFont = !this.overrideCardFont;
-    },
     settingIcon(name) {
       return SETTING_ICONS[name] || [];
-    },
-    topicDotStyle(topic) {
-      return {
-        background: topic.backgroundColor,
-        color: topic.color,
-        '--topic-tint': topic.color,
-        '--tabler-src': `url("${sidebarTablerIconUrl(topic.imageName)}")`,
-      };
     },
     openPresetPicker() {
       if (this.saving) return;
@@ -349,7 +616,6 @@ export default {
       this.topicPickerOpen = true;
       this.$nextTick(() => {
         const sheet = this.$refs.sheet;
-        if (sheet) sheet.scrollTop = 0;
         const list = sheet?.querySelector('.picker-list');
         const selected = list?.querySelector('.topic-row.on');
         if (list && selected) {
@@ -371,7 +637,8 @@ export default {
     },
     async saveTopicChoice() {
       if (this.topicBusy) return;
-      const draft = this.topicDraft, owner = getCurrentUser()?.supabaseUid;
+      const draft = this.topicDraft;
+      const owner = getCurrentUser()?.supabaseUid;
       this.topicBusy = true;
       try {
         const topic = draft === AUTOMATIC_TOPIC ? await this._topicModel.resolve(this.name) : draft;
@@ -445,7 +712,7 @@ export default {
           showCheckpoints: this.showCheckpoints,
           autoplayAudio: this.autoplayAudio,
           fixTextContrast: this.fixTextContrast,
-          cardFont: this.overrideCardFont ? this.selectedCardFont : 'default',
+          cardFont: this.cardFont || 'default',
           ...(this.topicChanged ? { topic: this.topicId } : {}),
           name,
         });
@@ -468,81 +735,645 @@ export default {
 </script>
 
 <style scoped>
-.sheet-root { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; color: var(--title); }
-.sheet-backdrop { position: absolute; inset: 0; border: 0; background: color-mix(in srgb, var(--title) 35%, transparent); backdrop-filter: blur(5px); cursor: pointer; }
-.sheet { position: relative; display: flex; flex-direction: column; width: min(640px, 100%); max-height: min(900px, calc(100dvh - 48px)); overflow: hidden; background: var(--page-bg); border: 1px solid var(--card-border); border-radius: 28px; box-shadow: 0 24px 80px color-mix(in srgb, var(--title) 20%, transparent); text-align: start; }
-.sheet-header, .picker-header { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 16px; padding: 20px 24px; flex: 0 0 auto; }
-.heading-copy { min-width: 0; text-align: center; }
-.heading-copy h2 { margin: 0; color: var(--title); font-size: 21px; font-weight: 700; }
-.sheet-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 4px 24px 24px; overscroll-behavior: contain; }
-.settings-section + .settings-section { margin-top: 24px; }
-h3 { margin: 0 0 10px 4px; font-size: 14px; font-weight: 650; color: var(--text); }
-.settings-group, .danger-block { overflow: hidden; border: 1px solid var(--card-border); border-radius: 18px; background: var(--card-bg); }
-.setting-row { display: flex; width: 100%; box-sizing: border-box; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 12px 16px; border: 0; background: transparent; color: var(--title); font: inherit; text-align: start; }
-.setting-row + .setting-row { border-top: 1px solid var(--empty-bar); }
-.row-label { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 550; }
-.setting-icon { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.setting-row input { box-sizing: border-box; min-width: 0; border: 1px solid var(--empty-bar); border-radius: 10px; background: var(--inset-bg); color: var(--title); padding: 9px 12px; font: inherit; font-size: 15px; }
-.name-row input { width: 58%; }
-.daily-row input { width: 84px; text-align: center; }
-.topic-trigger, .preset-trigger { cursor: pointer; }
-.topic-trigger:hover, .preset-trigger:hover { background: var(--inset-bg); }
-.topic-value { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 66%; }
-.topic-dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; }
-.topic-glyph { width: 18px; height: 18px; background-color: var(--topic-tint, currentColor); mask: var(--tabler-src) center / contain no-repeat; -webkit-mask: var(--tabler-src) center / contain no-repeat; }
-.topic-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
-.row-chevron { width: 18px; height: 18px; flex: 0 0 auto; color: var(--text-secondary); }
-.preset-trigger { gap: 12px; padding-block: 16px; }
-.preset-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 10px; background: var(--secondary-btn-bg); color: var(--blue-button); }
-.preset-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.row-copy { flex: 1 1 auto; min-width: 0; }
-.row-copy strong { display: block; font-size: 15px; font-weight: 600; color: var(--title); }
-.row-copy small { display: block; margin-top: 5px; color: var(--text); font-size: 13px; line-height: 1.5; }
-.ios-switch { position: relative; width: 48px; height: 29px; padding: 0; border: 0; border-radius: 999px; background: var(--search-border); cursor: pointer; flex: 0 0 auto; }
-.ios-switch.on { background: var(--green); }
-.ios-switch i { position: absolute; top: 2px; left: 2px; width: 25px; height: 25px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px var(--search-shadow); transition: transform .18s ease; }
-.ios-switch.on i { transform: translateX(19px); }
-.font-override-row { flex-direction: column; align-items: stretch; gap: 10px; }
-.font-override-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
-.font-chip-group { display: flex; flex-wrap: wrap; gap: 8px; padding-inline-start: 30px; padding-bottom: 2px; }
-.font-chip { padding: 7px 13px; border: 1px solid var(--empty-bar); border-radius: 999px; background: var(--inset-bg); color: var(--title); font-size: 13.5px; font-weight: 500; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
-.font-chip:hover { border-color: var(--blue-button); }
-.font-chip.on { background: var(--blue-button); border-color: var(--blue-button); color: var(--button-text, #fff); font-weight: 600; }
-.danger-block { margin-top: 24px; }
-.danger-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 12px 16px; border: 0; background: transparent; color: var(--title); font: inherit; font-size: 14px; text-align: start; cursor: pointer; }
-.danger-link + .danger-link { border-top: 1px solid var(--empty-bar); }
-.danger-link:hover { background: var(--inset-bg); }
-.danger-link.destructive { color: var(--error); }
-.danger-link.destructive:hover { background: color-mix(in srgb, var(--error) 5%, var(--card-bg)); }
-.danger-link svg { width: 20px; height: 20px; }
-.danger-link span { flex: 1; }
-.sheet-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; flex: 0 0 auto; padding: 16px 24px; border-top: 1px solid var(--empty-bar); background: var(--card-bg); }
-.save-button { min-width: 100px; }
-.error { flex: 1; margin: 0; color: var(--error); font-size: 14px; }
-.picker-layer { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; min-height: 0; background: var(--page-bg); }
-.picker-header h3 { margin: 0; text-align: center; font-size: 18px; color: var(--title); }
-.picker-list { flex: 1; min-height: 0; overflow: auto; padding: 4px 20px 24px; }
-.preset-list { display: grid; gap: 12px; }
-.preset { position: relative; display: flex; align-items: start; gap: 12px; padding: 18px 16px; border: 1px solid var(--empty-bar); border-radius: 16px; background: var(--card-bg); cursor: pointer; }
-.preset.on { border-color: var(--blue-button); background: color-mix(in srgb, var(--blue-button) 5%, var(--card-bg)); }
-.preset input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.preset:focus-within { outline: 2px solid var(--blue-button); outline-offset: 3px; }
-.radio-mark { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--search-border); border-radius: 50%; flex: 0 0 auto; }
-.preset.on .radio-mark { border-color: var(--blue-button); background: var(--blue-button); color: var(--button-text); }
-.radio-mark svg { width: 16px; height: 16px; }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--blue-button); outline-offset: 3px; }
-.settings-group button:focus-visible { outline-offset: -3px; }
-button:disabled, input:disabled { opacity: .45; cursor: default; }
-@media (max-width: 600px) {
-  .sheet-root { padding: 12px; }
-  .sheet { max-height: calc(100dvh - 24px); border-radius: 24px; }
-  .sheet-header, .picker-header { padding: 16px; gap: 10px; }
-  .sheet-body { padding: 4px 12px 20px; }
-  .sheet-actions { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
-  .setting-row { padding-inline: 12px; gap: 10px; }
-  .picker-list { padding-inline: 12px; }
-  .name-row { align-items: stretch; flex-direction: column; }
-  .name-row input { width: 100%; }
+.settings-root {
+  --ds-card-bg: #ffffff;
+  --ds-card-border: var(--card-border);
+  --ds-tile-bg: #f1f5f9;
+  --ds-accent: #0284c7;
+  --ds-accent-tint: rgba(2, 132, 199, 0.11);
+  --ds-preset-bg: #f0f9ff;
+  --ds-preset-border: #0ea5e9;
+  --ds-hl-off: #fbcfe8;
+  --ds-hl-on: #be185d;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--page-bg);
+  color: var(--title);
+  text-align: start;
 }
-@media (prefers-reduced-motion: reduce) { .ios-switch i { transition: none; } }
+.settings-root.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  height: 100dvh;
+}
+.settings-root.embedded {
+  height: 100%;
+  width: 100%;
+}
+
+.settings-nav {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 16px;
+  flex: 0 0 auto;
+  background: var(--page-bg);
+}
+.settings-nav svg {
+  width: 22px;
+  height: 22px;
+}
+.nav-title {
+  margin: 0;
+  color: var(--title);
+  font-size: 17px;
+  font-weight: 650;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header-spacer {
+  width: 40px;
+}
+
+.settings-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 16px 28px;
+  overscroll-behavior: contain;
+}
+.settings-inner {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.settings-root.embedded .settings-inner {
+  max-width: none;
+}
+
+.settings-section + .settings-section {
+  margin-top: 22px;
+}
+.section-eyebrow {
+  margin: 0 0 8px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.stack-gap {
+  margin-top: 10px;
+}
+
+.settings-card {
+  overflow: hidden;
+  border: 1px solid var(--ds-card-border);
+  border-radius: 16px;
+  background: var(--ds-card-bg);
+}
+.setting-row {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--title);
+  font: inherit;
+  text-align: start;
+}
+.setting-row + .setting-row {
+  border-top: 1px solid var(--empty-bar);
+}
+.airy-row {
+  min-height: 68px;
+  padding: 14px;
+}
+.row-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--title);
+}
+.row-label.muted-label {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+.row-label.muted-label .setting-icon {
+  color: var(--title);
+}
+.row-label--stacked {
+  align-items: center;
+}
+.row-text-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.row-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--title);
+  line-height: 1.25;
+}
+.row-subtitle {
+  display: block;
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+.setting-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.name-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--title);
+  padding: 7px 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: end;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.name-input:hover {
+  background: var(--inset-bg);
+}
+.name-input:focus {
+  background: var(--inset-bg);
+  border-color: var(--blue-button);
+  outline: none;
+}
+
+.daily-input {
+  width: 76px;
+  box-sizing: border-box;
+  border: 1px solid var(--empty-bar);
+  border-radius: 10px;
+  background: var(--inset-bg);
+  color: var(--blue-button);
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.topic-trigger,
+.action-row {
+  cursor: pointer;
+}
+.topic-trigger:hover,
+.action-row:hover {
+  background: var(--inset-bg);
+}
+.topic-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 62%;
+}
+.topic-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+}
+.row-chevron {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+.action-row.destructive {
+  color: var(--error);
+}
+.action-row.destructive .row-label,
+.action-row.destructive .row-chevron {
+  color: var(--error);
+}
+.action-row.destructive:hover {
+  background: color-mix(in srgb, var(--error) 6%, var(--ds-card-bg));
+}
+
+/* Signature Sky-Blue Study Algorithm Card */
+.preset-card {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--ds-preset-border);
+  border-radius: 16px;
+  background: var(--ds-preset-bg);
+  color: var(--title);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.preset-card:hover {
+  filter: brightness(0.98);
+}
+.preset-badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #0ea5e9;
+  color: #ffffff;
+}
+.preset-badge svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.preset-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--title);
+}
+.preset-chevron {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: #0ea5e9;
+}
+
+/* Live Card Display & Audio Preview */
+.preview-card {
+  border: 1px solid var(--ds-card-border);
+  border-radius: 16px;
+  background: var(--ds-card-bg);
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.preview-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+.autoplay-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-secondary) 14%, transparent);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.autoplay-pill.on {
+  background: var(--ds-accent-tint);
+  color: var(--ds-accent);
+}
+.pill-speaker {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.audio-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 11px;
+}
+.audio-bars.playing {
+  align-items: flex-end;
+}
+.audio-bars i {
+  display: block;
+  width: 2.2px;
+  height: 4px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.audio-bars.playing i {
+  animation: mopiq-eq 0.8s ease-in-out infinite;
+}
+.audio-bars.playing i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.audio-bars.playing i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes mopiq-eq {
+  0%, 100% { height: 3.5px; }
+  50% { height: 11px; }
+}
+
+.preview-sentence {
+  margin: 4px 4px 2px;
+  text-align: center;
+  font-size: 17.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--title);
+}
+.preview-sentence.mono {
+  font-size: 16px;
+}
+.preview-hl {
+  color: var(--ds-hl-off);
+  transition: color 0.22s ease;
+}
+.preview-hl.contrast {
+  color: var(--ds-hl-on);
+}
+
+/* 5-Tile Aa Font Picker */
+.font-picker-card {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--ds-card-border);
+  border-radius: 16px;
+  background: var(--ds-card-bg);
+}
+.font-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 2px;
+  border: 1.2px solid transparent;
+  border-radius: 11px;
+  background: var(--ds-tile-bg);
+  color: var(--title);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.font-tile.on {
+  background: var(--ds-accent-tint);
+  border-color: var(--ds-accent);
+}
+.font-tile-sample {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--title);
+}
+.font-tile-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-secondary);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.font-tile.on .font-tile-label {
+  color: var(--ds-accent);
+}
+
+/* iOS Switch */
+.ios-switch {
+  position: relative;
+  width: 48px;
+  height: 29px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--search-border);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.ios-switch.on {
+  background: var(--green);
+}
+.ios-switch i {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px var(--search-shadow);
+  transition: transform 0.18s ease;
+}
+.ios-switch.on i {
+  transform: translateX(19px);
+}
+
+/* Sticky Save Footer */
+.settings-footer {
+  flex: 0 0 auto;
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--empty-bar);
+  background: var(--ds-card-bg);
+}
+.settings-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.settings-root.embedded .settings-footer-inner {
+  max-width: none;
+}
+.save-button {
+  min-width: 104px;
+}
+.error {
+  flex: 1;
+  margin: 0;
+  color: var(--error);
+  font-size: 14px;
+}
+
+/* Pushed Navigation Layer (Topic & Learning Algorithm) */
+.picker-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--page-bg);
+}
+.picker-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 16px 28px;
+}
+.preset-list {
+  display: grid;
+  gap: 14px;
+}
+.preset-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--ds-card-border);
+  border-radius: 18px;
+  background: var(--ds-card-bg);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.preset-option.on {
+  border-color: var(--ds-preset-border);
+  background: var(--ds-preset-bg);
+}
+.preset-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.preset-option:focus-within {
+  outline: 2px solid var(--blue-button);
+  outline-offset: 2px;
+}
+.preset-option-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.preset-option:not(.on) .preset-badge {
+  background: #94a3b8;
+}
+.preset-option-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--title);
+}
+.preset-check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 6px;
+  flex: 0 0 auto;
+}
+.preset-option.on .preset-check {
+  border-color: #0ea5e9;
+  background: #0ea5e9;
+  color: #ffffff;
+}
+.preset-check svg {
+  width: 16px;
+  height: 16px;
+}
+.preset-bar {
+  width: 44px;
+  height: 5px;
+  border-radius: 2px;
+  background: #94a3b8;
+}
+.preset-option.on .preset-bar {
+  background: #0ea5e9;
+}
+.preset-option-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--blue-button);
+  outline-offset: 2px;
+}
+.settings-card button:focus-visible {
+  outline-offset: -3px;
+}
+button:disabled,
+input:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-switch i,
+  .preview-hl,
+  .autoplay-pill,
+  .font-tile {
+    transition: none;
+  }
+  .audio-bars.playing i {
+    animation: none;
+    height: 7px;
+  }
+}
+</style>
+
+<style>
+html[data-theme='dark'] .settings-root {
+  --ds-card-bg: #243147;
+  --ds-card-border: #334461;
+  --ds-tile-bg: #2c3b55;
+  --ds-accent: #67e8f9;
+  --ds-accent-tint: rgba(103, 232, 249, 0.16);
+  --ds-preset-bg: #082f49;
+  --ds-preset-border: #0ea5e9;
+  --ds-hl-off: #5b2340;
+  --ds-hl-on: #f9a8d4;
+}
+html[data-theme='dark'] .settings-root .preset-option:not(.on) .preset-badge,
+html[data-theme='dark'] .settings-root .preset-option:not(.on) .preset-bar {
+  background: #475569;
+}
+html[data-theme='dark'] .settings-root .preset-option:not(.on) .preset-check {
+  border-color: #475569;
+}
 </style>

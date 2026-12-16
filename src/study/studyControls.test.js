@@ -2,11 +2,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   CARD_VIEWER_ACTIONS,
+  DECK_NAV_ACTIONS,
   STUDY_KEYBOARD_ACTIONS,
   assignCardViewerGamepadButton,
+  assignDeckNavGamepadButton,
   assignKeyboardBinding,
   captureKeyBinding,
   clearKeyboardBinding,
+  deckNavGamepadActionForButton,
   defaultStudyControls,
   formatKeyBinding,
   isGamepadControlsDefault,
@@ -15,6 +18,8 @@ import {
   matchActionInBindings,
   readStudyControls,
   setStudyGamepadMapping,
+  stepDeckNavFocus,
+  stepStudyModeOption,
   studyActionKeycap,
   studyGamepadActionForButton,
   cardViewerGamepadActionForButton,
@@ -23,6 +28,7 @@ import {
 import {
   emitSyntheticGamepadButton,
   registerGamepadHandler,
+  registerGamepadNavigationHandler,
   registerGamepadSettingsMonitor,
 } from './gamepadService.js';
 
@@ -133,5 +139,101 @@ describe('study & card viewer controls', () => {
     emitSyntheticGamepadButton('buttonX', true);
     assert.deepEqual(runtimeEvents, ['buttonA', 'buttonX']);
     stopHandler();
+  });
+
+  it('provides deck navigation defaults, isolates conflicts, and persists custom bindings', () => {
+    const storage = memoryStorage();
+    const controls = readStudyControls(storage);
+    assert.equal(controls.deckNavigationKeyboard.previousDeck.code, 'ArrowUp');
+    assert.equal(controls.deckNavigationKeyboard.nextDeck.code, 'ArrowDown');
+    assert.equal(controls.deckNavigationKeyboard.openOrStudy.code, 'Enter');
+    assert.equal(controls.deckNavigationKeyboard.back.code, 'Escape');
+    assert.equal(formatKeyBinding(controls.deckNavigationKeyboard.back), 'Esc');
+    assert.equal(matchActionInBindings({ code: 'NumpadEnter' }, controls.deckNavigationKeyboard, DECK_NAV_ACTIONS), 'openOrStudy');
+    assert.equal(controls.deckNavigationGamepad.previousDeck, 'dpadUp');
+    assert.equal(controls.deckNavigationGamepad.nextDeck, 'dpadDown');
+    assert.equal(controls.deckNavigationGamepad.openOrStudy, 'buttonA');
+    assert.equal(controls.deckNavigationGamepad.back, 'buttonB');
+    assert.equal(deckNavGamepadActionForButton(controls.deckNavigationGamepad, true, 'buttonB'), 'back');
+    assert.equal(deckNavGamepadActionForButton(controls.deckNavigationGamepad, false, 'buttonB'), null);
+
+    const kbRes = assignKeyboardBinding(controls.deckNavigationKeyboard, DECK_NAV_ACTIONS, 'nextDeck', makeKeyBinding('KeyJ'));
+    assert.equal(kbRes.displaced, null);
+    const kbConflict = assignKeyboardBinding(kbRes.bindings, DECK_NAV_ACTIONS, 'previousDeck', makeKeyBinding('KeyJ'));
+    assert.equal(kbConflict.displaced, 'nextDeck');
+    controls.deckNavigationKeyboard = kbConflict.bindings;
+
+    const gpRes = assignDeckNavGamepadButton(controls.deckNavigationGamepad, 'nextDeck', 'buttonA');
+    assert.equal(gpRes.displaced, 'openOrStudy');
+    controls.deckNavigationGamepad = gpRes.bindings;
+    // Study & Card Viewer mappings stay untouched.
+    assert.equal(controls.gamepad.mappings.buttonA, 'showAnswerOrGood');
+    assert.equal(controls.cardViewerGamepad.showAnswer, 'buttonA');
+
+    writeStudyControls(controls, storage);
+    const reloaded = readStudyControls(storage);
+    assert.equal(isKeyboardControlsDefault(reloaded), false);
+    assert.equal(isGamepadControlsDefault(reloaded), false);
+    assert.equal(reloaded.deckNavigationKeyboard.previousDeck.code, 'KeyJ');
+    assert.equal(reloaded.deckNavigationKeyboard.nextDeck, undefined);
+    assert.equal(reloaded.deckNavigationGamepad.nextDeck, 'buttonA');
+    assert.equal(reloaded.deckNavigationGamepad.openOrStudy, undefined);
+  });
+
+  it('steps deck focus and study mode options with clamping', () => {
+    const items = ['folder:f1', 'deck:d1', 'deck:d2', 'deck:d3'];
+    assert.equal(stepDeckNavFocus('next', items, null, null), 'folder:f1');
+    assert.equal(stepDeckNavFocus('next', items, 'folder:f1', null), 'deck:d1');
+    assert.equal(stepDeckNavFocus('previous', items, 'folder:f1', null), 'folder:f1');
+    assert.equal(stepDeckNavFocus('next', items, 'deck:d3', null), 'deck:d3');
+    // Split view starts relative to the open deck.
+    assert.equal(stepDeckNavFocus('next', items, null, 'd2'), 'deck:d3');
+    assert.equal(stepDeckNavFocus('previous', items, null, 'd2'), 'deck:d1');
+
+    const options = ['study', 'quiz', 'custom'];
+    assert.equal(stepStudyModeOption('next', options, null), 'study');
+    assert.equal(stepStudyModeOption('previous', options, 'study'), 'study');
+    assert.equal(stepStudyModeOption('next', options, 'study'), 'quiz');
+    assert.equal(stepStudyModeOption('next', options, 'quiz'), 'custom');
+    assert.equal(stepStudyModeOption('next', options, 'custom'), 'custom');
+    assert.equal(stepStudyModeOption('previous', options, 'custom'), 'quiz');
+    assert.equal(stepStudyModeOption('next', ['study', 'quiz'], 'quiz'), 'quiz');
+  });
+
+  it('routes gamepad navigation handlers below study/sheet handlers with fallthrough', () => {
+    const lowerNav = [];
+    const upperNav = [];
+    const studyEvents = [];
+    const stopLower = registerGamepadNavigationHandler((btn, pressed) => {
+      if (!pressed) return false;
+      lowerNav.push(btn);
+      return true;
+    });
+    const stopUpper = registerGamepadNavigationHandler((btn, pressed) => {
+      if (!pressed || btn !== 'buttonA') return false;
+      upperNav.push(btn);
+      return true;
+    });
+
+    emitSyntheticGamepadButton('buttonA', true);
+    emitSyntheticGamepadButton('dpadDown', true);
+    assert.deepEqual(upperNav, ['buttonA']);
+    assert.deepEqual(lowerNav, ['dpadDown']);
+
+    const stopStudy = registerGamepadHandler((btn, pressed) => {
+      if (pressed) studyEvents.push(btn);
+    });
+    emitSyntheticGamepadButton('dpadDown', true);
+    emitSyntheticGamepadButton('buttonA', true);
+    assert.deepEqual(studyEvents, ['dpadDown', 'buttonA']);
+    assert.deepEqual(lowerNav, ['dpadDown']);
+    assert.deepEqual(upperNav, ['buttonA']);
+
+    stopStudy();
+    emitSyntheticGamepadButton('dpadUp', true);
+    assert.deepEqual(lowerNav, ['dpadDown', 'dpadUp']);
+
+    stopUpper();
+    stopLower();
   });
 });

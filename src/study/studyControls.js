@@ -1,10 +1,12 @@
 // Port of iOS StudyControls.swift (releases/2.3.3): customizable Keyboard and
-// Game Controller controls for both Study sessions and Card Viewer.
+// Game Controller controls for Study sessions, Card Viewer, and Deck Navigation.
 
 export const GAMEPAD_CONFIG_STORAGE_KEY = 'mopiqGamepadConfiguration';
 export const KEYBOARD_BINDINGS_STORAGE_KEY = 'mopiqKeyboardBindings';
 export const CARD_VIEWER_GAMEPAD_STORAGE_KEY = 'mopiqCardViewerGamepadConfiguration';
 export const CARD_VIEWER_KEYBOARD_STORAGE_KEY = 'mopiqCardViewerKeyboardBindings';
+export const DECK_NAV_GAMEPAD_STORAGE_KEY = 'mopiqDeckNavigationGamepadConfiguration';
+export const DECK_NAV_KEYBOARD_STORAGE_KEY = 'mopiqDeckNavigationKeyboardBindings';
 
 export const STUDY_GAMEPAD_ACTIONS = [
   'off',
@@ -42,6 +44,19 @@ export const CARD_VIEWER_ACTIONS = [
   'showAnswer',
 ];
 
+export const DECK_NAV_ACTIONS = [
+  'previousDeck',
+  'nextDeck',
+  'openOrStudy',
+  'back',
+];
+
+export const STUDY_MODE_OPTIONS = [
+  'study',
+  'quiz',
+  'custom',
+];
+
 export const GAMEPAD_BUTTONS = [
   { id: 'buttonA', index: 0, label: 'A', nameKey: null, badge: 'A' },
   { id: 'buttonB', index: 1, label: 'B', nameKey: null, badge: 'B' },
@@ -65,6 +80,7 @@ const GAMEPAD_BUTTON_BY_ID = Object.fromEntries(GAMEPAD_BUTTONS.map((b) => [b.id
 const STUDY_GAMEPAD_ACTION_SET = new Set(STUDY_GAMEPAD_ACTIONS);
 const STUDY_KEYBOARD_ACTION_SET = new Set(STUDY_KEYBOARD_ACTIONS);
 const CARD_VIEWER_ACTION_SET = new Set(CARD_VIEWER_ACTIONS);
+const DECK_NAV_ACTION_SET = new Set(DECK_NAV_ACTIONS);
 
 const MODIFIER_ONLY_CODES = new Set([
   'CapsLock',
@@ -96,6 +112,7 @@ const SPECIAL_KEY_LABELS = {
   Space: 'Space',
   Enter: '↵',
   NumpadEnter: '↵',
+  Escape: 'Esc',
   Tab: '⇥',
   Backspace: '⌫',
   Delete: '⌦',
@@ -212,12 +229,32 @@ export function defaultCardViewerKeyboardBindings() {
   };
 }
 
+export function defaultDeckNavGamepadBindings() {
+  return {
+    previousDeck: 'dpadUp',
+    nextDeck: 'dpadDown',
+    openOrStudy: 'buttonA',
+    back: 'buttonB',
+  };
+}
+
+export function defaultDeckNavKeyboardBindings() {
+  return {
+    previousDeck: makeKeyBinding('ArrowUp'),
+    nextDeck: makeKeyBinding('ArrowDown'),
+    openOrStudy: makeKeyBinding('Enter'),
+    back: makeKeyBinding('Escape'),
+  };
+}
+
 export function defaultStudyControls() {
   return {
     gamepad: defaultStudyGamepadConfig(),
     keyboard: defaultStudyKeyboardBindings(),
     cardViewerGamepad: defaultCardViewerGamepadBindings(),
     cardViewerKeyboard: defaultCardViewerKeyboardBindings(),
+    deckNavigationGamepad: defaultDeckNavGamepadBindings(),
+    deckNavigationKeyboard: defaultDeckNavKeyboardBindings(),
   };
 }
 
@@ -253,14 +290,22 @@ function normalizeGamepadConfig(raw) {
   };
 }
 
-function normalizeCardViewerGamepad(raw) {
-  if (!raw || typeof raw !== 'object') return defaultCardViewerGamepadBindings();
+function normalizeActionButtonMap(raw, allowedSet, fallback) {
+  if (!raw || typeof raw !== 'object') return fallback();
   const out = {};
   for (const [action, button] of Object.entries(raw)) {
-    if (!CARD_VIEWER_ACTION_SET.has(action)) continue;
+    if (!allowedSet.has(action)) continue;
     if (GAMEPAD_BUTTON_BY_ID[button]) out[action] = button;
   }
   return out;
+}
+
+function normalizeCardViewerGamepad(raw) {
+  return normalizeActionButtonMap(raw, CARD_VIEWER_ACTION_SET, defaultCardViewerGamepadBindings);
+}
+
+function normalizeDeckNavGamepad(raw) {
+  return normalizeActionButtonMap(raw, DECK_NAV_ACTION_SET, defaultDeckNavGamepadBindings);
 }
 
 function defaultStorage() {
@@ -306,6 +351,12 @@ export function readStudyControls(storage = defaultStorage()) {
       CARD_VIEWER_ACTION_SET,
       defaultCardViewerKeyboardBindings,
     ),
+    deckNavigationGamepad: normalizeDeckNavGamepad(readJson(storage, DECK_NAV_GAMEPAD_STORAGE_KEY)),
+    deckNavigationKeyboard: normalizeKeyboardMap(
+      readJson(storage, DECK_NAV_KEYBOARD_STORAGE_KEY),
+      DECK_NAV_ACTION_SET,
+      defaultDeckNavKeyboardBindings,
+    ),
   };
 }
 
@@ -314,6 +365,8 @@ export function writeStudyControls(controls, storage = defaultStorage()) {
   writeJson(storage, KEYBOARD_BINDINGS_STORAGE_KEY, controls.keyboard);
   writeJson(storage, CARD_VIEWER_GAMEPAD_STORAGE_KEY, controls.cardViewerGamepad);
   writeJson(storage, CARD_VIEWER_KEYBOARD_STORAGE_KEY, controls.cardViewerKeyboard);
+  writeJson(storage, DECK_NAV_GAMEPAD_STORAGE_KEY, controls.deckNavigationGamepad || defaultDeckNavGamepadBindings());
+  writeJson(storage, DECK_NAV_KEYBOARD_STORAGE_KEY, controls.deckNavigationKeyboard || defaultDeckNavKeyboardBindings());
   for (const listener of listeners) {
     try { listener(controls); } catch { /* ignore subscriber errors */ }
   }
@@ -392,8 +445,8 @@ export function setStudyGamepadMapping(config, buttonId, action) {
   return { ...config, mappings };
 }
 
-export function assignCardViewerGamepadButton(bindings, action, buttonId) {
-  if (!CARD_VIEWER_ACTION_SET.has(action)) return { bindings, displaced: null };
+function assignActionGamepadButton(bindings, allowedSet, action, buttonId) {
+  if (!allowedSet.has(action)) return { bindings, displaced: null };
   const next = { ...bindings };
   if (!buttonId) {
     delete next[action];
@@ -412,6 +465,14 @@ export function assignCardViewerGamepadButton(bindings, action, buttonId) {
   return { bindings: next, displaced };
 }
 
+export function assignCardViewerGamepadButton(bindings, action, buttonId) {
+  return assignActionGamepadButton(bindings, CARD_VIEWER_ACTION_SET, action, buttonId);
+}
+
+export function assignDeckNavGamepadButton(bindings, action, buttonId) {
+  return assignActionGamepadButton(bindings, DECK_NAV_ACTION_SET, action, buttonId);
+}
+
 export function studyGamepadActionForButton(config, buttonId) {
   if (!config?.isEnabled) return null;
   const action = config.mappings?.[buttonId];
@@ -424,6 +485,48 @@ export function cardViewerGamepadActionForButton(bindings, isEnabled, buttonId) 
     if (bindings?.[action] === buttonId) return action;
   }
   return null;
+}
+
+export function deckNavGamepadActionForButton(bindings, isEnabled, buttonId) {
+  if (!isEnabled) return null;
+  for (const action of DECK_NAV_ACTIONS) {
+    if (bindings?.[action] === buttonId) return action;
+  }
+  return null;
+}
+
+export function stepDeckNavFocus(direction, items, currentFocus, selectedDeckId = null) {
+  if (!Array.isArray(items) || items.length === 0) return null;
+  const delta = direction === 'next' ? 1 : -1;
+  if (currentFocus) {
+    const currentIndex = items.indexOf(currentFocus);
+    if (currentIndex >= 0) {
+      const nextIndex = Math.min(Math.max(currentIndex + delta, 0), items.length - 1);
+      return items[nextIndex];
+    }
+  }
+  if (selectedDeckId) {
+    const selectedKey = `deck:${selectedDeckId}`;
+    const selectedIndex = items.indexOf(selectedKey);
+    if (selectedIndex >= 0) {
+      const nextIndex = Math.min(Math.max(selectedIndex + delta, 0), items.length - 1);
+      return items[nextIndex];
+    }
+  }
+  return items[0];
+}
+
+export function stepStudyModeOption(direction, options, currentOption = null) {
+  if (!Array.isArray(options) || options.length === 0) return null;
+  const delta = direction === 'next' ? 1 : -1;
+  if (currentOption) {
+    const currentIndex = options.indexOf(currentOption);
+    if (currentIndex >= 0) {
+      const nextIndex = Math.min(Math.max(currentIndex + delta, 0), options.length - 1);
+      return options[nextIndex];
+    }
+  }
+  return options[0];
 }
 
 function bindingMatchesEvent(binding, event, allowImplicitNumpad) {
@@ -458,7 +561,8 @@ function mapsEqual(a, b, keys, comparator) {
 export function isKeyboardControlsDefault(controls) {
   const defaults = defaultStudyControls();
   return mapsEqual(controls?.keyboard, defaults.keyboard, STUDY_KEYBOARD_ACTIONS, keyBindingEquals)
-    && mapsEqual(controls?.cardViewerKeyboard, defaults.cardViewerKeyboard, CARD_VIEWER_ACTIONS, keyBindingEquals);
+    && mapsEqual(controls?.cardViewerKeyboard, defaults.cardViewerKeyboard, CARD_VIEWER_ACTIONS, keyBindingEquals)
+    && mapsEqual(controls?.deckNavigationKeyboard, defaults.deckNavigationKeyboard, DECK_NAV_ACTIONS, keyBindingEquals);
 }
 
 export function isGamepadControlsDefault(controls) {
@@ -477,7 +581,13 @@ export function isGamepadControlsDefault(controls) {
     CARD_VIEWER_ACTIONS,
     (x, y) => (x || null) === (y || null),
   );
-  return studyMatches && viewerMatches;
+  const deckNavMatches = mapsEqual(
+    controls?.deckNavigationGamepad,
+    defaults.deckNavigationGamepad,
+    DECK_NAV_ACTIONS,
+    (x, y) => (x || null) === (y || null),
+  );
+  return studyMatches && viewerMatches && deckNavMatches;
 }
 
 export function studyActionKeycap(keyboardBindings, action, spaceLabel = 'Space') {

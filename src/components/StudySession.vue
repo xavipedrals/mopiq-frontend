@@ -329,8 +329,10 @@ import { onSessionChange, getCurrentUser } from '../auth/session';
 import { desktopKeyboardLikely, isKeyboardEvidence, isTypingTarget,
   readShowStudyKeycaps, writeShowStudyKeycaps } from '../study/keyboardHints';
 import {
+  DECK_NAV_ACTIONS,
   STUDY_KEYBOARD_ACTIONS,
   actionContinuesCheckpoint,
+  deckNavGamepadActionForButton,
   matchActionInBindings,
   readStudyControls,
   studyActionKeycap,
@@ -451,6 +453,7 @@ export default {
       loadError: '',
       saveError: '',
       done: false,
+      doneEnteredAt: 0,
       goalReachedOpen: false,
       goalReachedClaiming: false,
       goalReachedChecked: false,
@@ -1302,6 +1305,7 @@ export default {
       if (!card) {
         this.pauseTimer();
         this.done = true;
+        this.doneEnteredAt = Date.now();
         this.current = null;
         if (!this.customMode && !this.limitReached && this.studiedUnique > 0) {
           void this.maybeOpenDailyGoalReached();
@@ -1520,8 +1524,14 @@ export default {
       }
       if (this.done && !this.customMode && !this.leaving && !this.goalReachedOpen
           && !this.studyMoreOpen && !this.enjoyOpen) {
-        if (!event.repeat && (event.key === 'Enter' || event.key === 'Escape')) {
+        const navAction = matchActionInBindings(event, this.controls.deckNavigationKeyboard, DECK_NAV_ACTIONS);
+        const shouldDismiss = navAction === 'openOrStudy'
+          || navAction === 'back'
+          || event.key === 'Enter'
+          || event.key === 'Escape';
+        if (!event.repeat && shouldDismiss) {
           if (event.key === 'Enter' && event.target?.closest?.('button, a, [role="button"]')) return;
+          if (this.doneEnteredAt && Date.now() - this.doneEnteredAt < 350) return;
           event.preventDefault();
           this.requestLeave();
         }
@@ -1544,6 +1554,23 @@ export default {
       }
     },
     onGamepadButton(buttonId, pressed) {
+      if (this.done && !this.customMode) {
+        if (!pressed || this.leaving || this.limitReached || this.loading
+            || this.goalReachedOpen || this.studyMoreOpen || this.enjoyOpen
+            || this.askAiOpen || this.menuOpen || this.sheetOpen) return;
+        const navAction = deckNavGamepadActionForButton(
+          this.controls.deckNavigationGamepad,
+          this.controls.gamepad?.isEnabled,
+          buttonId,
+        );
+        if (navAction !== 'openOrStudy' && navAction !== 'back') return;
+        const now = Date.now();
+        if (this.doneEnteredAt && now - this.doneEnteredAt < 350) return;
+        if (now - this.lastGamepadActionAt < 200) return;
+        this.lastGamepadActionAt = now;
+        this.requestLeave();
+        return;
+      }
       const action = studyGamepadActionForButton(this.controls.gamepad, buttonId);
       if (!action) return;
       if (action === 'scrollUp' || action === 'scrollDown') {

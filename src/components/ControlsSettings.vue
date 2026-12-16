@@ -22,16 +22,16 @@
         </button>
       </div>
 
-      <div v-else-if="picker.kind === 'viewerGamepad'" class="picker-list" role="radiogroup" :aria-label="pickerTitle">
+      <div v-else-if="picker.kind === 'viewerGamepad' || picker.kind === 'deckNavGamepad'" class="picker-list" role="radiogroup" :aria-label="pickerTitle">
         <button
           type="button"
           role="radio"
           class="picker-row"
-          :aria-checked="!controls.cardViewerGamepad[picker.action]"
-          @click="chooseViewerGamepadButton(picker.action, null)"
+          :aria-checked="!activeActionGamepadButton(picker.kind, picker.action)"
+          @click="chooseActionGamepadButton(picker.kind, picker.action, null)"
         >
           <span>{{ $t('controls.actionOff') }}</span>
-          <TablerIcon v-if="!controls.cardViewerGamepad[picker.action]" name="check" class="check" />
+          <TablerIcon v-if="!activeActionGamepadButton(picker.kind, picker.action)" name="check" class="check" />
         </button>
         <button
           v-for="btn in gamepadButtons"
@@ -40,11 +40,11 @@
           role="radio"
           class="picker-row"
           :class="{ highlighted: highlightedButton === btn.id }"
-          :aria-checked="controls.cardViewerGamepad[picker.action] === btn.id"
-          @click="chooseViewerGamepadButton(picker.action, btn.id)"
+          :aria-checked="activeActionGamepadButton(picker.kind, picker.action) === btn.id"
+          @click="chooseActionGamepadButton(picker.kind, picker.action, btn.id)"
         >
           <span class="btn-label">
-            <span class="btn-badge" :class="{ active: highlightedButton === btn.id || controls.cardViewerGamepad[picker.action] === btn.id }">
+            <span class="btn-badge" :class="{ active: highlightedButton === btn.id || activeActionGamepadButton(picker.kind, picker.action) === btn.id }">
               <svg v-if="btn.direction" class="dpad-glyph" :class="`dir-${btn.direction}`" viewBox="0 0 12 12" aria-hidden="true">
                 <polygon points="6,1.8 9.64,8.1 2.36,8.1" fill="currentColor" />
               </svg>
@@ -52,7 +52,7 @@
             </span>
             <span>{{ gamepadButtonAccessibilityName(btn) }}</span>
           </span>
-          <TablerIcon v-if="controls.cardViewerGamepad[picker.action] === btn.id" name="check" class="check" />
+          <TablerIcon v-if="activeActionGamepadButton(picker.kind, picker.action) === btn.id" name="check" class="check" />
         </button>
       </div>
     </template>
@@ -186,6 +186,49 @@
           </button>
         </div>
 
+        <h3 class="group-heading">{{ $t('controls.deckNavigationSection') }}</h3>
+        <div class="mapping-list" :class="{ disabled: !controls.gamepad.isEnabled }">
+          <button
+            v-for="action in deckNavActions"
+            :key="action"
+            type="button"
+            class="mapping-row"
+            :class="{ highlighted: controls.deckNavigationGamepad[action] && highlightedButton === controls.deckNavigationGamepad[action] }"
+            :disabled="!controls.gamepad.isEnabled"
+            @click="picker = { kind: 'deckNavGamepad', action }"
+          >
+            <span class="row-title">{{ deckNavActionLabel(action) }}</span>
+            <span v-if="deckNavGamepadButton(action)" class="row-value viewer-btn-val">
+              <span class="btn-badge active small">
+                <svg
+                  v-if="deckNavGamepadButton(action).direction"
+                  class="dpad-glyph"
+                  :class="`dir-${deckNavGamepadButton(action).direction}`"
+                  viewBox="0 0 12 12"
+                  aria-hidden="true"
+                >
+                  <polygon points="6,1.8 9.64,8.1 2.36,8.1" fill="currentColor" />
+                </svg>
+                <template v-else>{{ deckNavGamepadButton(action).badge }}</template>
+              </span>
+              <template v-if="deckNavGamepadButton(action).direction">
+                <svg
+                  class="dpad-glyph dpad-glyph-label"
+                  :class="`dir-${deckNavGamepadButton(action).direction}`"
+                  viewBox="0 0 12 12"
+                  aria-hidden="true"
+                >
+                  <polygon points="6,1.8 9.64,8.1 2.36,8.1" fill="currentColor" />
+                </svg>
+                <span class="sr-only">{{ gamepadButtonAccessibilityName(deckNavGamepadButton(action)) }}</span>
+              </template>
+              <span v-else>{{ gamepadButtonDisplayName(deckNavGamepadButton(action)) }}</span>
+            </span>
+            <span v-else class="row-value muted">{{ $t('controls.actionOff') }}</span>
+            <TablerIcon name="chevronRight" class="chevron" />
+          </button>
+        </div>
+
         <button
           type="button"
           class="reset-btn"
@@ -263,6 +306,24 @@
           </button>
         </div>
 
+        <h3 class="group-heading">{{ $t('controls.deckNavigationSection') }}</h3>
+        <div class="mapping-list">
+          <button
+            v-for="action in deckNavActions"
+            :key="action"
+            type="button"
+            class="mapping-row"
+            @click="openRecorder('deckNav', action)"
+          >
+            <span class="row-title">{{ deckNavActionLabel(action) }}</span>
+            <span v-if="controls.deckNavigationKeyboard[action]" class="keycap-pill">
+              {{ formatKey(controls.deckNavigationKeyboard[action]) }}
+            </span>
+            <span v-else class="row-value muted">{{ $t('controls.actionOff') }}</span>
+            <TablerIcon name="chevronRight" class="chevron" />
+          </button>
+        </div>
+
         <button
           type="button"
           class="reset-btn"
@@ -319,15 +380,19 @@
 import TablerIcon from './TablerIcon.vue';
 import {
   CARD_VIEWER_ACTIONS,
+  DECK_NAV_ACTIONS,
   GAMEPAD_BUTTONS,
   STUDY_GAMEPAD_ACTIONS,
   STUDY_KEYBOARD_ACTIONS,
   assignCardViewerGamepadButton,
+  assignDeckNavGamepadButton,
   assignKeyboardBinding,
   captureKeyBinding,
   clearKeyboardBinding,
   defaultCardViewerGamepadBindings,
   defaultCardViewerKeyboardBindings,
+  defaultDeckNavGamepadBindings,
+  defaultDeckNavKeyboardBindings,
   defaultStudyGamepadConfig,
   defaultStudyKeyboardBindings,
   formatKeyBinding,
@@ -373,6 +438,7 @@ export default {
       studyGamepadActions: STUDY_GAMEPAD_ACTIONS,
       studyKeyboardActions: STUDY_KEYBOARD_ACTIONS,
       cardViewerActions: CARD_VIEWER_ACTIONS,
+      deckNavActions: DECK_NAV_ACTIONS,
     };
   },
   computed: {
@@ -388,19 +454,22 @@ export default {
         const btn = GAMEPAD_BUTTONS.find((b) => b.id === this.picker.buttonId);
         return btn ? this.gamepadButtonAccessibilityName(btn) : '';
       }
+      if (this.picker.kind === 'deckNavGamepad') {
+        return this.deckNavActionLabel(this.picker.action);
+      }
       return this.viewerActionLabel(this.picker.action);
     },
     recorderTitle() {
       if (!this.recorder) return '';
-      return this.recorder.scope === 'study'
-        ? this.studyActionLabel(this.recorder.action)
-        : this.viewerActionLabel(this.recorder.action);
+      if (this.recorder.scope === 'study') return this.studyActionLabel(this.recorder.action);
+      if (this.recorder.scope === 'deckNav') return this.deckNavActionLabel(this.recorder.action);
+      return this.viewerActionLabel(this.recorder.action);
     },
     recorderCurrentBinding() {
       if (!this.recorder) return null;
-      return this.recorder.scope === 'study'
-        ? this.controls.keyboard[this.recorder.action] || null
-        : this.controls.cardViewerKeyboard[this.recorder.action] || null;
+      if (this.recorder.scope === 'study') return this.controls.keyboard[this.recorder.action] || null;
+      if (this.recorder.scope === 'deckNav') return this.controls.deckNavigationKeyboard[this.recorder.action] || null;
+      return this.controls.cardViewerKeyboard[this.recorder.action] || null;
     },
   },
   mounted() {
@@ -459,6 +528,15 @@ export default {
       const id = this.controls.cardViewerGamepad[action];
       return id ? GAMEPAD_BUTTONS.find((b) => b.id === id) || null : null;
     },
+    deckNavGamepadButton(action) {
+      const id = this.controls.deckNavigationGamepad[action];
+      return id ? GAMEPAD_BUTTONS.find((b) => b.id === id) || null : null;
+    },
+    activeActionGamepadButton(kind, action) {
+      return kind === 'deckNavGamepad'
+        ? this.controls.deckNavigationGamepad[action] || null
+        : this.controls.cardViewerGamepad[action] || null;
+    },
     studyActionLabel(action) {
       const map = {
         off: 'controls.actionOff',
@@ -485,6 +563,15 @@ export default {
       };
       return this.$t(map[action] || 'study.showAnswer');
     },
+    deckNavActionLabel(action) {
+      const map = {
+        previousDeck: 'controls.actionPreviousDeck',
+        nextDeck: 'controls.actionNextDeck',
+        openOrStudy: 'controls.actionOpenOrStudy',
+        back: 'controls.actionBack',
+      };
+      return this.$t(map[action] || 'controls.actionOpenOrStudy');
+    },
     toggleGamepadEnabled() {
       this.saveControls({
         ...this.controls,
@@ -504,12 +591,20 @@ export default {
       });
       this.picker = null;
     },
-    chooseViewerGamepadButton(action, buttonId) {
-      const { bindings } = assignCardViewerGamepadButton(this.controls.cardViewerGamepad, action, buttonId);
-      this.saveControls({
-        ...this.controls,
-        cardViewerGamepad: bindings,
-      });
+    chooseActionGamepadButton(kind, action, buttonId) {
+      if (kind === 'deckNavGamepad') {
+        const { bindings } = assignDeckNavGamepadButton(this.controls.deckNavigationGamepad, action, buttonId);
+        this.saveControls({
+          ...this.controls,
+          deckNavigationGamepad: bindings,
+        });
+      } else {
+        const { bindings } = assignCardViewerGamepadButton(this.controls.cardViewerGamepad, action, buttonId);
+        this.saveControls({
+          ...this.controls,
+          cardViewerGamepad: bindings,
+        });
+      }
       this.picker = null;
     },
     openRecorder(scope, action) {
@@ -534,6 +629,20 @@ export default {
           ? this.$t('controls.keyboardReassigned', {
             key: this.formatKey(binding),
             action: this.studyActionLabel(displaced),
+          })
+          : '';
+      } else if (scope === 'deckNav') {
+        const { bindings, displaced } = assignKeyboardBinding(
+          this.controls.deckNavigationKeyboard,
+          DECK_NAV_ACTIONS,
+          action,
+          binding,
+        );
+        this.saveControls({ ...this.controls, deckNavigationKeyboard: bindings });
+        this.reassignmentMessage = displaced
+          ? this.$t('controls.keyboardReassigned', {
+            key: this.formatKey(binding),
+            action: this.deckNavActionLabel(displaced),
           })
           : '';
       } else {
@@ -561,6 +670,11 @@ export default {
           ...this.controls,
           keyboard: clearKeyboardBinding(this.controls.keyboard, action),
         });
+      } else if (scope === 'deckNav') {
+        this.saveControls({
+          ...this.controls,
+          deckNavigationKeyboard: clearKeyboardBinding(this.controls.deckNavigationKeyboard, action),
+        });
       } else {
         this.saveControls({
           ...this.controls,
@@ -575,6 +689,7 @@ export default {
         ...this.controls,
         gamepad: defaultStudyGamepadConfig(),
         cardViewerGamepad: defaultCardViewerGamepadBindings(),
+        deckNavigationGamepad: defaultDeckNavGamepadBindings(),
       });
     },
     resetKeyboard() {
@@ -582,6 +697,7 @@ export default {
         ...this.controls,
         keyboard: defaultStudyKeyboardBindings(),
         cardViewerKeyboard: defaultCardViewerKeyboardBindings(),
+        deckNavigationKeyboard: defaultDeckNavKeyboardBindings(),
       });
       this.reassignmentMessage = '';
     },

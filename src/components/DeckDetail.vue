@@ -15,7 +15,7 @@
               type="button"
               class="tool glass-action glass-action--icon"
               :aria-label="$t('deck.settings')"
-              @click="settingsOpen = true"
+              @click="openSettings"
             >
               <StudyMenuIcon name="settings" />
             </button>
@@ -48,7 +48,7 @@
               type="button"
               class="tool glass-action glass-action--icon"
               :aria-label="$t('deck.settings')"
-              @click="settingsOpen = true"
+              @click="openSettings"
             >
               <StudyMenuIcon name="settings" />
             </button>
@@ -348,6 +348,7 @@
     />
     <DeckSettings
       :open="settingsOpen && Boolean(deck?.canManage)"
+      :embedded="settingsEmbedded"
       :deck="deck"
       @dismiss="settingsOpen = false"
       @saved="onSettingsSaved"
@@ -401,10 +402,11 @@
       :open="studySheetOpen"
       :title="deck?.name || $t('deck.study')"
       :busy="startingStudy"
-      @dismiss="studySheetOpen = false"
+      :initial-focused-option="studySheetInitialFocus"
+      @dismiss="studySheetOpen = false; studySheetInitialFocus = null"
       @study="onStudyChosen"
       @quiz="onQuizChosen"
-      @custom="studySheetOpen = false; customStudyOpen = true"
+      @custom="studySheetOpen = false; studySheetInitialFocus = null; customStudyOpen = true"
     />
     <QuizSetup
       :open="quizOpen"
@@ -629,6 +631,7 @@ export default {
   inject: {
     refreshAppSplit: { default: null },
     setInspectorOpen: { default: null },
+    registerDeckDetailNav: { default: null },
   },
   components: {
     SharedGenerationStatus,
@@ -694,6 +697,7 @@ export default {
       inspectorCanShow: false,
       quizOpen: false,
       studySheetOpen: false,
+      studySheetInitialFocus: null,
       customStudyOpen: false,
       menuCardId: null,
       actionCard: null,
@@ -794,8 +798,15 @@ export default {
     window.addEventListener('resize', this.onSelectionLayout);
     window.addEventListener('scroll', this.onSelectionLayout, true);
     window.addEventListener('online', this.retryGradeSync);
+    this.unregisterDeckDetailNav = this.registerDeckDetailNav?.({
+      deckId: () => String(this.$route.params.deckId || ''),
+      hasBlockingSubscreen: () => this.hasBlockingDeckSubscreen(),
+      openStudyFromControl: () => this.openStudySheetFromControl(),
+    });
   },
   beforeUnmount() {
+    this.unregisterDeckDetailNav?.();
+    this.unregisterDeckDetailNav = null;
     this.unsubscribeGenerations?.();
     this.unsubscribeGradeSync?.();
     window.removeEventListener('online', this.retryGradeSync);
@@ -941,8 +952,11 @@ export default {
       if (this.viewerHasMore) return Math.max(this.cardTotal || 0, this.visibleCards.length);
       return this.visibleCards.length;
     },
+    settingsEmbedded() {
+      return Boolean(this.settingsOpen && this.deck?.canManage && this.inspectorCanShow && this.setInspectorOpen);
+    },
     showInspectorColumn() {
-      return this.paneEmbedded;
+      return this.paneEmbedded || this.settingsEmbedded;
     },
     viewerOpen() {
       return Boolean(this.inspectedCard && this.inspectorMode === 'view' && !this.addingCard);
@@ -1061,6 +1075,7 @@ export default {
       this.filtersOpen = false;
       this.quizOpen = false;
       this.studySheetOpen = false;
+      this.studySheetInitialFocus = null;
       this.limitOpen = false;
       this.exitCheckboxMode();
       this.time = null;
@@ -1249,16 +1264,44 @@ export default {
       this.customStudyOpen = false;
       this.$router.push({ path: `/decks/${this.deck.id}/study`, query: { custom: id } });
     },
+    hasBlockingDeckSubscreen() {
+      return Boolean(
+        this.inspectedCard
+        || this.editorOpen
+        || this.settingsOpen
+        || this.filtersOpen
+        || this.studySheetOpen
+        || this.quizOpen
+        || this.customStudyOpen
+        || this.limitOpen
+        || this.folderPickerOpen
+        || this.deckPickerOpen
+        || this.targetFolderOpen
+        || this.reverseOpen
+        || this.deleteOpen
+        || this.checkboxMode
+        || this.menuCardId != null
+      );
+    },
     openStudySheet() {
       if (!this.deck?.canStudy || this.startingStudy) return;
+      this.studySheetInitialFocus = null;
       this.studySheetOpen = true;
+    },
+    openStudySheetFromControl() {
+      if (!this.deck?.canStudy || this.startingStudy || this.hasBlockingDeckSubscreen()) return false;
+      this.studySheetInitialFocus = 'study';
+      this.studySheetOpen = true;
+      return true;
     },
     onStudyChosen() {
       this.studySheetOpen = false;
+      this.studySheetInitialFocus = null;
       this.startStudy();
     },
     onQuizChosen() {
       this.studySheetOpen = false;
+      this.studySheetInitialFocus = null;
       this.quizOpen = true;
     },
     async startStudy() {
@@ -1369,8 +1412,15 @@ export default {
       this.inspectorMode = mode === 'edit' && this.deck?.canEdit ? 'edit' : 'view';
       if (this.inspectorMode === 'edit') this.viewerExpanded = false;
     },
+    openSettings() {
+      if (!this.deck?.canManage) return;
+      this.closeInspector();
+      this.addingCard = false;
+      this.settingsOpen = true;
+    },
     openCard(card) {
       if (!card) return;
+      this.settingsOpen = false;
       this.addingCard = false;
       this.menuCardId = null;
       this.inspectedCard = card;
@@ -1415,6 +1465,7 @@ export default {
       this.$el?.querySelector?.('.card-row.selected')?.scrollIntoView?.({ block: 'nearest' });
     },
     openAddCard() {
+      this.settingsOpen = false;
       this.closeInspector();
       this.addingCard = true;
     },
@@ -1648,6 +1699,7 @@ export default {
         this.showActionToast(this.$t('study.editLocked'));
         return;
       }
+      this.settingsOpen = false;
       this.addingCard = false;
       this.viewerExpanded = false;
       this.inspectedCard = card;
