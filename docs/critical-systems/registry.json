@@ -78,23 +78,36 @@
       "id": "onboarding",
       "title": "Onboarding, Welcome & Auth Routing",
       "contractDoc": "docs/critical-systems/onboarding.md",
-      "status": "guarded",
+      "status": "consolidated",
       "singleOwners": [
+        "src/onboarding/",
         "src/router.ts",
+        "src/components/Onboarding.vue",
         "src/components/Welcome.vue",
         "src/components/Login.vue"
       ],
       "pathGlobs": [
+        "src/onboarding/**",
         "src/router.ts",
+        "src/components/Onboarding.vue",
+        "src/components/onboarding/**",
         "src/components/Welcome.vue",
         "src/components/Login.vue"
       ],
       "contentPatterns": [
+        "mopiq_onboarding_completed",
+        "mopiq_onboarding_stats_id",
+        "upsert_onboarding_stats",
         "onboarding_welcome_",
         "onboarding_sign_in_"
       ],
-      "lintRules": [],
-      "requiredTests": []
+      "lintRules": [
+        "no-restricted-syntax (mopiq_onboarding_completed / mopiq_onboarding_stats_id / upsert_onboarding_stats)"
+      ],
+      "requiredTests": [
+        "src/onboarding/onboardingDraft.test.js",
+        "src/onboarding/onboardingPolicy.test.js"
+      ]
     },
     {
       "id": "backend-migrations",

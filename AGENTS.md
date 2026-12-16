@@ -46,12 +46,14 @@ or onboarding/auth-routing logic anywhere in `src/`—read its contract under
 | :--- | :--- | :--- |
 | Auth & Tokens | `docs/critical-systems/auth-tokens.md` | `src/auth/` (`session.js`, `sessionIdentity.js`) |
 | Payments, Paywall & Premium | `docs/critical-systems/payments-entitlements.md` | `src/pricing/` (`paddleClient.js`, `entitlements.js`) + `src/api/paddleBilling.js` |
-| Onboarding & Auth Routing | `docs/critical-systems/onboarding.md` | `src/router.ts`, `src/components/Welcome.vue`, `src/components/Login.vue` |
+| Onboarding & Auth Routing | `docs/critical-systems/onboarding.md` | `src/onboarding/` (`onboardingState.js`, `onboardingPolicy.js`, `onboardingDraft.js`, `onboardingApi.js`) + `src/router.ts`, `src/components/Onboarding.vue`, `src/components/Welcome.vue`, `src/components/Login.vue` |
 | Backend Supabase Migrations | `docs/critical-systems/backend-migrations.md` | `anki-supabase-local` + `database-guardian` |
 
 Never import `firebase/auth`, call `supabase.auth.*`, read `auth.currentUser`, or
 invoke `getSupabaseTokensV1` outside `src/auth/`. Never import `@paddle/paddle-js`
 outside `src/pricing/` or read raw `.is_premium` outside `src/pricing/entitlements.js`.
+Never reference `mopiq_onboarding_completed`, `mopiq_onboarding_stats_id`, or
+`upsert_onboarding_stats` outside `src/onboarding/`.
 Run `npm run lint:check && npm test && npm run type-check` before handing off.
 
 ## Sentry fix log

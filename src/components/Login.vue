@@ -91,6 +91,7 @@ import {
   isLoggedIn,
 } from '../auth/session';
 import { trackProductEvent } from '../analytics';
+import { resolvePostLoginDestination } from '../onboarding/onboardingState';
 
 export default {
   name: 'LoginSheet',
@@ -207,10 +208,7 @@ export default {
         return;
       }
       const next = this.next || this.$route.query.next;
-      const safe = typeof next === 'string' && (next.startsWith('/decks') || next === '/profile' || next === '/library')
-        ? next
-        : '/decks';
-      this.$router.replace(safe);
+      this.$router.replace(resolvePostLoginDestination(next));
     },
     friendly(error) {
       console.error('Sign-in failed', error?.code || error, error?.details || error);

@@ -1,8 +1,13 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import { HELP_CENTER_URL } from './constants';
 import { markArrivedViaShare } from './analytics';
-import { authReady, getOnboardingCompletion, isLoggedIn } from './auth/session';
-import { requiresWebOnboarding } from './onboarding/onboardingDraft';
+import { authReady, isLoggedIn } from './auth/session';
+import {
+  getOnboardingCompletion,
+  resolveAuthenticatedOnboardingRedirect,
+  resolveUnauthenticatedRedirect,
+  shouldCheckOnboardingForRoute,
+} from './onboarding/onboardingState';
 import { loadWebPricingEnabled } from './pricing/visibility';
 
 const HomePage = () => import('./components/Home.vue');
@@ -128,19 +133,17 @@ router.beforeEach(async (to) => {
   if (to.meta.skipAuthReady) return true;
   await authReady;
   if (to.meta.requiresAuth && !isLoggedIn()) {
-    if (to.path === '/welcome') {
-      return { path: '/' };
-    }
-    return { path: '/', query: { login: '1', next: to.fullPath } };
+    return resolveUnauthenticatedRedirect(to);
   }
   if (to.meta.guestOnly && isLoggedIn()) {
     return { path: '/decks' };
   }
   if (to.meta.requiresAuth && isLoggedIn()) {
-    if (to.path !== '/onboarding' && to.path !== '/welcome' && !to.meta.preview) {
+    if (shouldCheckOnboardingForRoute(to)) {
       const completion = await getOnboardingCompletion();
-      if (requiresWebOnboarding(completion)) {
-        return { path: '/onboarding' };
+      const onboardingRedirect = resolveAuthenticatedOnboardingRedirect(to, completion);
+      if (onboardingRedirect) {
+        return onboardingRedirect;
       }
     }
     void import('./api/mopiq').then(({ hydrateLanguageFromProfile }) => hydrateLanguageFromProfile());

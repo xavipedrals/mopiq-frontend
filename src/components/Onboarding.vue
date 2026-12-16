@@ -480,7 +480,11 @@
 
 <script>
 import { trackProductEvent } from '../analytics';
-import { authReady, getOnboardingCompletion, isLoggedIn } from '../auth/session';
+import { authReady, isLoggedIn } from '../auth/session';
+import {
+  getOnboardingCompletion,
+  resolveOnboardingPageEntryRedirect,
+} from '../onboarding/onboardingState';
 import { fetchUserProfile } from '../api/mopiq';
 import { isProfilePremium } from '../pricing/entitlements';
 import { getTheme, subscribeTheme } from '../theme/theme';
@@ -597,8 +601,9 @@ export default {
     await authReady;
     if (!isLoggedIn()) return;
     const completion = await getOnboardingCompletion();
-    if (completion === true) {
-      await this.$router.replace('/decks');
+    const redirect = resolveOnboardingPageEntryRedirect(completion);
+    if (redirect) {
+      await this.$router.replace(redirect);
       return;
     }
     try {

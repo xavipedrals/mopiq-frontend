@@ -103,9 +103,12 @@
 <script>
 import { trackProductEvent } from '../analytics';
 import { fetchUserProfile } from '../api/mopiq';
-import { authReady, getOnboardingCompletion, isLoggedIn } from '../auth/session';
+import { authReady, isLoggedIn } from '../auth/session';
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from '../constants';
-import { requiresWebOnboarding } from '../onboarding/onboardingDraft';
+import {
+  requiresAccountOnboarding,
+  resolveWelcomePrimaryDestination,
+} from '../onboarding/onboardingState';
 import { hasPostCheckoutSignal, isProfilePremium, resolveWelcomeAccess } from '../pricing/entitlements';
 import { clearCheckoutStarted, readCheckoutStartedAt } from '../pricing/paddleClient';
 import { loadWebPricingEnabled } from '../pricing/visibility';
@@ -133,9 +136,7 @@ export default {
   },
   computed: {
     primaryDestination() {
-      return this.needsOnboarding
-        ? { path: '/onboarding', query: { from: 'checkout' } }
-        : '/decks';
+      return resolveWelcomePrimaryDestination(this.needsOnboarding);
     },
     primaryCtaLabel() {
       return this.needsOnboarding ? 'Personalize my study plan' : 'Go to your decks';
@@ -153,13 +154,13 @@ export default {
       return;
     }
 
-    const [profile, completion] = await Promise.all([
+    const [profile, needsOnboarding] = await Promise.all([
       this.safeFetchProfile(),
-      this.safeFetchOnboarding(),
+      this.safeCheckNeedsOnboarding(),
     ]);
     if (this.unmounted) return;
 
-    this.needsOnboarding = requiresWebOnboarding(completion);
+    this.needsOnboarding = needsOnboarding;
 
     const hasCheckoutSignal = hasPostCheckoutSignal(
       this.$route.query,
@@ -204,11 +205,11 @@ export default {
         return null;
       }
     },
-    async safeFetchOnboarding() {
+    async safeCheckNeedsOnboarding() {
       try {
-        return await getOnboardingCompletion();
+        return await requiresAccountOnboarding();
       } catch {
-        return null;
+        return false;
       }
     },
     enterReadyState() {

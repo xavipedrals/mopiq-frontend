@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const sandboxMode = process.env.E2E_PADDLE_SANDBOX === '1';
 const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1'
   || process.env.E2E_RELEASE_PROD === '1'
+  || process.env.E2E_QUOTA_UNLOCK_PROD === '1'
   || process.env.E2E_QUIZ_100_PROD === '1'
   || process.env.E2E_PREMIUM_STUDY_DAY_PROD === '1'
   || process.env.E2E_CARD_CRUD_PROD === '1'
@@ -19,7 +20,7 @@ export default defineConfig({
   retries: 0,
   workers: 1,
   timeout: 60_000,
-  globalTimeout: ankiLiveMode ? 25 * 60_000 : 10 * 60_000,
+  globalTimeout: ankiLiveMode ? 45 * 60_000 : 10 * 60_000,
   expect: { timeout: 15_000 },
   outputDir: 'test-results',
   reporter: [['list', { printSteps: true }], ['html', { open: 'never' }]],

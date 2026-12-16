@@ -36,11 +36,11 @@ export const authReady = new Promise((resolve) => {
 });
 
 const listeners = new Set();
+const newAccountListeners = new Set();
 let currentUser = null;
 let accessTokenInFlight = null;
 let accessTokenInFlightUid = null;
 let deletingAccount = false;
-const onboardingCompletionCache = new Map();
 
 function notify() {
   for (const fn of listeners) fn(currentUser);
@@ -127,6 +127,21 @@ export function onSessionChange(fn) {
   listeners.add(fn);
   fn(currentUser);
   return () => listeners.delete(fn);
+}
+
+export function onNewAccountSignIn(fn) {
+  newAccountListeners.add(fn);
+  return () => newAccountListeners.delete(fn);
+}
+
+async function notifyNewAccountSignIn() {
+  for (const fn of newAccountListeners) {
+    try {
+      await fn(currentUser);
+    } catch (error) {
+      console.warn('New-account hook failed', error);
+    }
+  }
 }
 
 export function getCurrentUser() {
@@ -248,62 +263,42 @@ async function completeSignIn(trackLogin = true) {
   return Boolean(token && currentUser);
 }
 
-function normalizeOnboardingFlag(value) {
-  if (value === true) return true;
-  if (value === false) return false;
-  return null;
-}
-
-export async function getOnboardingCompletion({ force = false } = {}) {
-  await authReady;
-  const uid = currentUser?.supabaseUid;
-  if (!uid) return null;
-  if (!force && onboardingCompletionCache.has(uid)) {
-    return onboardingCompletionCache.get(uid);
+/**
+ * Reads the identity-verified Supabase user_metadata for `expectedSupabaseUid`.
+ * Kept in `src/auth/session.js` so `supabase.auth.*` remains single-owned by `src/auth/`.
+ */
+export async function readAuthenticatedUserMetadata(expectedSupabaseUid) {
+  if (!expectedSupabaseUid || currentUser?.supabaseUid !== expectedSupabaseUid) {
+    return { metadata: null, error: null };
   }
   const token = await getAccessToken();
-  if (!token || currentUser?.supabaseUid !== uid) return null;
+  if (!token || currentUser?.supabaseUid !== expectedSupabaseUid) {
+    return { metadata: null, error: null };
+  }
   const { data, error } = await supabase.auth.getUser();
-  if (error || data?.user?.id !== uid) return null;
-  const flag = normalizeOnboardingFlag(data.user.user_metadata?.mopiq_onboarding_completed);
-  onboardingCompletionCache.set(uid, flag);
-  return flag;
+  if (error || data?.user?.id !== expectedSupabaseUid) {
+    return { metadata: null, error: error || null };
+  }
+  return { metadata: data.user.user_metadata || {}, error: null };
 }
 
-export async function markOnboardingPending() {
-  const uid = currentUser?.supabaseUid;
-  if (!uid) return false;
+/**
+ * Updates the identity-verified Supabase user_metadata for `expectedSupabaseUid`.
+ * Kept in `src/auth/session.js` so `supabase.auth.*` remains single-owned by `src/auth/`.
+ */
+export async function updateAuthenticatedUserMetadata(expectedSupabaseUid, patch) {
+  if (!expectedSupabaseUid || currentUser?.supabaseUid !== expectedSupabaseUid) {
+    return { metadata: null, error: new Error('Session changed while updating user metadata.') };
+  }
   const token = await getAccessToken();
-  if (!token || currentUser?.supabaseUid !== uid) return false;
-  const { data, error } = await supabase.auth.updateUser({
-    data: { mopiq_onboarding_completed: false },
-  });
-  if (error || data?.user?.id !== uid) {
-    console.warn('Could not mark onboarding pending', error);
-    return false;
+  if (!token || currentUser?.supabaseUid !== expectedSupabaseUid) {
+    return { metadata: null, error: new Error('Session changed while updating user metadata.') };
   }
-  onboardingCompletionCache.set(uid, false);
-  return true;
-}
-
-export async function markOnboardingCompleted(statsId) {
-  const uid = currentUser?.supabaseUid;
-  if (!uid) throw new Error('Sign in to save onboarding.');
-  const token = await getAccessToken();
-  if (!token || currentUser?.supabaseUid !== uid) throw new Error('Session changed while saving onboarding.');
-  const metadata = {
-    mopiq_onboarding_completed: true,
-    ...(statsId ? { mopiq_onboarding_stats_id: statsId } : {}),
-  };
-  const { data, error } = await supabase.auth.updateUser({ data: metadata });
-  if (error || data?.user?.id !== uid) {
-    throw error || new Error('Onboarding completion was not confirmed.');
+  const { data, error } = await supabase.auth.updateUser({ data: patch });
+  if (error || data?.user?.id !== expectedSupabaseUid) {
+    return { metadata: null, error: error || new Error('User metadata update was not confirmed.') };
   }
-  if (data.user.user_metadata?.mopiq_onboarding_completed !== true) {
-    throw new Error('Onboarding completion was not confirmed.');
-  }
-  onboardingCompletionCache.set(uid, true);
-  return true;
+  return { metadata: data.user.user_metadata || {}, error: null };
 }
 
 export async function loginWithEmail(email, password) {
@@ -322,7 +317,7 @@ export async function registerWithEmail(name, email, password) {
     console.warn('Could not confirm signup verification email', error?.code);
   }
   const ready = await completeSignIn(false);
-  if (ready) await markOnboardingPending();
+  if (ready) await notifyNewAccountSignIn();
   return ready;
 }
 
@@ -331,7 +326,7 @@ export async function loginWithGoogle() {
   const result = await signInWithPopup(auth, provider);
   const isNew = Boolean(getAdditionalUserInfo(result)?.isNewUser);
   const ready = await completeSignIn(true);
-  if (ready && isNew) await markOnboardingPending();
+  if (ready && isNew) await notifyNewAccountSignIn();
   return ready;
 }
 
@@ -342,7 +337,7 @@ export async function loginWithApple() {
   const result = await signInWithPopup(auth, provider);
   const isNew = Boolean(getAdditionalUserInfo(result)?.isNewUser);
   const ready = await completeSignIn(true);
-  if (ready && isNew) await markOnboardingPending();
+  if (ready && isNew) await notifyNewAccountSignIn();
   return ready;
 }
 
@@ -375,7 +370,6 @@ export async function resetPassword(email) {
 
 export async function logout() {
   currentUser = null;
-  onboardingCompletionCache.clear();
   clearDeckCache();
   await clearCardTtsCache();
   await firebaseSignOut(auth);
