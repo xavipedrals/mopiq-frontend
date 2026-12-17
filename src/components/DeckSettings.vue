@@ -115,23 +115,52 @@
                   required
                 >
               </label>
-              <div class="setting-row">
-                <span id="deck-settings-shuffle" class="row-label">
-                  <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path v-for="(d, i) in settingIcon('shuffle')" :key="i" :d="d" />
-                  </svg>
-                  <span>{{ $t('settings.shuffle') }}</span>
-                </span>
-                <button
-                  type="button"
-                  class="ios-switch"
-                  :class="{ on: shuffle }"
-                  role="switch"
-                  :aria-checked="shuffle"
-                  aria-labelledby="deck-settings-shuffle"
-                  :disabled="saving"
-                  @click="shuffle = !shuffle"
-                ><i></i></button>
+              <div class="setting-row setting-row--expandable">
+                <div class="setting-row-head">
+                  <span class="row-label">
+                    <svg class="setting-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path v-for="(d, i) in settingIcon('shuffle')" :key="i" :d="d" />
+                    </svg>
+                    <span id="deck-settings-shuffle">{{ $t('settings.shuffle') }}</span>
+                    <button
+                      type="button"
+                      class="info-toggle-btn"
+                      :class="{ active: shuffleInfoOpen }"
+                      :aria-expanded="shuffleInfoOpen"
+                      :aria-label="`${$t('settings.shuffle')}, ${$t('settings.shuffleInfoLabel')}`"
+                      data-testid="deck-settings-shuffle-info-btn"
+                      @click="shuffleInfoOpen = !shuffleInfoOpen"
+                    >
+                      <svg v-if="shuffleInfoOpen" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="currentColor" />
+                        <path d="M12 16v-4" fill="none" stroke="var(--ds-card-bg)" stroke-width="2.2" stroke-linecap="round" />
+                        <circle cx="12" cy="8" r="1.15" fill="var(--ds-card-bg)" />
+                      </svg>
+                      <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.8" />
+                        <path d="M12 16v-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+                        <circle cx="12" cy="8.2" r="1.05" fill="currentColor" />
+                      </svg>
+                    </button>
+                  </span>
+                  <button
+                    type="button"
+                    class="ios-switch"
+                    :class="{ on: shuffle }"
+                    role="switch"
+                    :aria-checked="shuffle"
+                    aria-labelledby="deck-settings-shuffle"
+                    :disabled="saving"
+                    @click="shuffle = !shuffle"
+                  ><i></i></button>
+                </div>
+                <p
+                  v-if="shuffleInfoOpen"
+                  class="shuffle-info-callout"
+                  data-testid="deck-settings-shuffle-info"
+                >
+                  {{ $t('settings.shuffleInfo') }}
+                </p>
               </div>
               <div class="setting-row">
                 <span id="deck-settings-showCheckpoints" class="row-label">
@@ -486,6 +515,7 @@ export default {
       presetId: 0,
       newCardsPerDay: 20,
       shuffle: false,
+      shuffleInfoOpen: false,
       showCheckpoints: true,
       autoplayAudio: false,
       fixTextContrast: true,
@@ -576,6 +606,7 @@ export default {
       this.presetId = settings.presetId;
       this.newCardsPerDay = settings.newCardsPerDay;
       this.shuffle = !settings.displayNewCardsInOrder;
+      this.shuffleInfoOpen = false;
       this.showCheckpoints = settings.showCheckpoints;
       this.autoplayAudio = settings.autoplayAudio;
       this.fixTextContrast = settings.fixTextContrast;
@@ -745,6 +776,8 @@ export default {
   --ds-preset-border: #0ea5e9;
   --ds-hl-off: #fbcfe8;
   --ds-hl-on: #be185d;
+  --ds-info-bg: color-mix(in srgb, var(--blue-button) 7%, transparent);
+  --ds-info-border: color-mix(in srgb, var(--blue-button) 14%, transparent);
 
   position: relative;
   display: flex;
@@ -847,6 +880,57 @@ export default {
 }
 .setting-row + .setting-row {
   border-top: 1px solid var(--empty-bar);
+}
+.setting-row--expandable {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.setting-row-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+.info-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -4px -4px -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.info-toggle-btn:hover {
+  color: var(--title);
+  background: color-mix(in srgb, var(--title) 6%, transparent);
+}
+.info-toggle-btn.active {
+  color: var(--blue-button);
+}
+.info-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.shuffle-info-callout {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ds-info-bg);
+  border: 1px solid var(--ds-info-border);
+  color: color-mix(in srgb, var(--title) 84%, transparent);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: start;
 }
 .airy-row {
   min-height: 68px;
@@ -1368,6 +1452,8 @@ html[data-theme='dark'] .settings-root {
   --ds-preset-border: #0ea5e9;
   --ds-hl-off: #5b2340;
   --ds-hl-on: #f9a8d4;
+  --ds-info-bg: color-mix(in srgb, var(--blue-button) 14%, transparent);
+  --ds-info-border: color-mix(in srgb, var(--blue-button) 24%, transparent);
 }
 html[data-theme='dark'] .settings-root .preset-option:not(.on) .preset-badge,
 html[data-theme='dark'] .settings-root .preset-option:not(.on) .preset-bar {

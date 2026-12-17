@@ -2,6 +2,7 @@ import { streakMessages } from './streakMessages.js';
 import { ankiImportReviewMessages } from './ankiImportReviewMessages.js';
 import { ankiImportProgressMessages } from './ankiImportProgressMessages.js';
 import { studyResultsMessages } from './studyResultsMessages.js';
+import { filteredStudyMessages } from './filteredStudyMessages.js';
 
 // Study UI copy shared with iOS 2.2.7, plus web-specific session messages.
 export const releaseMessages = {
@@ -1275,5 +1276,12 @@ export function extendReleaseMessages(locale, catalog) {
   const ankiProgress = ankiImportProgressMessages[locale] || ankiImportProgressMessages.en;
   result.decks = { ...result.decks, ...ankiReview, ...ankiProgress };
   result.studyResults = { ...catalog.studyResults, ...(studyResultsMessages[locale] || studyResultsMessages.en) };
+  const filteredStudy = filteredStudyMessages[locale] || filteredStudyMessages.en;
+  result.filteredStudy = { ...catalog.filteredStudy, ...filteredStudy };
+  result.settings = {
+    ...result.settings,
+    shuffleInfo: filteredStudy.deckShuffleInfo,
+    shuffleInfoLabel: filteredStudy.shuffleInfoLabel,
+  };
   return result;
 }

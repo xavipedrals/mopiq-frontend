@@ -334,6 +334,20 @@
               <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
+          <div v-if="showFilteredStudyButton" class="filtered-study-fab-wrap">
+            <button
+              type="button"
+              class="filtered-study-fab"
+              data-testid="browse-filtered-study"
+              :disabled="cardsLoading"
+              @click="filteredStudyOpen = true"
+            >
+              <span>{{ filteredStudyButtonLabel }}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
         </section>
         <p v-if="deckPending" class="cta">
           <SkeletonBlock w="min(480px, 92%)" h="1rem" radius="6px" />
@@ -398,6 +412,16 @@
       @magic-imported="onMagicImported"
     />
     <CustomStudySetup :open="customStudyOpen" :deck="deck" @dismiss="customStudyOpen = false" @start="startCustomStudy" />
+    <FilteredStudySheet
+      :open="filteredStudyOpen"
+      :deck="deck"
+      :query="effectiveBrowseQuery"
+      :active-folder="activeFolder"
+      :initial-count="filteredStudyCount"
+      :preview="Boolean($route.meta.preview)"
+      @dismiss="filteredStudyOpen = false"
+      @start="startFilteredStudy"
+    />
     <StudyModeSheet
       :open="studySheetOpen"
       :title="deck?.name || $t('deck.study')"
@@ -625,6 +649,8 @@ import DeckFolders from './DeckFolders.vue';
 import StudyMenuIcon from './StudyMenuIcon.vue';
 import StudyConfirmSheet from './StudyConfirmSheet.vue';
 import StudyPickerSheet from './StudyPickerSheet.vue';
+import FilteredStudySheet from './FilteredStudySheet.vue';
+import { hasFilteredStudyFilters } from '../study/filteredStudy';
 
 export default {
   name: 'DeckDetailPage',
@@ -643,6 +669,7 @@ export default {
     CardEditor,
     CardViewer,
     CustomStudySetup,
+    FilteredStudySheet,
     QuizSetup,
     StudyModeSheet,
     SkeletonBlock,
@@ -699,6 +726,7 @@ export default {
       studySheetOpen: false,
       studySheetInitialFocus: null,
       customStudyOpen: false,
+      filteredStudyOpen: false,
       menuCardId: null,
       actionCard: null,
       actionBusy: false,
@@ -867,6 +895,25 @@ export default {
     },
     hasActiveFilters() {
       return hasActiveCardBrowseFilters(this.effectiveBrowseQuery);
+    },
+    hasStudyFilters() {
+      return hasFilteredStudyFilters(this.effectiveBrowseQuery, Boolean(this.activeFolder));
+    },
+    filteredStudyCount() {
+      return this.$route.meta.preview ? this.visibleCards.length : this.cardTotal;
+    },
+    showFilteredStudyButton() {
+      return Boolean(
+        this.deck?.canStudy
+        && this.cardsReady
+        && this.hasStudyFilters
+        && !this.checkboxMode
+        && this.filteredStudyCount > 0,
+      );
+    },
+    filteredStudyButtonLabel() {
+      const key = this.filteredStudyCount === 1 ? 'filteredStudy.buttonOne' : 'filteredStudy.buttonMany';
+      return this.$t(key, { count: this.filteredStudyCount });
     },
     browseEmptyKey() {
       return this.hasActiveFilters || this.browseQuery.query
@@ -1264,6 +1311,10 @@ export default {
       this.customStudyOpen = false;
       this.$router.push({ path: `/decks/${this.deck.id}/study`, query: { custom: id } });
     },
+    startFilteredStudy(id) {
+      this.filteredStudyOpen = false;
+      this.$router.push({ path: `/decks/${this.deck.id}/study`, query: { custom: id } });
+    },
     hasBlockingDeckSubscreen() {
       return Boolean(
         this.inspectedCard
@@ -1273,6 +1324,7 @@ export default {
         || this.studySheetOpen
         || this.quizOpen
         || this.customStudyOpen
+        || this.filteredStudyOpen
         || this.limitOpen
         || this.folderPickerOpen
         || this.deckPickerOpen
@@ -2350,6 +2402,49 @@ h1 {
   position: fixed;
   bottom: 0;
   z-index: 40;
+}
+.filtered-study-fab-wrap {
+  position: sticky;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  pointer-events: none;
+  z-index: 25;
+}
+.filtered-study-fab {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-button);
+  color: var(--button-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--blue-button) 34%, transparent);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.filtered-study-fab svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.filtered-study-fab:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.filtered-study-fab:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.filtered-study-fab:focus-visible {
+  outline: 2px solid var(--blue-button);
+  outline-offset: 3px;
 }
 .selection-bar {
   display: flex;
