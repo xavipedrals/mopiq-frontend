@@ -50,15 +50,23 @@ export async function fetchCardsFlags(deckId, cardIDs) {
 }
 
 export async function saveCardFlag(deckId, cardId, flag, enabled) {
+  await saveCardsFlag(deckId, [cardId], flag, enabled);
+}
+
+export async function saveCardsFlag(deckId, cardIds, flag, enabled) {
   const userId = getCurrentUser()?.supabaseUid;
   if (!userId) throw new Error('Not authenticated');
-  const assignment = cardFlagRecord(deckId, cardId, flag.flag_id, enabled);
+  const ids = [...new Set(cardIds.map(String).filter(Boolean))];
+  if (!ids.length) return;
+  const assignments = ids.map((cardId) => cardFlagRecord(deckId, cardId, flag.flag_id, enabled));
   // Only missing starter definitions are seeded; existing definitions and
   // tombstones must never be overwritten by an assignment change.
-  const records = flag.labelKey ? [personalFlagRecord(flag), assignment] : [assignment];
-  const { error } = await supabase.rpc('upsert_personal_study_v1', {
-    p_records: records,
-    p_expected_user_id: userId,
-  });
-  if (error) throw error;
+  const records = flag.labelKey ? [personalFlagRecord(flag), ...assignments] : assignments;
+  for (let offset = 0; offset < records.length; offset += 400) {
+    const { error } = await supabase.rpc('upsert_personal_study_v1', {
+      p_records: records.slice(offset, offset + 400),
+      p_expected_user_id: userId,
+    });
+    if (error) throw error;
+  }
 }

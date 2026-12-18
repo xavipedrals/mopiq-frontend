@@ -498,17 +498,44 @@
     />
     <Teleport to="body">
       <button
-        v-if="selectionMoreOpen"
+        v-if="selectionMoreOpen || selectionFlagsOpen"
         type="button"
         class="selection-backdrop"
         :aria-label="$t('common.close')"
-        @click="selectionMoreOpen = false"
+        @click="selectionMoreOpen = false; selectionFlagsOpen = false"
       ></button>
       <div
         v-if="selectionMode"
         class="selection-root"
         :style="selectionBarStyle"
       >
+        <div
+          v-if="selectionFlagsOpen"
+          class="selection-menu"
+          role="menu"
+          :aria-label="$t('study.cardFlags')"
+        >
+          <p v-if="selectionFlagsLoading" class="selection-status" role="status">{{ $t('common.loading') }}</p>
+          <p v-if="selectionFlagsError" class="selection-status danger" role="alert">{{ selectionFlagsError }}</p>
+          <button
+            v-for="flag in selectionFlagsCatalog"
+            :key="flag.flag_id"
+            type="button"
+            class="selection-item"
+            role="menuitemcheckbox"
+            :aria-checked="selectionFlagAriaChecked(flag.flag_id)"
+            :disabled="selectionFlagsLoading || selectionFlagsBusy"
+            @click="toggleSelectionFlag(flag)"
+          >
+            <span class="selection-flag-lead">
+              <span v-if="flag.emoji" class="selection-flag-emoji" aria-hidden="true">{{ flag.emoji }}</span>
+              <StudyMenuIcon v-else name="flag" :style="{ color: selectionFlagColor(flag.color) }" />
+              <span>{{ flag.labelKey ? $t(flag.labelKey) : flag.name }}</span>
+            </span>
+            <StudyMenuIcon v-if="selectionFlagState(flag.flag_id) === 'all'" name="check" class="selection-flag-on" />
+            <span v-else-if="selectionFlagState(flag.flag_id) === 'partial'" class="selection-flag-partial" aria-hidden="true">−</span>
+          </button>
+        </div>
         <div v-if="selectionMoreOpen" class="selection-menu" role="menu" :aria-label="$t('deck.selectionBar')">
           <button type="button" class="selection-item" role="menuitem" @click="runSelectionAction('move')">
             <span>{{ $t('deck.moveWithinDeck') }}</span>
@@ -545,16 +572,28 @@
           >
             {{ $t('deck.selectAll') }}
           </button>
-          <button
-            type="button"
-            class="bar-icon"
-            :disabled="actionBusy"
-            :aria-label="$t('deck.cardMenu')"
-            :aria-expanded="selectionMoreOpen ? 'true' : 'false'"
-            @click="selectionMoreOpen = !selectionMoreOpen"
-          >
-            <StudyMenuIcon name="ellipsis" />
-          </button>
+          <div class="selection-trailing">
+            <button
+              type="button"
+              class="bar-icon"
+              :disabled="actionBusy || !selectionCount"
+              :aria-label="$t('study.cardFlags')"
+              :aria-expanded="selectionFlagsOpen ? 'true' : 'false'"
+              @click="toggleSelectionFlags"
+            >
+              <StudyMenuIcon name="flag" />
+            </button>
+            <button
+              type="button"
+              class="bar-icon"
+              :disabled="actionBusy"
+              :aria-label="$t('deck.cardMenu')"
+              :aria-expanded="selectionMoreOpen ? 'true' : 'false'"
+              @click="selectionFlagsOpen = false; selectionMoreOpen = !selectionMoreOpen"
+            >
+              <StudyMenuIcon name="ellipsis" />
+            </button>
+          </div>
         </div>
       </div>
     </Teleport>
@@ -564,6 +603,8 @@
 
 <script>
 import { trackProductEvent } from '../analytics';
+import { fetchCardsFlags, fetchPersonalFlags, saveCardsFlag } from '../api/personalFlags';
+import { personalFlagColor } from '../study/personalFlags';
 import SharedGenerationStatus from "./SharedGenerationStatus.vue";
 import AdditionalGenerationBanner from "./AdditionalGenerationBanner.vue";
 import { deckReviewSync } from '../study/reviewSync';
@@ -752,6 +793,12 @@ export default {
       checkboxMode: false,
       selectedIds: {},
       selectionMoreOpen: false,
+      selectionFlagsOpen: false,
+      selectionFlagsLoading: false,
+      selectionFlagsBusy: false,
+      selectionFlagsError: '',
+      selectionFlagsCatalog: [],
+      selectionFlagsByCard: {},
       selectionBarStyle: {},
       subdeckCounts: {},
       foldersBusy: false,
@@ -790,6 +837,7 @@ export default {
     },
     selectionMode(open) {
       this.selectionMoreOpen = false;
+      this.selectionFlagsOpen = false;
       if (open) this.$nextTick(this.positionSelectionBar);
     },
     '$route.query.folder'() {
@@ -1678,6 +1726,7 @@ export default {
       this.checkboxMode = false;
       this.selectedIds = {};
       this.selectionMoreOpen = false;
+      this.selectionFlagsOpen = false;
       this.menuCardId = null;
       this.bulkAction = false;
     },
@@ -1716,10 +1765,79 @@ export default {
     },
     runSelectionAction(name) {
       this.selectionMoreOpen = false;
+      this.selectionFlagsOpen = false;
       if (name === 'move') this.openFolderPicker(null, { bulk: true });
       else if (name === 'move-to-deck') this.openDeckPicker(null, { bulk: true });
       else if (name === 'copy') this.copySelectedCards();
       else if (name === 'reverse') this.openReverse(null, { bulk: true });
+    },
+    selectionFlagColor(color) {
+      return personalFlagColor(color, document.documentElement.dataset.theme === 'dark');
+    },
+    selectionFlagState(flagId) {
+      const cardIds = this.selectedCards.map((card) => String(card.id));
+      if (!cardIds.length) return 'none';
+      let count = 0;
+      for (const id of cardIds) {
+        if ((this.selectionFlagsByCard[id] || []).includes(flagId)) count += 1;
+      }
+      if (count === 0) return 'none';
+      return count === cardIds.length ? 'all' : 'partial';
+    },
+    selectionFlagAriaChecked(flagId) {
+      const state = this.selectionFlagState(flagId);
+      if (state === 'all') return 'true';
+      if (state === 'partial') return 'mixed';
+      return 'false';
+    },
+    async toggleSelectionFlags() {
+      this.selectionMoreOpen = false;
+      if (this.selectionFlagsOpen) {
+        this.selectionFlagsOpen = false;
+        return;
+      }
+      const cardIds = this.selectedCards.map((card) => String(card.id));
+      if (!cardIds.length || !this.deck?.id) return;
+      this.selectionFlagsOpen = true;
+      this.selectionFlagsLoading = true;
+      this.selectionFlagsError = '';
+      try {
+        const [catalog, byCard] = await Promise.all([
+          fetchPersonalFlags(),
+          fetchCardsFlags(this.deck.id, cardIds),
+        ]);
+        this.selectionFlagsCatalog = catalog;
+        this.selectionFlagsByCard = Object.fromEntries(
+          cardIds.map((id) => [id, (byCard[id] || []).map((flag) => flag.flag_id)]),
+        );
+      } catch (error) {
+        this.selectionFlagsError = error.message || this.$t('study.actionError');
+      } finally {
+        this.selectionFlagsLoading = false;
+      }
+    },
+    async toggleSelectionFlag(flag) {
+      if (this.selectionFlagsBusy || !this.deck?.id) return;
+      const cardIds = this.selectedCards.map((card) => String(card.id));
+      if (!cardIds.length) return;
+      const enabled = this.selectionFlagState(flag.flag_id) !== 'all';
+      this.selectionFlagsBusy = true;
+      this.selectionFlagsError = '';
+      try {
+        await saveCardsFlag(this.deck.id, cardIds, flag, enabled);
+        const next = { ...this.selectionFlagsByCard };
+        for (const id of cardIds) {
+          const current = new Set(next[id] || []);
+          if (enabled) current.add(flag.flag_id);
+          else current.delete(flag.flag_id);
+          next[id] = [...current];
+        }
+        this.selectionFlagsByCard = next;
+      } catch (error) {
+        this.selectionFlagsError = error.message || this.$t('study.actionError');
+      } finally {
+        this.selectionFlagsBusy = false;
+      }
     },
     selectionTooLarge(kind) {
       const count = this.selectedCards.length;
@@ -2488,6 +2606,13 @@ h1 {
 .bar-icon.danger :deep(.tabler-icon) { color: #ff3b30; }
 .bar-icon:disabled,
 .bar-text:disabled { opacity: 0.4; cursor: default; }
+.selection-trailing { display: inline-flex; align-items: center; gap: 4px; }
+.selection-status { margin: 4px 10px; font-size: 0.9rem; color: var(--secondary-text); }
+.selection-status.danger { color: #ff3b30; }
+.selection-flag-lead { display: inline-flex; align-items: center; gap: 10px; }
+.selection-flag-emoji { font-size: 1.05rem; line-height: 1; }
+.selection-flag-on { color: var(--blue-button) !important; }
+.selection-flag-partial { font-weight: 700; color: var(--secondary-text); }
 .selection-menu {
   position: absolute;
   right: 8px;

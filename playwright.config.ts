@@ -7,6 +7,7 @@ const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1'
   || process.env.E2E_QUIZ_100_PROD === '1'
   || process.env.E2E_PREMIUM_STUDY_DAY_PROD === '1'
   || process.env.E2E_CARD_CRUD_PROD === '1'
+  || process.env.E2E_BROWSE_VIEWER_PROD === '1'
   || process.env.E2E_LIBRARY_FOLDERS_PROD === '1'
   || process.env.E2E_MULTI_ROOT_PROD === '1';
 const externalBaseURL = process.env.E2E_BASE_URL;
@@ -120,6 +121,17 @@ export default defineConfig({
       name: 'card-crud-prod',
       testMatch: '**/card-crud-postgres-prod.live.spec.ts',
       timeout: 300_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'browse-and-viewer-actions-prod',
+      testMatch: '**/browse-and-viewer-actions-postgres-prod.live.spec.ts',
+      timeout: 360_000,
       use: {
         trace: 'off',
         video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
