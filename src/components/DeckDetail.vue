@@ -444,18 +444,27 @@
       :open="folderPickerOpen"
       :title="$t('study.moveToFolder')"
       :subtitle="actionFolderSubtitle"
-      :items="actionFolders"
+      :from-path="actionFolderFromPath"
+      :count-badge="actionFolderCountBadge"
+      :items="actionFolderItems"
       :selected-id="folderSelectedId"
+      :current-id="actionCurrentFolderId"
       :confirm-label="$t('study.moveCard')"
+      :busy-label="actionMovingLabel"
       :busy="actionBusy"
       :error="actionError"
+      :tree="true"
+      :allow-create-folder="Boolean(deck?.canManage)"
+      :create-busy="foldersBusy"
       @dismiss="folderPickerOpen = false"
       @select="folderSelectedId = $event.id"
       @confirm="confirmMoveToFolder"
+      @create-folder="createFolderFromPicker"
     />
     <StudyPickerSheet
       :open="deckPickerOpen"
       :title="$t('study.moveToDeck')"
+      :count-badge="actionFolderCountBadge"
       :empty-text="$t('study.noOtherDecks')"
       :items="actionDeckItems"
       :busy="actionBusy"
@@ -466,11 +475,14 @@
     <StudyPickerSheet
       :open="targetFolderOpen"
       :title="$t('study.moveToFolder')"
+      :count-badge="actionFolderCountBadge"
       :items="targetFolders"
       :selected-id="targetFolderSelectedId"
       :confirm-label="$t('study.moveCard')"
+      :busy-label="actionMovingLabel"
       :busy="actionBusy"
       :error="actionError"
+      :tree="true"
       @dismiss="targetFolderOpen = false"
       @select="targetFolderSelectedId = $event.id"
       @confirm="confirmMoveToDeck"
@@ -1074,7 +1086,44 @@ export default {
     editorEmbedded() {
       return Boolean(this.paneEmbedded && this.inspectorMode === 'edit' && !this.addingCard);
     },
+    actionCurrentFolder() {
+      const cards = this.actionCards;
+      if (!cards.length || !this.actionFolders.length) return null;
+      const first = folderById(this.actionFolders, cards[0]?.subdeckId);
+      if (!first) return null;
+      const allSame = cards.every((card) => {
+        const resolved = folderById(this.actionFolders, card?.subdeckId);
+        return resolved && resolved.id === first.id;
+      });
+      return allSame ? first : null;
+    },
+    actionCurrentFolderId() {
+      return this.actionCurrentFolder?.id ?? null;
+    },
+    actionFolderFromPath() {
+      return this.actionCurrentFolder?.fullPath || '';
+    },
+    actionFolderCountBadge() {
+      const count = this.actionCards.length;
+      return count > 1 ? this.$t('decks.cards', { count }) : '';
+    },
+    actionMovingLabel() {
+      const count = this.actionCards.length;
+      return count > 1
+        ? this.$t('study.pickerMovingMany', { count })
+        : this.$t('study.pickerMoving');
+    },
+    actionFolderItems() {
+      return this.actionFolders.map((folder) => ({
+        ...folder,
+        count: folderCardCount(this.deckFolders, folder, this.subdeckCounts),
+      }));
+    },
     actionFolderSubtitle() {
+      if (this.actionFolderFromPath) return '';
+      if (this.actionCards.length > 1) {
+        return this.$t('study.pickerMultipleFolders');
+      }
       const folder = folderById(this.actionFolders, this.actionCard?.subdeckId);
       const name = folder?.fullPath || this.deck?.name || '';
       return name ? this.$t('study.moveCardSubtitle', { folder: name.replace(/::/g, ' → ') }) : '';
@@ -1894,9 +1943,29 @@ export default {
         this.subdeckCounts,
         cards.map((item) => item.subdeckId),
       );
-      this.folderSelectedId = folderById(this.actionFolders, cards[0].subdeckId)?.id
-        ?? rootFolderId(this.actionFolders, this.subdeckCounts);
+      const current = this.actionCurrentFolder;
+      this.folderSelectedId = current
+        ? null
+        : (rootFolderId(this.actionFolders, this.subdeckCounts) ?? null);
       this.folderPickerOpen = true;
+    },
+    async createFolderFromPicker({ parent, name }) {
+      if (!this.deck || this.foldersBusy || this.actionBusy) return;
+      this.actionError = '';
+      try {
+        const beforeIds = new Set(parseDeckFolders(this.deck.decks, this.deck.name).map((f) => String(f.id)));
+        const next = addFolder(this.deck.decks, parent?.fullPath ?? null, name, this.deck.name);
+        await this.persistFolders(next);
+        this.actionFolders = visibleFolders(
+          parseDeckFolders(this.deck.decks, this.deck.name),
+          this.subdeckCounts,
+          this.actionCards.map((item) => item.subdeckId),
+        );
+        const created = this.actionFolders.find((f) => !beforeIds.has(String(f.id)));
+        if (created) this.folderSelectedId = created.id;
+      } catch (error) {
+        this.actionError = this.folderErrorText(error);
+      }
     },
     async confirmMoveToFolder() {
       const cards = this.actionCards;

@@ -246,12 +246,16 @@
       <StudyPickerSheet
         :open="folderPickerOpen"
         :title="$t('study.moveToFolder')"
+        :from-path="folderFromPath"
         :subtitle="folderSubtitle"
         :items="folderItems"
         :selected-id="folderSelectedId"
+        :current-id="currentFolderId"
         :confirm-label="$t('study.moveCard')"
+        :busy-label="$t('study.pickerMoving')"
         :busy="actionBusy"
         :error="actionError"
+        :tree="true"
         @dismiss="folderPickerOpen = false"
         @select="folderSelectedId = $event.id"
         @confirm="confirmMoveToFolder"
@@ -272,8 +276,10 @@
         :items="targetFolderItems"
         :selected-id="targetFolderSelectedId"
         :confirm-label="$t('study.moveCard')"
+        :busy-label="$t('study.pickerMoving')"
         :busy="actionBusy"
         :error="actionError"
+        :tree="true"
         @dismiss="targetFolderOpen = false"
         @select="targetFolderSelectedId = $event.id"
         @confirm="confirmMoveToDeck"
@@ -649,9 +655,18 @@ export default {
     folderItems() {
       return this.folders;
     },
+    currentFolder() {
+      return folderById(this.folders, this.current?.subdeckId);
+    },
+    currentFolderId() {
+      return this.currentFolder?.id ?? null;
+    },
+    folderFromPath() {
+      return this.currentFolder?.fullPath || '';
+    },
     folderSubtitle() {
-      const folder = folderById(this.folders, this.current?.subdeckId);
-      const name = folder?.fullPath || this.deck?.name || '';
+      if (this.folderFromPath) return '';
+      const name = this.deck?.name || '';
       return name ? this.$t('study.moveCardSubtitle', { folder: name.replace(/::/g, ' → ') }) : '';
     },
     deckItems() {
@@ -1138,8 +1153,7 @@ export default {
         null,
         this.current?.subdeckId ? [this.current.subdeckId] : [],
       );
-      this.folderSelectedId = folderById(this.folders, this.current.subdeckId)?.id
-        ?? rootFolderId(this.folders);
+      this.folderSelectedId = this.currentFolderId != null ? null : (rootFolderId(this.folders) ?? null);
       this.folderPickerOpen = true;
     },
     async confirmMoveToFolder() {
