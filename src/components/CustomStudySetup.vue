@@ -19,7 +19,7 @@
           <div class="filter-scroll custom-fields">
             <fieldset class="custom-controls" :disabled="starting">
               <template v-if="option === 'chooseCards'">
-                <FilterFolderField v-model="folderID" :folders="folders" :deck-name="deck?.name || ''" :disabled="starting">
+                <FilterFolderField v-model="folderID" :folders="folders" :counts="counts" :deck-name="deck?.name || ''" :disabled="starting">
                   <label v-if="folderID !== ''" class="filter-row" :class="{ 'is-selected': includeSubdecks }"><span>{{ $t('customStudy.includeSubdecks') }}</span><input v-model="includeSubdecks" class="filter-switch" type="checkbox" role="switch"></label>
                 </FilterFolderField>
               </template>
@@ -65,7 +65,7 @@ import './cardFilterSheet.css';
 
 export default {
   directives: { dialogFocus }, components: { CardFilterSections, FilterFolderField, StudyMenuIcon },
-  props: { open: Boolean, deck: Object }, emits: ['dismiss', 'start'],
+  props: { open: Boolean, deck: Object, counts: { type: Object, default: null } }, emits: ['dismiss', 'start'],
   data: () => ({
     option: '', options: CUSTOM_STUDY_OPTIONS,
     optionIcons: { entireDeck: 'copy', needsPractice: 'retry', flagged: 'flag', chooseCards: 'sliders' },

@@ -34,14 +34,52 @@ export function parseDeckFolders(decksJson, fallbackName = '') {
   return folders;
 }
 
-export function folderHasChildren(folders = []) {
-  return folders.length > 1 || folders.some((folder) => folder.fullPath.includes('::'));
+export function isAnkiDefaultFolder(folder) {
+  if (!folder) return false;
+  return Number(folder.id) === 1 || folder.fullPath === 'Default';
 }
 
-export function rootFolderId(folders = []) {
-  if (!folders.length) return 1;
-  const root = folders.find((folder) => folder.depth === 0) || folders[0];
-  return root.id;
+export function visibleRootFolders(folders = [], counts = null) {
+  const topLevel = folders.filter((folder) => folder.depth === 0);
+  if (topLevel.length <= 1) return topLevel;
+  const nonDefault = topLevel.filter((folder) => !isAnkiDefaultFolder(folder));
+  if (!nonDefault.length) return topLevel;
+  return topLevel.filter((folder) => {
+    if (!isAnkiDefaultFolder(folder)) return true;
+    if (directChildren(folders, folder).length > 0) return true;
+    return counts != null && Number(counts[folder.id] || 0) > 0;
+  });
+}
+
+export function isMultiRootFolders(folders = [], counts = null) {
+  return visibleRootFolders(folders, counts).length > 1;
+}
+
+export function visibleFolders(folders = [], counts = null, includeIds = []) {
+  const visibleRootIds = new Set(visibleRootFolders(folders, counts).map((folder) => folder.id));
+  const forced = new Set(
+    (includeIds || [])
+      .map((id) => Number(id))
+      .filter((id) => Number.isFinite(id)),
+  );
+  return folders.filter((folder) => (
+    folder.depth > 0 || visibleRootIds.has(folder.id) || forced.has(folder.id)
+  ));
+}
+
+export function folderHasChildren(folders = [], counts = null) {
+  const visible = visibleFolders(folders, counts);
+  return visible.length > 1 || visible.some((folder) => folder.fullPath.includes('::'));
+}
+
+export function rootFolder(folders = [], counts = null) {
+  const roots = visibleRootFolders(folders, counts);
+  return roots[0] || folders.find((folder) => folder.depth === 0) || folders[0] || null;
+}
+
+export function rootFolderId(folders = [], counts = null) {
+  const root = rootFolder(folders, counts);
+  return root ? root.id : 1;
 }
 
 export function folderById(folders = [], id) {
@@ -94,10 +132,6 @@ function withRoot(decksJson, deckName = '') {
   return record;
 }
 
-export function rootFolder(folders = []) {
-  return folders.find((folder) => folder.depth === 0) || folders[0] || null;
-}
-
 export function directChildren(folders = [], parent) {
   if (!parent) return [];
   const prefix = `${parent.fullPath}::`;
@@ -112,14 +146,21 @@ export function parentOf(folders = [], folder) {
   return folders.find((item) => item.fullPath === parentPath) || null;
 }
 
-export function folderScopeIds(folders = [], folder) {
+export function folderScopeIds(folders = [], folder, counts = null) {
   if (!folder) return [];
   const prefix = `${folder.fullPath}::`;
   const ids = folders
     .filter((item) => item.id === folder.id || item.fullPath.startsWith(prefix))
-    .map((item) => item.id);
-  if (folder.depth === 0) ids.push(0);
+    .map((item) => item.id)
+    .filter((id) => typeof id === 'number' && Number.isFinite(id));
+  if (folder.depth === 0 && !isMultiRootFolders(folders, counts)) ids.push(0);
   return ids;
+}
+
+export function folderCardCount(folders = [], folder, counts = {}) {
+  if (!folder || !counts) return 0;
+  return folderScopeIds(folders, folder, counts)
+    .reduce((sum, id) => sum + (Number(counts[id]) || 0), 0);
 }
 
 /** Complete imported paths for display without adding rows to the saved deck metadata. */
@@ -137,10 +178,10 @@ export function completedFolders(folders) {
   return [...paths.values()].sort((a, b) => a.fullPath.localeCompare(b.fullPath, undefined, { sensitivity: 'base' }));
 }
 
-export function flattenFolderRows(folders = [], parent, expandedIds = {}) {
+export function flattenFolderRows(folders = [], parent, expandedIds = {}, counts = null) {
   const rows = [];
   function walk(node, depth) {
-    const children = node ? directChildren(folders, node) : folders.filter((folder) => folder.depth === 0);
+    const children = node ? directChildren(folders, node) : visibleRootFolders(folders, counts);
     for (const child of children) {
       const hasChildren = directChildren(folders, child).length > 0;
       const expanded = Boolean(expandedIds[child.id]);
@@ -150,6 +191,30 @@ export function flattenFolderRows(folders = [], parent, expandedIds = {}) {
   }
   walk(parent, 0);
   return rows;
+}
+
+export function buildFilterFolderChoices(folders = [], deckName = '', counts = null, selectedId = '') {
+  const forced = selectedId !== '' && selectedId != null ? [selectedId] : [];
+  const display = visibleFolders(folders, counts, forced);
+  if (isMultiRootFolders(folders, counts)) {
+    return [
+      { id: '', title: deckName, fullPath: '', depth: 0, isCollectionRoot: true },
+      ...display.map((folder) => ({ ...folder, depth: folder.depth + 1, isCollectionRoot: false })),
+    ];
+  }
+  const root = rootFolder(display, counts);
+  return [
+    { id: '', title: deckName, fullPath: root?.fullPath || deckName, depth: 0, isCollectionRoot: true },
+    ...display.filter((folder) => folder.depth > 0).map((folder) => ({ ...folder, isCollectionRoot: false })),
+  ];
+}
+
+export function normalizeFilterFolderId(folders = [], value = '', counts = null) {
+  if (value === '' || value == null) return '';
+  const found = folders.find((folder) => String(folder.id) === String(value));
+  if (!found) return '';
+  if (found.depth === 0 && !isMultiRootFolders(folders, counts)) return '';
+  return found.id;
 }
 
 export function folderCanAddChild(folder) {
@@ -176,10 +241,15 @@ export function addFolder(decksJson, parentFullPath, rawName, deckName = '') {
   const name = cleanFolderName(rawName);
   const record = withRoot(decksJson, deckName);
   const folders = parseDeckFolders(record, deckName);
-  const parent = folders.find((folder) => folder.fullPath === parentFullPath);
-  if (!parent) throw new FolderEditError('path');
-  if (!folderCanAddChild(parent)) throw new FolderEditError('depth');
-  const fullPath = `${parent.fullPath}::${name}`;
+  let fullPath;
+  if (parentFullPath == null || parentFullPath === '') {
+    fullPath = name;
+  } else {
+    const parent = folders.find((folder) => folder.fullPath === parentFullPath);
+    if (!parent) throw new FolderEditError('path');
+    if (!folderCanAddChild(parent)) throw new FolderEditError('depth');
+    fullPath = `${parent.fullPath}::${name}`;
+  }
   if (folders.some((folder) => folder.fullPath === fullPath)) throw new FolderEditError('exists');
   const id = nextFolderId(folders);
   return {
@@ -188,14 +258,16 @@ export function addFolder(decksJson, parentFullPath, rawName, deckName = '') {
   };
 }
 
-export function renameFolder(decksJson, folderId, rawName, deckName = '') {
+export function renameFolder(decksJson, folderId, rawName, deckName = '', counts = null) {
   const name = cleanFolderName(rawName);
   const record = withRoot(decksJson, deckName);
   const folders = parseDeckFolders(record, deckName);
   const current = findFolder(folders, folderId);
-  if (!current || current.depth === 0) throw new FolderEditError('path');
+  if (!current || (current.depth === 0 && !isMultiRootFolders(folders, counts))) {
+    throw new FolderEditError('path');
+  }
   const parentPath = current.fullPath.split('::').slice(0, -1).join('::');
-  const nextPath = `${parentPath}::${name}`;
+  const nextPath = parentPath ? `${parentPath}::${name}` : name;
   if (folders.some((folder) => folder.fullPath === nextPath && folder.id !== current.id)) {
     throw new FolderEditError('exists');
   }
@@ -215,7 +287,9 @@ export function deleteFolder(decksJson, folderId, counts = {}, deckName = '') {
   const record = withRoot(decksJson, deckName);
   const folders = parseDeckFolders(record, deckName);
   const current = findFolder(folders, folderId);
-  if (!current || current.depth === 0) throw new FolderEditError('path');
+  if (!current || (current.depth === 0 && !isMultiRootFolders(folders, counts))) {
+    throw new FolderEditError('path');
+  }
   const hasChildren = folders.some((folder) => folder.fullPath.startsWith(`${current.fullPath}::`));
   if (hasChildren || Number(counts[current.id] || 0) > 0) throw new FolderEditError('content');
   const next = { ...record };

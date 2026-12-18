@@ -373,6 +373,7 @@
       :open="filtersOpen"
       :query="browseQuery"
       :folders="deckFolders"
+      :counts="subdeckCounts"
       :folder-id="activeFolder?.id ?? null"
       :deck-name="deck?.name || ''"
       :preview="Boolean($route.meta.preview)"
@@ -405,13 +406,14 @@
       :embedded="editorEmbedded"
       :deck="deck"
       :card="editorCard"
+      :default-subdeck-id="activeFolder?.id || 0"
       :next-position="deck?.cardCount || 0"
       :additional-generation="additionalGeneration"
       @dismiss="closeEditor"
       @saved="onCardSaved"
       @magic-imported="onMagicImported"
     />
-    <CustomStudySetup :open="customStudyOpen" :deck="deck" @dismiss="customStudyOpen = false" @start="startCustomStudy" />
+    <CustomStudySetup :open="customStudyOpen" :deck="deck" :counts="subdeckCounts" @dismiss="customStudyOpen = false" @start="startCustomStudy" />
     <FilteredStudySheet
       :open="filteredStudyOpen"
       :deck="deck"
@@ -633,15 +635,18 @@ import {
   findFolder,
   folderById,
   folderCanAddChild,
+  folderCardCount,
   folderHasChildren,
   folderScopeIds,
   FolderEditError,
+  isMultiRootFolders,
   parentOf,
   parseDeckFolders,
   completedFolders,
   renameFolder,
   rootFolder,
   rootFolderId,
+  visibleFolders,
   addFolder,
 } from '../study/deckFolders';
 import CardRowMenu from './CardRowMenu.vue';
@@ -890,7 +895,7 @@ export default {
     effectiveBrowseQuery() {
       return normalizeCardBrowseQuery({
         ...this.browseQuery,
-        subdeckIDs: this.activeFolder ? folderScopeIds(this.deckFolders, this.activeFolder) : null,
+        subdeckIDs: this.activeFolder ? folderScopeIds(this.deckFolders, this.activeFolder, this.subdeckCounts) : null,
       });
     },
     hasActiveFilters() {
@@ -924,14 +929,19 @@ export default {
       const folders = parseDeckFolders(this.deck?.decks, this.deck?.name || '');
       return this.deck?.canStudy ? folders : completedFolders(folders);
     },
+    isMultiRoot() {
+      return isMultiRootFolders(this.deckFolders, this.subdeckCounts);
+    },
     activeFolder() {
       if (!this.deck?.canStudy) return null;
       const folder = findFolder(this.deckFolders, this.$route.query.folder);
-      return folder && folder.depth > 0 ? folder : null;
+      if (!folder) return null;
+      return folder.depth > 0 || this.isMultiRoot ? folder : null;
     },
     folderParent() {
-      if (!this.deck?.canStudy && this.deckFolders.filter((folder) => folder.depth === 0).length > 1) return null;
-      return this.activeFolder || rootFolder(this.deckFolders);
+      if (this.activeFolder) return this.activeFolder;
+      if (this.isMultiRoot) return null;
+      return rootFolder(this.deckFolders, this.subdeckCounts);
     },
     showFolders() {
       if (!this.deck) return false;
@@ -943,7 +953,7 @@ export default {
       return hasChildren || (this.deck.canEdit && folderCanAddChild(parent));
     },
     canAddFolder() {
-      return folderCanAddChild(this.folderParent);
+      return this.folderParent ? folderCanAddChild(this.folderParent) : this.isMultiRoot;
     },
     folderBackLabel() {
       const parent = parentOf(this.deckFolders, this.activeFolder);
@@ -952,8 +962,8 @@ export default {
     visibleCards() {
       const folder = this.activeFolder;
       let cards = this.cards;
-      if (folder && folder.depth > 0) {
-        const ids = new Set(folderScopeIds(this.deckFolders, folder));
+      if (folder) {
+        const ids = new Set(folderScopeIds(this.deckFolders, folder, this.subdeckCounts));
         cards = cards.filter((card) => ids.has(Number(card.subdeckId) || 0));
       }
       return this.$route.meta.preview ? filterPreviewBrowseCards(cards, this.browseQuery) : cards;
@@ -983,7 +993,7 @@ export default {
     },
     viewerTitle() {
       const folder = folderById(this.deckFolders, this.inspectedCard?.subdeckId);
-      if (folder && folder.depth > 0) return folder.title;
+      if (folder && (folder.depth > 0 || this.isMultiRoot)) return folder.title;
       return this.deck?.name || '';
     },
     viewerHasMore() {
@@ -992,8 +1002,7 @@ export default {
     viewerPositionTotal() {
       if (this.hasActiveFilters || this.browseQuery.query) return this.$route.meta.preview ? this.visibleCards.length : this.cardTotal;
       if (this.activeFolder) {
-        const count = folderScopeIds(this.deckFolders, this.activeFolder)
-          .reduce((sum, id) => sum + (Number(this.subdeckCounts[id]) || 0), 0);
+        const count = folderCardCount(this.deckFolders, this.activeFolder, this.subdeckCounts);
         return Math.max(count, this.visibleCards.length);
       }
       if (this.viewerHasMore) return Math.max(this.cardTotal || 0, this.visibleCards.length);
@@ -1028,9 +1037,8 @@ export default {
         return this.$t('deck.allCards', { count: this.$route.meta.preview ? this.visibleCards.length : this.cardTotal });
       }
       const folder = this.activeFolder;
-      if (folder && folder.depth > 0) {
-        const count = folderScopeIds(this.deckFolders, folder)
-          .reduce((sum, id) => sum + (Number(this.subdeckCounts[id]) || 0), 0);
+      if (folder) {
+        const count = folderCardCount(this.deckFolders, folder, this.subdeckCounts);
         return this.$t('deck.allCards', { count });
       }
       return this.$t('deck.allCards', { count: this.deck ? this.deck.cardCount : '—' });
@@ -1049,8 +1057,7 @@ export default {
       if (!cards.length || !cards.every((card) => this.selectedIds[card.id])) return false;
       if (this.cards.length >= this.cardTotal) return true;
       if (!this.activeFolder) return false;
-      const expected = folderScopeIds(this.deckFolders, this.activeFolder)
-        .reduce((sum, id) => sum + (Number(this.subdeckCounts[id]) || 0), 0);
+      const expected = folderCardCount(this.deckFolders, this.activeFolder, this.subdeckCounts);
       return expected > 0 && cards.length >= expected;
     },
     deleteConfirmMessage() {
@@ -1597,7 +1604,7 @@ export default {
     leaveFolder() {
       const parent = parentOf(this.deckFolders, this.activeFolder);
       const query = { ...this.$route.query };
-      if (!parent || parent.depth === 0) delete query.folder;
+      if (!parent || (parent.depth === 0 && !this.isMultiRoot)) delete query.folder;
       else query.folder = String(parent.id);
       this.$router.push({ query });
     },
@@ -1628,7 +1635,7 @@ export default {
     async createFolder({ parent, name }) {
       if (!this.deck || this.foldersBusy) return;
       try {
-        const next = addFolder(this.deck.decks, parent.fullPath, name, this.deck.name);
+        const next = addFolder(this.deck.decks, parent?.fullPath ?? null, name, this.deck.name);
         await this.persistFolders(next);
       } catch (error) {
         this.showActionToast(this.folderErrorText(error));
@@ -1637,7 +1644,7 @@ export default {
     async renameListedFolder({ folder, name }) {
       if (!this.deck || this.foldersBusy) return;
       try {
-        const next = renameFolder(this.deck.decks, folder.id, name, this.deck.name);
+        const next = renameFolder(this.deck.decks, folder.id, name, this.deck.name, this.subdeckCounts);
         await this.persistFolders(next);
       } catch (error) {
         this.showActionToast(this.folderErrorText(error));
@@ -1764,9 +1771,13 @@ export default {
       this.bulkAction = bulk;
       this.actionCards = cards;
       this.beginCardAction(cards[0]);
-      this.actionFolders = parseDeckFolders(this.deck.decks, this.deck.name);
+      this.actionFolders = visibleFolders(
+        parseDeckFolders(this.deck.decks, this.deck.name),
+        this.subdeckCounts,
+        cards.map((item) => item.subdeckId),
+      );
       this.folderSelectedId = folderById(this.actionFolders, cards[0].subdeckId)?.id
-        ?? rootFolderId(this.actionFolders);
+        ?? rootFolderId(this.actionFolders, this.subdeckCounts);
       this.folderPickerOpen = true;
     },
     async confirmMoveToFolder() {
@@ -1826,7 +1837,7 @@ export default {
           this.actionBusy = false;
           return;
         }
-        const folders = parseDeckFolders(full.decks, full.name);
+        const folders = visibleFolders(parseDeckFolders(full.decks, full.name));
         this.targetDeck = full;
         this.targetFolders = folders;
         this.targetFolderSelectedId = rootFolderId(folders);

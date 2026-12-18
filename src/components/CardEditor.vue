@@ -493,7 +493,7 @@ import {
   rewriteSrcForEditor,
   rewriteSrcForStorage,
 } from '../study/cardMedia';
-import { parseDeckFolders, rootFolderId } from '../study/deckFolders';
+import { parseDeckFolders, rootFolderId, visibleFolders } from '../study/deckFolders';
 import { stripHtml } from '../study/cardHtml';
 import { defaultTtsLanguage, TTS_LANGUAGES, TTS_MAX_CHARS } from '../study/ttsLanguages';
 import {
@@ -519,6 +519,7 @@ export default {
     embedded: { type: Boolean, default: false },
     deck: { type: Object, default: null },
     card: { type: Object, default: null },
+    defaultSubdeckId: { type: [Number, String], default: 0 },
     additionalGeneration: { type: Object, default: null },
     nextPosition: { type: Number, default: 0 },
   },
@@ -598,7 +599,9 @@ export default {
       return cardWebEditLock(this.card);
     },
     folders() {
-      return parseDeckFolders(this.deck?.decks, this.deck?.name || '');
+      const parsed = parseDeckFolders(this.deck?.decks, this.deck?.name || '');
+      const forced = [this.card?.subdeckId, this.defaultSubdeckId].filter((id) => Number(id) > 0);
+      return visibleFolders(parsed, null, forced);
     },
     hasCloze() {
       void this.toolbarTick;
@@ -960,7 +963,7 @@ export default {
       this.closeTts(true);
       this.activeSide = 'front';
       this.revokePending();
-      this.selectedSubdeckId = this.card?.subdeckId || rootFolderId(this.folders) || 0;
+      this.selectedSubdeckId = this.card?.subdeckId || Number(this.defaultSubdeckId) || rootFolderId(this.folders) || 0;
       this.mediaMap = {};
       try {
         if (this.deck?.id) {

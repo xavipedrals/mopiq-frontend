@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
   addFolder,
+  buildFilterFolderChoices,
   completedFolders,
   deleteFolder,
   directChildren,
@@ -9,15 +10,21 @@ import {
   flattenFolderRows,
   folderById,
   folderCanAddChild,
+  folderCardCount,
   folderHasChildren,
   folderScopeIds,
   folderTitle,
   FolderEditError,
+  isAnkiDefaultFolder,
+  isMultiRootFolders,
+  normalizeFilterFolderId,
   parseDeckFolders,
   renameFolder,
   rootFolder,
   rootFolderId,
   sharedDeckIdFromExtra,
+  visibleFolders,
+  visibleRootFolders,
 } from './deckFolders.js';
 
 describe('parseDeckFolders', () => {
@@ -114,6 +121,127 @@ describe('folder tree', () => {
     assert.equal(findFolder(parseDeckFolders(removed), 3), null);
     assert.throws(() => deleteFolder(decks, 2, { 2: 1 }, 'Spanish'), FolderEditError);
     assert.throws(() => addFolder(decks, 'Spanish', 'Verbs', 'Spanish'), FolderEditError);
+  });
+});
+
+describe('multi-root collections and localized Anki default deck', () => {
+  const prepaDecks = {
+    1: { id: 1, name: 'Par défaut' },
+    10: { id: 10, name: 'Chimie PC*' },
+    11: { id: 11, name: 'Chimie PC*::Acides' },
+    12: { id: 12, name: 'Chimie PC*::Organique' },
+    20: { id: 20, name: 'Physique PC*' },
+    21: { id: 21, name: 'Physique PC*::Optique' },
+    30: { id: 30, name: 'Math PC*' },
+  };
+  const prepaFolders = parseDeckFolders(prepaDecks, 'Prepa_PC');
+  const prepaCounts = { 11: 120, 12: 279, 21: 45, 30: 18 };
+
+  it('hides empty localized default deck (id 1) and exposes all real top-level roots', () => {
+    assert.equal(isAnkiDefaultFolder(findFolder(prepaFolders, 1)), true);
+    assert.equal(isAnkiDefaultFolder(findFolder(prepaFolders, 10)), false);
+    assert.equal(isMultiRootFolders(prepaFolders, prepaCounts), true);
+    assert.deepEqual(
+      visibleRootFolders(prepaFolders, prepaCounts).map((folder) => folder.title),
+      ['Chimie PC*', 'Math PC*', 'Physique PC*'],
+    );
+    assert.equal(rootFolderId(prepaFolders, prepaCounts), 10);
+
+    const rows = flattenFolderRows(prepaFolders, null, { 10: true }, prepaCounts);
+    assert.deepEqual(rows.map((row) => [row.folder.title, row.depth, row.hasChildren]), [
+      ['Chimie PC*', 0, true],
+      ['Acides', 1, false],
+      ['Organique', 1, false],
+      ['Math PC*', 0, false],
+      ['Physique PC*', 0, true],
+    ]);
+  });
+
+  it('keeps localized default deck visible when it has direct cards or children', () => {
+    const withDefaultCards = { ...prepaCounts, 1: 4 };
+    assert.deepEqual(
+      visibleRootFolders(prepaFolders, withDefaultCards).map((folder) => folder.title),
+      ['Chimie PC*', 'Math PC*', 'Par défaut', 'Physique PC*'],
+    );
+
+    const withDefaultChild = parseDeckFolders({
+      ...prepaDecks,
+      2: { id: 2, name: 'Par défaut::Divers' },
+    });
+    assert.deepEqual(
+      visibleRootFolders(withDefaultChild, prepaCounts).map((folder) => folder.title),
+      ['Chimie PC*', 'Math PC*', 'Par défaut', 'Physique PC*'],
+    );
+  });
+
+  it('skips empty localized default deck on single-root imports without treating them as multi-root', () => {
+    const singleWithDefault = parseDeckFolders({
+      1: { id: 1, name: 'Par défaut' },
+      100: { id: 100, name: 'Spanish' },
+      101: { id: 101, name: 'Spanish::Verbs' },
+    });
+    assert.equal(isMultiRootFolders(singleWithDefault), false);
+    assert.equal(rootFolder(singleWithDefault).title, 'Spanish');
+    assert.equal(rootFolderId(singleWithDefault), 100);
+    assert.deepEqual(
+      visibleFolders(singleWithDefault).map((folder) => folder.fullPath),
+      ['Spanish', 'Spanish::Verbs'],
+    );
+    assert.deepEqual(folderScopeIds(singleWithDefault, rootFolder(singleWithDefault)), [100, 101, 0]);
+  });
+
+  it('scopes multi-root depth-0 folders to their own subtree without legacy 0 and sums descendant counts', () => {
+    const chimie = findFolder(prepaFolders, 10);
+    assert.deepEqual(folderScopeIds(prepaFolders, chimie, prepaCounts), [10, 11, 12]);
+    assert.equal(folderCardCount(prepaFolders, chimie, prepaCounts), 399);
+    assert.equal(folderCardCount(prepaFolders, findFolder(prepaFolders, 20), prepaCounts), 45);
+    assert.equal(folderCardCount(prepaFolders, findFolder(prepaFolders, 30), prepaCounts), 18);
+  });
+
+  it('adds, renames, and deletes top-level folders on multi-root collections', () => {
+    const added = addFolder(prepaDecks, null, 'Biologie PC*', 'Prepa_PC');
+    const created = parseDeckFolders(added).find((folder) => folder.title === 'Biologie PC*');
+    assert.equal(created.depth, 0);
+    assert.equal(created.fullPath, 'Biologie PC*');
+
+    const renamed = renameFolder(added, 10, 'Chimie Avancée', 'Prepa_PC', prepaCounts);
+    const renamedFolders = parseDeckFolders(renamed);
+    assert.equal(findFolder(renamedFolders, 10).fullPath, 'Chimie Avancée');
+    assert.equal(findFolder(renamedFolders, 11).fullPath, 'Chimie Avancée::Acides');
+    assert.equal(findFolder(renamedFolders, 12).fullPath, 'Chimie Avancée::Organique');
+    assert.equal(findFolder(renamedFolders, 20).fullPath, 'Physique PC*');
+
+    const removed = deleteFolder(renamed, created.id, prepaCounts, 'Prepa_PC');
+    assert.equal(findFolder(parseDeckFolders(removed), created.id), null);
+    assert.throws(() => deleteFolder(renamed, 10, prepaCounts, 'Prepa_PC'), FolderEditError);
+    assert.throws(() => deleteFolder(renamed, 30, prepaCounts, 'Prepa_PC'), FolderEditError);
+  });
+
+  it('preserves depth-0 folder choices and selection in FilterFolderField helpers for multi-root decks', () => {
+    const multiChoices = buildFilterFolderChoices(prepaFolders, 'Prepa_PC', prepaCounts);
+    assert.deepEqual(multiChoices.map((item) => [item.id, item.title, item.depth]), [
+      ['', 'Prepa_PC', 0],
+      [10, 'Chimie PC*', 1],
+      [11, 'Acides', 2],
+      [12, 'Organique', 2],
+      [30, 'Math PC*', 1],
+      [20, 'Physique PC*', 1],
+      [21, 'Optique', 2],
+    ]);
+    assert.equal(normalizeFilterFolderId(prepaFolders, 10, prepaCounts), 10);
+    assert.equal(normalizeFilterFolderId(prepaFolders, '', prepaCounts), '');
+
+    const singleFolders = parseDeckFolders({
+      1: { id: 1, name: 'Spanish' },
+      2: { id: 2, name: 'Spanish::Verbs' },
+    });
+    const singleChoices = buildFilterFolderChoices(singleFolders, 'Spanish');
+    assert.deepEqual(singleChoices.map((item) => [item.id, item.title, item.depth]), [
+      ['', 'Spanish', 0],
+      [2, 'Verbs', 1],
+    ]);
+    assert.equal(normalizeFilterFolderId(singleFolders, 1), '');
+    assert.equal(normalizeFilterFolderId(singleFolders, 2), 2);
   });
 });
 

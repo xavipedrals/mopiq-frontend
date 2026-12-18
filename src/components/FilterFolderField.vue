@@ -31,24 +31,49 @@
 <script>
 import { useId } from 'vue';
 import { dialogFocus } from '../dialogFocus';
+import {
+  buildFilterFolderChoices,
+  isMultiRootFolders,
+  normalizeFilterFolderId,
+} from '../study/deckFolders';
 import StudyMenuIcon from './StudyMenuIcon.vue';
 import './cardFilterSheet.css';
 
 export default {
   components: { StudyMenuIcon }, directives: { dialogFocus },
-  props: { folders: { type: Array, default: () => [] }, modelValue: { type: [String, Number], default: '' }, deckName: { type: String, default: '' }, disabled: Boolean },
+  props: {
+    folders: { type: Array, default: () => [] },
+    counts: { type: Object, default: null },
+    modelValue: { type: [String, Number], default: '' },
+    deckName: { type: String, default: '' },
+    disabled: Boolean,
+  },
   emits: ['update:modelValue'],
   setup() { return { id: useId() }; },
   data: () => ({ pickerOpen: false, pendingID: '', collapsed: [] }),
   computed: {
-    choices() { return [{ id: '', title: this.deckName, fullPath: this.folders.find(folder => folder.depth === 0)?.fullPath || this.deckName, depth: 0 }, ...this.folders.filter(folder => folder.depth > 0)]; },
-    normalizedID() { return this.folders.find(folder => String(folder.id) === String(this.modelValue))?.depth === 0 ? '' : this.modelValue ?? ''; },
+    isMultiRoot() { return isMultiRootFolders(this.folders, this.counts); },
+    normalizedID() { return normalizeFilterFolderId(this.folders, this.modelValue, this.counts); },
+    choices() { return buildFilterFolderChoices(this.folders, this.deckName, this.counts, this.normalizedID); },
     selectedTitle() { return this.folders.find(folder => String(folder.id) === String(this.normalizedID))?.title || this.deckName; },
-    visibleFolders() { return this.choices.filter(folder => !this.choices.some(parent => this.collapsed.includes(parent.id) && folder.fullPath.startsWith(`${parent.fullPath}::`))); },
+    visibleFolders() {
+      return this.choices.filter(folder => {
+        if (folder.isCollectionRoot) return true;
+        if (this.collapsed.includes('')) return false;
+        return !this.choices.some(parent => (
+          !parent.isCollectionRoot
+          && this.collapsed.includes(parent.id)
+          && folder.fullPath.startsWith(`${parent.fullPath}::`)
+        ));
+      });
+    },
   },
   methods: {
     showPicker() { this.pendingID = this.normalizedID; this.collapsed = []; this.pickerOpen = true; },
-    hasChildren(folder) { return this.choices.some(child => child.fullPath.startsWith(`${folder.fullPath}::`)); },
+    hasChildren(folder) {
+      if (folder.isCollectionRoot) return this.choices.length > 1;
+      return this.choices.some(child => !child.isCollectionRoot && child.fullPath.startsWith(`${folder.fullPath}::`));
+    },
     toggleFolder(id) { this.collapsed = this.collapsed.includes(id) ? this.collapsed.filter(value => value !== id) : [...this.collapsed, id]; },
     save() { this.$emit('update:modelValue', this.pendingID); this.pickerOpen = false; },
   },

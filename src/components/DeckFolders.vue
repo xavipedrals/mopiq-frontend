@@ -27,7 +27,7 @@
           <component :is="canOpen ? 'button' : 'div'" :type="canOpen ? 'button' : undefined" class="folder-main"
             @click="canOpen && $emit('open', row.folder)">
             <span class="folder-title">{{ row.folder.title }}</span>
-            <span v-if="canOpen" class="folder-count">{{ $t('decks.cards', { count: counts[row.folder.id] || 0 }) }}</span>
+            <span v-if="canOpen" class="folder-count">{{ $t('decks.cards', { count: rowCardCount(row.folder) }) }}</span>
           </component>
           <span v-if="canOpen" class="chevron" aria-hidden="true" @click="$emit('open', row.folder)">
             <StudyMenuIcon name="chevronRight" />
@@ -140,6 +140,7 @@ import {
   addFolder,
   flattenFolderRows,
   folderCanAddChild,
+  folderCardCount,
   renameFolder,
   FolderEditError,
 } from '../study/deckFolders';
@@ -178,19 +179,25 @@ export default {
   },
   computed: {
     rows() {
-      return flattenFolderRows(this.folders, this.parent, this.expandedIds);
+      return flattenFolderRows(this.folders, this.parent, this.expandedIds, this.counts);
     },
     menuFolder() {
       return this.rows.find((row) => row.folder.id === this.menuFolderId)?.folder || null;
     },
+    parentKey() {
+      return this.parent?.id ?? null;
+    },
   },
   watch: {
-    'parent.id'() {
+    parentKey() {
       this.expandedIds = {};
       this.menuFolderId = null;
     },
   },
   methods: {
+    rowCardCount(folder) {
+      return folderCardCount(this.folders, folder, this.counts);
+    },
     canAddUnder(folder) {
       return folderCanAddChild(folder);
     },
@@ -222,11 +229,15 @@ export default {
     },
     startAdd(parent) {
       this.menuFolderId = null;
-      if (!parent || !folderCanAddChild(parent)) return;
-      const nested = parent.id !== this.parent?.id;
+      if (parent == null) {
+        if (!this.canAdd) return;
+      } else if (!folderCanAddChild(parent)) {
+        return;
+      }
+      const nested = parent != null && parent.id !== this.parent?.id;
       this.prompt = {
         kind: 'add',
-        parent,
+        parent: parent || null,
         name: '',
         error: '',
         title: this.$t(nested ? 'deck.addSubfolder' : 'deck.addFolder'),
@@ -259,10 +270,10 @@ export default {
       if (!this.prompt || this.busy) return;
       try {
         if (this.prompt.kind === 'add') {
-          addFolder(this.decks, this.prompt.parent.fullPath, this.prompt.name, this.deckName);
+          addFolder(this.decks, this.prompt.parent?.fullPath ?? null, this.prompt.name, this.deckName);
           this.$emit('add', { parent: this.prompt.parent, name: this.prompt.name });
         } else {
-          renameFolder(this.decks, this.prompt.folder.id, this.prompt.name, this.deckName);
+          renameFolder(this.decks, this.prompt.folder.id, this.prompt.name, this.deckName, this.counts);
           this.$emit('rename', { folder: this.prompt.folder, name: this.prompt.name });
         }
         this.prompt = null;

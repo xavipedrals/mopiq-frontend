@@ -5,7 +5,7 @@
       <section class="filter-sheet">
         <header class="filter-nav"><span></span><h2 id="card-browse-title">{{ $t('deck.filterSort') }}</h2><button type="button" class="filter-nav-action glass-action" @click="onCancel">{{ $t('customStudy.done') }}</button></header>
         <div class="filter-scroll">
-          <FilterFolderField v-if="folders.length" :folders="folders" :model-value="folderId" :deck-name="deckName" @update:model-value="$emit('folder-change', $event)"/>
+          <FilterFolderField v-if="folders.length" :folders="folders" :counts="counts" :model-value="folderId" :deck-name="deckName" @update:model-value="$emit('folder-change', $event)"/>
           <CardFilterSections :model-value="currentQuery()" :flags="flags" :flags-loading="flagsLoading" :flags-error="flagsError" @update:model-value="applyFilters" @retry-flags="loadFlags"/>
           <fieldset class="filter-section">
             <legend>{{ $t('deck.sort') }}</legend>
@@ -41,6 +41,7 @@ export default {
   setup() { return { id: useId() }; },
   props: {
     folders: { type: Array, default: () => [] },
+    counts: { type: Object, default: null },
     folderId: { type: [String, Number], default: null },
     deckName: { type: String, default: '' },
     preview: { type: Boolean, default: false },

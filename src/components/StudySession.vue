@@ -377,6 +377,7 @@ import {
   folderHasChildren,
   parseDeckFolders,
   rootFolderId,
+  visibleFolders,
 } from '../study/deckFolders';
 import { cardEditableOnWeb, extractMediaFilenames } from '../study/cardFields';
 import { defineAsyncComponent } from 'vue';
@@ -1132,7 +1133,11 @@ export default {
     openFolderPicker() {
       if (!this.current || !this.deck) return;
       this.actionError = '';
-      this.folders = parseDeckFolders(this.deck.decks, this.deck.name);
+      this.folders = visibleFolders(
+        parseDeckFolders(this.deck.decks, this.deck.name),
+        null,
+        this.current?.subdeckId ? [this.current.subdeckId] : [],
+      );
       this.folderSelectedId = folderById(this.folders, this.current.subdeckId)?.id
         ?? rootFolderId(this.folders);
       this.folderPickerOpen = true;
@@ -1183,7 +1188,7 @@ export default {
           this.actionBusy = false;
           return;
         }
-        const folders = parseDeckFolders(full.decks, full.name);
+        const folders = visibleFolders(parseDeckFolders(full.decks, full.name));
         this.targetDeck = full;
         this.targetFolders = folders;
         this.targetFolderSelectedId = rootFolderId(folders);
