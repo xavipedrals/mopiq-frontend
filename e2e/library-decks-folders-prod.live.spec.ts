@@ -239,7 +239,7 @@ test('Prod Library Decks & Top-Level Folders CRUD, Search, Move & Reload (Web)',
       await page.locator('.sidebar .deck-row', { hasText: 'Biology Cells' }).first().click();
       await expect(page.locator('.detail .hero h1')).toHaveText('Biology Cells', { timeout: 15_000 });
       await page.locator('.detail button[aria-label="Settings"]').click();
-      const settings = page.locator('.sheet-root[role="dialog"]');
+      const settings = page.locator('.settings-root[role="dialog"]');
       await expect(settings).toBeVisible({ timeout: 10_000 });
       await settings.locator('.name-row input[type="text"]').fill('Biology Genetics');
 
@@ -250,7 +250,7 @@ test('Prod Library Decks & Top-Level Folders CRUD, Search, Move & Reload (Web)',
       await picker.locator('button.save-button').click();
       await expect(picker).toBeHidden({ timeout: 15_000 });
 
-      await settings.locator('footer.sheet-actions button.save-button').click();
+      await settings.locator('footer.settings-footer button.save-button').click();
       await expect(settings).toBeHidden({ timeout: 25_000 });
       await expect(page.locator('.detail .hero h1')).toHaveText('Biology Genetics', { timeout: 15_000 });
       await expect(page.locator('.sidebar .deck-row-shell', { hasText: 'Biology Genetics' })).toHaveCount(1);
@@ -261,7 +261,7 @@ test('Prod Library Decks & Top-Level Folders CRUD, Search, Move & Reload (Web)',
       await expect(page.locator('.detail .hero h1')).toHaveText('Scratch Deck', { timeout: 15_000 });
       await page.locator('.detail button[aria-label="Settings"]').click();
       await expect(settings).toBeVisible({ timeout: 10_000 });
-      await settings.locator('button.danger-link.destructive').click();
+      await settings.locator('button.action-row.destructive').click();
       const confirm = page.locator('[role="dialog"]').last();
       await confirm.getByRole('button', { name: /Delete deck/i }).click();
       await expect(page.locator('.sidebar .deck-row-shell', { hasText: 'Scratch Deck' })).toHaveCount(0, { timeout: 25_000 });
