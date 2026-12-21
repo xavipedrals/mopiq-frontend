@@ -223,9 +223,161 @@
                 <StudyMenuIcon name="sliders" />
                 <span>{{ $t('deck.filters') }}</span>
               </button>
+              <button
+                v-if="canAnalyzeDuplicates"
+                type="button"
+                class="browse-duplicates"
+                :class="{ active: duplicatesMode }"
+                :disabled="checkboxMode || duplicatesCheckingTier"
+                data-testid="browse-duplicates-desktop"
+                @click="onDuplicatesButtonClick"
+              >
+                <svg class="dup-sparkles-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9.5 3.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6 1.6-4.4Z" fill="currentColor"/>
+                  <path d="M17.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4Z" fill="currentColor"/>
+                </svg>
+                <span>{{ duplicatesMode ? $t('duplicates.exit') : $t('duplicates.button') }}</span>
+              </button>
             </div>
           </div>
-          <div v-if="!cardsReady" class="card-rows">
+          <template v-if="duplicatesMode">
+            <DuplicateScanLoader
+              v-if="duplicatesLoading"
+              @back="exitDuplicatesMode"
+            />
+            <div v-else-if="duplicatesError" class="dup-state-card">
+              <h3>{{ $t('duplicates.failedTitle') }}</h3>
+              <p>{{ duplicatesError }}</p>
+              <div class="dup-state-actions">
+                <button type="button" class="mopiq-btn" @click="runDuplicateScan(true)">
+                  {{ $t('duplicates.tryAgain') }}
+                </button>
+                <button type="button" class="mopiq-btn secondary" @click="exitDuplicatesMode">
+                  {{ $t('duplicates.backToDeck') }}
+                </button>
+              </div>
+            </div>
+            <div v-else class="dup-mode-wrap">
+              <div class="dup-summary-bar">
+                <div>
+                  <strong>
+                    {{
+                      duplicateGroups.length === 1
+                        ? $t('duplicates.summaryOne')
+                        : $t('duplicates.summaryMany', { count: duplicateGroups.length })
+                    }}
+                  </strong>
+                  <span v-if="duplicateGroups.length > 0">
+                    {{ $t('duplicates.summaryBreakdown', { exact: duplicateExactCount, similar: duplicateSimilarCount }) }}
+                  </span>
+                </div>
+                <div class="dup-summary-actions">
+                  <button
+                    v-if="duplicateExactCount > 0"
+                    type="button"
+                    class="dup-link-btn"
+                    :disabled="duplicatesActionBusy"
+                    @click="cleanAllExactDuplicates"
+                  >
+                    {{ $t('duplicates.cleanExact', { count: duplicateExactCount }) }}
+                  </button>
+                  <button
+                    type="button"
+                    class="dup-link-btn"
+                    :disabled="duplicatesActionBusy"
+                    @click="runDuplicateScan(true)"
+                  >
+                    {{ $t('duplicates.rescan') }}
+                  </button>
+                  <button
+                    type="button"
+                    class="dup-link-btn"
+                    @click="exitDuplicatesMode"
+                  >
+                    {{ $t('duplicates.exit') }}
+                  </button>
+                </div>
+              </div>
+
+              <div v-if="duplicateGroups.length > 0" class="dup-filter-chips">
+                <button
+                  type="button"
+                  class="dup-chip"
+                  :class="{ on: duplicatesFilter === 'all' }"
+                  @click="duplicatesFilter = 'all'"
+                >
+                  {{ $t('duplicates.filterAll', { count: duplicateGroups.length }) }}
+                </button>
+                <button
+                  type="button"
+                  class="dup-chip"
+                  :class="{ on: duplicatesFilter === 'exact' }"
+                  @click="duplicatesFilter = 'exact'"
+                >
+                  {{ $t('duplicates.filterExact', { count: duplicateExactCount }) }}
+                </button>
+                <button
+                  type="button"
+                  class="dup-chip"
+                  :class="{ on: duplicatesFilter === 'similar' }"
+                  @click="duplicatesFilter = 'similar'"
+                >
+                  {{ $t('duplicates.filterSimilar', { count: duplicateSimilarCount }) }}
+                </button>
+              </div>
+
+              <div v-if="visibleDuplicateGroups.length === 0" class="dup-state-card">
+                <h3>{{ $t('duplicates.cleanTitle') }}</h3>
+                <p>{{ $t('duplicates.cleanBody') }}</p>
+                <div v-if="duplicatesDismissedCount > 0" class="dup-dismissed-row">
+                  <span>
+                    {{
+                      duplicatesDismissedCount === 1
+                        ? $t('duplicates.dismissedNoticeOne')
+                        : $t('duplicates.dismissedNoticeMany', { count: duplicatesDismissedCount })
+                    }}
+                  </span>
+                  <button
+                    type="button"
+                    class="dup-link-btn"
+                    :disabled="duplicatesActionBusy"
+                    @click="restoreDismissedDuplicates"
+                  >
+                    {{ $t('duplicates.restoreDismissed') }}
+                  </button>
+                </div>
+                <div class="dup-state-actions">
+                  <button type="button" class="mopiq-btn" @click="exitDuplicatesMode">
+                    {{ $t('duplicates.backToDeck') }}
+                  </button>
+                </div>
+              </div>
+
+              <div v-else class="card-rows">
+                <button
+                  v-for="group in visibleDuplicateGroups"
+                  :key="group.id"
+                  type="button"
+                  class="card-row dup-group-row"
+                  :class="{ selected: selectedDuplicateGroup?.id === group.id }"
+                  @click="selectDuplicateGroup(group)"
+                >
+                  <div class="card-open">
+                    <div class="card-tags">
+                      <span class="dup-kind-tag" :class="group.kind">
+                        {{ group.kind === 'exact' ? $t('duplicates.badgeExact') : $t('duplicates.badgeSimilar') }}
+                        · {{ $t('duplicates.cardsInGroup', { count: group.cards.length }) }}
+                      </span>
+                    </div>
+                    <div class="q">{{ group.cards[0]?.question }}</div>
+                    <div class="card-rule" aria-hidden="true"></div>
+                    <div class="a">{{ group.cards[0]?.answer }}</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </template>
+          <div v-else-if="!cardsReady" class="card-rows">
             <div v-for="n in 4" :key="n" class="card-row skeleton-row">
               <SkeletonBlock w="88px" h="28px" radius="10px" />
               <SkeletonBlock class="q-line" w="min(320px, 72%)" h="1rem" radius="6px" />
@@ -323,7 +475,7 @@
             <p v-if="visibleCards.length === 0 && !cardsLoading" class="empty">{{ $t(browseEmptyKey) }}</p>
           </div>
           <button
-            v-if="cards.length < cardTotal"
+            v-if="!duplicatesMode && cards.length < cardTotal"
             type="button"
             class="show-more"
             :disabled="cardsLoading"
@@ -334,8 +486,27 @@
               <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
-          <div v-if="showFilteredStudyButton" class="filtered-study-fab-wrap">
+          <div
+            v-if="showMobileDuplicatesFab || showFilteredStudyButton"
+            class="filtered-study-fab-wrap"
+            :class="{ 'has-left-fab': showMobileDuplicatesFab }"
+          >
             <button
+              v-if="showMobileDuplicatesFab"
+              type="button"
+              class="filtered-study-fab duplicates-fab"
+              data-testid="browse-duplicates-mobile"
+              :disabled="duplicatesCheckingTier"
+              @click="onDuplicatesButtonClick"
+            >
+              <svg class="dup-sparkles-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.5 3.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6 1.6-4.4Z" fill="currentColor"/>
+                <path d="M17.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4Z" fill="currentColor"/>
+              </svg>
+              <span>{{ $t('duplicates.button') }}</span>
+            </button>
+            <button
+              v-if="showFilteredStudyButton"
               type="button"
               class="filtered-study-fab"
               data-testid="browse-filtered-study"
@@ -380,6 +551,15 @@
       @folder-change="onBrowseFolderChange"
       @dismiss="filtersOpen = false"
       @update="onBrowseFiltersUpdate"
+    />
+    <DuplicateInspectorPane
+      :open="duplicatesInspectorOpen"
+      :embedded="duplicatesInspectorEmbedded"
+      :group="selectedDuplicateGroup"
+      :busy="duplicatesActionBusy"
+      @dismiss="selectedDuplicateGroupId = null"
+      @delete-cards="deleteDuplicateCardIds"
+      @dismiss-group="dismissSelectedDuplicateGroup"
     />
     <CardViewer
       :open="viewerOpen"
@@ -650,6 +830,7 @@ import {
   fetchFreeStudyQuota,
   fetchStudyTimeSummary,
   fetchSubdeckCardCounts,
+  fetchUserProfile,
   moveCardToAnotherDeck,
   moveCardsToSubdeck,
   prefetchMediaUrlsForFiles,
@@ -708,6 +889,16 @@ import StudyMenuIcon from './StudyMenuIcon.vue';
 import StudyConfirmSheet from './StudyConfirmSheet.vue';
 import StudyPickerSheet from './StudyPickerSheet.vue';
 import FilteredStudySheet from './FilteredStudySheet.vue';
+import DuplicateScanLoader from './DuplicateScanLoader.vue';
+import DuplicateInspectorPane from './DuplicateInspectorPane.vue';
+import {
+  clearDeckDuplicateDismissals,
+  dismissDeckDuplicateGroup,
+  getDeckDuplicateScanStatus,
+  resolveDeckDuplicateCards,
+  startDeckDuplicateScan,
+} from '../api/deckDuplicates';
+import { isProfilePremium } from '../pricing/entitlements';
 import { hasFilteredStudyFilters } from '../study/filteredStudy';
 
 export default {
@@ -728,6 +919,8 @@ export default {
     CardViewer,
     CustomStudySetup,
     FilteredStudySheet,
+    DuplicateScanLoader,
+    DuplicateInspectorPane,
     QuizSetup,
     StudyModeSheet,
     SkeletonBlock,
@@ -813,6 +1006,14 @@ export default {
       selectionFlagsByCard: {},
       selectionBarStyle: {},
       subdeckCounts: {},
+      duplicatesMode: false,
+      duplicatesCheckingTier: false,
+      duplicatesScan: null,
+      duplicatesError: '',
+      duplicatesFilter: 'all',
+      selectedDuplicateGroupId: null,
+      duplicatesActionBusy: false,
+      duplicatesPollTimer: 0,
       foldersBusy: false,
       actionCards: [],
       bulkAction: false,
@@ -904,6 +1105,7 @@ export default {
     this.unsubscribeGradeSync?.();
     window.removeEventListener('online', this.retryGradeSync);
     clearTimeout(this.searchTimer);
+    this.stopDuplicatesPolling();
     window.removeEventListener('resize', this.onSelectionLayout);
     window.removeEventListener('scroll', this.onSelectionLayout, true);
     this.clearActionToast();
@@ -1071,8 +1273,56 @@ export default {
     settingsEmbedded() {
       return Boolean(this.settingsOpen && this.deck?.canManage && this.inspectorCanShow && this.setInspectorOpen);
     },
+    canAnalyzeDuplicates() {
+      return Boolean(
+        !this.$route.meta.preview
+        && this.deck?.canStudy
+        && this.deck?.canEdit
+        && (this.deck?.cardCount || 0) >= 2,
+      );
+    },
+    showMobileDuplicatesFab() {
+      return Boolean(this.canAnalyzeDuplicates && !this.checkboxMode && !this.duplicatesMode);
+    },
+    duplicatesLoading() {
+      return Boolean(this.duplicatesMode && this.duplicatesScan?.status === 'running');
+    },
+    duplicateGroups() {
+      return Array.isArray(this.duplicatesScan?.groups) ? this.duplicatesScan.groups : [];
+    },
+    duplicateExactCount() {
+      return this.duplicateGroups.filter((g) => g.kind === 'exact').length;
+    },
+    duplicateSimilarCount() {
+      return this.duplicateGroups.filter((g) => g.kind !== 'exact').length;
+    },
+    duplicatesDismissedCount() {
+      return Number(this.duplicatesScan?.dismissedCount || 0);
+    },
+    visibleDuplicateGroups() {
+      const q = this.searchText.trim().toLowerCase();
+      return this.duplicateGroups.filter((group) => {
+        if (this.duplicatesFilter === 'exact' && group.kind !== 'exact') return false;
+        if (this.duplicatesFilter === 'similar' && group.kind === 'exact') return false;
+        if (!q) return true;
+        return group.cards.some((card) =>
+          (card.question || '').toLowerCase().includes(q)
+          || (card.answer || '').toLowerCase().includes(q),
+        );
+      });
+    },
+    selectedDuplicateGroup() {
+      if (!this.duplicatesMode || !this.selectedDuplicateGroupId) return null;
+      return this.duplicateGroups.find((g) => g.id === this.selectedDuplicateGroupId) || null;
+    },
+    duplicatesInspectorOpen() {
+      return Boolean(this.duplicatesMode && this.selectedDuplicateGroup && !this.duplicatesLoading);
+    },
+    duplicatesInspectorEmbedded() {
+      return Boolean(this.duplicatesInspectorOpen && this.inspectorCanShow && this.setInspectorOpen);
+    },
     showInspectorColumn() {
-      return this.paneEmbedded || this.settingsEmbedded;
+      return this.paneEmbedded || this.settingsEmbedded || this.duplicatesInspectorEmbedded;
     },
     viewerOpen() {
       return Boolean(this.inspectedCard && this.inspectorMode === 'view' && !this.addingCard);
@@ -1228,6 +1478,7 @@ export default {
       this.studySheetOpen = false;
       this.studySheetInitialFocus = null;
       this.limitOpen = false;
+      this.exitDuplicatesMode();
       this.exitCheckboxMode();
       this.time = null;
       this.seenCount = null;
@@ -1240,6 +1491,155 @@ export default {
       this.loadTime(deckId);
       this.loadGrade(deckId);
       this.loadSeen(deckId);
+    },
+    stopDuplicatesPolling() {
+      clearTimeout(this.duplicatesPollTimer);
+      this.duplicatesPollTimer = 0;
+    },
+    exitDuplicatesMode() {
+      this.stopDuplicatesPolling();
+      this.duplicatesMode = false;
+      this.duplicatesError = '';
+      this.selectedDuplicateGroupId = null;
+      this.duplicatesFilter = 'all';
+    },
+    async onDuplicatesButtonClick() {
+      if (!this.canAnalyzeDuplicates || this.duplicatesCheckingTier) return;
+      if (this.duplicatesMode) {
+        this.exitDuplicatesMode();
+        return;
+      }
+      this.duplicatesCheckingTier = true;
+      try {
+        const profile = await fetchUserProfile();
+        if (!isProfilePremium(profile)) {
+          this.$router.push('/pricing');
+          return;
+        }
+      } catch {
+        this.$router.push('/pricing');
+        return;
+      } finally {
+        this.duplicatesCheckingTier = false;
+      }
+      this.closeInspector();
+      this.settingsOpen = false;
+      this.duplicatesMode = true;
+      this.duplicatesError = '';
+      await this.runDuplicateScan(false);
+    },
+    async runDuplicateScan(force = false) {
+      if (!this.deck?.id) return;
+      this.stopDuplicatesPolling();
+      this.duplicatesError = '';
+      this.duplicatesScan = { ...(this.duplicatesScan || {}), status: 'running' };
+      try {
+        const scan = await startDeckDuplicateScan(this.deck.id, { force });
+        this.applyDuplicateScanResult(scan);
+      } catch (err) {
+        if (err?.code === 'premium_required') {
+          this.exitDuplicatesMode();
+          this.$router.push('/pricing');
+          return;
+        }
+        this.duplicatesScan = { status: 'failed', groups: [] };
+        this.duplicatesError = err?.message || this.$t('duplicates.failedTitle');
+      }
+    },
+    applyDuplicateScanResult(scan) {
+      if (!scan) return;
+      this.duplicatesScan = scan;
+      if (scan.status === 'running') {
+        this.scheduleDuplicatesPoll();
+        return;
+      }
+      this.stopDuplicatesPolling();
+      if (scan.status === 'failed') {
+        this.duplicatesError = scan.errorMessage || this.$t('duplicates.failedTitle');
+        return;
+      }
+      const groups = Array.isArray(scan.groups) ? scan.groups : [];
+      if (this.inspectorCanShow && groups.length > 0) {
+        const stillExists = groups.some((g) => g.id === this.selectedDuplicateGroupId);
+        this.selectedDuplicateGroupId = stillExists ? this.selectedDuplicateGroupId : groups[0].id;
+      } else if (!groups.some((g) => g.id === this.selectedDuplicateGroupId)) {
+        this.selectedDuplicateGroupId = null;
+      }
+    },
+    scheduleDuplicatesPoll() {
+      this.stopDuplicatesPolling();
+      const deckId = this.deck?.id;
+      if (!deckId || !this.duplicatesMode) return;
+      this.duplicatesPollTimer = window.setTimeout(async () => {
+        if (!this.duplicatesMode || this.deck?.id !== deckId) return;
+        try {
+          const scan = await getDeckDuplicateScanStatus(deckId);
+          if (!this.duplicatesMode || this.deck?.id !== deckId) return;
+          this.applyDuplicateScanResult(scan);
+        } catch {
+          if (this.duplicatesMode && this.deck?.id === deckId) {
+            this.scheduleDuplicatesPoll();
+          }
+        }
+      }, 2500);
+    },
+    selectDuplicateGroup(group) {
+      this.selectedDuplicateGroupId = group?.id || null;
+    },
+    async deleteDuplicateCardIds(cardIds) {
+      if (!this.deck || !Array.isArray(cardIds) || cardIds.length === 0 || this.duplicatesActionBusy) return;
+      this.duplicatesActionBusy = true;
+      try {
+        const cardsToDelete = cardIds.map((id) => ({ id }));
+        await deleteDeckCards(this.deck, cardsToDelete);
+        this.removeListedCards(cardIds);
+        const updatedScan = await resolveDeckDuplicateCards(this.deck.id, cardIds);
+        if (updatedScan) this.applyDuplicateScanResult(updatedScan);
+        this.showActionToast(
+          cardIds.length === 1
+            ? this.$t('duplicates.deletedOne')
+            : this.$t('duplicates.deletedMany', { count: cardIds.length }),
+        );
+      } catch (err) {
+        this.showActionToast(err?.message || this.$t('study.actionError'));
+      } finally {
+        this.duplicatesActionBusy = false;
+      }
+    },
+    async cleanAllExactDuplicates() {
+      const ids = [];
+      for (const group of this.duplicateGroups) {
+        if (group.kind !== 'exact') continue;
+        for (const card of group.cards) {
+          if (!card.recommendedKeep) ids.push(card.cardId);
+        }
+      }
+      if (ids.length > 0) await this.deleteDuplicateCardIds(ids);
+    },
+    async dismissSelectedDuplicateGroup(group) {
+      if (!this.deck || !group?.cards?.length || this.duplicatesActionBusy) return;
+      this.duplicatesActionBusy = true;
+      try {
+        const updatedScan = await dismissDeckDuplicateGroup(this.deck.id, group.cards);
+        if (updatedScan) this.applyDuplicateScanResult(updatedScan);
+        this.showActionToast(this.$t('duplicates.dismissedToast'));
+      } catch (err) {
+        this.showActionToast(err?.message || this.$t('study.actionError'));
+      } finally {
+        this.duplicatesActionBusy = false;
+      }
+    },
+    async restoreDismissedDuplicates() {
+      if (!this.deck || this.duplicatesActionBusy) return;
+      this.duplicatesActionBusy = true;
+      try {
+        await clearDeckDuplicateDismissals(this.deck.id);
+        await this.runDuplicateScan(true);
+      } catch (err) {
+        this.showActionToast(err?.message || this.$t('study.actionError'));
+      } finally {
+        this.duplicatesActionBusy = false;
+      }
     },
     applyLayoutPreview() {
       const now = Date.now();
@@ -2501,6 +2901,179 @@ h1 {
   outline-offset: 3px;
 }
 .browse-filters:disabled { cursor: default; }
+.browse-duplicates {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--violet-button);
+  color: var(--violet-button-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 18px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--violet-button) 30%, transparent);
+}
+.browse-duplicates:hover:not(:disabled) {
+  background: var(--violet-button-hover);
+}
+.browse-duplicates.active {
+  background: var(--secondary-btn-bg);
+  color: var(--secondary-btn-text);
+  box-shadow: none;
+}
+.browse-duplicates:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.dup-sparkles-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.dup-mode-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dup-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-list-border, var(--card-border));
+}
+.dup-summary-bar strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--title);
+}
+.dup-summary-bar span {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+.dup-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dup-link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--blue-button);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.dup-filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dup-chip {
+  border: 1px solid var(--search-border);
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dup-chip.on {
+  background: var(--blue-button);
+  border-color: var(--blue-button);
+  color: var(--button-text);
+}
+.dup-kind-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.dup-kind-tag.exact {
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+  color: var(--error);
+}
+.dup-kind-tag.similar {
+  background: color-mix(in srgb, var(--blue-button) 14%, transparent);
+  color: var(--blue-button);
+}
+.dup-group-row.selected {
+  border-color: var(--blue-button);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue-button) 22%, transparent);
+}
+.dup-state-card {
+  text-align: center;
+  padding: 32px 20px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-list-border, var(--card-border));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.dup-state-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--title);
+}
+.dup-state-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.dup-state-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
+}
+.dup-dismissed-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.duplicates-fab {
+  display: none;
+  background: var(--violet-button);
+  color: var(--violet-button-text);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--violet-button) 34%, transparent);
+}
+.duplicates-fab:hover:not(:disabled) {
+  background: var(--violet-button-hover);
+}
+@media (max-width: 767px) {
+  .browse-duplicates {
+    display: none;
+  }
+  .duplicates-fab {
+    display: inline-flex;
+  }
+  .filtered-study-fab-wrap.has-left-fab {
+    justify-content: space-between;
+  }
+}
 .show-more {
   display: flex;
   align-items: center;

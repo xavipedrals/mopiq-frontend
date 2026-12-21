@@ -3,6 +3,7 @@ import { ankiImportReviewMessages } from './ankiImportReviewMessages.js';
 import { ankiImportProgressMessages } from './ankiImportProgressMessages.js';
 import { studyResultsMessages } from './studyResultsMessages.js';
 import { filteredStudyMessages } from './filteredStudyMessages.js';
+import { deckDuplicatesMessages } from './deckDuplicatesMessages.js';
 
 // Study UI copy shared with iOS 2.2.7, plus web-specific session messages.
 export const releaseMessages = {
@@ -1278,6 +1279,8 @@ export function extendReleaseMessages(locale, catalog) {
   result.studyResults = { ...catalog.studyResults, ...(studyResultsMessages[locale] || studyResultsMessages.en) };
   const filteredStudy = filteredStudyMessages[locale] || filteredStudyMessages.en;
   result.filteredStudy = { ...catalog.filteredStudy, ...filteredStudy };
+  const duplicates = deckDuplicatesMessages[locale] || deckDuplicatesMessages.en;
+  result.duplicates = { ...catalog.duplicates, ...duplicates };
   result.settings = {
     ...result.settings,
     shuffleInfo: filteredStudy.deckShuffleInfo,

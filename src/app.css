@@ -15,6 +15,9 @@
   --blue-button: #0A7AFF;
   --button-text: #FFFFFF;
   --blue-button-hover: #0066D6;
+  --violet-button: #8B5CF6;
+  --violet-button-text: #FFFFFF;
+  --violet-button-hover: #7C3AED;
   --secondary-btn-bg: #EFF6FF;
   --secondary-btn-text: #0A7AFF;
   --secondary-btn-hover: #DBEAFE;
@@ -140,6 +143,9 @@ html[data-theme="dark"] body.app-shell {
   --blue-button: #67E8F9;
   --button-text: #083344;
   --blue-button-hover: #A5F3FC;
+  --violet-button: #A78BFA;
+  --violet-button-text: #2E1065;
+  --violet-button-hover: #C4B5FD;
   --secondary-btn-bg: #334155;
   --secondary-btn-text: #67E8F9;
   --secondary-btn-hover: #475569;
