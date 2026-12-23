@@ -12,7 +12,7 @@
     "test:e2e:live": "playwright test --project=account-lifecycle",
     "test:e2e:paddle-sandbox": "E2E_PADDLE_SANDBOX=1 playwright test --project=paddle-sandbox",
     "test:e2e:anki-import": "E2E_ANKI_LIVE=1 playwright test --project=anki-import",
-    "test:e2e:release-prod": "E2E_RELEASE_PROD=1 playwright test --project=release-prod --project=card-crud-prod --project=browse-and-viewer-actions-prod --project=premium-study-day-prod --project=quota-unlock-prod --project=quiz-100-prod --project=library-decks-folders-prod",
+    "test:e2e:release-prod": "node e2e/support/require-e2e-grant-secret.mjs && E2E_RELEASE_PROD=1 playwright test --project=release-prod --project=card-crud-prod --project=browse-and-viewer-actions-prod --project=premium-study-day-prod --project=quota-unlock-prod --project=quiz-100-prod --project=library-decks-folders-prod",
     "test:e2e:card-crud-prod": "E2E_CARD_CRUD_PROD=1 playwright test --project=card-crud-prod",
     "test:e2e:browse-viewer-prod": "E2E_BROWSE_VIEWER_PROD=1 playwright test --project=browse-and-viewer-actions-prod",
     "test:e2e:library-decks-folders-prod": "E2E_LIBRARY_FOLDERS_PROD=1 playwright test --project=library-decks-folders-prod",

@@ -87,6 +87,18 @@ which is read-only):
   the user for it via `request_secret` (`delivery: "file"`) and pass
   `E2E_GRANT_TEST_PREMIUM_SECRET_FILE=<path>` to the E2E runner. Never print or
   commit the secret.
+- **Release gate first step (all platforms):** Whenever the user asks to run any
+  release gate (`ios-release-review`, `android-release-review`,
+  `web-release-review`) or multiple release gates, **first and foremost** —
+  before running `prepare_review.py`, launching reviewers/subagents, building,
+  linting, or running any other gate step — check whether you already have
+  `E2E_GRANT_TEST_PREMIUM_SECRET` (or a live `E2E_GRANT_TEST_PREMIUM_SECRET_FILE`
+  path) **from this conversation** (or already set in the current environment).
+  If not, immediately call `request_secret` (`delivery: "file"`) before doing
+  anything else. Ask **once** per conversation and reuse that same
+  `E2E_GRANT_TEST_PREMIUM_SECRET_FILE=<path>` across every release gate run in
+  that conversation (never reuse a secret from a previous conversation, and
+  never pass it to read-only code reviewers).
 
 ## Trimming E2E video recordings
 

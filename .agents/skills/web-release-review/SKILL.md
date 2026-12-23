@@ -25,6 +25,7 @@ Web (`anki-frontend`) deploys directly to `https://mopiq.app` (Firebase project 
 ## Gate & Hard Boundaries
 
 - If the current user message did not explicitly ask to run this review/deploy pipeline, stop and do nothing. Explicit asks are `/web-release-review`, "run the web release review", "prepare a web deploy", or a direct request to use `web-release-review`.
+- **First and foremost (before Step 1):** As soon as the user asks to run this gate (or multiple release gates), acquire `E2E_GRANT_TEST_PREMIUM_SECRET` in Step 0 before running `prepare_review.py`, launching reviewers, building, or starting any other check — unless you already have a live secret/file from earlier in this same conversation.
 - Do not start because the user asked a general question about the website, bugs, i18n, or deployments.
 - **Phase A is strictly read-only.** Neither the coordinator nor either reviewer may edit repository files, fix bugs, run `npm run lint` (`--fix`), overwrite `dist/`, stage (`git add`), commit, push, apply migrations, or deploy anything. Keep temp build outputs and logs under `/tmp`.
 - **Never deploy without explicit user approval after Phase A.** Never deploy on a `Hold` verdict. Never run `supabase db push`, `supabase functions deploy`, or `firebase deploy --only functions` here.
@@ -35,6 +36,26 @@ Web (`anki-frontend`) deploys directly to `https://mopiq.app` (Firebase project 
 ## Phase A — Read-Only Pre-Deploy Gate
 
 Run all steps from the chat the user spawned.
+
+### 0. First and foremost — Acquire `E2E_GRANT_TEST_PREMIUM_SECRET` (before everything else)
+
+The mandatory pre-release production E2E gate needs the Supabase Edge Function key `E2E_GRANT_TEST_PREMIUM_SECRET` (`POST /functions/v1/e2e_grant_test_premium_v1`) to create temporary 1-hour Premium entitlements for disposable test accounts.
+
+**Before running `prepare_review.py`, launching Antigravity/Codex reviewers, linting, building, running unit/Playwright tests, or starting any other gate work:**
+
+1. **Check whether you already have it from this conversation** (or already set in the current shell environment via `E2E_GRANT_TEST_PREMIUM_SECRET` / an existing non-empty `E2E_GRANT_TEST_PREMIUM_SECRET_FILE`):
+   - If the user already provided the key earlier in **this same conversation** (via `request_secret` returning a still-existing non-empty file path, or pasted in this conversation and saved via `request_secret` with `delivery: "file"` + `value`), **do NOT ask again** — reuse that same `E2E_GRANT_TEST_PREMIUM_SECRET_FILE=<path>` across this gate and any other release gates requested in this conversation.
+   - **Never** reuse a secret or file path from an old/previous conversation.
+2. **If you do not already have it from this conversation, ask immediately as your very first action:**
+   - Call `request_secret` (`delivery: "file"`) right away (open the private secret card immediately — do not ask in chat whether to open it):
+     - `label`: `"Supabase E2E Premium grant key (E2E_GRANT_TEST_PREMIUM_SECRET)"`
+     - `reason`: `"Required up front to create disposable Premium test users via e2e_grant_test_premium_v1 for the pre-release production E2E gate(s)."`
+   - If `request_secret` is unavailable in your harness, ask the user in chat immediately (before Step 1) for `E2E_GRANT_TEST_PREMIUM_SECRET` or `E2E_GRANT_TEST_PREMIUM_SECRET_FILE`.
+   - When the user asks to run **multiple release gates** (e.g., iOS + Android + Web), ask **once** up front and pass the same `E2E_GRANT_TEST_PREMIUM_SECRET_FILE=<path>` to every gate in that conversation.
+3. **Security & scoping:**
+   - Never print, echo, log, or commit the secret value.
+   - Do **not** include the secret value or file path in `<prompt_file>` or pass it to the read-only Antigravity/Codex reviewers. Only the coordinator passes `E2E_GRANT_TEST_PREMIUM_SECRET_FILE=<path>` to `npm run test:e2e:release-prod` in Step 2b.
+   - If the user declines or cannot provide the key, do not silently skip the E2E gate — report it as **Unverified / Blocked (`Hold`)** (or confirm whether to proceed with the remaining read-only checks anyway).
 
 ### 1. Prepare the identical review prompt
 
@@ -96,9 +117,9 @@ Run these commands in `/Users/xavierpedralscamprubi/iosProjects/anki-server/anki
    - Report failures or environment blockers accurately; never modify code or tests to make a check pass.
    - If the diff significantly changes account lifecycle or Paddle billing, note in your warnings whether the opt-in live suites (`npm run test:e2e:live` or `npm run test:e2e:paddle-sandbox`) should be run before deploying — do not run them automatically without user approval.
 6. **Pre-release Production APKG E2E Gate (Mandatory, Release-only — never run in ordinary dev)**:
-   - Run the full 11-scenario live production APKG, Postgres Card CRUD, Premium Study Day, Free Quota Unlock, `@CORE-020` 100-Question Quiz, Library Decks/Folders & Browse Bulk/Card Viewer Actions E2E suite against the production Firebase/Supabase/Cloud Run backend (requires `e2e/anki-rendering/Mopiq-Anki-Rendering-Corpus.apkg`, `~/Downloads/Captain Hook Anki Deck.apkg`, and Premium credentials `E2E_ANKI_EMAIL` + `E2E_ANKI_PASSWORD`, `E2E_STORAGE_STATE`, `E2E_MANUAL_LOGIN=1`, or `E2E_GRANT_TEST_PREMIUM_SECRET` / `E2E_GRANT_TEST_PREMIUM_SECRET_FILE`; pass `E2E_BASE_URL=https://mopiq.app` in Phase B to re-verify live Hosting after deploy):
+   - Run the full 11-scenario live production APKG, Postgres Card CRUD, Premium Study Day, Free Quota Unlock, `@CORE-020` 100-Question Quiz, Library Decks/Folders & Browse Bulk/Card Viewer Actions E2E suite against the production Firebase/Supabase/Cloud Run backend using the `E2E_GRANT_TEST_PREMIUM_SECRET_FILE` acquired in Step 0 (requires `e2e/anki-rendering/Mopiq-Anki-Rendering-Corpus.apkg`, `~/Downloads/Captain Hook Anki Deck.apkg`, `E2E_GRANT_TEST_PREMIUM_SECRET` / `E2E_GRANT_TEST_PREMIUM_SECRET_FILE`, and Premium credentials `E2E_ANKI_EMAIL` + `E2E_ANKI_PASSWORD`, `E2E_STORAGE_STATE`, or `E2E_MANUAL_LOGIN=1` if needed for scenarios 3–4; pass `E2E_BASE_URL=https://mopiq.app` in Phase B to re-verify live Hosting after deploy):
      ```bash
-     npm run test:e2e:release-prod
+     E2E_GRANT_TEST_PREMIUM_SECRET_FILE=<secret_file_from_step_0> npm run test:e2e:release-prod
      ```
    - All **11 scenarios** are mandatory before every web release:
      1. **Free user — succeeds (within Free limit)**: creates & deletes a disposable Free account, imports `Mopiq-Anki-Rendering-Corpus.apkg` (49 cards), verifies Deck Detail, online `browse_deck_cards_v2` search, Card Viewer, Study 1 card + `bulk_sync` rating persistence, and deletes the temporary deck.

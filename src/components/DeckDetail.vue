@@ -232,10 +232,7 @@
                 data-testid="browse-duplicates-desktop"
                 @click="onDuplicatesButtonClick"
               >
-                <svg class="dup-sparkles-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9.5 3.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6 1.6-4.4Z" fill="currentColor"/>
-                  <path d="M17.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4Z" fill="currentColor"/>
-                </svg>
+                <TablerIcon name="sparkles" />
                 <span>{{ duplicatesMode ? $t('duplicates.exit') : $t('duplicates.button') }}</span>
               </button>
             </div>
@@ -489,7 +486,10 @@
           <div
             v-if="showMobileDuplicatesFab || showFilteredStudyButton"
             class="filtered-study-fab-wrap"
-            :class="{ 'has-left-fab': showMobileDuplicatesFab }"
+            :class="{
+              'has-left-fab': showMobileDuplicatesFab,
+              'mobile-only-fab-wrap': showMobileDuplicatesFab && !showFilteredStudyButton,
+            }"
           >
             <button
               v-if="showMobileDuplicatesFab"
@@ -499,10 +499,7 @@
               :disabled="duplicatesCheckingTier"
               @click="onDuplicatesButtonClick"
             >
-              <svg class="dup-sparkles-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9.5 3.5l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6 1.6-4.4Z" fill="currentColor"/>
-                <path d="M17.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4Z" fill="currentColor"/>
-              </svg>
+              <TablerIcon name="sparkles" />
               <span>{{ $t('duplicates.button') }}</span>
             </button>
             <button
@@ -886,6 +883,7 @@ import {
 import CardRowMenu from './CardRowMenu.vue';
 import DeckFolders from './DeckFolders.vue';
 import StudyMenuIcon from './StudyMenuIcon.vue';
+import TablerIcon from './TablerIcon.vue';
 import StudyConfirmSheet from './StudyConfirmSheet.vue';
 import StudyPickerSheet from './StudyPickerSheet.vue';
 import FilteredStudySheet from './FilteredStudySheet.vue';
@@ -926,6 +924,7 @@ export default {
     SkeletonBlock,
     CardRowMenu,
     StudyMenuIcon,
+    TablerIcon,
     StudyConfirmSheet,
     StudyPickerSheet,
     DeckFolders,
@@ -1175,6 +1174,7 @@ export default {
         && this.cardsReady
         && this.hasStudyFilters
         && !this.checkboxMode
+        && !this.duplicatesMode
         && this.filteredStudyCount > 0,
       );
     },
@@ -1282,7 +1282,12 @@ export default {
       );
     },
     showMobileDuplicatesFab() {
-      return Boolean(this.canAnalyzeDuplicates && !this.checkboxMode && !this.duplicatesMode);
+      return Boolean(
+        this.canAnalyzeDuplicates
+        && !this.checkboxMode
+        && !this.duplicatesMode
+        && !this.showFilteredStudyButton,
+      );
     },
     duplicatesLoading() {
       return Boolean(this.duplicatesMode && this.duplicatesScan?.status === 'running');
@@ -2861,6 +2866,7 @@ h1 {
 .browse-bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 0;
   padding: 0 0 12px;
@@ -2932,10 +2938,9 @@ h1 {
   opacity: 0.55;
   cursor: default;
 }
-.dup-sparkles-icon {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
+.browse-duplicates:focus-visible {
+  outline: 2px solid var(--violet-button);
+  outline-offset: 3px;
 }
 .dup-mode-wrap {
   display: flex;
@@ -3054,26 +3059,6 @@ h1 {
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
-.duplicates-fab {
-  display: none;
-  background: var(--violet-button);
-  color: var(--violet-button-text);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--violet-button) 34%, transparent);
-}
-.duplicates-fab:hover:not(:disabled) {
-  background: var(--violet-button-hover);
-}
-@media (max-width: 767px) {
-  .browse-duplicates {
-    display: none;
-  }
-  .duplicates-fab {
-    display: inline-flex;
-  }
-  .filtered-study-fab-wrap.has-left-fab {
-    justify-content: space-between;
-  }
-}
 .show-more {
   display: flex;
   align-items: center;
@@ -3182,6 +3167,32 @@ h1 {
   margin-top: 16px;
   pointer-events: none;
   z-index: 25;
+}
+.filtered-study-fab-wrap.mobile-only-fab-wrap {
+  display: none;
+}
+.duplicates-fab {
+  display: none;
+  background: var(--violet-button);
+  color: var(--violet-button-text);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--violet-button) 34%, transparent);
+}
+.duplicates-fab:hover:not(:disabled) {
+  background: var(--violet-button-hover);
+}
+@media (max-width: 767px) {
+  .browse-duplicates {
+    display: none;
+  }
+  .filtered-study-fab-wrap.mobile-only-fab-wrap {
+    display: flex;
+  }
+  .duplicates-fab {
+    display: inline-flex;
+  }
+  .filtered-study-fab-wrap.has-left-fab {
+    justify-content: flex-start;
+  }
 }
 .filtered-study-fab {
   pointer-events: auto;
