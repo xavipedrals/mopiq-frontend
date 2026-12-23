@@ -154,29 +154,61 @@
           <template v-if="visibleFolders.length > 0">
             <div class="library-section-head">
               <span class="library-section-title">{{ $t('library.folders') }}</span>
-              <button
-                v-if="!scopedFolder && !isSearching"
-                type="button"
-                class="library-section-action"
-                data-testid="library-section-new-folder"
-                :disabled="libraryBusy"
-                @click="openCreateFolder()"
-              >
-                + {{ $t('library.newFolder') }}
-              </button>
+              <div v-if="!scopedFolder && !isSearching" class="library-section-actions">
+                <button
+                  type="button"
+                  class="folder-sort-pill"
+                  data-testid="library-folder-sort-menu"
+                  :aria-label="$t('library.sortAccessibility')"
+                  :aria-expanded="contextMenu?.kind === 'folderSort' ? 'true' : 'false'"
+                  aria-haspopup="menu"
+                  @click.stop="openFolderSortMenu($event)"
+                >
+                  <StudyMenuIcon name="arrowsSort" />
+                  <span>{{ folderSortPillTitle }}</span>
+                  <StudyMenuIcon name="chevronDown" class="sort-pill-chevron" />
+                </button>
+                <button
+                  type="button"
+                  class="library-section-action"
+                  data-testid="library-section-new-folder"
+                  :title="$t('library.newFolder')"
+                  :aria-label="$t('library.newFolder')"
+                  :disabled="libraryBusy"
+                  @click="openCreateFolder()"
+                >
+                  + {{ $t('library.newFolder') }}
+                </button>
+              </div>
             </div>
             <div
               v-for="folder in visibleFolders"
               :key="`folder:${folder.id}`"
               class="library-folder-row"
-              :class="{ 'is-drop-target': dropFolderId === folder.id, 'is-nav-focused': focusedNavItem === `folder:${folder.id}` }"
+              :class="{
+                'is-drop-target': dropFolderId === folder.id,
+                'is-drop-before': folderDropTargetId === folder.id && folderDropEdge === 'top',
+                'is-drop-after': folderDropTargetId === folder.id && folderDropEdge === 'bottom',
+                'is-folder-dragging': dragFolderId === folder.id,
+                'is-nav-focused': focusedNavItem === `folder:${folder.id}`,
+              }"
               :data-nav-key="`folder:${folder.id}`"
               :data-testid="`library-folder-${folder.id}`"
+              :data-folder-name="folder.name"
+              :data-pinned="isCustomFolderOrderingActive && isFolderPinned(folder.id) ? 'true' : 'false'"
               @contextmenu.prevent="openFolderMenu(folder, $event)"
-              @dragover.prevent="onFolderDragOver(folder)"
-              @dragleave="onFolderDragLeave(folder)"
-              @drop.prevent="onFolderDrop(folder)"
+              @dragover.prevent="onFolderDragOver(folder, $event)"
+              @dragleave="onFolderDragLeave(folder, $event)"
+              @drop.prevent="onFolderDrop(folder, $event)"
             >
+              <div
+                v-if="folderDropTargetId === folder.id && folderDropEdge === 'top'"
+                class="folder-drop-indicator is-top"
+                aria-hidden="true"
+              >
+                <span class="folder-drop-dot"></span>
+                <span class="folder-drop-line"></span>
+              </div>
               <button
                 type="button"
                 class="library-folder-main"
@@ -190,10 +222,45 @@
                   size="row"
                 />
                 <span class="deck-copy">
-                  <span class="folder-name">{{ folder.name }}</span>
+                  <span class="folder-title-row">
+                    <span class="folder-name">{{ folder.name }}</span>
+                    <span
+                      v-if="isCustomFolderOrderingActive && isFolderPinned(folder.id)"
+                      class="folder-pinned-badge"
+                      :data-testid="`library-folder-pinned-badge-${folder.id}`"
+                    >
+                      <StudyMenuIcon name="pinFilled" />
+                      <span>{{ $t('library.pinned') }}</span>
+                    </span>
+                  </span>
                   <span class="deck-sub"><span class="deck-sub-text">{{ folderSubtitle(folder) }}</span></span>
                 </span>
               </button>
+              <template v-if="isCustomFolderOrderingActive">
+                <button
+                  type="button"
+                  class="folder-pin-btn"
+                  :class="{ pinned: isFolderPinned(folder.id) }"
+                  :aria-label="isFolderPinned(folder.id) ? $t('library.unpinFolder') : $t('library.pinFolder')"
+                  :aria-pressed="isFolderPinned(folder.id) ? 'true' : 'false'"
+                  :title="isFolderPinned(folder.id) ? $t('library.unpinFolder') : $t('library.pinFolder')"
+                  :data-testid="`library-folder-pin-${folder.id}`"
+                  :disabled="libraryBusy"
+                  @click.stop="togglePinFolder(folder)"
+                >
+                  <StudyMenuIcon :name="isFolderPinned(folder.id) ? 'pinFilled' : 'pin'" />
+                </button>
+                <span
+                  class="folder-drag-handle"
+                  :draggable="!libraryBusy"
+                  :data-testid="`library-folder-drag-${folder.id}`"
+                  aria-hidden="true"
+                  @dragstart="onFolderDragStart(folder, $event)"
+                  @dragend="onFolderDragEnd"
+                >
+                  <StudyMenuIcon name="menuBars" />
+                </span>
+              </template>
               <button
                 type="button"
                 class="row-menu-btn"
@@ -204,9 +271,22 @@
               >
                 <StudyMenuIcon name="dotsVertical" />
               </button>
-              <span class="folder-chevron" aria-hidden="true" @click="openFolder(folder.id)">
+              <span
+                v-if="!isCustomFolderOrderingActive"
+                class="folder-chevron"
+                aria-hidden="true"
+                @click="openFolder(folder.id)"
+              >
                 <StudyMenuIcon name="chevronRight" />
               </span>
+              <div
+                v-if="folderDropTargetId === folder.id && folderDropEdge === 'bottom'"
+                class="folder-drop-indicator is-bottom"
+                aria-hidden="true"
+              >
+                <span class="folder-drop-dot"></span>
+                <span class="folder-drop-line"></span>
+              </div>
             </div>
           </template>
 
@@ -362,6 +442,41 @@
         <button type="button" class="lib-menu-backdrop" :aria-label="$t('common.close')" @click="contextMenu = null"></button>
         <section class="lib-menu-panel" role="menu" :style="contextMenu.style">
           <template v-if="contextMenu.kind === 'folder'">
+            <template v-if="isCustomFolderOrderingActive && !scopedFolder">
+              <button
+                type="button"
+                class="lib-menu-item"
+                role="menuitem"
+                data-testid="library-menu-pin"
+                @click="togglePinFolder(contextMenu.folder); contextMenu = null"
+              >
+                <span>{{ isFolderPinned(contextMenu.folder.id) ? $t('library.unpinFolder') : $t('library.pinFolder') }}</span>
+                <StudyMenuIcon :name="isFolderPinned(contextMenu.folder.id) ? 'pinOff' : 'pinFilled'" />
+              </button>
+              <button
+                v-if="canMoveFolder(contextMenu.folder.id, -1)"
+                type="button"
+                class="lib-menu-item"
+                role="menuitem"
+                data-testid="library-menu-move-up"
+                @click="moveFolderOffset(contextMenu.folder, -1); contextMenu = null"
+              >
+                <span>{{ $t('library.moveUp') }}</span>
+                <StudyMenuIcon name="arrowUp" />
+              </button>
+              <button
+                v-if="canMoveFolder(contextMenu.folder.id, 1)"
+                type="button"
+                class="lib-menu-item"
+                role="menuitem"
+                data-testid="library-menu-move-down"
+                @click="moveFolderOffset(contextMenu.folder, 1); contextMenu = null"
+              >
+                <span>{{ $t('library.moveDown') }}</span>
+                <StudyMenuIcon name="arrowDown" />
+              </button>
+              <div class="lib-menu-rule"></div>
+            </template>
             <button type="button" class="lib-menu-item" role="menuitem" @click="startRenameFolder(contextMenu.folder)">
               <span>{{ $t('library.renameFolder') }}</span>
               <StudyMenuIcon name="edit" />
@@ -370,6 +485,22 @@
             <button type="button" class="lib-menu-item danger" role="menuitem" @click="askDeleteFolder(contextMenu.folder)">
               <span>{{ $t('library.deleteFolder') }}</span>
               <StudyMenuIcon name="trash" />
+            </button>
+          </template>
+          <template v-else-if="contextMenu.kind === 'folderSort'">
+            <button
+              v-for="option in folderSortOptions"
+              :key="option.id"
+              type="button"
+              class="lib-menu-item"
+              :class="{ active: folderOrderingPrefs.sortMode === option.id }"
+              role="menuitemradio"
+              :aria-checked="folderOrderingPrefs.sortMode === option.id ? 'true' : 'false'"
+              :data-testid="`library-folder-sort-option-${option.id}`"
+              @click="selectFolderSortMode(option.id)"
+            >
+              <span>{{ $t(option.menuKey) }}</span>
+              <StudyMenuIcon :name="folderOrderingPrefs.sortMode === option.id ? 'checkSimple' : option.icon" />
             </button>
           </template>
           <template v-else-if="contextMenu.kind === 'deck'">
@@ -414,6 +545,20 @@ import {
   folderForDeck,
   foldersMatchingLibraryFilter,
 } from '../study/libraryOrganization';
+import {
+  canMoveLibraryFolder,
+  computeFolderLastUpdatedMap,
+  defaultLibraryFolderOrderingPreferences,
+  loadLibraryFolderOrderingPreferences,
+  moveLibraryFolder,
+  moveLibraryFolderByOffset,
+  removeLibraryFolderOrdering,
+  saveLibraryFolderOrderingPreferences,
+  setLibraryFolderSortMode,
+  sortLibraryFolders,
+  toggleLibraryFolderPin,
+  touchLibraryFolder,
+} from '../study/libraryFolderOrdering';
 import { getCurrentUser } from '../auth/session';
 import {
   bindGenerationUser,
@@ -501,6 +646,11 @@ export default {
       contextMenu: null,
       dragDeckId: null,
       dropFolderId: null,
+      dragFolderId: null,
+      folderDropTargetId: null,
+      folderDropEdge: null,
+      folderOrderingAccount: 'guest',
+      folderOrderingPrefs: defaultLibraryFolderOrderingPreferences(),
       focusedNavItem: null,
       controls: readStudyControls(),
       lastNavActionAt: 0,
@@ -542,9 +692,33 @@ export default {
     isEmptyLibrary() {
       return !this.pending && !this.error && this.decks.length === 0 && this.activeFolders.length === 0;
     },
+    isCustomFolderOrderingActive() {
+      return !this.isSearching && !this.scopedFolder && this.folderOrderingPrefs.sortMode === 'custom';
+    },
+    folderSortOptions() {
+      return [
+        { id: 'custom', menuKey: 'library.sortCustom', pillKey: 'library.sortCustom', icon: 'menuBars' },
+        { id: 'name', menuKey: 'library.sortName', pillKey: 'library.sortNameShort', icon: 'sortAZ' },
+        { id: 'lastUpdated', menuKey: 'library.sortLastUpdated', pillKey: 'library.sortLastUpdated', icon: 'history' },
+        { id: 'created', menuKey: 'library.sortCreated', pillKey: 'library.sortCreatedShort', icon: 'calendar' },
+      ];
+    },
+    folderSortPillTitle() {
+      const current = this.folderSortOptions.find(opt => opt.id === this.folderOrderingPrefs.sortMode)
+        || this.folderSortOptions[0];
+      return this.$t(current.pillKey);
+    },
+    folderLastUpdatedMap() {
+      return computeFolderLastUpdatedMap(this.decks, this.librarySnapshot, folderForDeck);
+    },
     visibleFolders() {
       if (!this.hasFolders) return [];
-      return foldersMatchingLibraryFilter(this.librarySnapshot, this.scopedFolder?.id || null, this.searchText);
+      const filtered = foldersMatchingLibraryFilter(
+        this.librarySnapshot,
+        this.scopedFolder?.id || null,
+        this.searchText,
+      );
+      return sortLibraryFolders(filtered, this.folderOrderingPrefs, this.folderLastUpdatedMap);
     },
     visibleDecks() {
       const decks = this.hasFolders || this.scopedFolder
@@ -645,6 +819,7 @@ export default {
     },
   },
   async created() {
+    this.syncFolderOrderingAccount();
     if (!this.isPreview) this.watchGenerations();
     if (this.isPreview) {
       this.applyPreview();
@@ -801,6 +976,7 @@ export default {
       if (targetFolderId && deck?.id && !this.isPreview) {
         try {
           this.librarySnapshot = await moveLibraryDecks([deck], targetFolderId);
+          this.touchFolderOrdering(targetFolderId);
         } catch {
           // Deck creation already succeeded; keep it at root if folder assignment fails.
         }
@@ -821,6 +997,7 @@ export default {
       this.addOpen = true;
     },
     async refreshLibraryOrganization() {
+      this.syncFolderOrderingAccount();
       if (this.isPreview) return;
       try {
         const snapshot = await loadLibraryOrganization({ refresh: true });
@@ -1013,6 +1190,84 @@ export default {
         width: `${width}px`,
       };
     },
+    currentFolderOrderingAccount() {
+      if (this.isPreview) return 'preview';
+      const user = getCurrentUser();
+      return user?.supabaseUid || user?.firebaseUid || 'guest';
+    },
+    syncFolderOrderingAccount() {
+      const nextAccount = this.currentFolderOrderingAccount();
+      if (nextAccount === this.folderOrderingAccount && this._folderOrderingLoaded) return;
+      this.folderOrderingAccount = nextAccount;
+      this.folderOrderingPrefs = loadLibraryFolderOrderingPreferences(nextAccount);
+      this._folderOrderingLoaded = true;
+    },
+    commitFolderOrdering(nextPrefs) {
+      this.folderOrderingPrefs = nextPrefs;
+      saveLibraryFolderOrderingPreferences(this.folderOrderingAccount, nextPrefs);
+    },
+    isFolderPinned(folderId) {
+      return this.folderOrderingPrefs.pinnedIds.includes(folderId);
+    },
+    canMoveFolder(folderId, offset) {
+      return canMoveLibraryFolder(folderId, offset, this.visibleFolders, this.folderOrderingPrefs.pinnedIds);
+    },
+    openFolderSortMenu(event) {
+      if (this.contextMenu?.kind === 'folderSort') {
+        this.contextMenu = null;
+        return;
+      }
+      this.contextMenu = {
+        kind: 'folderSort',
+        style: this.computeMenuStyle(event),
+      };
+    },
+    selectFolderSortMode(mode) {
+      this.contextMenu = null;
+      const { preferences, changed } = setLibraryFolderSortMode(mode, this.folderOrderingPrefs);
+      if (changed) this.commitFolderOrdering(preferences);
+    },
+    togglePinFolder(folder) {
+      if (!folder?.id) return;
+      const { preferences, changed } = toggleLibraryFolderPin(
+        folder.id,
+        this.activeFolders,
+        this.folderOrderingPrefs,
+      );
+      if (changed) this.commitFolderOrdering(preferences);
+    },
+    moveFolderOffset(folder, offset) {
+      if (!folder?.id) return;
+      const { preferences, changed } = moveLibraryFolderByOffset(
+        folder.id,
+        offset,
+        this.activeFolders,
+        this.folderOrderingPrefs,
+      );
+      if (changed) this.commitFolderOrdering(preferences);
+    },
+    moveFolderByDrag(sourceId, targetId, insertAfter) {
+      if (!this.isCustomFolderOrderingActive) return false;
+      const { preferences, changed } = moveLibraryFolder(
+        sourceId,
+        targetId,
+        insertAfter,
+        this.activeFolders,
+        this.folderOrderingPrefs,
+      );
+      if (changed) this.commitFolderOrdering(preferences);
+      return changed;
+    },
+    touchFolderOrdering(folderId) {
+      if (!folderId) return;
+      const { preferences, changed } = touchLibraryFolder(folderId, this.folderOrderingPrefs);
+      if (changed) this.commitFolderOrdering(preferences);
+    },
+    removeFolderOrdering(folderId) {
+      if (!folderId) return;
+      const { preferences, changed } = removeLibraryFolderOrdering(folderId, this.folderOrderingPrefs);
+      if (changed) this.commitFolderOrdering(preferences);
+    },
     openFolderMenu(folder, event) {
       if (this.libraryBusy) return;
       this.contextMenu = {
@@ -1056,8 +1311,10 @@ export default {
       this.libraryError = '';
       try {
         if (this.editingFolder) {
+          const editedId = this.editingFolder.id;
           const result = await renameLibraryFolder(this.editingFolder, payload);
           this.librarySnapshot = result.snapshot;
+          this.touchFolderOrdering(editedId);
         } else {
           const result = await createLibraryFolder({
             ...payload,
@@ -1099,6 +1356,7 @@ export default {
       this.deleteFolderError = '';
       try {
         this.librarySnapshot = await deleteLibraryFolder(target);
+        this.removeFolderOrdering(target.id);
         if (this.scopedFolderId === target.id) this.scopedFolderId = null;
         this.pendingDeleteFolder = null;
       } catch (err) {
@@ -1145,6 +1403,7 @@ export default {
       this.libraryError = '';
       try {
         this.librarySnapshot = await moveLibraryDecks(this.moveTargetDecks, destinationFolderId);
+        if (destinationFolderId) this.touchFolderOrdering(destinationFolderId);
         this.moveSheetOpen = false;
         this.moveTargetDecks = [];
       } catch (err) {
@@ -1164,6 +1423,7 @@ export default {
       this.moveSheetError = '';
       try {
         this.librarySnapshot = await moveLibraryDecks(decks, this.scopedFolder.id);
+        this.touchFolderOrdering(this.scopedFolder.id);
         this.moveSheetOpen = false;
       } catch (err) {
         if (err instanceof LibraryMutationError && err.snapshot) {
@@ -1176,6 +1436,9 @@ export default {
     },
     onDeckDragStart(deck, event) {
       if (!this.hasFolders || this.libraryBusy) return;
+      this.dragFolderId = null;
+      this.folderDropTargetId = null;
+      this.folderDropEdge = null;
       this.dragDeckId = deck.id;
       event.dataTransfer?.setData('text/plain', String(deck.id));
       if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
@@ -1184,14 +1447,71 @@ export default {
       this.dragDeckId = null;
       this.dropFolderId = null;
     },
-    onFolderDragOver(folder) {
-      if (!this.dragDeckId || this.libraryBusy) return;
+    onFolderDragStart(folder, event) {
+      if (!this.isCustomFolderOrderingActive || this.libraryBusy) {
+        event.preventDefault();
+        return;
+      }
+      this.dragDeckId = null;
+      this.dropFolderId = null;
+      this.dragFolderId = folder.id;
+      event.dataTransfer?.setData('application/x-mopiq-library-folder', String(folder.id));
+      event.dataTransfer?.setData('text/plain', String(folder.id));
+      if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+    },
+    onFolderDragEnd() {
+      this.dragFolderId = null;
+      this.folderDropTargetId = null;
+      this.folderDropEdge = null;
+    },
+    isBottomHalfOfRow(event) {
+      const rect = event?.currentTarget?.getBoundingClientRect?.();
+      if (!rect || rect.height <= 0) return false;
+      return event.clientY > rect.top + rect.height * 0.5;
+    },
+    onFolderDragOver(folder, event) {
+      if (this.libraryBusy) return;
+      if (this.dragFolderId) {
+        if (!this.isCustomFolderOrderingActive || this.dragFolderId === folder.id) {
+          if (this.folderDropTargetId === folder.id) {
+            this.folderDropTargetId = null;
+            this.folderDropEdge = null;
+          }
+          return;
+        }
+        this.dropFolderId = null;
+        this.folderDropTargetId = folder.id;
+        this.folderDropEdge = this.isBottomHalfOfRow(event) ? 'bottom' : 'top';
+        if (event?.dataTransfer) event.dataTransfer.dropEffect = 'move';
+        return;
+      }
+      if (!this.dragDeckId) return;
       this.dropFolderId = folder.id;
     },
-    onFolderDragLeave(folder) {
+    onFolderDragLeave(folder, event) {
+      if (event?.currentTarget && event?.relatedTarget && event.currentTarget.contains(event.relatedTarget)) {
+        return;
+      }
       if (this.dropFolderId === folder.id) this.dropFolderId = null;
+      if (this.folderDropTargetId === folder.id) {
+        this.folderDropTargetId = null;
+        this.folderDropEdge = null;
+      }
     },
-    async onFolderDrop(folder) {
+    async onFolderDrop(folder, event) {
+      if (this.dragFolderId) {
+        const sourceId = this.dragFolderId;
+        const insertAfter = event?.currentTarget
+          ? this.isBottomHalfOfRow(event)
+          : this.folderDropEdge === 'bottom';
+        this.dragFolderId = null;
+        this.folderDropTargetId = null;
+        this.folderDropEdge = null;
+        if (!this.libraryBusy && this.isCustomFolderOrderingActive && sourceId !== folder.id) {
+          this.moveFolderByDrag(sourceId, folder.id, insertAfter);
+        }
+        return;
+      }
       const deckId = this.dragDeckId;
       this.dragDeckId = null;
       this.dropFolderId = null;
@@ -1203,6 +1523,7 @@ export default {
       this.libraryError = '';
       try {
         this.librarySnapshot = await moveLibraryDecks([deck], folder.id);
+        this.touchFolderOrdering(folder.id);
       } catch (err) {
         if (err instanceof LibraryMutationError && err.snapshot) {
           this.librarySnapshot = err.snapshot;
@@ -1455,35 +1776,72 @@ html[data-theme="dark"] .topic-icon.bordered {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px 4px;
+  gap: 8px;
+  padding: 12px 18px 6px;
 }
 .library-section-title {
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--title);
 }
+.library-section-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.folder-sort-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: color-mix(in srgb, var(--blue-button) 12%, transparent);
+  color: var(--blue-button);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.folder-sort-pill:hover {
+  background: color-mix(in srgb, var(--blue-button) 18%, transparent);
+}
+.folder-sort-pill :deep(svg) {
+  width: 13px;
+  height: 13px;
+}
+.folder-sort-pill .sort-pill-chevron {
+  width: 11px;
+  height: 11px;
+}
 .library-section-action {
   border: 0;
   background: transparent;
   color: var(--blue-button);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 3px 8px;
+  padding: 4px 7px;
   border-radius: 8px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .library-section-action:hover { background: var(--secondary-btn-bg); }
 .library-folder-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
   margin: 0 8px;
   padding: 6px 8px 6px 10px;
   border-radius: 14px;
-  transition: background 0.12s ease;
+  transition: background 0.12s ease, opacity 0.15s ease;
 }
 .library-folder-row:hover { background: var(--list-selected); }
+.library-folder-row.is-folder-dragging { opacity: 0.45; }
 .library-folder-row.is-nav-focused {
   background: color-mix(in srgb, var(--blue-button) 10%, transparent);
   box-shadow: inset 0 0 0 2px var(--blue-button);
@@ -1492,6 +1850,30 @@ html[data-theme="dark"] .topic-icon.bordered {
   background: rgba(10, 122, 255, 0.12);
   outline: 2px dashed var(--blue-button);
   outline-offset: -2px;
+}
+.folder-drop-indicator {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.folder-drop-indicator.is-top { top: -2px; }
+.folder-drop-indicator.is-bottom { bottom: -2px; }
+.folder-drop-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue-button);
+  flex: 0 0 auto;
+}
+.folder-drop-line {
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--blue-button);
+  flex: 1 1 auto;
 }
 .library-folder-main {
   flex: 1 1 auto;
@@ -1507,6 +1889,12 @@ html[data-theme="dark"] .topic-icon.bordered {
   color: inherit;
   cursor: pointer;
 }
+.folder-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
 .folder-name {
   font-size: 1.05rem;
   font-weight: 600;
@@ -1514,6 +1902,83 @@ html[data-theme="dark"] .topic-icon.bordered {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.folder-pinned-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--blue-button) 12%, transparent);
+  color: var(--blue-button);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.folder-pinned-badge :deep(svg) {
+  width: 10px;
+  height: 10px;
+}
+.folder-pin-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--title) 5%, transparent);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.folder-pin-btn:hover {
+  background: color-mix(in srgb, var(--title) 10%, transparent);
+  color: var(--title);
+}
+.folder-pin-btn.pinned {
+  background: color-mix(in srgb, var(--blue-button) 13%, transparent);
+  color: var(--blue-button);
+}
+.folder-pin-btn.pinned:hover {
+  background: color-mix(in srgb, var(--blue-button) 20%, transparent);
+}
+.folder-pin-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.folder-pin-btn :deep(svg) {
+  width: 14px;
+  height: 14px;
+}
+.folder-drag-handle {
+  width: 26px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  opacity: 0.65;
+  cursor: grab;
+  flex: 0 0 auto;
+}
+.folder-drag-handle:hover {
+  opacity: 1;
+  color: var(--title);
+}
+.folder-drag-handle:active {
+  cursor: grabbing;
+}
+.folder-drag-handle :deep(svg) {
+  width: 15px;
+  height: 15px;
+}
+.lib-menu-item.active {
+  color: var(--blue-button);
+  font-weight: 600;
 }
 .folder-chevron {
   display: inline-flex;

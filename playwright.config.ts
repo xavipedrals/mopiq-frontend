@@ -9,6 +9,7 @@ const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1'
   || process.env.E2E_CARD_CRUD_PROD === '1'
   || process.env.E2E_BROWSE_VIEWER_PROD === '1'
   || process.env.E2E_LIBRARY_FOLDERS_PROD === '1'
+  || process.env.E2E_LIBRARY_FOLDER_SORTING_PROD === '1'
   || process.env.E2E_MULTI_ROOT_PROD === '1';
 const externalBaseURL = process.env.E2E_BASE_URL;
 // GCS staging bucket CORS allows http://127.0.0.1:5173 (plus https://mopiq.app).
@@ -142,6 +143,17 @@ export default defineConfig({
     {
       name: 'library-decks-folders-prod',
       testMatch: '**/library-decks-folders-prod.live.spec.ts',
+      timeout: 300_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'library-folder-sorting-prod',
+      testMatch: '**/library-folder-sorting-prod.live.spec.ts',
       timeout: 300_000,
       use: {
         trace: 'off',
