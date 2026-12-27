@@ -23,13 +23,13 @@
         </div>
 
         <p class="wp-eyebrow">Payment received</p>
-        <h1>{{ accessState === 'delayed' ? 'Still syncing Plus…' : 'Activating Mopiq Plus…' }}</h1>
+        <h1>{{ accessState === 'delayed' ? 'Still syncing Pro…' : 'Activating Mopiq Pro…' }}</h1>
         <p class="wp-lede">
           <template v-if="accessState === 'delayed'">
             Your payment went through. Syncing your subscription is taking a few extra seconds — it will unlock automatically on your account.
           </template>
           <template v-else>
-            Hang tight for a moment while we confirm Mopiq Plus on your account. This usually takes a few seconds.
+            Hang tight for a moment while we confirm Mopiq Pro on your account. This usually takes a few seconds.
           </template>
         </p>
 
@@ -63,18 +63,18 @@
             </span>
           </div>
 
-          <p class="wp-eyebrow">Mopiq Plus active</p>
+          <p class="wp-eyebrow">Mopiq Pro active</p>
           <h1>You’re all set.</h1>
           <p class="wp-lede">
             <template v-if="needsOnboarding">
-              Mopiq Plus is active on your account. Let’s take 30 seconds to personalize your study plan.
+              Mopiq Pro is active on your account. Let’s take 30 seconds to personalize your study plan.
             </template>
             <template v-else>
               Unlimited reviews, AI quizzes, and smart scheduling are active across all your devices.
             </template>
           </p>
 
-          <ul class="wp-pills" aria-label="Included with Mopiq Plus">
+          <ul class="wp-pills" aria-label="Included with Mopiq Pro">
             <li>Unlimited cards</li>
             <li>AI quizzes</li>
             <li>All devices synced</li>

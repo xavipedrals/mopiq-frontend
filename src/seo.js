@@ -1,14 +1,33 @@
 import { SITE_URL } from './constants';
 import { t, localeTag } from './i18n';
 import { seoForPath } from './seoPaths';
+import {
+  DEFAULT_GEO_LOCALE,
+  GEO_LOCALES,
+  buildLocalizedGeoPath,
+  getCachedGeoLocalePack,
+  loadGeoLocalePack,
+} from './seo/geoLocales.js';
+import { MARKETING_PAGE_BY_PATH } from './seo/pages/index.js';
+import {
+  SUPPORT_LOCALES,
+  buildSupportPath,
+  getSupportLocaleInfo,
+  getSupportPageCopy,
+} from './seo/supportData.js';
+import {
+  OG_IMAGE,
+  buildAllFaqJsonLd,
+  buildBreadcrumbJsonLd,
+  buildHomeFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildPricingFaqJsonLd,
+  buildQaFaqJsonLd,
+  buildSoftwareApplicationJsonLd,
+  buildWebSiteJsonLd,
+} from './seo/siteData.js';
 
-const OG_IMAGE = `${SITE_URL}/marketing/hero-sync.png`;
-const FAQ_PAIRS = [
-  ['faqFreeQ', 'faqFreeA'],
-  ['faqSrsQ', 'faqSrsA'],
-  ['faqWebQ', 'faqWebA'],
-  ['faqEditQ', 'faqEditA'],
-];
+let seoApplyToken = 0;
 
 function upsertMeta(attr, key, content) {
   if (typeof document === 'undefined') return;
@@ -40,6 +59,43 @@ function upsertLink(rel, href) {
   el.setAttribute('href', href);
 }
 
+function syncHreflangLinks(basePath, hreflangGroup) {
+  if (typeof document === 'undefined') return;
+  document.head.querySelectorAll('link[data-mopiq-hreflang="1"]').forEach((el) => el.remove());
+  if (!basePath) return;
+
+  const entries = hreflangGroup === 'support'
+    ? [
+        ...SUPPORT_LOCALES.map((loc) => ({
+          hreflang: loc.hreflang,
+          href: `${SITE_URL}${buildSupportPath(loc.code)}`,
+        })),
+        {
+          hreflang: 'x-default',
+          href: `${SITE_URL}/support`,
+        },
+      ]
+    : [
+        ...GEO_LOCALES.map((loc) => ({
+          hreflang: loc.hreflang,
+          href: `${SITE_URL}${buildLocalizedGeoPath(basePath, loc.code)}`,
+        })),
+        {
+          hreflang: 'x-default',
+          href: `${SITE_URL}${buildLocalizedGeoPath(basePath, DEFAULT_GEO_LOCALE)}`,
+        },
+      ];
+
+  for (const item of entries) {
+    const link = document.createElement('link');
+    link.setAttribute('rel', 'alternate');
+    link.setAttribute('hreflang', item.hreflang);
+    link.setAttribute('href', item.href);
+    link.setAttribute('data-mopiq-hreflang', '1');
+    document.head.appendChild(link);
+  }
+}
+
 function upsertJsonLd(id, data) {
   if (typeof document === 'undefined') return;
   let el = document.getElementById(id);
@@ -56,15 +112,67 @@ function upsertJsonLd(id, data) {
   el.textContent = JSON.stringify(data);
 }
 
-export function applySeo(route) {
-  if (typeof document === 'undefined') return;
-  const path = route?.path || '/';
-  const spec = seoForPath(path);
-  const title = spec.title ?? t(spec.titleKey);
-  const description = spec.description ?? t(spec.descriptionKey);
+function writeSeoToDom(spec, cleanPath, localePack) {
+  const locale = spec.locale || DEFAULT_GEO_LOCALE;
+  const basePath = spec.basePath || spec.canonicalPath;
+  let title = spec.title ?? t(spec.titleKey);
+  let description = spec.description ?? t(spec.descriptionKey);
+  let breadcrumbName = spec.breadcrumbName;
+  let faqJsonLd = null;
+
+  if (spec.canonicalPath === '/') {
+    faqJsonLd = buildHomeFaqJsonLd();
+  } else if (spec.canonicalPath === '/pricing') {
+    faqJsonLd = buildPricingFaqJsonLd();
+  } else if (basePath === '/support') {
+    const supportCopy = getSupportPageCopy(locale);
+    title = supportCopy.title;
+    description = supportCopy.description;
+    breadcrumbName = supportCopy.breadcrumbName;
+    faqJsonLd = buildQaFaqJsonLd(
+      supportCopy.articles.map((item) => ({
+        q: item.q.replace(/^[^\p{L}\p{N}]+/u, '').trim(),
+        a: item.paragraphs.join('\n\n'),
+      })),
+    );
+  } else if (basePath === '/faq') {
+    if (localePack?.FAQ_PAGE) {
+      title = localePack.FAQ_PAGE.title;
+      description = localePack.FAQ_PAGE.description;
+      breadcrumbName = localePack.FAQ_PAGE.breadcrumbName;
+      faqJsonLd = buildQaFaqJsonLd([
+        ...(localePack.FAQ_PAGE.homeFaqs || []),
+        ...(localePack.FAQ_PAGE.pricingFaqs || []),
+      ]);
+    } else {
+      faqJsonLd = buildAllFaqJsonLd();
+    }
+  } else if (basePath === '/about') {
+    if (localePack?.ABOUT_PAGE) {
+      title = localePack.ABOUT_PAGE.title;
+      description = localePack.ABOUT_PAGE.description;
+      breadcrumbName = localePack.ABOUT_PAGE.breadcrumbName;
+    }
+  } else if (basePath && MARKETING_PAGE_BY_PATH.has(basePath)) {
+    const localized = localePack?.PAGES_BY_BASE_PATH?.[basePath] || MARKETING_PAGE_BY_PATH.get(basePath);
+    if (localized) {
+      title = localized.title;
+      description = localized.description;
+      breadcrumbName = localized.breadcrumbName;
+      faqJsonLd = localized.faqs?.length ? buildQaFaqJsonLd(localized.faqs) : null;
+    }
+  }
+
   const canonical = spec.canonicalPath == null
     ? null
     : `${SITE_URL}${spec.canonicalPath === '/' ? '/' : spec.canonicalPath}`;
+
+  if (spec.hasHreflang) {
+    document.documentElement.lang = locale;
+  }
+  document.documentElement.dir = basePath === '/support'
+    ? getSupportLocaleInfo(locale).dir
+    : 'ltr';
 
   document.title = title;
   upsertMeta('name', 'description', description);
@@ -73,23 +181,62 @@ export function applySeo(route) {
   upsertMeta('property', 'og:description', description);
   upsertMeta('property', 'og:url', canonical || `${SITE_URL}/`);
   upsertMeta('property', 'og:image', OG_IMAGE);
-  upsertMeta('property', 'og:locale', localeTag());
+  upsertMeta('property', 'og:locale', spec.hasHreflang ? locale : localeTag());
   upsertMeta('name', 'twitter:title', title);
   upsertMeta('name', 'twitter:description', description);
   upsertMeta('name', 'twitter:image', OG_IMAGE);
   upsertLink('canonical', canonical);
+  syncHreflangLinks(spec.hasHreflang ? basePath : null, spec.hreflangGroup);
 
-  if (spec.canonicalPath === '/') {
-    upsertJsonLd('mopiq-faq-jsonld', {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: FAQ_PAIRS.map(([q, a]) => ({
-        '@type': 'Question',
-        name: t(`home.${q}`),
-        acceptedAnswer: { '@type': 'Answer', text: t(`home.${a}`) },
-      })),
-    });
+  upsertJsonLd('mopiq-org-jsonld', buildOrganizationJsonLd());
+  upsertJsonLd('mopiq-app-jsonld', buildSoftwareApplicationJsonLd());
+  upsertJsonLd('mopiq-website-jsonld', spec.canonicalPath === '/' ? buildWebSiteJsonLd() : null);
+  upsertJsonLd('mopiq-faq-jsonld', faqJsonLd);
+
+  if (spec.canonicalPath && spec.canonicalPath !== '/' && breadcrumbName) {
+    upsertJsonLd(
+      'mopiq-breadcrumb-jsonld',
+      buildBreadcrumbJsonLd([
+        { name: 'Mopiq', path: '/' },
+        { name: breadcrumbName, path: spec.canonicalPath },
+      ]),
+    );
   } else {
-    upsertJsonLd('mopiq-faq-jsonld', null);
+    upsertJsonLd('mopiq-breadcrumb-jsonld', null);
   }
+
+  if (typeof window !== 'undefined') {
+    window.__MOPIQ_SEO_READY__ = cleanPath;
+  }
+}
+
+export function applySeo(route) {
+  if (typeof document === 'undefined') return;
+  const rawPath = route?.path || '/';
+  const cleanPath = String(rawPath).split('?')[0].replace(/\/+$/, '') || '/';
+  const spec = seoForPath(cleanPath);
+  const token = ++seoApplyToken;
+
+  if (
+    spec.locale
+    && spec.locale !== DEFAULT_GEO_LOCALE
+    && spec.hasHreflang
+    && spec.hreflangGroup !== 'support'
+  ) {
+    const cached = getCachedGeoLocalePack(spec.locale);
+    if (cached) {
+      writeSeoToDom(spec, cleanPath, cached);
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      window.__MOPIQ_SEO_READY__ = null;
+    }
+    void loadGeoLocalePack(spec.locale).then((pack) => {
+      if (token !== seoApplyToken) return;
+      writeSeoToDom(spec, cleanPath, pack);
+    });
+    return;
+  }
+
+  writeSeoToDom(spec, cleanPath, null);
 }

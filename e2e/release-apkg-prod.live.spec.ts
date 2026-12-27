@@ -609,10 +609,10 @@ test('Pre-release 2/4 (Free — blocked without paying): Captain Hook APKG over 
 
     await test.step('3. Verify Design 1B Mopiq Plus UI, server rejection, zero leaked deck, and upgrade CTA', async () => {
       const pillText = (await page.locator('.sheet-status-pill.tone-plus').textContent())?.trim() || '';
-      expect(pillText).toMatch(/Mopiq Plus/i);
-      await expect(page.locator('.anki-progress .ap-title')).toHaveText('This deck needs Mopiq Plus');
+      expect(pillText).toMatch(/Mopiq Pro/i);
+      await expect(page.locator('.anki-progress .ap-title')).toHaveText('This deck needs Mopiq Pro');
       await expect(page.locator('.anki-progress .bar-cap')).toHaveCount(2);
-      await expect(page.locator('.anki-progress button.cta-plus')).toContainText(/Upgrade to Mopiq Plus/i);
+      await expect(page.locator('.anki-progress button.cta-plus')).toContainText(/Upgrade to Mopiq Pro/i);
       await expect(page.locator('.anki-progress button.cta-secondary')).toContainText(/Choose a smaller file/i);
 
       const rejectedAtUploadSession = Boolean(uploadSessionResp && uploadSessionResp.status >= 400);

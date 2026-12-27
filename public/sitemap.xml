@@ -1,23 +1,2589 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mopiq.app/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://mopiq.app/pricing</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://mopiq.app/privacy</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://mopiq.app/terms</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://mopiq.app/refund</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://mopiq.app/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/it/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/nb/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/nl/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/sv/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/he/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fi/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/da/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/zh-Hans/support</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/support"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/support"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://mopiq.app/it/support"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://mopiq.app/nb/support"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mopiq.app/nl/support"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://mopiq.app/sv/support"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://mopiq.app/he/support"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://mopiq.app/fi/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://mopiq.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://mopiq.app/zh-Hans/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/support"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/compare/mopiq-vs-anki</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/compare/mopiq-vs-quizlet</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/compare/mopiq-vs-gizmo</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/compare/mopiq-vs-knowt</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/compare/mopiq-vs-remnote</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/compare/mopiq-vs-noji</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/compare/mopiq-vs-brainscape</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/best-anki-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-anki-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/best-flashcard-apps</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-flashcard-apps"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/quizlet-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/quizlet-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ai-flashcard-maker</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-flashcard-maker"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pdf-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/pdf-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/powerpoint-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/powerpoint-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/youtube-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/youtube-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/audio-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/audio-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/notes-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/notes-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ai-quiz-generator</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-quiz-generator"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/image-occlusion</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/image-occlusion"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/spaced-repetition</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/spaced-repetition"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/anki-import</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/anki-import"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/use-cases/medical-school</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/medical-school"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/use-cases/nursing</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/nursing"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/use-cases/anatomy</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/anatomy"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/use-cases/language-learning</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/language-learning"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/use-cases/law</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/law"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ios</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ios"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ios"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ios"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ios"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ios"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/android</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/android"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/android"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/android"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/android"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/about</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/about"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/faq</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/faq"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/compare/mopiq-vs-anki</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/compare/mopiq-vs-quizlet</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/compare/mopiq-vs-gizmo</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/compare/mopiq-vs-knowt</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/compare/mopiq-vs-remnote</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/compare/mopiq-vs-noji</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/compare/mopiq-vs-brainscape</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/best-anki-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-anki-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/best-flashcard-apps</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-flashcard-apps"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/quizlet-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/quizlet-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/ai-flashcard-maker</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-flashcard-maker"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/pdf-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/pdf-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/powerpoint-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/powerpoint-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/youtube-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/youtube-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/audio-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/audio-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/notes-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/notes-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/ai-quiz-generator</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-quiz-generator"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/image-occlusion</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/image-occlusion"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/spaced-repetition</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/spaced-repetition"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/anki-import</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/anki-import"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/use-cases/medical-school</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/medical-school"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/use-cases/nursing</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/nursing"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/use-cases/anatomy</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/anatomy"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/use-cases/language-learning</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/language-learning"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/use-cases/law</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/law"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/ios</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ios"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ios"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ios"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ios"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ios"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/android</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/android"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/android"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/android"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/android"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/about</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/about"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/es/faq</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/faq"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/compare/mopiq-vs-anki</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/compare/mopiq-vs-quizlet</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/compare/mopiq-vs-gizmo</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/compare/mopiq-vs-knowt</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/compare/mopiq-vs-remnote</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/compare/mopiq-vs-noji</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/compare/mopiq-vs-brainscape</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/best-anki-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-anki-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/best-flashcard-apps</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-flashcard-apps"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/quizlet-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/quizlet-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/ai-flashcard-maker</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-flashcard-maker"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/pdf-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/pdf-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/powerpoint-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/powerpoint-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/youtube-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/youtube-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/audio-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/audio-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/notes-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/notes-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/ai-quiz-generator</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-quiz-generator"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/image-occlusion</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/image-occlusion"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/spaced-repetition</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/spaced-repetition"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/anki-import</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/anki-import"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/use-cases/medical-school</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/medical-school"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/use-cases/nursing</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/nursing"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/use-cases/anatomy</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/anatomy"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/use-cases/language-learning</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/language-learning"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/use-cases/law</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/law"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/ios</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ios"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ios"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ios"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ios"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ios"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/android</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/android"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/android"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/android"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/android"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/about</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/about"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/de/faq</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/faq"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/compare/mopiq-vs-anki</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/compare/mopiq-vs-quizlet</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/compare/mopiq-vs-gizmo</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/compare/mopiq-vs-knowt</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/compare/mopiq-vs-remnote</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/compare/mopiq-vs-noji</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/compare/mopiq-vs-brainscape</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/best-anki-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-anki-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/best-flashcard-apps</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-flashcard-apps"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/quizlet-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/quizlet-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/ai-flashcard-maker</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-flashcard-maker"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/pdf-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/pdf-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/powerpoint-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/powerpoint-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/youtube-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/youtube-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/audio-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/audio-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/notes-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/notes-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/ai-quiz-generator</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-quiz-generator"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/image-occlusion</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/image-occlusion"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/spaced-repetition</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/spaced-repetition"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/anki-import</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/anki-import"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/use-cases/medical-school</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/medical-school"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/use-cases/nursing</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/nursing"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/use-cases/anatomy</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/anatomy"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/use-cases/language-learning</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/language-learning"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/use-cases/law</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/law"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/ios</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ios"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ios"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ios"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ios"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ios"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/android</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/android"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/android"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/android"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/android"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/about</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/about"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/fr/faq</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/faq"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/compare/mopiq-vs-anki</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/compare/mopiq-vs-quizlet</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/compare/mopiq-vs-gizmo</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/compare/mopiq-vs-knowt</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/compare/mopiq-vs-remnote</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/compare/mopiq-vs-noji</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/compare/mopiq-vs-brainscape</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/best-anki-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-anki-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/best-flashcard-apps</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-flashcard-apps"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/quizlet-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/quizlet-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/ai-flashcard-maker</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-flashcard-maker"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/pdf-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/pdf-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/powerpoint-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/powerpoint-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/youtube-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/youtube-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/audio-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/audio-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/notes-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/notes-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/ai-quiz-generator</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-quiz-generator"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/image-occlusion</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/image-occlusion"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/spaced-repetition</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/spaced-repetition"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/anki-import</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/anki-import"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/use-cases/medical-school</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/medical-school"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/use-cases/nursing</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/nursing"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/use-cases/anatomy</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/anatomy"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/use-cases/language-learning</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/language-learning"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/use-cases/law</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/law"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/ios</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ios"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ios"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ios"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ios"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ios"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/android</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/android"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/android"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/android"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/android"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/about</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/about"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/pt/faq</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/faq"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/compare/mopiq-vs-anki</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-anki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-anki"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/compare/mopiq-vs-quizlet</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-quizlet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/compare/mopiq-vs-gizmo</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-gizmo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/compare/mopiq-vs-knowt</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-knowt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/compare/mopiq-vs-remnote</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-remnote"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/compare/mopiq-vs-noji</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-noji"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-noji"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/compare/mopiq-vs-brainscape</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/compare/mopiq-vs-brainscape"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/best-anki-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-anki-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-anki-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/best-flashcard-apps</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/best-flashcard-apps"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/best-flashcard-apps"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/quizlet-alternatives</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/quizlet-alternatives"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/quizlet-alternatives"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/ai-flashcard-maker</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-flashcard-maker"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-flashcard-maker"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/pdf-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/pdf-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/pdf-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/powerpoint-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/powerpoint-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/powerpoint-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/youtube-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/youtube-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/youtube-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/audio-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/audio-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/audio-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/notes-to-flashcards</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/notes-to-flashcards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/notes-to-flashcards"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/ai-quiz-generator</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ai-quiz-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ai-quiz-generator"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/image-occlusion</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/image-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/image-occlusion"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/spaced-repetition</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/spaced-repetition"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/spaced-repetition"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/anki-import</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/anki-import"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/anki-import"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/use-cases/medical-school</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/medical-school"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/medical-school"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/use-cases/nursing</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/nursing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/nursing"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/use-cases/anatomy</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/anatomy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/anatomy"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/use-cases/language-learning</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/language-learning"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/language-learning"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/use-cases/law</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/use-cases/law"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/use-cases/law"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/ios</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/ios"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/ios"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/ios"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/ios"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/ios"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/ios"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/android</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/android"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/android"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/android"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/android"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/about</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/about"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/about"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/about"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/about"/>
+  </url>
+  <url>
+    <loc>https://mopiq.app/ja/faq</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mopiq.app/es/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mopiq.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mopiq.app/fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mopiq.app/pt/faq"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mopiq.app/ja/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mopiq.app/faq"/>
   </url>
 </urlset>

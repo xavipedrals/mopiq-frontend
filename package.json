@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "serve": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
+    "build:spa": "vite build",
+    "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
     "test:e2e": "playwright test --project=chromium",
     "test:e2e:live": "playwright test --project=account-lifecycle",

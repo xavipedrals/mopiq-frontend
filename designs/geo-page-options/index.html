@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mopiq GEO Pages — 3 Design Options</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--foreground, #18213a);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Controls & 3-way selector */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border, #d8d3c5);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #18213a);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab:hover { border-color: #007aff; }
+  .tab.active {
+    background: #007aff;
+    border-color: #007aff;
+    color: #ffffff;
+  }
+  .tab .badge {
+    display: inline-grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    background: rgba(0, 122, 255, 0.14);
+    color: #007aff;
+  }
+  .tab.active .badge {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+  .mode-btn {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border, #d8d3c5);
+    background: var(--card, #ffffff);
+    color: var(--foreground, #18213a);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* 3-card quick overview strip */
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .overview { grid-template-columns: 1fr; } }
+  .ov-card {
+    padding: 12px 13px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border, #e2ddd0);
+    background: var(--card, #ffffff);
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+    text-align: left;
+  }
+  .ov-card:hover { border-color: #007aff; transform: translateY(-1px); }
+  .ov-card.active {
+    border-color: #007aff;
+    box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.18);
+  }
+  .ov-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #007aff;
+    margin-bottom: 4px;
+  }
+  .ov-card h3 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    color: var(--foreground, #18213a);
+  }
+  .ov-card p {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--muted-foreground, #58637d);
+  }
+
+  /* Browser frame holding the live Mopiq-themed mockup */
+  .frame {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid var(--border, #e2ddd0);
+    background: var(--m-bg);
+    color: var(--m-ink);
+  }
+  .frame.light {
+    --m-bg: #fffdf7;
+    --m-s1: #ffffff;
+    --m-s2: #f6f2e8;
+    --m-ink: #18213a;
+    --m-muted: #58637d;
+    --m-line: #e9e3d4;
+    --m-blue: #007aff;
+    --m-sky: #d9ecff;
+    --m-mint: #d8f5e7;
+    --m-lilac: #e7e0ff;
+    --m-peach: #ffe4d6;
+    --m-sun: #ffd23f;
+    --m-hard: 0 4px 0 #18213a;
+    --m-footer-dark-bg: #121a2f;
+    --m-footer-dark-ink: #f4f6fc;
+    --m-footer-dark-muted: #98a6c4;
+  }
+  .frame.dark {
+    --m-bg: #0f1422;
+    --m-s1: #171e31;
+    --m-s2: #1f2840;
+    --m-ink: #f4f6fc;
+    --m-muted: #a2aec8;
+    --m-line: #2a3552;
+    --m-blue: #2f95ff;
+    --m-sky: #1c3152;
+    --m-mint: #193933;
+    --m-lilac: #2d264d;
+    --m-peach: #442b23;
+    --m-sun: #f2be22;
+    --m-hard: 0 4px 0 #000000;
+    --m-footer-dark-bg: #090d17;
+    --m-footer-dark-ink: #f4f6fc;
+    --m-footer-dark-muted: #8a97b6;
+  }
+
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--m-s2);
+    border-bottom: 1px solid var(--m-line);
+    font-size: 11.5px;
+    color: var(--m-muted);
+  }
+  .dots { display: flex; gap: 5px; }
+  .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--m-line); }
+  .urlbar {
+    flex: 1;
+    background: var(--m-s1);
+    border: 1px solid var(--m-line);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: var(--m-ink);
+  }
+
+  .page-wrap { padding: 20px 22px 24px; }
+  .rounded-h {
+    font-family: "SF Pro Rounded", ui-rounded, "Nunito", -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Shared mock topnav */
+  .m-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px;
+    border-bottom: 1px solid var(--m-line);
+    background: var(--m-bg);
+  }
+  .m-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--m-blue);
+  }
+  .m-brand-mark {
+    width: 24px; height: 18px; border-radius: 5px;
+    background: var(--m-blue);
+    display: inline-grid; place-items: center;
+    color: #fff; font-size: 11px; font-weight: 900;
+  }
+  .m-nav-links {
+    display: flex; gap: 14px; font-size: 12px; font-weight: 600; color: var(--m-muted);
+  }
+  .m-nav-cta {
+    padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--m-blue); color: #fff;
+  }
+
+  /* Shared table wrapper */
+  .tbl-wrap { overflow-x: auto; margin-top: 14px; }
+  table.cmp {
+    width: 100%; border-collapse: collapse; font-size: 12px; min-width: 480px;
+  }
+  table.cmp th, table.cmp td {
+    padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--m-line);
+  }
+  table.cmp th { font-weight: 800; font-size: 11.5px; color: var(--m-muted); }
+  table.cmp th.hi, table.cmp td.hi {
+    background: color-mix(in srgb, var(--m-sky) 46%, transparent);
+    font-weight: 700;
+  }
+  .yes { color: #16a34a; font-weight: 800; }
+  .frame.dark .yes { color: #4ade80; }
+  .no { color: var(--m-muted); }
+
+  /* Option panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ===== OPTION A: BENTO TACTILE ===== */
+  .a-crumb { font-size: 11.5px; font-weight: 700; color: var(--m-muted); margin-bottom: 8px; }
+  .a-hero-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 999px;
+    background: var(--m-lilac); color: var(--m-ink);
+    border: 1.5px solid var(--m-ink);
+    font-size: 11px; font-weight: 800; margin-bottom: 10px;
+  }
+  .a-h1 { font-size: 28px; line-height: 1.12; font-weight: 800; margin-bottom: 10px; }
+  .a-h1 .hl {
+    background: var(--m-sun); color: #18213a; padding: 0 7px; border-radius: 8px;
+  }
+  .a-verdict {
+    background: var(--m-sky);
+    border: 2px solid var(--m-ink);
+    box-shadow: var(--m-hard);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 14px 0 18px;
+  }
+  .a-verdict-label {
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--m-blue); margin-bottom: 4px;
+  }
+  .a-verdict p { font-size: 13px; line-height: 1.5; }
+  .a-card {
+    background: var(--m-s1);
+    border: 2px solid var(--m-ink);
+    box-shadow: var(--m-hard);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .a-two {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+  }
+  @media (max-width: 560px) { .a-two { grid-template-columns: 1fr; } }
+  .a-box {
+    border: 2px solid var(--m-ink);
+    box-shadow: var(--m-hard);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .a-box.mint { background: var(--m-mint); }
+  .a-box.peach { background: var(--m-peach); }
+  .a-box h4 { font-size: 14px; font-weight: 800; margin-bottom: 7px; }
+  .a-box ul { padding-left: 16px; font-size: 12px; display: grid; gap: 4px; }
+  .a-footer {
+    margin-top: 18px;
+    border-top: 2px solid var(--m-ink);
+    background: var(--m-s2);
+    padding: 18px 22px;
+  }
+
+  /* ===== OPTION B: EDITORIAL CRISP ===== */
+  .b-hero { max-width: 600px; margin-bottom: 16px; }
+  .b-eyebrow {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--m-blue); margin-bottom: 6px;
+  }
+  .b-h1 { font-size: 27px; line-height: 1.15; font-weight: 800; margin-bottom: 8px; }
+  .b-lede { font-size: 13.5px; color: var(--m-muted); margin-bottom: 14px; }
+  .b-tldr {
+    border-left: 4px solid var(--m-blue);
+    background: var(--m-s1);
+    border-top: 1px solid var(--m-line);
+    border-right: 1px solid var(--m-line);
+    border-bottom: 1px solid var(--m-line);
+    border-radius: 0 12px 12px 0;
+    padding: 13px 15px;
+    margin-bottom: 16px;
+  }
+  .b-tldr strong { display: block; font-size: 11.5px; color: var(--m-blue); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .b-tldr p { font-size: 12.8px; color: var(--m-ink); }
+  .b-table-box {
+    background: var(--m-s1);
+    border: 1px solid var(--m-line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .b-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 560px) { .b-two { grid-template-columns: 1fr; } }
+  .b-box {
+    background: var(--m-s1);
+    border: 1px solid var(--m-line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .b-box h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .b-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .b-box ul { padding-left: 16px; font-size: 12px; color: var(--m-muted); display: grid; gap: 4px; }
+  .b-footer {
+    margin-top: 18px;
+    border-top: 1px solid var(--m-line);
+    background: var(--m-bg);
+    padding: 18px 22px;
+  }
+
+  /* ===== OPTION C: SPLIT SCORECARD ===== */
+  .c-split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 600px) { .c-split { grid-template-columns: 1fr; } }
+  .c-h1 { font-size: 25px; line-height: 1.14; font-weight: 800; margin: 6px 0 8px; }
+  .c-verdict { font-size: 12.8px; color: var(--m-muted); margin-bottom: 12px; }
+  .c-ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c-btn {
+    padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid var(--m-ink);
+  }
+  .c-btn.pri { background: var(--m-blue); border-color: var(--m-blue); color: #fff; }
+  .c-btn.sec { background: var(--m-s1); color: var(--m-ink); }
+  .c-score {
+    background: var(--m-s1);
+    border: 1.5px solid var(--m-line);
+    border-radius: 16px;
+    padding: 13px;
+  }
+  .c-score-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--m-muted); margin-bottom: 8px;
+  }
+  .c-metric {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 8px; border-radius: 9px; font-size: 11.5px; margin-bottom: 5px;
+    background: var(--m-s2);
+  }
+  .c-metric b { color: var(--m-blue); }
+  .c-pill-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px;
+  }
+  .c-chip {
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: var(--m-lilac); color: var(--m-ink);
+  }
+  .c-footer {
+    margin-top: 18px;
+    background: var(--m-footer-dark-bg);
+    color: var(--m-footer-dark-ink);
+    padding: 20px 22px;
+  }
+
+  /* Shared multi-column footer grid */
+  .f-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 560px) { .f-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .f-col h5 {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 7px; opacity: 0.72;
+  }
+  .f-col ul { list-style: none; display: grid; gap: 4px; font-size: 11.5px; }
+  .f-col li { opacity: 0.88; }
+  .c-footer .f-col li { color: var(--m-footer-dark-muted); opacity: 1; }
+  .c-footer .f-col h5 { color: var(--m-footer-dark-ink); opacity: 1; }
+  .f-bottom {
+    margin-top: 14px; padding-top: 10px;
+    border-top: 1px solid var(--m-line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 11px; opacity: 0.72;
+  }
+  .c-footer .f-bottom { border-top-color: rgba(255,255,255,0.12); color: var(--m-footer-dark-muted); opacity: 1; }
+
+  /* Secondary page preview strip */
+  .sub-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  @media (max-width: 560px) { .sub-strip { grid-template-columns: 1fr; } }
+  .sub-card {
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 11.5px;
+    border: 1px solid var(--m-line);
+    background: var(--m-s2);
+  }
+  .sub-card strong { display: block; font-size: 12px; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="Design options">
+      <button class="tab active" data-opt="a" type="button"><span class="badge">A</span>Bento Tactile (Landing Twin)</button>
+      <button class="tab" data-opt="b" type="button"><span class="badge">B</span>Editorial Crisp (RemNote-style)</button>
+      <button class="tab" data-opt="c" type="button"><span class="badge">C</span>Split Scorecard (Dark Footer)</button>
+    </div>
+    <button class="mode-btn" id="themeBtn" type="button">Switch to Dark Mode</button>
+  </div>
+
+  <div class="overview">
+    <button class="ov-card active" data-opt="a" type="button">
+      <span class="ov-tag">Option A · Recommended</span>
+      <h3>Bento Tactile</h3>
+      <p>1:1 twin of Home.vue: warm cream, 2px ink borders + hard shadow, pastel sky/mint/peach callouts, chunky 4-column bento footer.</p>
+    </button>
+    <button class="ov-card" data-opt="b" type="button">
+      <span class="ov-tag">Option B</span>
+      <h3>Editorial Crisp</h3>
+      <p>Same Mopiq palette, lighter 1px borders, blue left-bar TL;DR verdict, ultra-scannable reading rhythm across 25+ guide pages.</p>
+    </button>
+    <button class="ov-card" data-opt="c" type="button">
+      <span class="ov-tag">Option C</span>
+      <h3>Split Scorecard</h3>
+      <p>Split hero with right-hand quick scorecard, topic chips, and a high-contrast dark navy multi-column footer band.</p>
+    </button>
+  </div>
+
+  <div class="frame light" id="frame">
+    <div class="chrome">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="urlbar" id="urlbar">https://mopiq.app/compare/mopiq-vs-anki</div>
+    </div>
+
+    <header class="m-nav">
+      <div class="m-brand rounded-h"><span class="m-brand-mark">M</span>Mopiq</div>
+      <div class="m-nav-links">
+        <span>Features</span><span>Compare</span><span>Pricing</span><span>FAQ</span>
+      </div>
+      <span class="m-nav-cta">Try Free</span>
+    </header>
+
+    <!-- OPTION A -->
+    <section class="panel active" id="panel-a">
+      <div class="page-wrap">
+        <div class="a-crumb">Home / Compare / Mopiq vs Anki</div>
+        <div class="a-hero-pill">Comparison · Updated 2026</div>
+        <h1 class="a-h1 rounded-h">Mopiq vs Anki: <span class="hl">which flashcard app</span> fits your study workflow?</h1>
+
+        <div class="a-verdict">
+          <div class="a-verdict-label">Quick Answer (48 words)</div>
+          <p><strong>Choose Mopiq</strong> if you want AI flashcards from PDFs (up to 300 pages), slides, audio, and YouTube, auto image occlusion, and effortless sync across iPhone, iPad, Mac, Android, and web—with full <code>.apkg</code> import. <strong>Choose Anki</strong> if you want free desktop/Android software, FSRS today, and thousands of community add-ons.</p>
+        </div>
+
+        <div class="a-card">
+          <div class="tbl-wrap" style="margin-top:0">
+            <table class="cmp">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th class="hi">Mopiq (Free / Pro)</th>
+                  <th>Anki (Desktop / Mobile)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Platforms &amp; Sync</td><td class="hi">iOS, iPad, Mac, Android, Web (Free)</td><td>Desktop &amp; Android Free · iOS $24.99</td></tr>
+                <tr><td>AI from PDF / Slides / Audio / YouTube</td><td class="hi"><span class="yes">✓</span> Built-in (300p PDF, 4h audio)</td><td><span class="no">—</span> Requires 3rd-party add-ons</td></tr>
+                <tr><td>Anki (.apkg) Import</td><td class="hi"><span class="yes">✓</span> Up to 500 MB (images, cloze, IO)</td><td><span class="yes">✓</span> Native format</td></tr>
+                <tr><td>Auto Image Occlusion</td><td class="hi"><span class="yes">✓</span> 1-tap auto-detected labels</td><td><span class="yes">✓</span> Built-in / manual masks</td></tr>
+                <tr><td>Spaced Repetition</td><td class="hi">Adaptive SM-2 + AI scheduling</td><td>SM-2 &amp; FSRS</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="a-two">
+          <div class="a-box mint">
+            <h4 class="rounded-h">When to pick Mopiq</h4>
+            <ul>
+              <li>You want cards generated from lecture PDFs, slides &amp; recordings in seconds.</li>
+              <li>You study across iPhone, iPad, Mac, Android &amp; web without paying $24.99 upfront on iOS.</li>
+              <li>You want built-in AI quizzes &amp; Ask AI explanations on every card.</li>
+            </ul>
+          </div>
+          <div class="a-box peach">
+            <h4 class="rounded-h">When to pick Anki instead</h4>
+            <ul>
+              <li>You rely on open-source desktop add-ons (AnKing workflows, custom JS templates).</li>
+              <li>You need FSRS scheduling right now or 100% offline-only desktop usage.</li>
+              <li>You prefer a one-time iOS purchase with zero subscription.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sub-strip">
+          <div class="sub-card"><strong>Feature pages (same style)</strong>/pdf-to-flashcards, /anki-import, /image-occlusion, /youtube-to-flashcards — lilac/sky bento hero + interactive source pills + FAQ.</div>
+          <div class="sub-card"><strong>About &amp; FAQ pages (same style)</strong>/about &amp; /faq — tactile mission cards, 5-platform strip, transparent team/contact details, and full expandable FAQ hub.</div>
+        </div>
+      </div>
+
+      <footer class="a-footer">
+        <div class="f-grid">
+          <div class="f-col">
+            <h5>Compare</h5>
+            <ul><li>Mopiq vs Anki</li><li>Mopiq vs Quizlet</li><li>Mopiq vs Gizmo</li><li>Mopiq vs Knowt</li><li>Mopiq vs RemNote</li><li>Mopiq vs Noji</li><li>Best Anki Alternatives</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>AI Study Tools</h5>
+            <ul><li>PDF to Flashcards</li><li>Slides to Flashcards</li><li>YouTube to Flashcards</li><li>Audio to Flashcards</li><li>AI Quiz Generator</li><li>Image Occlusion</li><li>Anki (.apkg) Import</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>Use Cases</h5>
+            <ul><li>Medical School &amp; USMLE</li><li>Nursing School</li><li>Anatomy &amp; Diagrams</li><li>Language Learning</li><li>Law &amp; Bar Prep</li><li>Spaced Repetition</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>Mopiq</h5>
+            <ul><li>iPhone, iPad &amp; Mac</li><li>Android App</li><li>Pricing (Free &amp; Pro)</li><li>About Mopiq</li><li>FAQ &amp; Help</li><li>Privacy · Terms · Refund</li></ul>
+          </div>
+        </div>
+        <div class="f-bottom"><span>© 2026 Mopiq · 4.7★ on the App Store</span><span>Available on iPhone, iPad, Mac, Android &amp; Web</span></div>
+      </footer>
+    </section>
+
+    <!-- OPTION B -->
+    <section class="panel" id="panel-b">
+      <div class="page-wrap">
+        <div class="b-hero">
+          <div class="b-eyebrow">Compare · Mopiq vs Anki</div>
+          <h1 class="b-h1 rounded-h">Mopiq vs Anki (2026): Honest Comparison for Students</h1>
+          <p class="b-lede">Side-by-side breakdown of AI deck creation, Anki .apkg import, spaced repetition, platforms, and pricing.</p>
+        </div>
+
+        <div class="b-tldr">
+          <strong>Direct Verdict</strong>
+          <p>Mopiq is best for students who want AI flashcards from PDFs, slides, audio, and YouTube, 1-tap image occlusion, and 5-platform sync—while importing existing <code>.apkg</code> decks. Anki is best for power users who want free open-source desktop/Android software, FSRS today, and deep add-on customization.</p>
+        </div>
+
+        <div class="b-table-box">
+          <div class="tbl-wrap" style="margin-top:0">
+            <table class="cmp">
+              <thead>
+                <tr><th>Category</th><th class="hi">Mopiq</th><th>Anki</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Free Plan</td><td class="hi">Free on all 5 platforms (30 cards/day)</td><td>Free Desktop/Android · $24.99 iOS</td></tr>
+                <tr><td>AI Deck Creation</td><td class="hi"><span class="yes">✓</span> PDF, PPT, Word, Audio, YouTube, OCR</td><td><span class="no">—</span> Manual or third-party add-ons</td></tr>
+                <tr><td>Import .apkg Decks</td><td class="hi"><span class="yes">✓</span> Up to 500 MB with media &amp; cloze</td><td><span class="yes">✓</span> Native</td></tr>
+                <tr><td>AI Quizzes &amp; Tutor</td><td class="hi"><span class="yes">✓</span> Mock exams + Ask AI on every card</td><td><span class="no">—</span> Not built in</td></tr>
+                <tr><td>Spaced Repetition</td><td class="hi">Adaptive SM-2 + Pro AI scheduling</td><td>SM-2 &amp; FSRS</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="b-two">
+          <div class="b-box">
+            <h4 class="rounded-h"><span class="b-dot" style="background:#007aff"></span>Pick Mopiq if…</h4>
+            <ul>
+              <li>You want zero-setup AI flashcards from your own lectures &amp; PDFs.</li>
+              <li>You switch between iPhone, iPad, Mac, Android, and browser daily.</li>
+              <li>You want quizzes, image occlusion &amp; AI explanations in one clean app.</li>
+            </ul>
+          </div>
+          <div class="b-box">
+            <h4 class="rounded-h"><span class="b-dot" style="background:#f59e0b"></span>Pick Anki if…</h4>
+            <ul>
+              <li>You depend on custom Anki add-ons or local-only offline archives.</li>
+              <li>You want FSRS today or a one-time iOS payment with no subscription.</li>
+              <li>You already love tweaking note types and CSS templates by hand.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sub-strip">
+          <div class="sub-card"><strong>Feature &amp; Subject Pages</strong>Clean editorial flow: eyebrow + H1 + blue left-bar summary + 3-step workflow + FAQ accordion.</div>
+          <div class="sub-card"><strong>About &amp; FAQ Hub</strong>Calm documentation-grade readability matching RemNote’s trust aesthetic in Mopiq’s warm cream &amp; blue palette.</div>
+        </div>
+      </div>
+
+      <footer class="b-footer">
+        <div class="f-grid">
+          <div class="f-col">
+            <h5>Compare</h5>
+            <ul><li>Mopiq vs Anki</li><li>Mopiq vs Quizlet</li><li>Mopiq vs Gizmo</li><li>Mopiq vs Knowt</li><li>Mopiq vs RemNote</li><li>Mopiq vs Noji</li><li>Best Anki Alternatives</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>AI Tools</h5>
+            <ul><li>PDF to Flashcards</li><li>Slides to Flashcards</li><li>YouTube to Flashcards</li><li>Audio to Flashcards</li><li>AI Quiz Generator</li><li>Image Occlusion</li><li>Anki (.apkg) Import</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>Subjects</h5>
+            <ul><li>Medical School</li><li>Nursing School</li><li>Anatomy</li><li>Languages</li><li>Law &amp; Bar Prep</li><li>Spaced Repetition</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>Company</h5>
+            <ul><li>iOS &amp; Mac</li><li>Android</li><li>Pricing</li><li>About</li><li>FAQ</li><li>Privacy · Terms</li></ul>
+          </div>
+        </div>
+        <div class="f-bottom"><span>© 2026 Mopiq Flashcards</span><span>iPhone · iPad · Mac · Android · Web</span></div>
+      </footer>
+    </section>
+
+    <!-- OPTION C -->
+    <section class="panel" id="panel-c">
+      <div class="page-wrap">
+        <div class="c-split">
+          <div>
+            <div class="b-eyebrow">Comparison · 2026</div>
+            <h1 class="c-h1 rounded-h">Mopiq vs Anki</h1>
+            <p class="c-verdict">Mopiq gives you Anki-style spaced repetition and full <code>.apkg</code> import with built-in AI generation from PDFs, slides, audio, and YouTube—free to start on iPhone, iPad, Mac, Android, and web. Anki wins for open-source add-ons and FSRS today.</p>
+            <div class="c-ctas">
+              <span class="c-btn pri">Import Anki Deck Free</span>
+              <span class="c-btn sec">See Mopiq Pro</span>
+            </div>
+          </div>
+          <div class="c-score">
+            <div class="c-score-head"><span>At-a-glance scorecard</span><span>4.7★ App Store</span></div>
+            <div class="c-metric"><span>AI Deck Generation</span><b>Mopiq ✓</b></div>
+            <div class="c-metric"><span>5-Platform Free Sync</span><b>Mopiq ✓</b></div>
+            <div class="c-metric"><span>.apkg Deck Import</span><b>Both ✓</b></div>
+            <div class="c-metric"><span>Open-Source Add-ons</span><b>Anki ✓</b></div>
+          </div>
+        </div>
+
+        <div class="c-pill-row">
+          <span class="c-chip">300-page PDFs</span>
+          <span class="c-chip">500 MB .apkg Import</span>
+          <span class="c-chip">Auto Image Occlusion</span>
+          <span class="c-chip">AI Quizzes &amp; Ask AI</span>
+          <span class="c-chip">4h Lecture Audio (Pro)</span>
+        </div>
+
+        <div class="b-table-box">
+          <div class="tbl-wrap" style="margin-top:0">
+            <table class="cmp">
+              <thead>
+                <tr><th>Feature</th><th class="hi">Mopiq</th><th>Anki</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>iOS App Cost</td><td class="hi">Free (optional Mopiq Pro)</td><td>$24.99 upfront</td></tr>
+                <tr><td>AI from PDF / Audio / YouTube</td><td class="hi"><span class="yes">✓</span> Built-in</td><td><span class="no">—</span> Add-ons only</td></tr>
+                <tr><td>Auto Image Occlusion</td><td class="hi"><span class="yes">✓</span> Automatic detection</td><td><span class="yes">✓</span> Manual masks</td></tr>
+                <tr><td>Spaced Repetition</td><td class="hi">Adaptive SM-2 + AI schedule</td><td>SM-2 &amp; FSRS</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="b-two">
+          <div class="b-box">
+            <h4 class="rounded-h">Best for Mopiq</h4>
+            <ul>
+              <li>Med, nursing, law &amp; language students turning lectures into cards fast.</li>
+              <li>Anyone switching from Anki who wants modern UI + .apkg compatibility.</li>
+            </ul>
+          </div>
+          <div class="b-box">
+            <h4 class="rounded-h">Best for Anki</h4>
+            <ul>
+              <li>Desktop power users who rely on community plugins &amp; FSRS right now.</li>
+              <li>Learners who prefer a one-time iOS purchase without AI features.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="c-footer">
+        <div class="f-grid">
+          <div class="f-col">
+            <h5>Compare</h5>
+            <ul><li>Mopiq vs Anki</li><li>Mopiq vs Quizlet</li><li>Mopiq vs Gizmo</li><li>Mopiq vs Knowt</li><li>Mopiq vs RemNote</li><li>Mopiq vs Noji</li><li>Best Anki Alternatives</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>AI Study Tools</h5>
+            <ul><li>PDF to Flashcards</li><li>Slides to Flashcards</li><li>YouTube to Flashcards</li><li>Audio to Flashcards</li><li>AI Quiz Generator</li><li>Image Occlusion</li><li>Anki (.apkg) Import</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>Use Cases</h5>
+            <ul><li>Medical School</li><li>Nursing School</li><li>Anatomy &amp; Maps</li><li>Language Learning</li><li>Law &amp; Bar Prep</li><li>Spaced Repetition</li></ul>
+          </div>
+          <div class="f-col">
+            <h5>Mopiq</h5>
+            <ul><li>iPhone, iPad &amp; Mac</li><li>Android</li><li>Pricing</li><li>About</li><li>FAQ</li><li>Privacy · Terms</li></ul>
+          </div>
+        </div>
+        <div class="f-bottom"><span>© 2026 Mopiq Flashcards</span><span>Syncs across iPhone, iPad, Mac, Android &amp; Web</span></div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const ovCards = document.querySelectorAll('.ov-card');
+    const panels = { a: document.getElementById('panel-a'), b: document.getElementById('panel-b'), c: document.getElementById('panel-c') };
+    const frame = document.getElementById('frame');
+    const themeBtn = document.getElementById('themeBtn');
+
+    function selectOpt(opt) {
+      tabs.forEach((t) => t.classList.toggle('active', t.dataset.opt === opt));
+      ovCards.forEach((c) => c.classList.toggle('active', c.dataset.opt === opt));
+      Object.entries(panels).forEach(([k, el]) => el.classList.toggle('active', k === opt));
+    }
+
+    tabs.forEach((t) => t.addEventListener('click', () => selectOpt(t.dataset.opt)));
+    ovCards.forEach((c) => c.addEventListener('click', () => selectOpt(c.dataset.opt)));
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = frame.classList.toggle('dark');
+      frame.classList.toggle('light', !isDark);
+      themeBtn.textContent = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    });
+  </script>
+</body>
+</html>

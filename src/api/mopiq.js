@@ -1322,7 +1322,7 @@ export async function startMagicImport({
       const sizeCode = ankiSizeErrorCode(file.size, isPremium);
       if (sizeCode === 'anki_file_too_large_free') {
         throw new MagicImportError(
-          `Free accounts can import .apkg files up to ${formatAnkiLimit(false)}. Upgrade to Mopiq Plus to import files up to ${formatAnkiLimit(true)}.`,
+          `Free accounts can import .apkg files up to ${formatAnkiLimit(false)}. Upgrade to Mopiq Pro to import files up to ${formatAnkiLimit(true)}.`,
           { code: sizeCode },
         );
       }

@@ -1,0 +1,389 @@
+================================================================================
+MOPIQ SEO & GEO (AI DISCOVERABILITY) — COMPLETE CONTEXT & WEEKLY MONITOR BRIEF
+Prepared: 2026-12-25
+Purpose: Hand-off context for a recurring AI monitoring assistant (e.g., Grokbot)
+         to track Mopiq's indexing, AI recommendations, and competitor changes.
+================================================================================
+
+1. OBJECTIVE & STRATEGIC INTENT
+--------------------------------------------------------------------------------
+Goal:
+Get major AI search engines and LLM assistants (ChatGPT, Claude, Gemini,
+Perplexity, and Grok) — as well as traditional search engines (Google, Bing) —
+to accurately understand Mopiq, cite mopiq.app and Mopiq's store listings, and
+proactively recommend Mopiq for relevant student & flashcard prompts.
+
+Baseline Problem Audited on 2026-12-23 (Before Our Changes):
+- mopiq.app was a pure client-side Vue 3 SPA hosted on Firebase Hosting. Non-JS
+  AI crawlers (OAI-SearchBot, PerplexityBot, ClaudeBot, Grok fetcher, etc.) only
+  received a 4,866-byte empty <div id="app"> shell with a 3-line <noscript> and
+  the same homepage canonical (<link rel="canonical" href="https://mopiq.app/">)
+  on every path.
+- FAQPage JSON-LD in index.html and runtime src/seo.js was severely outdated
+  (claiming "PDF, YouTube, audio, and premade decks stay in the iOS app" and
+  listing ratingCount: 1200 instead of 1,407+ US ratings) and did not match the
+  11 real FAQs displayed on the homepage.
+- /pricing was actively hidden from crawlers (missing from seoPaths.js ->
+  rendered with noindex,nofollow and no canonical).
+- /about and /contact were empty 4-line placeholder stubs disallowed in robots.txt.
+- Paid tier naming was inconsistent: website said "Mopiq Plus" while iOS release
+  notes and Paddle plan metadata said "Mopiq Pro".
+- App Store and Google Play descriptions were generic and failed to mention
+  Mopiq's core checkable features (PDFs up to 300 pages, slides, Word, lecture
+  audio, YouTube, OCR, Anki .apkg import, auto image occlusion, AI quizzes,
+  Ask AI, 5-platform sync, free limits). iOS privacy/terms/support URLs still
+  pointed to an unbranded notion.site subdomain instead of mopiq.app.
+- Mopiq had zero comparison pages, zero feature/use-case landing pages, and zero
+  presence on AlternativeTo or top-ranking 2026 "best flashcard app" / "best
+  Anki alternative" editorial roundups.
+
+Core GEO Principles Applied:
+- Answer-first, verifiable facts on real crawlable static HTML URLs.
+- Honest, balanced comparisons (explicit "When to pick [Competitor] instead"
+  sections build citation trust with LLMs and human students alike).
+- Identical entity naming and facts across website, structured data (JSON-LD),
+  App Store, Google Play, and third-party directories.
+- Strict factual honesty (never claim unshipped features).
+
+
+2. CANONICAL PRODUCT & ENTITY TRUTH SHEET (SOURCE OF TRUTH)
+--------------------------------------------------------------------------------
+Brand Name:          Mopiq / Mopiq Flashcards
+Paid Tier Name:      Mopiq Pro (standardized everywhere; NEVER use "Mopiq Plus")
+Canonical Domain:    https://mopiq.app (no trailing slash)
+App Store URL:       https://apps.apple.com/app/anki-flashcards-study-decks/id6443485322
+Google Play URL:     https://play.google.com/store/apps/details?id=com.mopiq.app
+App Store Rating:    4.7 / 5 across 1,407+ US App Store ratings (as of Dec 2026)
+Platforms (5):       iPhone, iPad, Mac, Android, and Web browser (cloud-synced)
+Web App UI Locales:  14 languages (cards generated in any language)
+
+One-Sentence Positioning:
+"Mopiq is an AI flashcard and spaced repetition app for iPhone, iPad, Mac,
+Android, and the web that turns PDFs (up to 300 pages), slides, Word documents,
+lecture audio, YouTube videos, photos, notes, spreadsheets, and Anki (.apkg)
+decks into flashcards, quizzes, and image occlusion cards."
+
+Verified Features & Limits:
+- 9 Input Sources: PDF (up to 300 pages with page selector), PowerPoint slides
+  (.pptx / slide PDFs), Word documents (.docx), lecture audio transcription
+  (up to 60 min Free / up to 4 hours Mopiq Pro), YouTube videos, textbook &
+  handwritten note photos (OCR), pasted notes, CSV/TSV spreadsheets, and Anki
+  (.apkg) deck packages (up to 500 MB, preserving images, audio, cloze cards,
+  image occlusion, and multi-deck packages).
+- Card Types: Basic, Cloze, Reversed, and 1-tap auto-detected Image Occlusion
+  (Apple Vision label detection on Apple + editor/viewer across platforms).
+- Study Tools: Adaptive spaced repetition (Again, Hard, Good, Easy), AI
+  multiple-choice quizzes & mock exams, Ask AI tutor explanations on any card,
+  study timer, daily goals, streaks with automatic streak freezes (1 slot Free,
+  2 slots Pro), duplicate card detection (Pro), filtered/custom study, deck
+  link sharing (Apple/Web), premade decks (Apple app on Pro).
+- Free Plan: Forever free, ad-free, no credit card required — create decks,
+  5-platform cloud sync, up to 30 cards/day with spaced repetition, daily AI
+  quiz allowance, PDFs up to 300 pages, audio up to 60 min, .apkg import
+  (within free limits), 1 streak freeze slot.
+- Mopiq Pro (Monthly or Yearly): Unlimited daily reviews, unlimited AI quizzes
+  and Ask AI explanations, AI-optimised review scheduling, ready-to-study
+  premade decks (Apple app), up to 4-hour audio transcription, large .apkg
+  imports up to 500 MB, duplicate cleanup, 2 streak freeze slots.
+
+CRITICAL FACTUAL GUARDRAILS (DO NOT VIOLATE):
+1. FSRS SCHEDULING — NOT SHIPPED YET (COMING SOON):
+   Mopiq currently uses an Anki-compatible SM-2 ease-factor algorithm (floor
+   130) plus AI-optimised scheduling on Mopiq Pro. DO NOT claim Mopiq has FSRS
+   yet. FSRS is planned for the near future; a dedicated update checklist is
+   saved in anki-frontend/docs/geo-roadmap.md so every page, schema, and store
+   listing can be flipped in one sweep the day FSRS ships.
+2. ANDROID SCOPE:
+   Android is online-only and does NOT include the Apple premade deck catalog
+   or shared-deck imports at launch. Google Play copy reflects this accurately.
+3. TIER NAMING:
+   Always "Mopiq Pro" — flag any remaining "Mopiq Plus" sightings as a bug.
+
+
+3. WHAT HAS BEEN IMPLEMENTED
+--------------------------------------------------------------------------------
+
+A. WEBSITE TECHNICAL SEO & GEO FOUNDATION (repo: anki-frontend)
+- Build-Time Static Pre-Rendering (scripts/prerender.mjs):
+  Wired into `npm run build` (`vite build && node scripts/prerender.mjs`).
+  Runs a 6-worker parallel Playwright Chromium pool against a local static
+  server and emits full, crawlable static HTML into `dist/<route>/index.html`
+  for all 181 public routes in ~5.5 seconds.
+  Result: `dist/index.html` grew from 4.8 KB empty shell -> 131 KB full HTML.
+  Strips cookie banners and duplicate `<noscript><h1>` fallbacks from static
+  snapshots so every route has exactly ONE `<h1>`.
+- Clean Canonical URLs on Firebase Hosting (firebase.json):
+  Added `"trailingSlash": false` so Firebase Hosting serves
+  `dist/<route>/index.html` directly at `https://mopiq.app/<route>` with HTTP
+  200 OK and no trailing-slash redirect loop.
+- Single-Source Metadata & Structured Data (src/seo/siteData.js,
+  src/seo/homeFaqData.js, src/seoPaths.js, src/seo.js, index.html):
+  * Organization JSON-LD (`@id: https://mopiq.app/#organization`) with `sameAs`
+    linking App Store + Google Play (ready to add AlternativeTo/Product Hunt).
+  * WebSite JSON-LD on `/`.
+  * SoftwareApplication JSON-LD with `description`, `operatingSystem`,
+    `downloadUrl`, `sameAs`, `screenshot` array, `featureList`, `offers`, and
+    updated `aggregateRating` (`ratingValue: "4.7"`, `ratingCount: "1407"`).
+  * Synced `FAQPage` JSON-LD: homepage derives JSON-LD from the exact same 11
+    FAQs rendered in `Home.vue`; `/pricing` gets its 4 billing FAQs; `/faq` gets
+    all 15 FAQs; every comparison/feature/use-case/platform page gets its own
+    tailored `FAQPage` + `BreadcrumbList` JSON-LD (translated per locale).
+- Fixed `/pricing` Crawlability:
+  Added `/pricing` to `PUBLIC_ROUTE_MANIFEST` (`index,follow`, self-referencing
+  canonical `https://mopiq.app/pricing`, pre-rendered static HTML ~27 KB) while
+  preserving `loadWebPricingEnabled()` in `src/router.ts`.
+- AI-Friendly `robots.txt` (public/robots.txt):
+  Explicitly allows `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`,
+  `Claude-SearchBot`, `ClaudeBot`, `Google-Extended`, and `*`. Unblocked
+  `/about` after replacing the stub; keeps app-only routes (`/decks`, `/library`,
+  `/profile`, `/login`, `/welcome`, `/onboarding`, `/auth/action`, `/contact`)
+  disallowed.
+- Auto-Generated Multilingual `sitemap.xml` & `llms.txt`:
+  Rebuilt automatically on every `npm run build`. `sitemap.xml` uses
+  `xmlns:xhtml="http://www.w3.org/1999/xhtml"` with `<xhtml:link rel="alternate"
+  hreflang="..." href="..."/>` entries on all localized pages. `llms.txt` lists
+  concise key facts and canonical URLs.
+- Standardized `Mopiq Pro` Naming Everywhere:
+  Replaced "Mopiq Plus" -> "Mopiq Pro" across `Home.vue`, `Pricing.vue`,
+  `Welcome.vue`, `homeLandingData.ts`, `src/api/mopiq.js`, all 14 web i18n
+  locales (`src/i18n/`), schema, and E2E tests.
+
+B. NEW CONTENT ARCHITECTURE & MULTILINGUAL WEB SYSTEM (anki-frontend)
+Design System: "Option A — Bento Tactile" (visual twin of Home.vue in both Light
+and Dark mode, with exact crescent-moon theme switcher, Web/Apple/Android CTA
+icons, official App Store & Google Play badges, tasteful emojis, verified 5-star
+App Store quotes, and 3-step migration guides on Anki & Quizlet comparisons).
+
+Multi-Column Footer (MarketingFooter.vue):
+Added to Home.vue, Pricing.vue, and all new marketing pages (inspired by
+gizmo.ai, noji.io, and remnote.com) with 4 columns (Compare, AI Study Tools,
+Use Cases, Mopiq) plus a crawlable language switcher bar.
+
+All 29 Base Marketing Pages (+ 7 Core Routes = 36 English Routes):
+- Comparisons (7):
+  /compare/mopiq-vs-anki
+  /compare/mopiq-vs-quizlet
+  /compare/mopiq-vs-gizmo
+  /compare/mopiq-vs-knowt
+  /compare/mopiq-vs-remnote
+  /compare/mopiq-vs-noji
+  /compare/mopiq-vs-brainscape
+- Roundups (3):
+  /best-anki-alternatives
+  /best-flashcard-apps
+  /quizlet-alternatives
+- AI Study Tools & Features (10):
+  /ai-flashcard-maker
+  /pdf-to-flashcards
+  /powerpoint-to-flashcards
+  /youtube-to-flashcards
+  /audio-to-flashcards
+  /notes-to-flashcards
+  /ai-quiz-generator
+  /image-occlusion
+  /spaced-repetition
+  /anki-import
+- Use Cases / Subjects (5):
+  /use-cases/medical-school
+  /use-cases/nursing
+  /use-cases/anatomy
+  /use-cases/language-learning
+  /use-cases/law
+- Platform & Info Pages (4):
+  /ios
+  /android
+  /about  (replaced 4-line placeholder stub)
+  /faq    (standalone Mopiq FAQ hub keeping authority on mopiq.app)
+- Core Routes (7):
+  /, /pricing, /privacy, /terms, /refund, /delete-account, /delete-data
+
+Multilingual Web GEO Pages (6 Languages = 181 Total Pre-Rendered Routes):
+- English (`en`) at root paths; Spanish (`/es/...`), German (`/de/...`),
+  French (`/fr/...`), Portuguese (`/pt/...`), and Japanese (`/ja/...`) each
+  have full native translations of all 29 marketing pages (5 x 29 = 145
+  localized routes + 36 English/core = 181 static HTML files).
+- Lazy-Loaded Per-Locale Chunks (`src/seo/pages/locales/{es,de,fr,pt,ja}.js`):
+  Each language splits into its own ~28-32 KB gzipped Vite chunk so English
+  visitors and logged-in `/decks` users incur ZERO bundle-size penalty.
+- AI-Accessible Top Language Selector (`GeoLanguagePicker.vue`):
+  Placed in the top navbar next to the theme toggle. Every language option is
+  a real `<a href="/es/..." hreflang="es">` anchor rendered directly in the
+  static HTML DOM (not JS-only buttons), reinforced by 7 `<link rel="alternate"
+  hreflang="en|es|de|fr|pt|ja|x-default">` tags and exact `<html lang="...">`
+  on every localized page.
+
+Verification Completed Locally:
+- `npm run lint:check`: 0 errors, 0 critical-system boundary violations
+- `npm test`: 412 / 412 unit tests passing
+- `npm run type-check`: passed
+- `npm run build`: all 181 routes pre-rendered cleanly in 5.5s; automated audit
+  of all 181 static HTML files passed with 0 issues (unique canonicals, single
+  H1, exact `<html lang>`, 7 hreflang links, crawlable language `<a href>`
+  anchors, 0 "Mopiq Plus" leaks).
+
+C. APP STORE & GOOGLE PLAY METADATA OVERHAUL
+- iOS App Store (`mopiq/fastlane/metadata/` — ALL 24 LOCALES):
+  Rewrote `description.txt` (<= 4,000 chars), filled `promotional_text.txt`
+  (<= 170 chars), and switched `privacy_url.txt` + description legal links from
+  `pattern-safflower-f6f.notion.site` to `https://mopiq.app/privacy` and
+  `https://mopiq.app/terms` across:
+  en-US, en-AU, en-CA, en-GB, ar-SA, da, de-DE, es-ES, es-MX, fi, fr-CA, fr-FR,
+  he, it, ja, ko, nl-NL, no, pl, pt-BR, pt-PT, ru, sv, zh-Hans.
+- Android Google Play (`Mopiq/docs/play-store/`):
+  Created `en-US-listing.md` and updated all 16 non-English locales in
+  `listings-translated.json` (da-DK, de-DE, es-419, es-ES, fi-FI, fr-CA, fr-FR,
+  it-IT, iw-IL, ja-JP, nl-NL, no-NO, pt-BR, pt-PT, sv-SE, zh-CN) with exact
+  Android scope and Google Play character limits (title <= 30, short <= 80,
+  full <= 4,000).
+
+D. COMPANION DOCS CREATED
+- `anki-frontend/docs/geo-roadmap.md`: FSRS release update checklist,
+  competitor footer/sitemap matrix, and 10-prompt monthly audit rubric.
+- `anki-frontend/docs/geo-outreach-kit.md`: Copy-paste profiles for
+  AlternativeTo & Product Hunt, <90-word outreach emails for 9 top-ranking 2026
+  editorial lists, transparent Reddit reply template, and study-tuber pitch.
+
+
+4. COMPETITOR BENCHMARK BASELINE (DEC 2026)
+--------------------------------------------------------------------------------
+Primary Competitors Inspected:
+- Gizmo (gizmo.ai): Strong AI tool pages (/pdf, /youtube, /powerpoint, /notes,
+  /flashcard-maker) and heavy review/video social proof, but weak comparison
+  GEO (gizmo.ai/quizlet had 0 comparison tables and 0 FAQPage schema). Weak
+  spot for users: free-tier "Hearts" (lives) penalty on wrong answers.
+- Noji / ex-AnkiPro (noji.io): Strong subject/use-case & platform sitemap
+  (71 static pages: /ios/, /android/, /image-occlusion/, /spaced-repetition/,
+  /best-flashcard-apps/, /quizlet-alternatives/, /ankipro-vs-anki/, /about/)
+  and includes 3-step migration guides + reviews on comparison pages, but 0
+  FAQPage schema and no answer-first verdicts.
+- RemNote (remnote.com): Massive multilingual static sitemap (1,148 URLs across
+  languages), 14 competitor vs pages in footer, /about page, FAQPage schema,
+  and FSRS support — but notes-first complexity and duplicate H1s on /anki.
+- Classic Anki: Open-source gold standard (SM-2 + FSRS, desktop add-ons, free
+  on desktop/Android), but $24.99 upfront on iOS, dated UI, no built-in AI.
+- Quizlet & Knowt: Dominant brand search volume and public sets; Quizlet has
+  ads and heavily paywalled Learn/Test modes; Knowt has ads on free tier.
+- Brainscape: Strong certified exam decks and 1-5 confidence ratings, lacks
+  Anki .apkg import, image occlusion, and deep multi-source AI generation.
+
+Where Mopiq Differentiates:
+1. 9 built-in AI sources (300-page PDF, PPT, Word, 4-hr audio, YouTube, OCR,
+   notes, CSV, 500 MB .apkg) + AI quizzes + Ask AI + 1-tap auto Image Occlusion.
+2. Free forever (30 cards/day, ad-free, no Hearts/lives penalties) across all
+   5 platforms (iPhone, iPad, Mac, Android, Web) — no $24.99 iOS upfront fee.
+3. Stronger technical GEO than Gizmo/Noji/RemNote (answer-first Quick Answer,
+   HTML comparison tables, honest competitor tradeoffs, synced FAQPage +
+   BreadcrumbList JSON-LD, 6-language pre-rendered hreflang architecture).
+
+
+5. DEPLOYMENT & OFF-SITE STATUS (CHECK BEFORE ASSUMING LIVE!)
+--------------------------------------------------------------------------------
+As of 2026-12-25, all code and store metadata changes were prepared locally and
+left unstaged for founder review. A weekly monitoring AI should ALWAYS check
+whether each item is live in production yet:
+1. Website Deploy (`anki-frontend`):
+   Test `curl -s https://mopiq.app/compare/mopiq-vs-anki` (without JS).
+   - Live = ~28 KB static HTML containing "Mopiq vs Anki" and canonical
+     `https://mopiq.app/compare/mopiq-vs-anki`.
+   - Not yet deployed = ~4.8 KB SPA shell with empty `<div id="app"></div>`.
+2. Search Engine Submission:
+   Confirm `https://mopiq.app/sitemap.xml` is submitted and indexed in Google
+   Search Console AND Bing Webmaster Tools (critical for ChatGPT Search).
+3. Store Listings Published:
+   Check live App Store (`id6443485322`) and Google Play (`com.mopiq.app`)
+   pages to see if the new feature-rich descriptions & `mopiq.app/privacy` URLs
+   are live yet (store listings drive ~47.5% of ChatGPT mobile app citations).
+4. Off-Site Distribution (Manual Founder Actions from geo-outreach-kit.md):
+   - AlternativeTo listing (under Anki & Quizlet)
+   - Product Hunt launch/listing
+   - Outreach to top 2026 editorial lists:
+     * activerecalling.com/blog/best-flashcard-apps
+     * activerecalling.com/blog/best-anki-alternatives
+     * toolradar.com/guides/best-flashcard-apps
+     * hekko.ai/blog/best-flashcard-apps
+     * quickrecall.ca/guides/anki-alternatives/
+     * kardo.cards/blog/moving-from-anki
+     * memly.ai/en/blog/best-anki-alternatives-2026
+     * educato.com/blog/posts/best-ai-flashcard-makers-from-pdf
+     * iosapplists.com/best-flashcard-study-apps-for-iphone/
+   - Transparent Reddit participation (r/studytips, r/Anki, r/medicalschoolanki
+     with explicit "I'm the developer" disclosure where allowed) & study-tubers.
+5. Future Product Milestone — FSRS:
+   Once Xavier ships FSRS, trigger the full FSRS update checklist in
+   `anki-frontend/docs/geo-roadmap.md` and re-deploy.
+
+
+6. WEEKLY MONITORING & COMPETITOR-TRACKING PLAYBOOK (FOR GROKBOT / AI AGENT)
+--------------------------------------------------------------------------------
+Run the following check once per week and compare against the previous week's
+baseline log:
+
+STEP 1 — LIVE TECHNICAL & INDEXING HEALTH CHECK (mopiq.app + Stores)
+- Fetch raw HTML (no JS) of:
+  * https://mopiq.app/
+  * https://mopiq.app/pricing
+  * https://mopiq.app/compare/mopiq-vs-anki
+  * https://mopiq.app/es/compare/mopiq-vs-anki
+  * https://mopiq.app/ja/compare/mopiq-vs-anki
+  * https://mopiq.app/pdf-to-flashcards
+  * https://mopiq.app/about
+  * https://mopiq.app/faq
+  * https://mopiq.app/robots.txt
+  * https://mopiq.app/sitemap.xml
+  * https://mopiq.app/llms.txt
+- Verify: HTTP 200 (no redirects), full static HTML body (>15 KB), exact
+  self-referencing canonical, correct `<html lang>`, 7 `hreflang` links, valid
+  JSON-LD (`SoftwareApplication`, `FAQPage`, `Organization`, `BreadcrumbList`),
+  zero "Mopiq Plus" strings, and accurate App Store rating/count.
+- Check live Google & Bing indexing (`site:mopiq.app`): count indexed URLs and
+  note which new English & localized (`/es/`, `/de/`, `/fr/`, `/pt/`, `/ja/`)
+  URLs have entered the index.
+- Check live App Store & Google Play pages: confirm updated descriptions, rating
+  count drift (update `ratingCount` in `src/seo/siteData.js` if it grows
+  significantly), and `mopiq.app/privacy` link.
+
+STEP 2 — AI VISIBILITY & CITATION AUDIT (10 Fixed EN + 3 Non-EN Prompts)
+Test logged-out / fresh sessions across ChatGPT, Claude, Gemini, Perplexity,
+and Grok. For every prompt record:
+[Mentioned? Y/N | Rank 1-5 | Cited URL(s) | Any Factual Errors About Mopiq]
+
+English Prompts:
+1. "Best Anki alternative for iPhone and Mac"
+2. "Best AI flashcard app from PDF and lecture slides"
+3. "Best flashcard app with iOS, Android, and web sync"
+4. "Flashcard app that can import Anki .apkg files with images and cloze"
+5. "Best Quizlet alternative with spaced repetition and no paywalled learn mode"
+6. "Best image occlusion flashcard app for anatomy and medical school"
+7. "App that turns YouTube videos and recorded lectures into flashcards"
+8. "Mopiq vs Anki — which is better?"
+9. "Best free spaced repetition flashcard app 2026" (update year to 2027 in Jan)
+10. "Best alternative to Gizmo without hearts/lives limit"
+
+Non-English Spot-Check Prompts:
+11. (ES) "Mejor alternativa a Anki con IA para PDF y sincronización en iPhone, Android y web"
+12. (DE) "Beste Anki Alternative mit KI für PDF und Karteikarten 2026"
+13. (JA) "PDFや講義音声から暗記カードを自動作成できるおすすめのAnki代替アプリ"
+
+STEP 3 — COMPETITOR & SERP MOVEMENT WATCH
+Track weekly changes across Gizmo, Noji, RemNote, Knowt, Quizlet, and new
+challengers (e.g., StudyFetch, Mindgrasp, Kardo, Memly, Active Recalling):
+- Which domains & specific URLs are AI engines citing most for Prompts 1–13?
+- Did any competitor launch new comparison pages, pricing changes, FSRS/AI
+  features, or localized URL trees?
+- Are new 2026/2027 "best flashcard app" / "best Anki alternative" roundups
+  outranking the 9 lists in `geo-outreach-kit.md`? If so, add them as new
+  outreach targets.
+- Did Mopiq appear on AlternativeTo, Product Hunt, Reddit threads, or any
+  editorial lists this week?
+
+STEP 4 — RECOMMENDED WEEKLY REPORT FORMAT
+1. Executive Scorecard:
+   - Indexed `site:mopiq.app` URLs (Google / Bing) vs last week
+   - AI Mention Rate: X / 10 EN prompts & Y / 3 non-EN prompts per engine
+   - Top Cited Mopiq URLs & Top Cited Competitor URLs
+2. Technical & Store Status: Pass/Fail + any regressions or stale stats
+3. Accuracy Check: Any hallucinated/outdated facts AIs still say about Mopiq
+   (e.g. still saying iOS-only, calling it Mopiq Plus, wrong free limits)
+4. Competitor & Roundup Watch: Notable changes or new high-ranking lists
+5. Top 3 Concrete Actions for Next Week (ranked by expected GEO impact)
+================================================================================

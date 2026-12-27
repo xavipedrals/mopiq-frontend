@@ -176,7 +176,7 @@ test('visitor pays in Paddle Sandbox and is treated as a Plus user across the we
 
       const cta = page.locator('.pp-cta-btn');
       await expect(cta).toBeEnabled();
-      await expect(cta).toContainText('Get Plus yearly');
+      await expect(cta).toContainText('Get Pro yearly');
       await cta.click();
 
       const login = page.getByRole('dialog', { name: 'Log in', exact: true });
@@ -308,7 +308,7 @@ test('visitor pays in Paddle Sandbox and is treated as a Plus user across the we
         throw err;
       }
       await expect(
-        page.getByRole('heading', { name: /You’re all set\.|Activating Mopiq Plus…/ }),
+        page.getByRole('heading', { name: /You’re all set\.|Activating Mopiq Pro…/ }),
       ).toBeVisible();
       await testInfo.attach('welcome-after-sandbox-payment', { body: await page.screenshot(), contentType: 'image/png' });
     });
@@ -520,10 +520,10 @@ test('visitor pays in Paddle Sandbox and is treated as a Plus user across the we
     });
 
     await test.step('Verify the website treats the paid user as Plus on /pricing, /profile Settings, and Study quota', async () => {
-      // 1) /pricing blocks double-purchase and shows "Plus is active"
+      // 1) /pricing blocks double-purchase and shows "Pro is active"
       await page.goto('/pricing');
-      await expect(page.getByRole('link', { name: 'Plus is active', exact: true }).first()).toBeVisible({ timeout: 20_000 });
-      await expect(page.locator('.pp-cta-btn', { hasText: /Get Plus/i })).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'Pro is active', exact: true }).first()).toBeVisible({ timeout: 20_000 });
+      await expect(page.locator('.pp-cta-btn', { hasText: /Get Pro/i })).toHaveCount(0);
 
       // 3) /profile -> Settings hides upgrade link and exposes "Manage subscription" -> real Paddle Sandbox portal
       await page.goto('/profile');
@@ -594,8 +594,8 @@ test('visitor pays in Paddle Sandbox and is treated as a Plus user across the we
       entitlementProjection.forceStaleLegacyPremium = true;
 
       await page.goto('/pricing');
-      await expect(page.locator('.pp-cta-btn', { hasText: /Get Plus yearly/i })).toBeEnabled({ timeout: 20_000 });
-      await expect(page.getByRole('link', { name: 'Plus is active', exact: true })).toHaveCount(0);
+      await expect(page.locator('.pp-cta-btn', { hasText: /Get Pro yearly/i })).toBeEnabled({ timeout: 20_000 });
+      await expect(page.getByRole('link', { name: 'Pro is active', exact: true })).toHaveCount(0);
 
       await page.goto('/profile');
       await page.getByRole('button', { name: 'Settings', exact: true }).click();

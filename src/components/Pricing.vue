@@ -30,7 +30,7 @@
     <main id="top" class="pp-wrap">
       <section class="pp-hero-stage">
         <div class="pp-hero-copy">
-          <span class="pp-eyebrow">Mopiq Plus</span>
+          <span class="pp-eyebrow">Mopiq Pro</span>
           <h1>Study without a <span class="pp-hl">daily cap.</span></h1>
           <p class="pp-lede">
             Everything in Mopiq unlocked on one account — iPhone, iPad, Mac, Android and web.
@@ -78,7 +78,7 @@
                   </strong>
                   <small>
                     <template v-if="yearQuote">{{ yearQuote.formatted }} billed once a year</template>
-                    <template v-else-if="loadingPrices">Loading yearly price…</template>
+                    <template v-else-if="loadingPrices">Billed once a year in your local currency</template>
                     <template v-else>Billed once a year</template>
                   </small>
                 </span>
@@ -113,7 +113,7 @@
             </button>
           </div>
 
-          <router-link v-if="alreadyPlus" class="pp-cta-btn" to="/decks">Plus is active</router-link>
+          <router-link v-if="alreadyPlus" class="pp-cta-btn" to="/decks">Pro is active</router-link>
           <button
             v-else
             class="pp-cta-btn"
@@ -128,7 +128,7 @@
           <p class="pp-fine">
             {{
               alreadyPlus
-                ? 'This account already has Plus, from the website or the iPhone app. You do not need to buy it again.'
+                ? 'This account already has Mopiq Pro, from the website or the mobile app. You do not need to buy it again.'
                 : finePrint
             }}
           </p>
@@ -150,7 +150,7 @@
       <section id="compare" class="pp-section">
         <div class="pp-section-head">
           <span class="pp-eyebrow">Compare</span>
-          <h2>Free vs. Plus, side by side</h2>
+          <h2>Free vs. Pro, side by side</h2>
         </div>
         <div class="pp-compare-card">
           <table>
@@ -158,7 +158,7 @@
               <tr>
                 <th scope="col">Feature</th>
                 <th scope="col">Free</th>
-                <th scope="col">Mopiq Plus</th>
+                <th scope="col">Mopiq Pro</th>
               </tr>
             </thead>
             <tbody>
@@ -241,7 +241,7 @@
           <h2>Questions, answered</h2>
           <p class="pp-sub">
             Can’t find what you need?
-            <a :href="helpUrl" target="_blank" rel="noopener">Contact support</a> and we’ll help.
+            <router-link to="/support">Contact support</router-link> and we’ll help.
           </p>
         </div>
         <div class="pp-faq-list">
@@ -257,14 +257,14 @@
               <span>Can I switch or cancel later?</span>
               <span class="pp-faq-plus" aria-hidden="true"><Glyph d="M12 5v14M5 12h14" /></span>
             </summary>
-            <p>Yes. Monthly and yearly plans renew automatically until you cancel from the link in your Paddle receipt. After you cancel, Plus stays active until the end of the period you already paid for.</p>
+            <p>Yes. Monthly and yearly plans renew automatically until you cancel from the link in your Paddle receipt. After you cancel, Mopiq Pro stays active until the end of the period you already paid for.</p>
           </details>
           <details class="pp-faq-item">
             <summary>
               <span>I already subscribe in the iPhone app.</span>
               <span class="pp-faq-plus" aria-hidden="true"><Glyph d="M12 5v14M5 12h14" /></span>
             </summary>
-            <p>Log in with the same Mopiq account first. If Plus is already active, you’re all set and don’t need to buy it again.</p>
+            <p>Log in with the same Mopiq account first. If Mopiq Pro is already active, you’re all set and don’t need to buy it again.</p>
           </details>
           <details class="pp-faq-item">
             <summary>
@@ -279,7 +279,7 @@
       <section class="pp-final">
         <h2>Your next exam will thank you.</h2>
         <p>{{ finalSub }}</p>
-        <router-link v-if="alreadyPlus" class="pp-final-btn" to="/decks">Plus is active</router-link>
+        <router-link v-if="alreadyPlus" class="pp-final-btn" to="/decks">Pro is active</router-link>
         <button
           v-else
           class="pp-final-btn"
@@ -291,22 +291,9 @@
           <Glyph d="M5 12h14M13 6l6 6-6 6" />
         </button>
       </section>
-
-      <footer class="pp-footer">
-        <router-link class="pp-brand" to="/">
-          <img src="/logo-small.svg" alt="Mopiq" width="30" height="22">
-          <span>Mopiq</span>
-        </router-link>
-        <span>© {{ year }} Mopiq</span>
-        <nav aria-label="Legal">
-          <router-link to="/">Home</router-link>
-          <router-link to="/terms">Terms</router-link>
-          <router-link to="/privacy">Privacy</router-link>
-          <router-link to="/refund">Refund policy</router-link>
-          <a :href="helpUrl" target="_blank" rel="noopener">Support</a>
-        </nav>
-      </footer>
     </main>
+
+    <MarketingFooter :is-dark="currentTheme === 'dark'" />
 
     <div class="pp-sticky" :class="{ show: stickyVisible }">
       <div>
@@ -332,11 +319,11 @@
 <script>
 import { h } from 'vue';
 import { trackProductEvent } from '../analytics';
-import { HELP_CENTER_URL } from '../constants';
 import { authReady, getCurrentUser, isLoggedIn } from '../auth/session';
 import { fetchUserProfile } from '../api/mopiq';
 import { getTheme, setTheme, subscribeTheme } from '../theme/theme';
 import Login from './Login.vue';
+import MarketingFooter from './marketing/MarketingFooter.vue';
 import { isProfilePremium } from '../pricing/entitlements';
 import { loadPaddleClient, openPlusCheckout, previewPlanQuotes } from '../pricing/paddleClient';
 import { plan } from '../pricing/plan';
@@ -359,7 +346,7 @@ const Glyph = {
 
 export default {
   name: 'PricingPage',
-  components: { Glyph, Login },
+  components: { Glyph, Login, MarketingFooter },
   props: {
     country: { type: String, default: '' },
   },
@@ -379,7 +366,6 @@ export default {
       alreadyPlus: false,
       loginOpen: false,
       stickyVisible: false,
-      helpUrl: HELP_CENTER_URL,
       dailyLimit: FREE_CARD_DAILY_LIMIT,
       topics: [
         { icon: '🩺', label: 'Medicine' }, { icon: '🗣️', label: 'Languages' },
@@ -437,14 +423,14 @@ export default {
       return this.currency ? formatMoney(0, this.currency) : '$0';
     },
     ctaLabel() {
-      return this.frequency === 'year' ? 'Get Plus yearly' : 'Get Plus monthly';
+      return this.frequency === 'year' ? 'Get Pro yearly' : 'Get Pro monthly';
     },
     shortCta() {
-      return 'Get Plus';
+      return 'Get Pro';
     },
     finalSub() {
-      if (this.frequency === 'year') return 'Plus for a year. Cancel anytime.';
-      return 'Plus billed monthly. Cancel anytime.';
+      if (this.frequency === 'year') return 'Mopiq Pro for a year. Cancel anytime.';
+      return 'Mopiq Pro billed monthly. Cancel anytime.';
     },
     stickyPlan() {
       return this.frequency === 'year' ? 'Yearly' : 'Monthly';
@@ -469,6 +455,9 @@ export default {
       this.currentTheme = theme;
     });
     this.observePlusCard();
+    if (typeof window !== 'undefined' && window.__MOPIQ_PRERENDER__) {
+      return;
+    }
     void trackProductEvent('paywall_view');
     await authReady;
     this.refreshAccount();

@@ -1,0 +1,50 @@
+# Mopiq Flashcards
+
+> Mopiq is an AI flashcard and spaced repetition app for iPhone, iPad, Mac, Android, and the web that turns PDFs, slides, Word documents, lecture audio, YouTube videos, photos, notes, spreadsheets, and Anki (.apkg) decks into flashcards, quizzes, and image occlusion cards.
+
+## Key Facts
+- Platforms: iPhone, iPad, Mac, Android, and Web (https://mopiq.app)
+- App Store: https://apps.apple.com/app/anki-flashcards-study-decks/id6443485322 (4.7/5 across 1407+ US ratings)
+- Google Play: https://play.google.com/store/apps/details?id=com.mopiq.app
+- Free Plan: Forever free, no card required — create decks, sync across all 5 platforms, study with adaptive spaced repetition within the daily free allowance, try AI quizzes, upload PDFs, transcribe lecture audio, import Anki (.apkg) decks, and hold 1 streak freeze slot.
+- Paid Plan (Mopiq Pro): Unlimited daily flashcard reviews, unlimited AI quiz questions and explanations, AI-optimised review scheduling, ready-to-study premade decks in the Apple app, extended lecture audio transcription, larger Anki (.apkg) imports, and 2 streak freeze slots.
+- Supported AI sources: PDF, PowerPoint/slides, Word docs, lecture audio, YouTube videos, photos/OCR, pasted notes, spreadsheets, and Anki (.apkg) files.
+- Localized Guide & Comparison Pages: Available in English (/), Español (/es), Deutsch (/de), Français (/fr), Português (/pt), 日本語 (/ja) (linked via hreflang and top language selector).
+- Localized Help Center (/support): Available in all 14 Mopiq web languages — English (/support), Español (/es/support), Português (/pt/support), Français (/fr/support), Italiano (/it/support), 日本語 (/ja/support), Deutsch (/de/support), Norsk bokmål (/nb/support), Nederlands (/nl/support), Svenska (/sv/support), עברית (/he/support), Suomi (/fi/support), Dansk (/da/support), 简体中文 (/zh-Hans/support).
+
+## Public Pages (English Canonical; Localized Variants Under /es, /de, /fr, /pt, /ja)
+- [Home](https://mopiq.app/): Mopiq AI Flashcards & Spaced Repetition overview for iPhone, iPad, Mac, Android, and web.
+- [Pricing](https://mopiq.app/pricing): Free vs. Mopiq Pro plans, daily limits, audio/PDF/.apkg allowances, and billing FAQ.
+- [Privacy Policy](https://mopiq.app/privacy): Privacy policy explaining how Mopiq handles user data and study materials.
+- [Terms of Service](https://mopiq.app/terms): Terms of service governing Mopiq Flashcards apps and website.
+- [Refund Policy](https://mopiq.app/refund): Subscription cancellation and refund policy across App Store, Google Play, and Paddle.
+- [Help Center & Support](https://mopiq.app/support): Official Mopiq Help Center (localized in 14 languages) with setup guides, login help, billing/refund instructions, and support@mopiq.app.
+- [Mopiq vs Anki](https://mopiq.app/compare/mopiq-vs-anki): Honest comparison of Mopiq vs Anki covering AI generation, .apkg import, pricing, and when to pick each.
+- [Mopiq vs Quizlet](https://mopiq.app/compare/mopiq-vs-quizlet): Comparison of Mopiq vs Quizlet focusing on spaced repetition, ad-free studying, AI sources, and pricing.
+- [Mopiq vs Gizmo](https://mopiq.app/compare/mopiq-vs-gizmo): Comparison of Mopiq vs Gizmo highlighting Mopiq’s no-hearts study loop, .apkg import, and auto image occlusion.
+- [Mopiq vs Knowt](https://mopiq.app/compare/mopiq-vs-knowt): Comparison of Mopiq vs Knowt covering ad-free UX, native apps, .apkg import, image occlusion, and AP/Quizlet workflows.
+- [Mopiq vs RemNote](https://mopiq.app/compare/mopiq-vs-remnote): Comparison of Mopiq vs RemNote contrasting Mopiq’s fast cards-first workflow with RemNote’s outliner notes.
+- [Mopiq vs Noji](https://mopiq.app/compare/mopiq-vs-noji): Comparison of Mopiq vs Noji (ex-AnkiPro) covering AI sources, quizzes, Ask AI, auto image occlusion, and community decks.
+- [Mopiq vs Brainscape](https://mopiq.app/compare/mopiq-vs-brainscape): Comparison of Mopiq vs Brainscape covering AI card creation, .apkg import, image occlusion, and certified decks.
+- [Best Anki Alternatives](https://mopiq.app/best-anki-alternatives): 2026 roundup of the best Anki alternatives comparing Mopiq, RemNote, Noji, Gizmo, Knowt, and original Anki.
+- [Best Flashcard Apps](https://mopiq.app/best-flashcard-apps): 2026 comparison of the best flashcard apps across iOS, Android, Mac, and web.
+- [Quizlet Alternatives](https://mopiq.app/quizlet-alternatives): 2026 guide to the best Quizlet alternatives focusing on ad-free spaced repetition and AI deck generation.
+- [AI Flashcard Maker](https://mopiq.app/ai-flashcard-maker): Overview of Mopiq’s AI flashcard maker supporting 9 study sources across iOS, Mac, Android, and web.
+- [PDF to Flashcards](https://mopiq.app/pdf-to-flashcards): How Mopiq turns PDFs with page selection into spaced repetition flashcards and quizzes.
+- [Slides to Flashcards](https://mopiq.app/powerpoint-to-flashcards): Convert PowerPoint (.pptx) and lecture slides into spaced repetition flashcards and quizzes in Mopiq.
+- [YouTube to Flashcards](https://mopiq.app/youtube-to-flashcards): Convert YouTube lectures and tutorials into spaced repetition flashcards and quizzes in Mopiq.
+- [Audio to Flashcards](https://mopiq.app/audio-to-flashcards): Transcribe recorded lecture audio directly into flashcards and quizzes on Free or Mopiq Pro.
+- [Notes & Photos to Flashcards](https://mopiq.app/notes-to-flashcards): Convert pasted notes, Word (.docx), textbook/note photos (OCR), and CSV spreadsheets into flashcards in Mopiq.
+- [AI Quiz Generator](https://mopiq.app/ai-quiz-generator): Mopiq’s AI Quiz Generator creates multiple-choice practice tests and explanations directly from user decks and files.
+- [Image Occlusion](https://mopiq.app/image-occlusion): Mopiq’s 1-tap auto-detected Image Occlusion for anatomy, diagrams, and Anki .apkg decks.
+- [Spaced Repetition](https://mopiq.app/spaced-repetition): How Mopiq’s adaptive spaced repetition (Again/Hard/Good/Easy) and custom study modes work across 5 platforms.
+- [Anki (.apkg) Import](https://mopiq.app/anki-import): Step-by-step guide to importing Anki (.apkg) decks with images, cloze, and image occlusion into Mopiq.
+- [Medical School & USMLE](https://mopiq.app/use-cases/medical-school): How medical, USMLE, and MCAT students use Mopiq for PDF/slide cards, .apkg import, image occlusion, and quizzes.
+- [Nursing School](https://mopiq.app/use-cases/nursing): How nursing and NCLEX students use Mopiq for pharmacology, med-surg slides, AI quizzes, and spaced repetition.
+- [Anatomy & Diagrams](https://mopiq.app/use-cases/anatomy): Anatomy flashcards using Mopiq’s 1-tap auto-detected image occlusion and Anki .apkg import.
+- [Language Learning](https://mopiq.app/use-cases/language-learning): Language learning flashcards in Mopiq with reversed cards, cloze sentences, audio/TTS, and Anki .apkg import.
+- [Law & Bar Prep](https://mopiq.app/use-cases/law): How law school and Bar exam students use Mopiq for Word/PDF outlines, cloze elements, and spaced repetition.
+- [iPhone, iPad & Mac](https://mopiq.app/ios): Mopiq’s native iPhone, iPad, and Mac app (4.7★ on App Store) with Apple Vision image occlusion and cloud sync.
+- [Android App](https://mopiq.app/android): Mopiq’s native Android app on Google Play with AI flashcards, quizzes, Ask AI, and 5-platform cloud sync.
+- [About Mopiq](https://mopiq.app/about): About Mopiq: mission, 5-platform architecture, privacy stance, App Store rating, and contact/support links.
+- [FAQ & Help](https://mopiq.app/faq): Complete categorized FAQ hub on mopiq.app covering free limits, Mopiq Pro, .apkg import, AI sources, devices, and privacy.

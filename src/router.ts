@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
-import { HELP_CENTER_URL } from './constants';
 import { markArrivedViaShare } from './analytics';
 import { authReady, isLoggedIn } from './auth/session';
 import {
@@ -9,10 +8,15 @@ import {
   shouldCheckOnboardingForRoute,
 } from './onboarding/onboardingState';
 import { loadWebPricingEnabled } from './pricing/visibility';
+import { GEO_LOCALES, buildLocalizedGeoPath } from './seo/geoLocales.js';
+import { ALL_MARKETING_PAGES } from './seo/pages/index.js';
+import { SUPPORT_LOCALES, buildSupportPath } from './seo/supportData.js';
 
 const HomePage = () => import('./components/Home.vue');
 const AboutPage = () => import('./components/About.vue');
-const ContactPage = () => import('./components/Contact.vue');
+const SupportPage = () => import('./components/Support.vue');
+const FaqPage = () => import('./components/FaqPage.vue');
+const MarketingPage = () => import('./components/marketing/MarketingPage.vue');
 const SharedDeck = () => import('./components/SharedDeck.vue');
 const NotFound = () => import('./components/404.vue');
 const TermsOfService = () => import('./components/TermsOfService.vue');
@@ -91,19 +95,25 @@ const routes: RouteRecordRaw[] = [
   { path: '/delete-account', component: DeleteAccount, meta: { skipAuthReady: true } },
   { path: '/delete-data', component: DeleteData, meta: { skipAuthReady: true } },
   { path: '/refund', component: RefundPolicy },
-  {
-    path: '/support',
-    component: { render: () => null },
-    beforeEnter() {
-      window.location.replace(HELP_CENTER_URL);
-      return false;
-    },
-  },
+  ...SUPPORT_LOCALES.map((loc) => ({
+    path: buildSupportPath(loc.code),
+    component: SupportPage,
+    meta: { skipAuthReady: true },
+  })),
   { path: '/pricing', component: PricingPage },
   { path: '/welcome', component: WelcomePage, meta: { requiresAuth: true, appShell: true } },
   { path: '/onboarding', component: OnboardingPage, meta: { requiresAuth: true, appShell: true } },
-  { path: '/about', component: AboutPage },
-  { path: '/contact', component: ContactPage },
+  ...GEO_LOCALES.flatMap((loc) => [
+    { path: buildLocalizedGeoPath('/about', loc.code), component: AboutPage, meta: { skipAuthReady: true } },
+    { path: buildLocalizedGeoPath('/faq', loc.code), component: FaqPage, meta: { skipAuthReady: true } },
+    ...ALL_MARKETING_PAGES
+      .filter((page) => page.path !== '/about' && page.path !== '/faq')
+      .map((page) => ({
+        path: buildLocalizedGeoPath(page.path, loc.code),
+        component: MarketingPage,
+        meta: { skipAuthReady: true },
+      })),
+  ]),
   { path: '/shared/:globalDeckId', component: SharedDeck },
   { path: '/:pathMatch(.*)*', component: NotFound },
 ];

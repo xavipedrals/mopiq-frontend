@@ -127,7 +127,7 @@ export default {
   },
   "login": {
     "lede": "Gebruik hetzelfde account als in de iOS-app om je kaartensets in de browser te studeren.",
-    "purchaseLede": "Log in zodat Plus aan je Mopiq-account wordt gekoppeld.",
+    "purchaseLede": "Log in zodat Pro aan je Mopiq-account wordt gekoppeld.",
     "orEmail": "of met e-mail",
     "passwordLong": "Wachtwoord (minstens 6 tekens)",
     "wait": "Even geduld…",
@@ -307,7 +307,7 @@ export default {
     "body": "Je hebt vandaag {limit} gratis kaarten bestudeerd. Upgrade om onbeperkt door te gaan.",
     "pricing": "Naar de prijspagina",
     "deckStats": "Deckstatistieken",
-    "plusBadge": "Plus",
+    "plusBadge": "Pro",
     "perkUnlimitedCards": "Onbeperkt dagelijks flashcards oefenen",
     "perkUnlimitedAi": "Onbeperkte AI-quizzen en AI-uitleg",
     "perkAllDevices": "Gesynchroniseerd op iOS, Android, Mac en web",

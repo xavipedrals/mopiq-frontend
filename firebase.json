@@ -1,6 +1,7 @@
 {
   "hosting": {
     "public": "dist",
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -23,7 +24,16 @@
     "rewrites": [
       { "source": "/.well-known/apple-app-site-association", "destination": "/apple-app-site-association" },
       { "source": "/offer/**", "destination": "/offer/index.html" },
-      { "source": "**", "destination": "/index.html" }
+      { "source": "/login", "destination": "/index.html" },
+      { "source": "/decks", "destination": "/index.html" },
+      { "source": "/decks/**", "destination": "/index.html" },
+      { "source": "/library", "destination": "/index.html" },
+      { "source": "/library/**", "destination": "/index.html" },
+      { "source": "/profile", "destination": "/index.html" },
+      { "source": "/profile/**", "destination": "/index.html" },
+      { "source": "/welcome", "destination": "/index.html" },
+      { "source": "/onboarding", "destination": "/index.html" },
+      { "source": "/shared/**", "destination": "/index.html" }
     ]
   }
 }

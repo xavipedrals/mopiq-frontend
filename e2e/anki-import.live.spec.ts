@@ -487,17 +487,17 @@ test('Free user: Captain Hook .apkg is stopped by server limit and displays Mopi
         const caps = [...root.querySelectorAll('.bar-cap')].map((el) => el.textContent?.trim() || '');
         const overflowNote = root.querySelector('.overflow-badge')?.textContent?.trim() || '';
         const buttons = [...root.querySelectorAll('button')].map((b) => b.textContent?.trim() || '');
-        const hasUpgradeCta = buttons.some((b) => /upgrade to mopiq plus/i.test(b));
+        const hasUpgradeCta = buttons.some((b) => /upgrade to mopiq pro/i.test(b));
         const hasSecondaryCta = buttons.some((b) => /choose a smaller file/i.test(b));
         return { title, subtitle, meterLabel, meterValue, caps, overflowNote, buttons, hasUpgradeCta, hasSecondaryCta };
       });
       const pillText = (await page.locator('.sheet-status-pill.tone-plus').textContent())?.trim() || '';
-      expect(pillText).toMatch(/Mopiq Plus/i);
-      expect(uiSnapshot.title).toBe('This deck needs Mopiq Plus');
-      expect(uiSnapshot.hasUpgradeCta, 'Design 1B screen must render Upgrade to Mopiq Plus CTA').toBe(true);
+      expect(pillText).toMatch(/Mopiq Pro/i);
+      expect(uiSnapshot.title).toBe('This deck needs Mopiq Pro');
+      expect(uiSnapshot.hasUpgradeCta, 'Design 1B screen must render Upgrade to Mopiq Pro CTA').toBe(true);
       expect(uiSnapshot.hasSecondaryCta, 'Design 1B screen must render Choose a smaller file CTA').toBe(true);
       expect(uiSnapshot.caps.length).toBe(2);
-      expect(uiSnapshot.overflowNote).toMatch(/Mopiq Plus/i);
+      expect(uiSnapshot.overflowNote).toMatch(/Mopiq Pro/i);
 
       const rejectedAtUploadSession = Boolean(
         uploadSessionResp && uploadSessionResp.status >= 400,

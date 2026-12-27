@@ -781,22 +781,7 @@
       </div>
     </main>
 
-    <footer class="site">
-      <div class="wrap">
-        <a class="brand" href="#top">
-          <img src="/logo-small.svg" alt="Mopiq">
-          <span>Mopiq</span>
-        </a>
-        <span>© {{ year }} Mopiq</span>
-        <nav :aria-label="$t('common.legal')">
-          <router-link to="/pricing">Pricing</router-link>
-          <router-link to="/privacy">{{ $t('common.privacy') }}</router-link>
-          <router-link to="/terms">{{ $t('common.terms') }}</router-link>
-          <router-link to="/refund">{{ $t('common.refund') }}</router-link>
-          <a :href="helpUrl" target="_blank" rel="noopener">{{ $t('common.support') }}</a>
-        </nav>
-      </div>
-    </footer>
+    <MarketingFooter :is-dark="currentTheme === 'dark'" />
 
     <Login :open="loginOpen" :next="loginNext" @dismiss="closeLogin" />
   </div>
@@ -809,6 +794,7 @@ import { authReady, isLoggedIn } from '../auth/session';
 import { getTheme, setTheme, subscribeTheme } from '../theme/theme';
 import LanguagePicker from './LanguagePicker.vue';
 import Login from './Login.vue';
+import MarketingFooter from './marketing/MarketingFooter.vue';
 import {
   AI_SCRIPT,
   FAQ_ITEMS,
@@ -823,7 +809,7 @@ import {
 
 export default {
   name: 'HomePage',
-  components: { LanguagePicker, Login },
+  components: { LanguagePicker, Login, MarketingFooter },
   data() {
     return {
       storeUrl: APP_STORE_URL,

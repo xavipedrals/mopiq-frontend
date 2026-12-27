@@ -1,60 +1,64 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="checkpoint-root">
-      <div class="checkpoint-backdrop"></div>
-      <section class="checkpoint-sheet" role="dialog" aria-modal="true" aria-labelledby="checkpoint-title">
-        <div class="checkpoint-scroll">
-          <p class="checkpoint-kicker">{{ $t('checkpoint.kicker') }}</p>
-          <h2 id="checkpoint-title">{{ $t('checkpoint.title') }}</h2>
-          <div class="checkpoint-rule"></div>
+    <Transition name="checkpoint" :duration="transitionDuration">
+      <div v-if="open" class="checkpoint-root">
+        <div class="checkpoint-backdrop"></div>
+        <section class="checkpoint-sheet" role="dialog" aria-modal="true" aria-labelledby="checkpoint-title">
+          <div class="checkpoint-scroll">
+            <p class="checkpoint-kicker">{{ $t('checkpoint.kicker') }}</p>
+            <h2 id="checkpoint-title">{{ $t('checkpoint.title') }}</h2>
+            <div class="checkpoint-rule"></div>
 
-          <div class="grade-head">
-            <div class="grade-value">
-              <span class="grade-num">{{ grade }}</span>
-              <span class="grade-pct">{{ $t('checkpoint.gradePct') }}</span>
+            <div class="grade-head">
+              <div class="grade-value">
+                <span class="grade-num">{{ displayedGrade }}</span>
+                <span class="grade-pct">{{ $t('checkpoint.gradePct') }}</span>
+              </div>
+              <button type="button" class="help-btn" :aria-label="$t('checkpoint.gradeHelp')" @click="showHelp = !showHelp">?</button>
             </div>
-            <button type="button" class="help-btn" :aria-label="$t('checkpoint.gradeHelp')" @click="showHelp = !showHelp">?</button>
-          </div>
-          <p v-if="showHelp" class="help-copy">
-            {{ $t('checkpoint.gradeCopy') }}
-          </p>
-          <div class="stack-bar" aria-hidden="true">
-            <div class="stack-seg easy" :style="{ width: percentStyle(percents.easy) }"></div>
-            <div class="stack-seg good" :style="{ width: percentStyle(percents.good) }"></div>
-            <div class="stack-seg hard" :style="{ width: percentStyle(percents.hard) }"></div>
-            <div class="stack-seg again" :style="{ width: percentStyle(percents.again) }"></div>
-          </div>
-          <div class="count-row">
-            <div v-for="item in countItems" :key="item.ease" class="count-item">
-              <div class="count-name">{{ item.label }}</div>
-              <div class="count-val">
-                <span class="dot" :style="{ background: item.color }"></span>
-                {{ item.count }}
+            <p v-if="showHelp" class="help-copy">
+              {{ $t('checkpoint.gradeCopy') }}
+            </p>
+            <div class="stack-bar" aria-hidden="true">
+              <div class="stack-bar-fill">
+                <div class="stack-seg easy" :style="{ width: percentStyle(percents.easy) }"></div>
+                <div class="stack-seg good" :style="{ width: percentStyle(percents.good) }"></div>
+                <div class="stack-seg hard" :style="{ width: percentStyle(percents.hard) }"></div>
+                <div class="stack-seg again" :style="{ width: percentStyle(percents.again) }"></div>
               </div>
             </div>
+            <div class="count-row">
+              <div v-for="item in countItems" :key="item.ease" class="count-item">
+                <div class="count-name">{{ item.label }}</div>
+                <div class="count-val">
+                  <span class="dot" :style="{ background: item.color }"></span>
+                  {{ item.count }}
+                </div>
+              </div>
+            </div>
+
+            <div class="checkpoint-rule"></div>
+            <div class="stat-row">
+              <span>{{ $t('checkpoint.timeStudied') }}</span>
+              <strong>{{ timeStudiedLabel }}</strong>
+            </div>
+            <div class="stat-row">
+              <span>{{ $t('checkpoint.uniqueStudied') }}</span>
+              <strong>{{ uniqueStudied }} <em>/ {{ uniqueTotal }}</em></strong>
+            </div>
+            <div class="stat-row last">
+              <span>{{ $t('checkpoint.timeLeft') }}</span>
+              <strong>{{ timeLeftLabel }}</strong>
+            </div>
           </div>
 
-          <div class="checkpoint-rule"></div>
-          <div class="stat-row">
-            <span>{{ $t('checkpoint.timeStudied') }}</span>
-            <strong>{{ timeStudiedLabel }}</strong>
+          <div class="checkpoint-actions">
+            <button type="button" class="mopiq-btn secondary" @click="$emit('stats')">{{ $t('checkpoint.stats') }}</button>
+            <button type="button" class="mopiq-btn" @click="$emit('continue')">{{ $t('checkpoint.tenMore') }}</button>
           </div>
-          <div class="stat-row">
-            <span>{{ $t('checkpoint.uniqueStudied') }}</span>
-            <strong>{{ uniqueStudied }} <em>/ {{ uniqueTotal }}</em></strong>
-          </div>
-          <div class="stat-row last">
-            <span>{{ $t('checkpoint.timeLeft') }}</span>
-            <strong>{{ timeLeftLabel }}</strong>
-          </div>
-        </div>
-
-        <div class="checkpoint-actions">
-          <button type="button" class="mopiq-btn secondary" @click="$emit('stats')">{{ $t('checkpoint.stats') }}</button>
-          <button type="button" class="mopiq-btn" @click="$emit('continue')">{{ $t('checkpoint.tenMore') }}</button>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </Transition>
   </Teleport>
 </template>
 
@@ -80,9 +84,16 @@ export default {
   },
   emits: ['continue', 'stats'],
   data() {
-    return { showHelp: false };
+    return {
+      showHelp: false,
+      displayedGrade: 0,
+      gradeRafId: 0,
+    };
   },
   computed: {
+    transitionDuration() {
+      return this.prefersReducedMotion() ? 0 : { enter: 560, leave: 180 };
+    },
     grade() {
       return sessionGrade(this.answers);
     },
@@ -108,7 +119,74 @@ export default {
       return seconds == null ? '—' : formatStudyDuration(seconds);
     },
   },
+  watch: {
+    open(isOpen) {
+      if (isOpen) {
+        this.startGradeRollUp();
+      } else {
+        this.cancelGradeRollUp();
+      }
+    },
+    grade(nextGrade) {
+      if (this.open && !this.gradeRafId) {
+        this.displayedGrade = nextGrade;
+      }
+    },
+  },
+  mounted() {
+    if (this.open) {
+      this.startGradeRollUp();
+    } else {
+      this.displayedGrade = this.grade;
+    }
+  },
+  beforeUnmount() {
+    this.cancelGradeRollUp();
+  },
   methods: {
+    prefersReducedMotion() {
+      return typeof window !== 'undefined'
+        && typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    },
+    cancelGradeRollUp() {
+      if (this.gradeRafId && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(this.gradeRafId);
+      }
+      this.gradeRafId = 0;
+    },
+    startGradeRollUp() {
+      this.cancelGradeRollUp();
+      const target = this.grade;
+      if (this.prefersReducedMotion() || target <= 0 || typeof requestAnimationFrame !== 'function') {
+        this.displayedGrade = target;
+        return;
+      }
+      const delayMs = 70;
+      const durationMs = 420;
+      const startAt = performance.now() + delayMs;
+      this.displayedGrade = 0;
+      const tick = (now) => {
+        if (!this.open) {
+          this.gradeRafId = 0;
+          return;
+        }
+        if (now < startAt) {
+          this.gradeRafId = requestAnimationFrame(tick);
+          return;
+        }
+        const progress = Math.min(1, (now - startAt) / durationMs);
+        const eased = 1 - (1 - progress) ** 3;
+        this.displayedGrade = Math.round(eased * this.grade);
+        if (progress < 1) {
+          this.gradeRafId = requestAnimationFrame(tick);
+        } else {
+          this.displayedGrade = this.grade;
+          this.gradeRafId = 0;
+        }
+      };
+      this.gradeRafId = requestAnimationFrame(tick);
+    },
     percentStyle(value) {
       return `${Math.max(0, Math.min(1, value)) * 100}%`;
     },
@@ -129,6 +207,7 @@ export default {
   position: absolute;
   inset: 0;
   background: rgba(15, 23, 42, 0.45);
+  animation: checkpointBackdropIn 200ms ease-out both;
 }
 .checkpoint-sheet {
   position: relative;
@@ -139,6 +218,8 @@ export default {
   background: var(--card-bg);
   border-radius: 28px 28px 0 0;
   box-shadow: 0 -12px 40px rgba(15, 23, 42, 0.2);
+  will-change: transform, opacity;
+  animation: checkpointSheetMobileIn 380ms cubic-bezier(0.34, 1.25, 0.64, 1) both;
 }
 .checkpoint-scroll {
   overflow: auto;
@@ -176,6 +257,7 @@ export default {
   font-weight: 800;
   line-height: 1;
   color: var(--blue-button);
+  font-variant-numeric: tabular-nums;
 }
 .grade-pct {
   margin-left: 6px;
@@ -207,6 +289,13 @@ export default {
   border-radius: 8px;
   background: var(--empty-bar);
   overflow: hidden;
+}
+.stack-bar-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  will-change: transform;
+  animation: checkpointBarReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
 }
 .stack-seg {
   position: absolute;
@@ -240,6 +329,13 @@ export default {
   height: 10px;
   border-radius: 50%;
 }
+.count-item .dot {
+  animation: checkpointDotPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.count-item:nth-child(1) .dot { animation-delay: 160ms; }
+.count-item:nth-child(2) .dot { animation-delay: 200ms; }
+.count-item:nth-child(3) .dot { animation-delay: 240ms; }
+.count-item:nth-child(4) .dot { animation-delay: 280ms; }
 .stat-row {
   display: flex;
   justify-content: space-between;
@@ -274,11 +370,98 @@ export default {
   background: var(--secondary-btn-bg) !important;
   color: var(--secondary-btn-text) !important;
 }
+.checkpoint-leave-active {
+  pointer-events: none;
+}
+.checkpoint-leave-active .checkpoint-backdrop {
+  animation: checkpointBackdropOut 180ms ease-in both;
+}
+.checkpoint-leave-active .checkpoint-sheet {
+  animation: checkpointSheetMobileOut 180ms ease-in both;
+}
 @media (min-width: 640px) {
   .checkpoint-root { align-items: center; }
   .checkpoint-sheet {
     max-height: 86vh;
     border-radius: 28px;
+    animation-name: checkpointSheetIn;
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(0.34, 1.38, 0.64, 1);
+  }
+  .checkpoint-leave-active .checkpoint-sheet {
+    animation: checkpointSheetOut 180ms ease-in both;
+  }
+}
+@keyframes checkpointBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes checkpointBackdropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes checkpointSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes checkpointSheetOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+}
+@keyframes checkpointSheetMobileIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes checkpointSheetMobileOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes checkpointBarReveal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes checkpointDotPop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .checkpoint-backdrop,
+  .checkpoint-sheet,
+  .stack-bar-fill,
+  .count-item .dot,
+  .checkpoint-leave-active .checkpoint-backdrop,
+  .checkpoint-leave-active .checkpoint-sheet {
+    animation: none !important;
   }
 }
 </style>

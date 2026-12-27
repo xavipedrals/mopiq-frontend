@@ -127,7 +127,7 @@ export default {
   },
   "login": {
     "lede": "Brug samme konto som i iOS-appen til at læse dine kortsæt i browseren.",
-    "purchaseLede": "Log ind, så Plus bliver knyttet til din Mopiq-konto.",
+    "purchaseLede": "Log ind, så Pro bliver knyttet til din Mopiq-konto.",
     "orEmail": "eller e-mail",
     "passwordLong": "Adgangskode (mindst 6 tegn)",
     "wait": "Vent venligst…",
@@ -307,7 +307,7 @@ export default {
     "body": "Du har læst {limit} gratis kort i dag. Opgradér for at fortsætte uden grænser.",
     "pricing": "Gå til prissiden",
     "deckStats": "Kortsætstatistik",
-    "plusBadge": "Plus",
+    "plusBadge": "Pro",
     "perkUnlimitedCards": "Ubegrænsede daglige flashcard-gennemgange",
     "perkUnlimitedAi": "Ubegrænsede AI-quizzer og Spørg AI-forklaringer",
     "perkAllDevices": "Synkroniseret på iOS, Android, Mac og web",

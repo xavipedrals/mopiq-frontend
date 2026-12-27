@@ -127,7 +127,7 @@ export default {
   },
   "login": {
     "lede": "יש להשתמש באותו חשבון כמו באפליקציית iOS כדי ללמוד את החפיסות בדפדפן.",
-    "purchaseLede": "יש להיכנס כדי ש-Plus יקושר לחשבון Mopiq שלך.",
+    "purchaseLede": "יש להיכנס כדי ש-Pro יקושר לחשבון Mopiq שלך.",
     "orEmail": "או בדוא״ל",
     "passwordLong": "סיסמה (6 תווים לפחות)",
     "wait": "נא להמתין…",
@@ -307,7 +307,7 @@ export default {
     "body": "למדת היום {limit} כרטיסיות בחינם. אפשר לשדרג כדי להמשיך ללא הגבלה.",
     "pricing": "מעבר לעמוד המחירים",
     "deckStats": "סטטיסטיקת החפיסה",
-    "plusBadge": "Plus",
+    "plusBadge": "Pro",
     "perkUnlimitedCards": "חזרות יומיות ללא הגבלה על כרטיסיות",
     "perkUnlimitedAi": "חידוני בינה מלאכותית והסברי שאל את ה-AI ללא הגבלה",
     "perkAllDevices": "מסונכרן ב-iOS,‏ Android,‏ Mac ובווב",

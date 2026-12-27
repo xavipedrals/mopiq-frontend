@@ -127,7 +127,7 @@ export default {
   },
   "login": {
     "lede": "Käytä samaa tiliä kuin iOS-sovelluksessa opiskellaksesi pakkojasi selaimessa.",
-    "purchaseLede": "Kirjaudu, jotta Plus yhdistetään Mopiq-tiliisi.",
+    "purchaseLede": "Kirjaudu, jotta Pro yhdistetään Mopiq-tiliisi.",
     "orEmail": "tai sähköposti",
     "passwordLong": "Salasana (vähintään 6 merkkiä)",
     "wait": "Odota hetki…",
@@ -307,7 +307,7 @@ export default {
     "body": "Olet opiskellut tänään {limit} ilmaista korttia. Päivitä jatkaaksesi ilman rajoja.",
     "pricing": "Siirry hinnoittelusivulle",
     "deckStats": "Pakan tilastot",
-    "plusBadge": "Plus",
+    "plusBadge": "Pro",
     "perkUnlimitedCards": "Rajattomat päivittäiset muistikorttikertaukset",
     "perkUnlimitedAi": "Rajattomat tekoälyvisat ja Kysy tekoälyltä -selitykset",
     "perkAllDevices": "Synkronoitu iOS-, Android-, Mac- ja verkkoversioissa",

@@ -127,7 +127,7 @@ export default {
   },
   "login": {
     "lede": "使用与 iOS 应用相同的账号，在浏览器中学习你的牌组。",
-    "purchaseLede": "请登录，以便将 Plus 关联到你的 Mopiq 账号。",
+    "purchaseLede": "请登录，以便将 Pro 关联到你的 Mopiq 账号。",
     "orEmail": "或使用电子邮箱",
     "passwordLong": "密码（至少 6 个字符）",
     "wait": "请稍候…",
@@ -307,7 +307,7 @@ export default {
     "body": "你今天已学习 {limit} 张免费卡片。升级即可继续无限学习。",
     "pricing": "前往价格页",
     "deckStats": "牌组统计",
-    "plusBadge": "Plus",
+    "plusBadge": "Pro",
     "perkUnlimitedCards": "每日无限次闪卡复习",
     "perkUnlimitedAi": "无限次 AI 测验与询问 AI 解析",
     "perkAllDevices": "支持 iOS、Android、Mac 与网页同步",
