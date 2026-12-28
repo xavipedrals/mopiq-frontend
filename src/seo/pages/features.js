@@ -14,12 +14,12 @@ export const FEATURE_PAGES = [
     pill: '✨ 9 Sources · 1 Study Workspace',
     title: 'AI Flashcard Maker — Turn Any Study Material into Flashcards | Mopiq',
     description:
-      'Generate accurate flashcards, cloze cards, and quizzes from PDFs (up to 300 pages), slides, Word docs, lecture audio, YouTube videos, photos, notes, and Anki decks.',
+      'Generate accurate flashcards, cloze cards, and quizzes from PDFs, slides, Word docs, lecture audio, YouTube videos, photos, notes, and Anki decks.',
     h1Before: 'The',
     h1Highlight: 'AI flashcard maker',
     h1After: 'built strictly from your own materials',
     quickAnswer:
-      'Mopiq’s AI flashcard maker turns your own PDFs (up to 300 pages), PowerPoint slides, Word documents, lecture audio (up to 4 hours on Pro), YouTube videos, textbook photos (OCR), pasted notes, and spreadsheets into Basic and Cloze flashcards plus AI quizzes—synced across iPhone, iPad, Mac, Android, and web.',
+      'Mopiq’s AI flashcard maker turns your own PDFs, PowerPoint slides, Word documents, lecture audio, YouTube videos, textbook photos (OCR), pasted notes, and spreadsheets into Basic and Cloze flashcards plus AI quizzes—synced across iPhone, iPad, Mac, Android, and web.',
     highlights: [
       {
         tone: 'lilac',
@@ -46,8 +46,8 @@ export const FEATURE_PAGES = [
       { n: '3', title: 'Study across all 5 platforms', body: 'Review immediately with spaced repetition on iPhone, iPad, Mac, Android, or your web browser.' },
     ],
     limitsSummary: {
-      free: 'Free forever (no card required): 300-page PDFs, 60-min lecture audio, daily AI quiz allowance, 30 cards/day review, 5-platform sync.',
-      pro: 'Mopiq Pro: Unlimited daily reviews, unlimited AI quizzes & Ask AI, 4-hour lecture audio, AI-optimised scheduling, and duplicate cleanup.',
+      free: 'Free forever (no card required): PDF uploads, lecture audio transcription, daily AI quiz allowance, daily card reviews, and 5-platform sync.',
+      pro: 'Mopiq Pro: Unlimited daily reviews, unlimited AI quizzes & Ask AI, extended lecture audio transcription, AI-optimised scheduling, and duplicate cleanup.',
     },
     faqs: [
       {
@@ -67,21 +67,21 @@ export const FEATURE_PAGES = [
     kind: 'feature',
     categoryLabel: 'AI Study Tools',
     breadcrumbName: 'PDF to Flashcards',
-    pill: '📄 Up to 300 Pages · Page Picker',
-    title: 'PDF to Flashcards with AI (Up to 300 Pages) | Mopiq',
+    pill: '📄 Large PDFs · Page Picker',
+    title: 'PDF to Flashcards with AI | Mopiq',
     description:
-      'Turn textbook chapters, lecture PDFs, and research papers up to 300 pages into spaced repetition flashcards and AI quizzes on iPhone, iPad, Mac, Android, and web.',
+      'Turn textbook chapters, lecture PDFs, and research papers into spaced repetition flashcards and AI quizzes on iPhone, iPad, Mac, Android, and web.',
     h1Before: 'Turn any',
     h1Highlight: 'PDF into flashcards',
-    h1After: 'in seconds (up to 300 pages)',
+    h1After: 'in seconds',
     quickAnswer:
-      'Mopiq converts PDFs up to 300 pages into Basic and Cloze flashcards plus AI quizzes. Select exact page ranges from a textbook or lecture packet, add focus instructions, and study the generated deck immediately with adaptive spaced repetition across iPhone, iPad, Mac, Android, and web.',
+      'Mopiq converts PDFs into Basic and Cloze flashcards plus AI quizzes. Select exact page ranges from a textbook or lecture packet, add focus instructions, and study the generated deck immediately with adaptive spaced repetition across iPhone, iPad, Mac, Android, and web.',
     highlights: [
       {
         tone: 'lilac',
-        pill: '300-page limit',
+        pill: 'Large files',
         heading: 'Handles full textbook chapters & slide packets',
-        body: 'Don’t waste time splitting PDFs into tiny 10-page chunks. Upload files up to 300 pages directly on the web or in the mobile app.',
+        body: 'Don’t waste time splitting PDFs into tiny 10-page chunks. Upload full chapters and lecture packets directly on the web or in the mobile app.',
       },
       {
         tone: 'sky',
@@ -97,18 +97,18 @@ export const FEATURE_PAGES = [
       },
     ],
     steps: [
-      { n: '1', title: 'Upload your PDF (up to 300 pages)', body: 'Drop a textbook chapter, syllabus handout, or exported slide PDF in the app or on mopiq.app.' },
+      { n: '1', title: 'Upload your PDF', body: 'Drop a textbook chapter, syllabus handout, or exported slide PDF in the app or on mopiq.app.' },
       { n: '2', title: 'Select pages & focus', body: 'Pick the exact pages you want covered and optionally tell Mopiq what to emphasize (e.g., drugs, formulas, dates).' },
       { n: '3', title: 'Review & master', body: 'Study your cards with active recall, test yourself with AI quizzes, and sync across all your devices.' },
     ],
     limitsSummary: {
-      free: 'Free plan includes PDF uploads up to 300 pages, 30 card reviews/day, and 5-platform sync.',
+      free: 'Free plan includes PDF uploads, a daily card review allowance, and 5-platform sync.',
       pro: 'Mopiq Pro unlocks unlimited daily reviews, unlimited AI quizzes, Ask AI explanations, and duplicate card detection.',
     },
     faqs: [
       {
-        q: 'How large of a PDF can Mopiq turn into flashcards?',
-        a: 'Mopiq accepts PDFs up to 300 pages and lets you pick specific page ranges so you can focus on one chapter or exam unit at a time.',
+        q: 'Can Mopiq handle long textbook PDFs and lecture packets?',
+        a: 'Yes. Mopiq handles large PDFs and lets you pick specific page ranges so you can focus on one chapter or exam unit at a time.',
       },
       {
         q: 'Is PDF-to-flashcards available on the web and Android, not just iPhone?',
@@ -116,7 +116,7 @@ export const FEATURE_PAGES = [
       },
     ],
     relatedPaths: ['/powerpoint-to-flashcards', '/notes-to-flashcards', '/ai-quiz-generator', '/use-cases/medical-school'],
-    llmsSummary: 'How Mopiq turns PDFs up to 300 pages with page selection into spaced repetition flashcards and quizzes.',
+    llmsSummary: 'How Mopiq turns PDFs with page selection into spaced repetition flashcards and quizzes.',
   },
   {
     path: '/powerpoint-to-flashcards',
@@ -158,7 +158,7 @@ export const FEATURE_PAGES = [
       { n: '3', title: 'Study with spaced repetition', body: 'Rate each card Again, Hard, Good, or Easy so difficult lecture concepts come back before exam day.' },
     ],
     limitsSummary: {
-      free: 'Free plan supports slide uploads, 30 reviews/day, and sync across all 5 platforms.',
+      free: 'Free plan supports slide uploads, a daily review allowance, and sync across all 5 platforms.',
       pro: 'Mopiq Pro removes daily review and AI quiz caps and adds AI-optimised scheduling.',
     },
     faqs: [
@@ -214,7 +214,7 @@ export const FEATURE_PAGES = [
       { n: '3', title: 'Lock it in with spaced repetition', body: 'Review due cards in minutes a day so what you watched actually sticks for exam day.' },
     ],
     limitsSummary: {
-      free: 'Included on the Free plan with 30 reviews/day and 5-platform sync.',
+      free: 'Included on the Free plan with a daily review allowance and 5-platform sync.',
       pro: 'Mopiq Pro unlocks unlimited daily reviews, unlimited AI quizzes, and Ask AI explanations.',
     },
     faqs: [
@@ -235,21 +235,21 @@ export const FEATURE_PAGES = [
     kind: 'feature',
     categoryLabel: 'AI Study Tools',
     breadcrumbName: 'Audio to Flashcards',
-    pill: '🎧 60 Min Free · Up to 4 Hours Pro',
-    title: 'Lecture Audio to Flashcards with AI (Up to 4 Hours) | Mopiq',
+    pill: '🎧 Lecture Recordings · Voice Notes',
+    title: 'Lecture Audio to Flashcards with AI | Mopiq',
     description:
-      'Transcribe recorded lectures and voice memos (up to 60 minutes free, up to 4 hours on Mopiq Pro) directly into spaced repetition flashcards and AI quizzes.',
+      'Transcribe recorded lectures and voice memos directly into spaced repetition flashcards and AI quizzes on Free or Mopiq Pro.',
     h1Before: 'Turn',
     h1Highlight: 'recorded lectures',
     h1After: 'into flashcards & quizzes',
     quickAnswer:
-      'Upload or record lecture audio in Mopiq to transcribe up to 60 minutes on the Free plan—or up to 4 hours on Mopiq Pro—and automatically generate spaced repetition flashcards and AI quizzes. Syncs seamlessly across iPhone, iPad, Mac, Android, and web.',
+      'Upload or record lecture audio in Mopiq to transcribe your classes—with extended lecture recording support on Mopiq Pro—and automatically generate spaced repetition flashcards and AI quizzes. Syncs seamlessly across iPhone, iPad, Mac, Android, and web.',
     highlights: [
       {
         tone: 'lilac',
         pill: 'Long lectures',
-        heading: 'Up to 60 minutes free, up to 4 hours with Mopiq Pro',
-        body: 'Built for real university lectures, grand rounds, and seminar blocks—not tiny 5-minute voice clips.',
+        heading: 'Built for full university lectures and seminars',
+        body: 'Transcribe standard lectures on the Free plan or unlock extended multi-hour lecture recordings with Mopiq Pro—built for real classes, not tiny voice clips.',
       },
       {
         tone: 'sky',
@@ -265,18 +265,18 @@ export const FEATURE_PAGES = [
       },
     ],
     steps: [
-      { n: '1', title: 'Upload or record lecture audio', body: 'Add a class recording or voice note directly in Mopiq (up to 60 min Free / 4 hr Pro).' },
+      { n: '1', title: 'Upload or record lecture audio', body: 'Add a class recording or voice note directly in Mopiq on Free or Mopiq Pro.' },
       { n: '2', title: 'Transcribe & generate cards', body: 'Mopiq transcribes the spoken lecture and builds clean flashcards focused on testable facts.' },
       { n: '3', title: 'Quiz & review with SRS', body: 'Drill the deck with spaced repetition and AI multiple-choice quizzes before your exam.' },
     ],
     limitsSummary: {
-      free: 'Free plan: transcribe lecture audio up to 60 minutes per file, plus 30 card reviews/day.',
-      pro: 'Mopiq Pro: transcribe lecture audio up to 4 hours, plus unlimited daily reviews and AI quizzes.',
+      free: 'Free plan: lecture audio transcription plus a daily card review allowance.',
+      pro: 'Mopiq Pro: extended lecture audio transcription, plus unlimited daily reviews and AI quizzes.',
     },
     faqs: [
       {
-        q: 'How long of a lecture recording can Mopiq process?',
-        a: 'Free accounts can transcribe lecture audio up to 60 minutes. Mopiq Pro extends transcription up to 4 hours per lecture.',
+        q: 'Can Mopiq process full-length university lectures?',
+        a: 'Yes. Free accounts include lecture audio transcription for standard sessions, and Mopiq Pro unlocks extended transcription for long multi-hour lectures.',
       },
       {
         q: 'Does audio-to-flashcards work in languages other than English?',
@@ -284,7 +284,7 @@ export const FEATURE_PAGES = [
       },
     ],
     relatedPaths: ['/powerpoint-to-flashcards', '/youtube-to-flashcards', '/pdf-to-flashcards', '/pricing'],
-    llmsSummary: 'Transcribe up to 60 minutes (Free) or 4 hours (Mopiq Pro) of lecture audio directly into flashcards and quizzes.',
+    llmsSummary: 'Transcribe recorded lecture audio directly into flashcards and quizzes on Free or Mopiq Pro.',
   },
   {
     path: '/notes-to-flashcards',
@@ -326,7 +326,7 @@ export const FEATURE_PAGES = [
       { n: '3', title: 'Review on every device', body: 'Sync automatically across iPhone, iPad, Mac, Android, and web.' },
     ],
     limitsSummary: {
-      free: 'Included on the Free plan with 30 reviews/day and 5-platform sync.',
+      free: 'Included on the Free plan with a daily review allowance and 5-platform sync.',
       pro: 'Mopiq Pro unlocks unlimited daily reviews, unlimited AI quizzes, and duplicate detection.',
     },
     faqs: [
@@ -388,7 +388,7 @@ export const FEATURE_PAGES = [
     faqs: [
       {
         q: 'Can I generate quizzes directly from a PDF or lecture slides?',
-        a: 'Yes. Upload a PDF (up to 300 pages), PowerPoint deck, Word doc, or audio recording to create a deck, then run AI Quiz Mode immediately.',
+        a: 'Yes. Upload a PDF, PowerPoint deck, Word doc, or audio recording to create a deck, then run AI Quiz Mode immediately.',
       },
       {
         q: 'Are AI quizzes available on iPhone, Android, and web?',
@@ -438,7 +438,7 @@ export const FEATURE_PAGES = [
       { n: '3', title: 'Master every structure with SRS', body: 'Each masked label becomes a spaced repetition card synced across all 5 platforms.' },
     ],
     limitsSummary: {
-      free: 'Image occlusion creation, .apkg import, and study are available on Free (30 cards/day).',
+      free: 'Image occlusion creation, .apkg import, and study are available on Free within the daily card allowance.',
       pro: 'Mopiq Pro unlocks unlimited daily reviews and larger .apkg anatomy deck imports.',
     },
     faqs: [
@@ -448,7 +448,7 @@ export const FEATURE_PAGES = [
       },
       {
         q: 'Do Anki Image Occlusion cards work when I import an .apkg file?',
-        a: 'Yes. Mopiq preserves Anki image occlusion cards when importing .apkg decks up to 500 MB.',
+        a: 'Yes. Mopiq preserves Anki image occlusion cards when importing .apkg decks.',
       },
     ],
     relatedPaths: ['/use-cases/anatomy', '/use-cases/medical-school', '/anki-import', '/compare/mopiq-vs-anki'],
@@ -494,7 +494,7 @@ export const FEATURE_PAGES = [
       { n: '3', title: 'Review due cards daily', body: 'Short daily sessions keep thousands of facts sharp across semesters and board exams.' },
     ],
     limitsSummary: {
-      free: 'Free plan: up to 30 spaced repetition reviews/day + 1 streak freeze slot across all 5 platforms.',
+      free: 'Free plan: daily spaced repetition reviews + 1 streak freeze slot across all 5 platforms.',
       pro: 'Mopiq Pro: unlimited daily card reviews, AI-optimised review scheduling, and 2 streak freeze slots.',
     },
     faqs: [
@@ -515,19 +515,19 @@ export const FEATURE_PAGES = [
     kind: 'feature',
     categoryLabel: 'AI Study Tools',
     breadcrumbName: 'Anki (.apkg) Import',
-    pill: '📦 Up to 500 MB · Images, Cloze & IO',
+    pill: '📦 Full .apkg Import · Images, Cloze & IO',
     title: 'Import Anki (.apkg) Decks into Mopiq — iPhone, Android & Web',
     description:
-      'Import Anki .apkg files up to 500 MB—including images, audio, cloze deletions, image occlusion, and multi-deck packages—into Mopiq on iOS, Android, and web.',
+      'Import Anki .apkg files—including images, audio, cloze deletions, image occlusion, and multi-deck packages—into Mopiq on iOS, Android, and web.',
     h1Before: 'Import your',
     h1Highlight: 'Anki (.apkg) decks',
     h1After: 'with images, cloze & occlusion intact',
     quickAnswer:
-      'Mopiq imports standard Anki .apkg files up to 500 MB directly on iPhone, iPad, Mac, Android, and mopiq.app. Images, audio, cloze deletions, image occlusion masks, and multi-deck packages come across cleanly—and immediately sync across all five platforms with zero desktop add-ons required.',
+      'Mopiq imports standard Anki .apkg files directly on iPhone, iPad, Mac, Android, and mopiq.app. Images, audio, cloze deletions, image occlusion masks, and multi-deck packages come across cleanly—and immediately sync across all five platforms with zero desktop add-ons required.',
     highlights: [
       {
         tone: 'sky',
-        pill: 'Up to 500 MB',
+        pill: 'Large decks',
         heading: 'Handles massive med-school & language .apkg files',
         body: 'Bring in media-heavy decks and multi-deck packages without broken images or stripped formatting. Multi-deck .apkg imports let you browse each sub-deck cleanly.',
       },
@@ -550,8 +550,8 @@ export const FEATURE_PAGES = [
       { n: '3', title: 'Study everywhere automatically', body: 'Your imported cards sync across all 5 platforms right away—no manual sync button needed.' },
     ],
     limitsSummary: {
-      free: 'Free plan supports .apkg imports (within Free deck/file limits) and 30 card reviews/day.',
-      pro: 'Mopiq Pro unlocks large .apkg imports (up to 500 MB), unlimited daily reviews, and AI duplicate cleanup.',
+      free: 'Free plan supports .apkg imports (within Free deck/file limits) and a daily card review allowance.',
+      pro: 'Mopiq Pro unlocks larger .apkg imports, unlimited daily reviews, and AI duplicate cleanup.',
     },
     faqs: [
       {
@@ -568,6 +568,6 @@ export const FEATURE_PAGES = [
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-anki', '/best-anki-alternatives', '/image-occlusion', '/use-cases/medical-school'],
-    llmsSummary: 'Step-by-step guide to importing Anki (.apkg) decks up to 500 MB with images, cloze, and image occlusion into Mopiq.',
+    llmsSummary: 'Step-by-step guide to importing Anki (.apkg) decks with images, cloze, and image occlusion into Mopiq.',
   },
 ];

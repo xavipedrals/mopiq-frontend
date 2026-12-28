@@ -79,7 +79,7 @@ const EN_FAQ = {
   h1Before: 'Questions about Mopiq?',
   h1Highlight: 'Straight answers.',
   summaryText:
-    'Mopiq is free to start on iPhone, iPad, Mac, Android, and web—including 30 spaced repetition cards/day, PDFs up to 300 pages, 60-minute lecture audio transcription, Anki (.apkg) deck import, and 1 streak freeze. Mopiq Pro unlocks unlimited daily reviews, unlimited AI quizzes & Ask AI explanations, AI-optimised scheduling, 4-hour audio transcription, duplicate cleanup, and 2 streak freezes.',
+    'Mopiq is free to start on iPhone, iPad, Mac, Android, and web—including daily spaced repetition reviews, PDF uploads, lecture audio transcription, Anki (.apkg) deck import, and 1 streak freeze. Mopiq Pro unlocks unlimited daily reviews, unlimited AI quizzes & Ask AI explanations, AI-optimised scheduling, extended audio transcription, duplicate cleanup, and 2 streak freezes.',
   productHeading: '📚 Product, AI & Study Questions',
   billingHeading: '💎 Billing & Mopiq Pro Questions',
   helpHeading: '💬 Still need a hand?',

@@ -74,6 +74,23 @@
             </a>
           </div>
         </section>
+
+        <section class="ab-badges" aria-label="Featured on">
+          <a
+            class="ab-badge-link"
+            href="https://toolradar.com/tools/mopiq"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="https://toolradar.com/api/badge/mopiq?type=review&style=light&v=5"
+              alt="Mopiq on Toolradar"
+              width="280"
+              height="80"
+              loading="lazy"
+            />
+          </a>
+        </section>
       </template>
     </article>
   </MarketingShell>
@@ -91,7 +108,7 @@ const EN_ABOUT = {
   h1Before: 'Built so what you study',
   h1Highlight: 'actually sticks',
   leadText:
-    'Mopiq is an AI flashcard and spaced repetition app available on iPhone, iPad, Mac, Android, and the web (mopiq.app). Rated 4.7★ across 1,407+ US App Store ratings, Mopiq helps students turn their own PDFs (up to 300 pages), PowerPoint slides, Word documents, lecture audio (up to 4 hours on Pro), YouTube videos, textbook photos, notes, spreadsheets, and Anki (.apkg) decks into flashcards, auto-detected image occlusion cards, and AI quizzes.',
+    'Mopiq is an AI flashcard and spaced repetition app available on iPhone, iPad, Mac, Android, and the web (mopiq.app). Rated 4.7★ across 1,407+ US App Store ratings, Mopiq helps students turn their own PDFs, PowerPoint slides, Word documents, lecture audio, YouTube videos, textbook photos, notes, spreadsheets, and Anki (.apkg) decks into flashcards, auto-detected image occlusion cards, and AI quizzes.',
   whyHeading: '💡 Why we built Mopiq',
   whyBody:
     'Spaced repetition is one of the highest-leverage learning tools ever invented, yet students have traditionally been forced to choose between powerful but intimidating legacy software or gamified flashcard apps filled with ads and paywalls. Mopiq brings modern AI deck creation, clean native design, and serious active recall together in one calm workspace.',
@@ -257,4 +274,22 @@ export default {
 }
 .ab-cta.primary { background: var(--blue); color: #ffffff; }
 .ab-ic { width: 17px; height: 17px; flex-shrink: 0; }
+.ab-badges {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.ab-badge-link {
+  display: inline-flex;
+  border-radius: 14px;
+  transition: transform 0.15s ease;
+}
+.ab-badge-link:hover { transform: translateY(-2px); }
+.ab-badge-link img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
 </style>

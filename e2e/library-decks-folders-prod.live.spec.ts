@@ -129,7 +129,10 @@ async function fetchDeckList(sbHeaders: Record<string, string>) {
 }
 
 async function createDeck(page: Page, name: string, topicLabel?: string) {
-  await page.getByTestId('library-add-deck').click();
+  const addDeckBtn = page
+    .getByTestId('library-add-deck')
+    .or(page.locator('main').getByRole('button', { name: 'Add a deck' }));
+  await addDeckBtn.first().click();
   const dialog = page.locator('.sheet-root[role="dialog"]');
   await expect(dialog).toBeVisible({ timeout: 15_000 });
   await dialog.locator('button.option.create').click();
@@ -229,7 +232,10 @@ test('Prod Library Decks & Top-Level Folders CRUD, Search, Move & Reload (Web)',
       await page.locator('input[type="password"]').fill(user.password);
       await page.locator('form button[type="submit"]').click();
       await expect(page).toHaveURL(/\/decks/, { timeout: 30_000 });
-      await expect(page.getByTestId('library-add-deck')).toBeVisible({ timeout: 20_000 });
+      const initialAddDeckBtn = page
+        .getByTestId('library-add-deck')
+        .or(page.locator('main').getByRole('button', { name: 'Add a deck' }));
+      await expect(initialAddDeckBtn.first()).toBeVisible({ timeout: 20_000 });
 
       await createDeck(page, 'Biology Cells', 'Biology');
       await createDeck(page, 'Spanish Verbs');

@@ -13,42 +13,42 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ Vergleich · Aktualisiert 2026',
     title: 'Mopiq vs. Anki (2026): Welche Karteikarten-App passt besser zu dir?',
     description:
-      'Ehrlicher Vergleich von Mopiq und Anki: KI-Karteikarten aus PDFs/Folien/Audio/YouTube, .apkg-Import bis 500 MB, automatische Bildokklusion, Spaced Repetition, Plattformen und Preise.',
+      'Ehrlicher Vergleich von Mopiq und Anki: KI-Karteikarten aus PDFs/Folien/Audio/YouTube, .apkg-Import, automatische Bildokklusion, Spaced Repetition, Plattformen und Preise.',
     h1Before: 'Mopiq vs. Anki:',
     h1Highlight: 'welche Karteikarten-App',
     h1After: 'passt zu deinem Lernalltag?',
     quickAnswer:
-      'Wähle Mopiq, wenn du KI-Karteikarten aus PDFs (bis zu 300 Seiten), Folien, Vorlesungs-Audio und YouTube, automatisch erkannte Bildokklusion, KI-Quizze und kostenlose Synchronisierung auf iPhone, iPad, Mac, Android und im Web möchtest — inklusive vollständigem .apkg-Import deiner Anki-Stapel. Wähle Anki, wenn du kostenlose Open-Source-Software für Desktop/Android, heute schon FSRS-Zeitplanung und tausende Community-Add-ons brauchst.',
+      'Wähle Mopiq, wenn du KI-Karteikarten aus umfangreichen PDFs, Folien, Vorlesungs-Audio und YouTube, automatisch erkannte Bildokklusion, KI-Quizze und kostenlose Synchronisierung auf iPhone, iPad, Mac, Android und im Web möchtest — inklusive vollständigem .apkg-Import deiner Anki-Stapel. Wähle Anki, wenn du kostenlose Open-Source-Software für Desktop/Android, heute schon FSRS-Zeitplanung und tausende Community-Add-ons brauchst.',
     competitorName: 'Anki',
     tableColumns: ['Funktion', 'Mopiq (Kostenlos / Pro)', 'Anki (Desktop / Mobil)'],
     tableRows: [
       ['Plattformen & Cloud-Sync', 'iPhone, iPad, Mac, Android & Web (Sync kostenlos)', 'Desktop & Android kostenlos · iOS 24,99 $ einmalig'],
-      ['KI-Karteikarten aus PDF / Folien / Audio / YouTube', '✓ Integriert (300-S.-PDF, PPT, Word, 4 Std. Audio, OCR)', '— Manuell oder Add-ons von Drittanbietern'],
-      ['Anki-(.apkg)-Kompatibilität', '✓ Import bis 500 MB (Bilder, Lückentext & Okklusion)', '✓ Natives Format + Export'],
+      ['KI-Karteikarten aus PDF / Folien / Audio / YouTube', '✓ Integriert (umfangreiche PDFs, PPT, Word, Vorlesungs-Audio, OCR)', '— Manuell oder Add-ons von Drittanbietern'],
+      ['Anki-(.apkg)-Kompatibilität', '✓ Großer .apkg-Import (Bilder, Lückentext & Okklusion)', '✓ Natives Format + Export'],
       ['Bildokklusion (Image Occlusion)', '✓ Automatisch erkannte Labels per Tipp + manueller Editor', '✓ Manuelle Masken integriert & Add-ons'],
       ['KI-Quizze & KI-Tutor', '✓ Multiple-Choice-Quizze + Frag die KI auf jeder Karte', '— Nicht integriert'],
       ['Spaced Repetition', 'Adaptives SM-2 + KI-optimierte Planung (Pro)', 'SM-2 & FSRS integriert'],
       ['Einrichtung & Design', 'Moderne native Oberfläche, in Sekunden startklar', 'Power-User-Oberfläche; steilere Lernkurve'],
-      ['Preise', 'Dauerhaft kostenlos (30 Karten/Tag) · Optional Mopiq Pro', 'Desktop/Android kostenlos · 24,99 $ einmalig auf iOS'],
+      ['Preise', 'Dauerhaft kostenlos (tägliches Kartenkontingent) · Optional Mopiq Pro', 'Desktop/Android kostenlos · 24,99 $ einmalig auf iOS'],
     ],
     highlights: [
       {
         tone: 'lilac',
         pill: 'Kein Neustart',
         heading: 'Nimm deine vorhandenen Anki-Stapel einfach mit',
-        body: 'Exportiere jeden Stapel aus Anki als .apkg-Datei (bis zu 500 MB) und importiere ihn in der App oder im Web. Mopiq übernimmt deine Bilder, Lückentextkarten und Bildokklusionskarten, sodass du nie bei null anfängst.',
+        body: 'Exportiere jeden Stapel aus Anki als .apkg-Datei und importiere ihn in der App oder im Web — auch große Stapel. Mopiq übernimmt deine Bilder, Lückentextkarten und Bildokklusionskarten, sodass du nie bei null anfängst.',
       },
       {
         tone: 'sky',
         pill: 'Integrierte KI',
         heading: 'Spare Stunden beim manuellen Abtippen',
-        body: 'Lade ein 300-Seiten-PDF, PowerPoint-Folien, ein Word-Dokument, ein Lehrbuchfoto, eine YouTube-Vorlesung oder eine Audioaufnahme hoch — Mopiq erstellt in Sekunden Standard-, Lückentext- und Quizkarten aus deinem genauen Kursmaterial.',
+        body: 'Lade ein umfangreiches PDF, PowerPoint-Folien, ein Word-Dokument, ein Lehrbuchfoto, eine YouTube-Vorlesung oder eine Audioaufnahme hoch — Mopiq erstellt in Sekunden Standard-, Lückentext- und Quizkarten aus deinem genauen Kursmaterial.',
       },
       {
         tone: 'mint',
         pill: '5 Plattformen',
         heading: 'Keine 24,99-$-Paywall auf dem iPhone zum Start',
-        body: 'Starte kostenlos auf iPhone, iPad, Mac, Android und im Browser mit einem synchronisierten Konto. Auf Mopiq Pro wechselst du erst, wenn du unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze und 4-Stunden-Audio-Transkription möchtest.',
+        body: 'Starte kostenlos auf iPhone, iPad, Mac, Android und im Browser mit einem synchronisierten Konto. Auf Mopiq Pro wechselst du erst, wenn du unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze und längere Vorlesungs-Audio-Transkriptionen möchtest.',
       },
     ],
     pickMopiq: [
@@ -64,13 +64,13 @@ export const PAGES_BY_BASE_PATH = {
     ],
     steps: [
       { n: '1', title: '.apkg aus Anki exportieren', body: 'Öffne Anki, wähle Datei → Exportieren und speichere deinen Stapel als Anki-Stapelpaket (.apkg) inklusive Medien.' },
-      { n: '2', title: 'In Mopiq importieren (bis 500 MB)', body: 'Lade deine .apkg-Datei auf iPhone, iPad, Mac, Android oder mopiq.app hoch — Bilder, Lückentexte und Bildokklusion bleiben erhalten.' },
+      { n: '2', title: 'In Mopiq importieren', body: 'Lade deine .apkg-Datei auf iPhone, iPad, Mac, Android oder mopiq.app hoch — Bilder, Lückentexte und Bildokklusion bleiben erhalten.' },
       { n: '3', title: 'Überall automatisch weiterlernen', body: 'Wiederhole mit Spaced Repetition, starte KI-Quizze und halte deine Stapel auf allen 5 Plattformen synchron.' },
     ],
     faqs: [
       {
         q: 'Kann ich meine Anki-Stapel (.apkg) in Mopiq importieren?',
-        a: 'Ja. Exportiere deinen Stapel aus Anki als .apkg-Datei (bis zu 500 MB) und importiere ihn in Mopiq auf iOS, Android oder im Web. Bilder, Lückentextkarten und Bildokklusionskarten werden sauber übernommen.',
+        a: 'Ja. Exportiere deinen Stapel aus Anki als .apkg-Datei und importiere ihn in Mopiq auf iOS, Android oder im Web — auch große Stapel. Bilder, Lückentextkarten und Bildokklusionskarten werden sauber übernommen.',
       },
       {
         q: 'Nutzt Mopiq Spaced Repetition genau wie Anki?',
@@ -78,7 +78,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Ist Mopiq auf dem iPhone anders als AnkiMobile kostenlos?',
-        a: 'Ja. Mopiq kann auf iPhone, iPad, Mac, Android und im Web kostenlos heruntergeladen und genutzt werden (bis zu 30 Karten/Tag, 300-Seiten-PDFs, 60 Min. Audio und .apkg-Import). Mopiq Pro hebt die Tageslimits auf.',
+        a: 'Ja. Mopiq kann auf iPhone, iPad, Mac, Android und im Web kostenlos heruntergeladen und genutzt werden (inklusive täglichem Kartenkontingent, umfangreichen PDFs, Vorlesungs-Audio und .apkg-Import). Mopiq Pro hebt die Tageslimits auf.',
       },
       {
         q: 'Für wen bleibt das klassische Anki die bessere Wahl?',
@@ -101,17 +101,17 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'gebaut für echtes Behalten,',
     h1After: 'nicht nur fürs Pauken am Abend davor',
     quickAnswer:
-      'Wähle Mopiq, wenn du echte adaptive Spaced Repetition, KI-Karteikarten aus deinen eigenen PDFs (bis zu 300 Seiten), Folien, Audio und YouTube-Vorlesungen, automatische Bildokklusion und Anki-.apkg-Import auf iPhone, iPad, Mac, Android und im Web willst. Wähle Quizlet, wenn deine oberste Priorität das Durchsuchen von Millionen öffentlicher Lernsets anderer Schüler und Studierender ist.',
+      'Wähle Mopiq, wenn du echte adaptive Spaced Repetition, KI-Karteikarten aus deinen eigenen umfangreichen PDFs, Folien, Audio und YouTube-Vorlesungen, automatische Bildokklusion und Anki-.apkg-Import auf iPhone, iPad, Mac, Android und im Web willst. Wähle Quizlet, wenn deine oberste Priorität das Durchsuchen von Millionen öffentlicher Lernsets anderer Schüler und Studierender ist.',
     competitorName: 'Quizlet',
     tableColumns: ['Funktion', 'Mopiq (Kostenlos / Pro)', 'Quizlet (Kostenlos / Plus)'],
     tableRows: [
       ['Adaptive Spaced Repetition', '✓ Kernfunktion (Nochmal / Schwer / Gut / Leicht)', '— Klassisches Langzeitlernen entfernt; begrenzter Lernmodus'],
-      ['KI aus PDF / Folien / Audio / YouTube', '✓ Alle 9 Quellen (300-S.-PDF, 4 Std. Audio, OCR)', 'Teilweise (Magic Notes aus Text/Dokumenten; strenge Free-Limits)'],
+      ['KI aus PDF / Folien / Audio / YouTube', '✓ Alle 9 Quellen (umfangreiche PDFs, Vorlesungs-Audio, OCR)', 'Teilweise (Magic Notes aus Text/Dokumenten; strenge Free-Limits)'],
       ['Bildokklusion', '✓ Automatisch erkannte Diagramm-Masken', 'Einfache manuelle Diagramm-Sets (Plus)'],
-      ['Anki-(.apkg)-Import', '✓ Bis 500 MB mit Bildern & Lückentext', '— Nicht unterstützt'],
+      ['Anki-(.apkg)-Import', '✓ Große .apkg-Stapel mit Bildern & Lückentext', '— Nicht unterstützt'],
       ['KI-Quizze & Frag-die-KI-Tutor', '✓ Probeprüfungen + Frag die KI auf jeder Karte', 'Übungstests & Q-Chat (Plus)'],
       ['Öffentliche Nutzer-Sets', 'Fertige Stapel in der Apple-App + Link-Teilen', '✓ Größte öffentliche Nutzer-Bibliothek'],
-      ['Werbung & Free-Limits', 'Aufgeräumt, werbefrei · 30 Karten/Tag + 5-Plattform-Sync', 'Werbebasiert · Lern- & Testmodus stark hinter Paywall'],
+      ['Werbung & Free-Limits', 'Aufgeräumt, werbefrei · Kostenlose tägliche Wiederholungen + 5-Plattform-Sync', 'Werbebasiert · Lern- & Testmodus stark hinter Paywall'],
     ],
     highlights: [
       {
@@ -173,19 +173,19 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ Vergleich · Aktualisiert 2026',
     title: 'Mopiq vs. Gizmo (2026): Ruhiger Fokus vs. Herzen-Gamification',
     description:
-      'Vergleiche Mopiq und Gizmo AI: keine Herzen/Leben-Strafen, Anki-.apkg-Import, automatische Bildokklusion, 300-Seiten-PDFs, 4 Std. Vorlesungs-Audio und 5-Plattform-Sync.',
+      'Vergleiche Mopiq und Gizmo AI: keine Herzen/Leben-Strafen, Anki-.apkg-Import, automatische Bildokklusion, umfangreiche PDFs, lange Vorlesungsaufnahmen und 5-Plattform-Sync.',
     h1Before: 'Mopiq vs. Gizmo:',
     h1Highlight: 'ernsthaftes Active Recall',
     h1After: 'ganz ohne Herzen-Sperren',
     quickAnswer:
-      'Wähle Mopiq, wenn du ruhige, ununterbrochene Spaced Repetition ohne „Herzen/Leben“-Strafe bei Fehlern willst — plus Anki-.apkg-Import bis 500 MB, automatisch erkannte Bildokklusion, 300-Seiten-PDFs und native Apps für Mac, iPad, iPhone, Android und Web. Wähle Gizmo, wenn du XP im Duolingo-Stil, Herzen und Multiplayer-Ligen magst.',
+      'Wähle Mopiq, wenn du ruhige, ununterbrochene Spaced Repetition ohne „Herzen/Leben“-Strafe bei Fehlern willst — plus großen Anki-.apkg-Import, automatisch erkannte Bildokklusion, umfangreiche PDFs und native Apps für Mac, iPad, iPhone, Android und Web. Wähle Gizmo, wenn du XP im Duolingo-Stil, Herzen und Multiplayer-Ligen magst.',
     competitorName: 'Gizmo',
     tableColumns: ['Funktion', 'Mopiq (Kostenlos / Pro)', 'Gizmo AI'],
     tableRows: [
       ['Strafen bei falschen Antworten', '✓ Keine — verpasste Karten kommen einfach früher zurück', 'Kostenloser Tarif nutzt Herzen (Leben), die bei Fehlern verfallen'],
-      ['Anki-(.apkg)-Import', '✓ Bis 500 MB (Bilder, Lückentext & Bildokklusion)', '— Nicht auf vollständige .apkg-Migration ausgelegt'],
+      ['Anki-(.apkg)-Import', '✓ Große .apkg-Stapel (Bilder, Lückentext & Bildokklusion)', '— Nicht auf vollständige .apkg-Migration ausgelegt'],
       ['Automatische Bildokklusion', '✓ Automatisch erkannte Masken per Tipp für Diagramme/Anatomie', 'Einfache Bildkarten'],
-      ['KI-Quellen', 'PDF (300 S.), PPT, Word, Audio (4 Std.), YouTube, OCR, Notizen', 'PDF, PPT, YouTube, Notizen'],
+      ['KI-Quellen', 'Umfangreiche PDFs, PPT, Word, Vorlesungs-Audio, YouTube, OCR, Notizen', 'PDF, PPT, YouTube, Notizen'],
       ['Kartentypen', 'Standard, Lückentext, Umgekehrt, Bildokklusion + Quizze', 'Lücken-Übung, Multiple Choice, Merk-Schleife'],
       ['Native Plattformen', 'iPhone, iPad, Mac, Android & Web', 'iOS, Android & Web'],
       ['Gamification-Stil', 'Tagesziele, Lerntimer & Streak-Freezes', 'XP, Herzen, Münzen & Ligen mit Freunden'],
@@ -201,7 +201,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'sky',
         pill: 'Anspruchsvolle Fächer',
         heading: 'Gemacht für dichte Prüfungen, Diagramme und lange Vorlesungen',
-        body: 'Lade 300-Seiten-PDFs hoch, transkribiere mit Pro bis zu 4 Stunden Vorlesungs-Audio, verdecke Anatomie-Diagramme mit automatischer Bildokklusion und importiere 500-MB-Anki-Stapel.',
+        body: 'Lade umfangreiche PDFs hoch, transkribiere mit Pro lange Vorlesungsaufnahmen, verdecke Anatomie-Diagramme mit automatischer Bildokklusion und importiere große Anki-.apkg-Stapel.',
       },
       {
         tone: 'lilac',
@@ -212,7 +212,7 @@ export const PAGES_BY_BASE_PATH = {
     ],
     pickMopiq: [
       'Dich nerven Herzen-/Leben-Systeme in der Prüfungsphase und Fehler sollen smarte Wiederholungen statt Sperren auslösen.',
-      'Du brauchst Anki-.apkg-Import, automatische Bildokklusion oder lange Vorlesungs-Transkription (bis zu 4 Stunden mit Pro).',
+      'Du brauchst Anki-.apkg-Import, automatische Bildokklusion oder längere Vorlesungs-Transkriptionen mit Pro.',
       'Du willst native Apps für iPhone, iPad, Mac, Android und Web mit einem ruhigen, fokussierten Lerntimer.',
     ],
     pickCompetitor: [
@@ -226,7 +226,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Kann Mopiq wie Gizmo PDFs, PowerPoints und YouTube in Karteikarten verwandeln?',
-        a: 'Ja — und zusätzlich Word-Dokumente, Lehrbuchfotos (OCR), Vorlesungs-Audio (bis zu 60 Min. kostenlos / 4 Std. mit Pro), Tabellen und Anki-.apkg-Dateien.',
+        a: 'Ja — und zusätzlich Word-Dokumente, Lehrbuchfotos (OCR), Vorlesungs-Audio (mit erweiterten Transkriptionslimits in Pro), Tabellen und Anki-.apkg-Dateien.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-knowt', '/compare/mopiq-vs-anki', '/pdf-to-flashcards', '/best-flashcard-apps'],
@@ -245,14 +245,14 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'native Spaced Repetition',
     h1After: 'vs. kostenlosen Quizlet-Lernmodus',
     quickAnswer:
-      'Wähle Mopiq, wenn du native Apps für iPhone, iPad, Mac, Android und Web, echte Anki-kompatible Spaced Repetition, .apkg-Import bis 500 MB, automatisch erkannte Bildokklusion und eine werbefreie Oberfläche für anspruchsvolle Prüfungen willst. Wähle Knowt, wenn du einen kostenlosen Quizlet-Learn-Klon mit einer großen Sammlung an AP- und Schul-Lernhilfen suchst.',
+      'Wähle Mopiq, wenn du native Apps für iPhone, iPad, Mac, Android und Web, echte Anki-kompatible Spaced Repetition, großen .apkg-Import, automatisch erkannte Bildokklusion und eine werbefreie Oberfläche für anspruchsvolle Prüfungen willst. Wähle Knowt, wenn du einen kostenlosen Quizlet-Learn-Klon mit einer großen Sammlung an AP- und Schul-Lernhilfen suchst.',
     competitorName: 'Knowt',
     tableColumns: ['Funktion', 'Mopiq (Kostenlos / Pro)', 'Knowt (Free / Plus / Ultra)'],
     tableRows: [
       ['Lern-Engine', 'Spaced Repetition im Anki-Stil (Nochmal/Schwer/Gut/Leicht)', 'Quizlet-Stil: Lernen, Spaced Repetition & Zuordnen'],
-      ['Anki-(.apkg)-Import', '✓ Bis 500 MB (Bilder, Lückentext & Bildokklusion)', 'Einfach / eingeschränkter als der Quizlet-Import'],
+      ['Anki-(.apkg)-Import', '✓ Große .apkg-Stapel (Bilder, Lückentext & Bildokklusion)', 'Einfach / eingeschränkter als der Quizlet-Import'],
       ['Automatische Bildokklusion', '✓ Automatisch erkannte Masken per Tipp', '— Kein zentrales Werkzeug zum Diagramm-Abdecken'],
-      ['KI-Quellen', 'PDF (300 S.), Folien, Word, Audio (4 Std.), YouTube, OCR', 'Notizen, PDFs, Vorlesungen, YouTube (Credit-/Tariflimits)'],
+      ['KI-Quellen', 'Umfangreiche PDFs, Folien, Word, Vorlesungs-Audio, YouTube, OCR', 'Notizen, PDFs, Vorlesungen, YouTube (Credit-/Tariflimits)'],
       ['Native Mac-App', '✓ Nativ für iPhone, iPad, Mac, Android & Web', 'Web, iOS & Android'],
       ['Werbefreies Lernen', '✓ Werbefrei im Free-Tarif & bei Mopiq Pro', 'Werbung im kostenlosen Tarif'],
     ],
@@ -261,7 +261,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'sky',
         pill: 'Für Tiefe gebaut',
         heading: 'Automatische Bildokklusion + voller Anki-.apkg-Import',
-        body: 'Für Uni-, Medizin-, Pflege- und Anatomieprüfungen geht Mopiq weit über einfache Begriff-Definition-Listen hinaus — mit Lückentexten, automatisch maskierten Diagrammen und 500-MB-.apkg-Importen.',
+        body: 'Für Uni-, Medizin-, Pflege- und Anatomieprüfungen geht Mopiq weit über einfache Begriff-Definition-Listen hinaus — mit Lückentexten, automatisch maskierten Diagrammen und großen .apkg-Importen.',
       },
       {
         tone: 'mint',
@@ -292,7 +292,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Wie schlägt sich Mopiq im Vergleich zu Knowt bei Medizin- oder Uni-Prüfungen?',
-        a: 'Mopiq eignet sich deutlich besser für intensives Uni- und Medizinstudium — dank automatisch erkannter Bildokklusion, 500-MB-Anki-.apkg-Import, 300-Seiten-PDF-Erstellung und bis zu 4 Stunden Vorlesungs-Audio mit Pro.',
+        a: 'Mopiq eignet sich deutlich besser für intensives Uni- und Medizinstudium — dank automatisch erkannter Bildokklusion, großem Anki-.apkg-Import, Kartenerstellung aus umfangreichen PDFs und längeren Vorlesungsaufnahmen mit Pro.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-quizlet', '/compare/mopiq-vs-gizmo', '/quizlet-alternatives', '/image-occlusion'],
@@ -317,9 +317,9 @@ export const PAGES_BY_BASE_PATH = {
     tableRows: [
       ['Haupt-Workflow', 'Karten zuerst: Material hochladen → in Sekunden lernen', 'Notizen zuerst: strukturierte Outlines schreiben → Inline-Karten'],
       ['Lernkurve', 'Wenige Minuten — intuitiv auf Handy, Tablet & Desktop', 'Steiler — Portale, Deskriptoren, Slash-Befehle'],
-      ['KI aus PDF / Folien / Audio / YouTube', '✓ Enthalten (300-S.-PDF, 4 Std. Audio mit Pro)', '✓ Verfügbar (erfordert KI-Tarif / Credits)'],
+      ['KI aus PDF / Folien / Audio / YouTube', '✓ Enthalten (umfangreiche PDFs, längere Vorlesungsaufnahmen mit Pro)', '✓ Verfügbar (erfordert KI-Tarif / Credits)'],
       ['Mobiles Erlebnis', 'Native Apps für iOS, iPadOS, macOS & Android', 'Funktionsreich, auf kleinen Smartphone-Screens dichter'],
-      ['Anki-(.apkg)-Import', '✓ Bis 500 MB mit Medien, Lückentext & Okklusion', '✓ Unterstützt'],
+      ['Anki-(.apkg)-Import', '✓ Große .apkg-Stapel mit Medien, Lückentext & Okklusion', '✓ Unterstützt'],
       ['Notizen & PDF-Annotation', 'Fokussiert auf Karteikarten, Quizze & Frag die KI', '✓ Voller bidirektionaler Outliner & PDF-Highlighter'],
       ['Spaced Repetition', 'Adaptives SM-2 + KI-Planung (Pro)', 'SM-2 & FSRS'],
     ],
@@ -378,13 +378,13 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'zwei moderne Anki-Alternativen',
     h1After: 'ehrlich verglichen',
     quickAnswer:
-      'Wähle Mopiq, wenn du umfassendere KI-Erstellung aus 9 Quellen (inklusive 300-Seiten-PDFs, PowerPoint, Word und 4 Stunden Vorlesungs-Audio), integrierte KI-Probeprüfungen, Frag-die-KI-Kartenerklärungen, automatisch erkannte Bildokklusion und native Apps für Mac, iPhone, iPad, Android und Web willst. Wähle Noji, wenn du vor allem den Katalog aus über 50.000 Community-Stapeln durchstöbern möchtest.',
+      'Wähle Mopiq, wenn du umfassendere KI-Erstellung aus 9 Quellen (inklusive umfangreicher PDFs, PowerPoint, Word und langer Vorlesungsaufnahmen), integrierte KI-Probeprüfungen, Frag-die-KI-Kartenerklärungen, automatisch erkannte Bildokklusion und native Apps für Mac, iPhone, iPad, Android und Web willst. Wähle Noji, wenn du vor allem den Katalog aus über 50.000 Community-Stapeln durchstöbern möchtest.',
     competitorName: 'Noji',
     tableColumns: ['Funktion', 'Mopiq (Kostenlos / Pro)', 'Noji (ehemals AnkiPro)'],
     tableRows: [
-      ['KI-Stapelquellen', 'PDF (300 S.), Folien, Word, Audio (4 Std.), YouTube, OCR, Notizen, CSV', 'Notizen, PDFs, Fotos, YouTube'],
+      ['KI-Stapelquellen', 'Umfangreiche PDFs, Folien, Word, Vorlesungs-Audio, YouTube, OCR, Notizen, CSV', 'Notizen, PDFs, Fotos, YouTube'],
       ['KI-Probeprüfungen & KI-Tutor', '✓ Integrierte Quizze + Frag-die-KI-Chat auf jeder Karte', 'Vor allem auf das Kartenumdrehen fokussiert'],
-      ['Anki-(.apkg)-Import', '✓ Bis 500 MB (Bilder, Lückentext & Bildokklusion)', '✓ Unterstützt'],
+      ['Anki-(.apkg)-Import', '✓ Große .apkg-Stapel (Bilder, Lückentext & Bildokklusion)', '✓ Unterstützt'],
       ['Automatische Bildokklusion', '✓ Automatisch erkannte Labels per Tipp + manueller Editor', '✓ Manuelle Bildokklusion'],
       ['Plattformen', 'Nativ für iPhone, iPad, Mac, Android & Web', 'iOS, Android & Web'],
       ['Community-Stapel-Katalog', 'Kuratierte fertige Stapel (Apple-App) + Link-Teilen', '✓ Großer Katalog mit 50.000+ Community-Stapeln'],
@@ -394,7 +394,7 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'lilac',
         pill: 'Mehr KI-Tools',
-        heading: 'Quizze, Frag die KI und 4 Stunden Vorlesungs-Audio inklusive',
+        heading: 'Quizze, Frag die KI und lange Vorlesungsaufnahmen inklusive',
         body: 'Mopiq hört nach dem Erstellen der Karteikarten nicht auf — du kannst dich mit Multiple-Choice-Probeprüfungen testen, dir jede Karte von der KI ganz einfach erklären lassen und lange Vorlesungen transkribieren.',
       },
       {
@@ -411,7 +411,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     pickMopiq: [
-      'Du willst deine eigenen Vorlesungen (PDFs bis 300 Seiten, Folien, Word-Dateien, 4 Std. Audio, YouTube) in Karteikarten und KI-Quizze verwandeln.',
+      'Du willst deine eigenen Vorlesungen (umfangreiche PDFs, Folien, Word-Dateien, Vorlesungs-Audio, YouTube) in Karteikarten und KI-Quizze verwandeln.',
       'Du möchtest Frag-die-KI-Erklärungen direkt in der Lernsitzung und automatische Bildokklusion per Tipp.',
       'Du lernst neben iPhone, iPad, Android und Web auch am Mac.',
     ],
@@ -422,7 +422,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'Kann ich meine Anki-Stapel genauso leicht zu Mopiq umziehen wie zu Noji?',
-        a: 'Ja. Mopiq importiert reguläre .apkg-Pakete bis zu 500 MB — inklusive Bildern, Lückentextkarten, Bildokklusion und Mehrfach-Stapel-Paketen.',
+        a: 'Ja. Mopiq importiert reguläre und große .apkg-Pakete — inklusive Bildern, Lückentextkarten, Bildokklusion und Mehrfach-Stapel-Paketen.',
       },
       {
         q: 'Gibt es für Mopiq eine Mac-App?',
@@ -445,12 +445,12 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'KI aus deinen Unterlagen',
     h1After: 'vs. zertifizierte Experten-Stapel',
     quickAnswer:
-      'Wähle Mopiq, wenn du Karteikarten und KI-Quizze aus deinen eigenen PDFs (bis zu 300 Seiten), Folien, Audioaufnahmen und YouTube-Videos erstellen, Anki-.apkg-Stapel importieren und automatische Bildokklusion in einem großzügigen kostenlosen Tarif nutzen willst. Wähle Brainscape, wenn du gezielt den kuratierten Katalog zertifizierter Prüfungsstapel (MCAT, Bar, Wein/WSET) mit 1–5-Konfidenzbewertung suchst.',
+      'Wähle Mopiq, wenn du Karteikarten und KI-Quizze aus deinen eigenen umfangreichen PDFs, Folien, Audioaufnahmen und YouTube-Videos erstellen, Anki-.apkg-Stapel importieren und automatische Bildokklusion in einem großzügigen kostenlosen Tarif nutzen willst. Wähle Brainscape, wenn du gezielt den kuratierten Katalog zertifizierter Prüfungsstapel (MCAT, Bar, Wein/WSET) mit 1–5-Konfidenzbewertung suchst.',
     competitorName: 'Brainscape',
     tableColumns: ['Funktion', 'Mopiq (Kostenlos / Pro)', 'Brainscape (Free / Pro)'],
     tableRows: [
       ['KI aus PDF / Folien / Audio / YouTube', '✓ Alle 9 Quellen integriert', 'Einfacher KI-Kartenhelfer im Bezahl-Tarif'],
-      ['Anki-(.apkg)-Import', '✓ Bis 500 MB (Medien, Lückentext & Okklusion)', '— Nur CSV-/manueller Import'],
+      ['Anki-(.apkg)-Import', '✓ Große .apkg-Stapel (Medien, Lückentext & Okklusion)', '— Nur CSV-/manueller Import'],
       ['Bildokklusion', '✓ Automatisch erkannte Masken + Editor', '— Nicht unterstützt'],
       ['Kartentypen & Quizze', 'Standard, Lückentext, Umgekehrt, Bildokklusion, KI-Quizze', 'Vorder-/Rückseite-Karteikarten'],
       ['Bewertungsskala', '4-Tasten-System wie Anki (Nochmal, Schwer, Gut, Leicht)', '1–5 Confidence-Based Repetition'],
@@ -473,7 +473,7 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'mint',
         pill: 'Anki-bereit',
-        heading: 'Vollständiger .apkg-Import bis 500 MB',
+        heading: 'Vollständiger Import großer .apkg-Stapel',
         body: 'Du hast bereits Anki-Stapel von Kommilitonen oder höheren Semestern? Importiere sie direkt in Mopiq — inklusive Bildern und Lückentextkarten.',
       },
     ],
@@ -489,7 +489,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'Kann ich wie bei Brainscape Tabellen oder CSV-Stapel in Mopiq importieren?',
-        a: 'Ja. Mopiq importiert CSV-/TSV-Tabellen und eingefügte Listen sowie Anki-.apkg-Dateien bis zu 500 MB.',
+        a: 'Ja. Mopiq importiert CSV-/TSV-Tabellen und eingefügte Listen sowie große Anki-.apkg-Dateien.',
       },
       {
         q: 'Unterstützt Mopiq Bildokklusion und Lückentextkarten?',
@@ -512,10 +512,10 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'Anki-Alternativen',
     h1After: '2026 (ehrlicher Überblick)',
     quickAnswer:
-      'Die beste Anki-Alternative hängt davon ab, warum du Anki verlässt. Mopiq ist die beste Allround-Alternative für Studierende, die KI-Karteikarten aus PDFs/Folien/Audio/YouTube, 500-MB-.apkg-Import, automatische Bildokklusion und kostenlosen 5-Plattform-Sync (iPhone, iPad, Mac, Android, Web) wollen. RemNote überzeugt für Notizen-zuerst-Outliner, Noji für Community-Stapel und Gizmo für spielerische Kurzübungen.',
+      'Die beste Anki-Alternative hängt davon ab, warum du Anki verlässt. Mopiq ist die beste Allround-Alternative für Studierende, die KI-Karteikarten aus PDFs/Folien/Audio/YouTube, großen .apkg-Import, automatische Bildokklusion und kostenlosen 5-Plattform-Sync (iPhone, iPad, Mac, Android, Web) wollen. RemNote überzeugt für Notizen-zuerst-Outliner, Noji für Community-Stapel und Gizmo für spielerische Kurzübungen.',
     tableColumns: ['App', 'Am besten für', '.apkg-Import', 'KI-Stapelerstellung', 'Plattformen & Startpreis'],
     tableRows: [
-      ['Mopiq', 'KI aus PDF/Audio/Folien + moderner 5-Plattform-Sync', '✓ Bis 500 MB', '✓ 9 Quellen + Quizze + Frag die KI', 'iOS, iPad, Mac, Android, Web · Kostenlos / Pro'],
+      ['Mopiq', 'KI aus PDF/Audio/Folien + moderner 5-Plattform-Sync', '✓ Große .apkg-Stapel', '✓ 9 Quellen + Quizze + Frag die KI', 'iOS, iPad, Mac, Android, Web · Kostenlos / Pro'],
       ['RemNote', 'Notizen-zuerst-Outliner + Inline-Karten + FSRS', '✓ Unterstützt', '✓ KI-Tarif / Credits', 'Desktop, Mobil, Web · Kostenlos / Pro + AI'],
       ['Noji (AnkiPro)', 'Schlichte Anki-Oberfläche + großer Community-Katalog', '✓ Unterstützt', '✓ Notizen, PDF, Foto, YouTube', 'iOS, Android, Web · Kostenlos / Abo'],
       ['Gizmo', 'Spielerische Übungen im Duolingo-Stil & XP-Ligen', 'Eingeschränkt', '✓ PDF, PPT, YouTube, Notizen', 'iOS, Android, Web · Kostenlos (Herzen) / Bezahl-Tarif'],
@@ -527,7 +527,7 @@ export const PAGES_BY_BASE_PATH = {
         name: '1. Mopiq — Beste moderne Allround-Anki-Alternative mit integrierter KI',
         tone: 'sky',
         summary:
-          'Mopiq verbindet Anki-kompatible Spaced Repetition und 500-MB-.apkg-Import (mit Bildern, Lückentext und Bildokklusion) mit schneller KI-Erstellung aus 300-Seiten-PDFs, PowerPoint-Folien, Word-Dateien, bis zu 4 Stunden Vorlesungs-Audio, YouTube-Videos und Lehrbuchfotos. Synchronisiert kostenlos auf iPhone, iPad, Mac, Android und im Web.',
+          'Mopiq verbindet Anki-kompatible Spaced Repetition und großen .apkg-Import (mit Bildern, Lückentext und Bildokklusion) mit schneller KI-Erstellung aus umfangreichen PDFs, PowerPoint-Folien, Word-Dateien, langen Vorlesungsaufnahmen, YouTube-Videos und Lehrbuchfotos. Synchronisiert kostenlos auf iPhone, iPad, Mac, Android und im Web.',
         bestFor: 'Medizin-, Pflege-, Jura-, MINT- und Sprachstudierende, die Ankis Behaltensleistung ohne die 2006er-Optik oder manuelles Kartentippen wollen.',
         tradeoff: 'Führt keine Anki-Desktop-Python-Add-ons aus; FSRS steht auf unserer kurzfristigen Roadmap (nutzt heute adaptives SM-2 + KI-Planung mit Pro).',
       },
@@ -559,11 +559,11 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'Welche Anki-Alternative ist auf dem iPhone kostenlos?',
-        a: 'Mopiq ist auf iPhone, iPad, Mac, Android und im Web kostenlos nutzbar (bis zu 30 Karten/Tag, 300-Seiten-PDFs, 60 Min. Audio und .apkg-Import), während das offizielle AnkiMobile 24,99 $ einmalig kostet.',
+        a: 'Mopiq ist auf iPhone, iPad, Mac, Android und im Web kostenlos nutzbar (inklusive täglichem Kartenkontingent, umfangreichen PDFs, Vorlesungs-Audio und .apkg-Import), während das offizielle AnkiMobile 24,99 $ einmalig kostet.',
       },
       {
         q: 'Kann ich meine AnKing- oder Kommilitonen-.apkg-Stapel in eine Anki-Alternative mitnehmen?',
-        a: 'Ja — Mopiq importiert .apkg-Dateien bis zu 500 MB (inklusive Mehrfach-Stapel-Paketen, Bildern, Lückentextkarten und Bildokklusion) direkt auf Mobilgeräten oder im Web.',
+        a: 'Ja — Mopiq importiert große .apkg-Dateien (inklusive Mehrfach-Stapel-Paketen, Bildern, Lückentextkarten und Bildokklusion) direkt auf Mobilgeräten oder im Web.',
       },
       {
         q: 'Wann sollte ich einfach beim Original-Anki bleiben?',
@@ -601,9 +601,9 @@ export const PAGES_BY_BASE_PATH = {
         name: '1. Mopiq — Beste Allround-App für KI-Karteikarten & Spaced Repetition',
         tone: 'sky',
         summary:
-          'Von Grund auf für Active Recall gebaut: Lade PDFs (bis zu 300 Seiten), Folien, Word-Dateien, Vorlesungs-Audio, YouTube oder Lehrbuchfotos hoch und lerne mit Karteikarten, automatischer Bildokklusion, KI-Probeprüfungen, Frag die KI und Spaced Repetition auf allen 5 Plattformen.',
+          'Von Grund auf für Active Recall gebaut: Lade umfangreiche PDFs, Folien, Word-Dateien, Vorlesungs-Audio, YouTube oder Lehrbuchfotos hoch und lerne mit Karteikarten, automatischer Bildokklusion, KI-Probeprüfungen, Frag die KI und Spaced Repetition auf allen 5 Plattformen.',
         bestFor: 'Studierende, die schnelle KI-Stapelerstellung aus ihrem eigenen Lehrplan mit seriösem Langzeitlernen kombinieren möchten.',
-        tradeoff: 'Der kostenlose Tarif begrenzt tägliche Wiederholungen auf 30 Karten/Tag; unbegrenzte Wiederholungen erfordern Mopiq Pro.',
+        tradeoff: 'Der kostenlose Tarif umfasst ein tägliches Kartenkontingent; unbegrenzte Wiederholungen erfordern Mopiq Pro.',
       },
       {
         name: '2. Anki — Am besten für Open-Source-Power-User',
@@ -637,7 +637,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Welche ist die beste KI-Karteikarten-App für PDFs und Vorlesungsfolien?',
-        a: 'Mopiq verarbeitet PDFs bis zu 300 Seiten, PowerPoint-Folien, Word-Dokumente und Vorlesungs-Audio (bis zu 4 Stunden mit Pro) und erstellt Karteikarten, Lückentexte und Quizze strikt aus deinem eigenen Material.',
+        a: 'Mopiq verarbeitet umfangreiche PDFs, PowerPoint-Folien, Word-Dokumente und Vorlesungs-Audio (inklusive längerer Vorlesungsaufnahmen mit Pro) und erstellt Karteikarten, Lückentexte und Quizze strikt aus deinem eigenen Material.',
       },
     ],
     relatedPaths: ['/best-anki-alternatives', '/quizlet-alternatives', '/ai-flashcard-maker', '/pricing'],
@@ -698,7 +698,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Kostet Spaced Repetition bei Mopiq extra?',
-        a: 'Nein. Spaced Repetition ist im kostenlosen Mopiq-Tarif enthalten (bis zu 30 Karten/Tag auf allen 5 Plattformen). Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen und KI-optimierte Planung frei.',
+        a: 'Nein. Spaced Repetition ist im kostenlosen Mopiq-Tarif enthalten (mit kostenlosem täglichem Kartenkontingent auf allen 5 Plattformen). Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen und KI-optimierte Planung frei.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-quizlet', '/compare/mopiq-vs-knowt', '/best-flashcard-apps', '/spaced-repetition'],
@@ -712,12 +712,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '✨ 9 Quellen · 1 Lernbereich',
     title: 'KI-Karteikarten-Generator — Jedes Lernmaterial in Karten verwandeln | Mopiq',
     description:
-      'Erstelle präzise Karteikarten, Lückentexte und Quizze aus PDFs (bis 300 Seiten), Folien, Word-Dateien, Vorlesungs-Audio, YouTube-Videos, Fotos, Notizen und Anki-Stapeln.',
+      'Erstelle präzise Karteikarten, Lückentexte und Quizze aus umfangreichen PDFs, Folien, Word-Dateien, Vorlesungs-Audio, YouTube-Videos, Fotos, Notizen und Anki-Stapeln.',
     h1Before: 'Der',
     h1Highlight: 'KI-Karteikarten-Generator,',
     h1After: 'strikt auf Basis deiner eigenen Unterlagen',
     quickAnswer:
-      'Mopiqs KI-Karteikarten-Generator verwandelt deine eigenen PDFs (bis zu 300 Seiten), PowerPoint-Folien, Word-Dokumente, Vorlesungs-Audio (bis zu 4 Stunden mit Pro), YouTube-Videos, Lehrbuchfotos (OCR), eingefügte Notizen und Tabellen in Standard- und Lückentextkarten sowie KI-Quizze — synchronisiert auf iPhone, iPad, Mac, Android und im Web.',
+      'Mopiqs KI-Karteikarten-Generator verwandelt deine eigenen umfangreichen PDFs, PowerPoint-Folien, Word-Dokumente, Vorlesungs-Audio (inklusive längerer Aufnahmen mit Pro), YouTube-Videos, Lehrbuchfotos (OCR), eingefügte Notizen und Tabellen in Standard- und Lückentextkarten sowie KI-Quizze — synchronisiert auf iPhone, iPad, Mac, Android und im Web.',
     highlights: [
       {
         tone: 'lilac',
@@ -744,8 +744,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Auf allen 5 Plattformen lernen', body: 'Wiederhole sofort mit Spaced Repetition auf iPhone, iPad, Mac, Android oder im Webbrowser.' },
     ],
     limitsSummary: {
-      free: 'Dauerhaft kostenlos (keine Karte nötig): 300-Seiten-PDFs, 60 Min. Vorlesungs-Audio, tägliches KI-Quiz-Kontingent, 30 Karten/Tag wiederholen, 5-Plattform-Sync.',
-      pro: 'Mopiq Pro: Unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze & Frag die KI, 4 Std. Vorlesungs-Audio, KI-optimierte Planung und Duplikatbereinigung.',
+      free: 'Dauerhaft kostenlos (keine Karte nötig): umfangreiche PDFs, Vorlesungs-Audio, tägliches KI-Quiz-Kontingent, kostenlose tägliche Wiederholungen und 5-Plattform-Sync.',
+      pro: 'Mopiq Pro: Unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze & Frag die KI, längere Vorlesungsaufnahmen, KI-optimierte Planung und Duplikatbereinigung.',
     },
     faqs: [
       {
@@ -765,21 +765,21 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'KI-Lerntools',
     breadcrumbName: 'PDF zu Karteikarten',
-    pill: '📄 Bis zu 300 Seiten · Seitenauswahl',
-    title: 'PDF zu Karteikarten mit KI (bis zu 300 Seiten) | Mopiq',
+    pill: '📄 Umfangreiche PDFs · Seitenauswahl',
+    title: 'PDF zu Karteikarten mit KI | Mopiq',
     description:
-      'Verwandle Lehrbuchkapitel, Vorlesungs-PDFs und Fachartikel bis zu 300 Seiten in Spaced-Repetition-Karteikarten und KI-Quizze auf iPhone, iPad, Mac, Android und im Web.',
+      'Verwandle Lehrbuchkapitel, umfangreiche Vorlesungs-PDFs und Fachartikel in Spaced-Repetition-Karteikarten und KI-Quizze auf iPhone, iPad, Mac, Android und im Web.',
     h1Before: 'Verwandle jedes',
     h1Highlight: 'PDF in Karteikarten',
-    h1After: 'in Sekunden (bis zu 300 Seiten)',
+    h1After: 'in Sekunden',
     quickAnswer:
-      'Mopiq wandelt PDFs bis zu 300 Seiten in Standard- und Lückentextkarten sowie KI-Quizze um. Wähle gezielt einzelne Seitenbereiche aus einem Lehrbuch oder Skript, gib Fokushinweise mit und lerne den erstellten Stapel sofort mit adaptiver Spaced Repetition auf iPhone, iPad, Mac, Android und im Web.',
+      'Mopiq wandelt umfangreiche PDFs in Standard- und Lückentextkarten sowie KI-Quizze um. Wähle gezielt einzelne Seitenbereiche aus einem Lehrbuch oder Skript, gib Fokushinweise mit und lerne den erstellten Stapel sofort mit adaptiver Spaced Repetition auf iPhone, iPad, Mac, Android und im Web.',
     highlights: [
       {
         tone: 'lilac',
-        pill: '300-Seiten-Limit',
+        pill: 'Umfangreiche PDFs',
         heading: 'Meistert ganze Lehrbuchkapitel & Vorlesungsskripte',
-        body: 'Verschwende keine Zeit damit, PDFs in winzige 10-Seiten-Häppchen zu zerschneiden. Lade Dateien bis zu 300 Seiten direkt im Web oder in der App hoch.',
+        body: 'Verschwende keine Zeit damit, PDFs in winzige 10-Seiten-Häppchen zu zerschneiden. Lade umfangreiche PDF-Dokumente direkt im Web oder in der App hoch.',
       },
       {
         tone: 'sky',
@@ -795,18 +795,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'PDF hochladen (bis 300 Seiten)', body: 'Ziehe ein Lehrbuchkapitel, Skript oder exportiertes Folien-PDF in die App oder auf mopiq.app.' },
+      { n: '1', title: 'PDF hochladen', body: 'Ziehe ein Lehrbuchkapitel, Skript oder exportiertes Folien-PDF in die App oder auf mopiq.app.' },
       { n: '2', title: 'Seiten & Fokus wählen', body: 'Bestimme die gewünschten Seiten und sage Mopiq optional, worauf der Schwerpunkt liegen soll (z. B. Medikamente, Formeln, Jahreszahlen).' },
       { n: '3', title: 'Wiederholen & sicher sitzen haben', body: 'Lerne deine Karten mit Active Recall, prüfe dich mit KI-Quizzen und synchronisiere auf allen Geräten.' },
     ],
     limitsSummary: {
-      free: 'Der kostenlose Tarif enthält PDF-Uploads bis zu 300 Seiten, 30 Kartenwiederholungen/Tag und 5-Plattform-Sync.',
+      free: 'Der kostenlose Tarif enthält umfangreiche PDF-Uploads, kostenlose tägliche Wiederholungen und 5-Plattform-Sync.',
       pro: 'Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze, Frag-die-KI-Erklärungen und Duplikaterkennung frei.',
     },
     faqs: [
       {
         q: 'Wie groß darf ein PDF sein, das Mopiq in Karteikarten umwandelt?',
-        a: 'Mopiq unterstützt PDFs bis zu 300 Seiten und bietet eine Seitenauswahl, damit du Kapitel für Kapitel oder Thema für Thema gezielt abarbeiten kannst.',
+        a: 'Mopiq unterstützt auch sehr umfangreiche PDFs und bietet eine Seitenauswahl, damit du Kapitel für Kapitel oder Thema für Thema gezielt abarbeiten kannst.',
       },
       {
         q: 'Funktioniert PDF-zu-Karteikarten auch im Web und auf Android, nicht nur auf dem iPhone?',
@@ -814,7 +814,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/powerpoint-to-flashcards', '/notes-to-flashcards', '/ai-quiz-generator', '/use-cases/medical-school'],
-    llmsSummary: 'Wie Mopiq PDFs bis 300 Seiten mit Seitenauswahl in Spaced-Repetition-Karteikarten und Quizze verwandelt.',
+    llmsSummary: 'Wie Mopiq umfangreiche PDFs mit Seitenauswahl in Spaced-Repetition-Karteikarten und Quizze verwandelt.',
   },
   '/powerpoint-to-flashcards': {
     path: '/powerpoint-to-flashcards',
@@ -856,7 +856,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Mit Spaced Repetition festigen', body: 'Bewerte jede Karte mit Nochmal, Schwer, Gut oder Leicht, damit knifflige Themen rechtzeitig vor der Prüfung wiederkommen.' },
     ],
     limitsSummary: {
-      free: 'Der kostenlose Tarif unterstützt Folien-Uploads, 30 Wiederholungen/Tag und Sync über alle 5 Plattformen.',
+      free: 'Der kostenlose Tarif unterstützt Folien-Uploads, ein tägliches Kartenkontingent und Sync über alle 5 Plattformen.',
       pro: 'Mopiq Pro hebt Tageslimits für Wiederholungen und KI-Quizze auf und ergänzt KI-optimierte Planung.',
     },
     faqs: [
@@ -912,7 +912,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Mit Spaced Repetition verankern', body: 'Wiederhole fällige Karten in wenigen Minuten pro Tag, damit das Gesehene am Prüfungstag wirklich abrufbar ist.' },
     ],
     limitsSummary: {
-      free: 'Im kostenlosen Tarif mit 30 Wiederholungen/Tag und 5-Plattform-Sync enthalten.',
+      free: 'Im kostenlosen Tarif mit täglichem Kartenkontingent und 5-Plattform-Sync enthalten.',
       pro: 'Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze und Frag-die-KI-Erklärungen frei.',
     },
     faqs: [
@@ -933,20 +933,20 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'KI-Lerntools',
     breadcrumbName: 'Audio zu Karteikarten',
-    pill: '🎧 60 Min. kostenlos · Bis zu 4 Std. mit Pro',
-    title: 'Vorlesungs-Audio zu Karteikarten mit KI (bis 4 Stunden) | Mopiq',
+    pill: '🎧 Vorlesungs-Audio · Längere Aufnahmen mit Pro',
+    title: 'Vorlesungs-Audio zu Karteikarten mit KI | Mopiq',
     description:
-      'Transkribiere aufgezeichnete Vorlesungen und Sprachnotizen (bis zu 60 Minuten kostenlos, bis zu 4 Stunden mit Mopiq Pro) direkt in Spaced-Repetition-Karteikarten und KI-Quizze.',
+      'Transkribiere aufgezeichnete Vorlesungen und Sprachnotizen — inklusive längerer Vorlesungsaufnahmen mit Mopiq Pro — direkt in Spaced-Repetition-Karteikarten und KI-Quizze.',
     h1Before: 'Verwandle',
     h1Highlight: 'aufgezeichnete Vorlesungen',
     h1After: 'in Karteikarten & Quizze',
     quickAnswer:
-      'Lade Vorlesungs-Audio in Mopiq hoch oder nimm es direkt auf, um bis zu 60 Minuten im kostenlosen Tarif — oder bis zu 4 Stunden mit Mopiq Pro — zu transkribieren und automatisch Spaced-Repetition-Karteikarten sowie KI-Quizze zu erstellen. Nahtlos synchronisiert auf iPhone, iPad, Mac, Android und im Web.',
+      'Lade Vorlesungs-Audio in Mopiq hoch oder nimm es direkt auf, um komplette Vorlesungen zu transkribieren — mit erweiterten Aufnahmelimits in Mopiq Pro — und automatisch Spaced-Repetition-Karteikarten sowie KI-Quizze zu erstellen. Nahtlos synchronisiert auf iPhone, iPad, Mac, Android und im Web.',
     highlights: [
       {
         tone: 'lilac',
         pill: 'Lange Vorlesungen',
-        heading: 'Bis zu 60 Minuten kostenlos, bis zu 4 Stunden mit Mopiq Pro',
+        heading: 'Für kurze Sprachnotizen und lange Vorlesungen mit Mopiq Pro',
         body: 'Gemacht für echte Uni-Vorlesungen, klinische Fallbesprechungen und lange Seminarblöcke — nicht nur für winzige 5-Minuten-Sprachmemos.',
       },
       {
@@ -963,18 +963,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'Vorlesungs-Audio hochladen oder aufnehmen', body: 'Füge eine Vorlesungsaufnahme oder Sprachnotiz direkt in Mopiq hinzu (bis 60 Min. Free / 4 Std. Pro).' },
+      { n: '1', title: 'Vorlesungs-Audio hochladen oder aufnehmen', body: 'Füge eine Vorlesungsaufnahme oder Sprachnotiz direkt in Mopiq hinzu — mit erweiterten Limits für längere Aufnahmen in Pro.' },
       { n: '2', title: 'Transkribieren & Karten erstellen', body: 'Mopiq transkribiert die gesprochene Vorlesung und erstellt klare Karteikarten zu allen prüfbaren Fakten.' },
       { n: '3', title: 'Mit SRS & Quizzen festigen', body: 'Trainiere den Stapel vor der Klausur mit Spaced Repetition und KI-Multiple-Choice-Quizzen.' },
     ],
     limitsSummary: {
-      free: 'Kostenloser Tarif: Vorlesungs-Audio bis zu 60 Minuten pro Datei transkribieren, plus 30 Kartenwiederholungen/Tag.',
-      pro: 'Mopiq Pro: Vorlesungs-Audio bis zu 4 Stunden transkribieren, plus unbegrenzte tägliche Wiederholungen und KI-Quizze.',
+      free: 'Kostenloser Tarif: Vorlesungs-Audio transkribieren, plus kostenlose tägliche Wiederholungen.',
+      pro: 'Mopiq Pro: längere Vorlesungsaufnahmen transkribieren, plus unbegrenzte tägliche Wiederholungen und KI-Quizze.',
     },
     faqs: [
       {
         q: 'Wie lang darf eine Vorlesungsaufnahme für Mopiq sein?',
-        a: 'Kostenlose Konten können Vorlesungs-Audio bis zu 60 Minuten transkribieren. Mopiq Pro erweitert die Transkription auf bis zu 4 Stunden pro Aufnahme.',
+        a: 'Kostenlose Konten decken reguläre Vorlesungs- und Sprachaufnahmen ab. Mopiq Pro erweitert die Transkription deutlich für besonders lange Vorlesungen und Seminarblöcke.',
       },
       {
         q: 'Funktioniert Audio-zu-Karteikarten auch auf Deutsch und anderen Sprachen?',
@@ -982,7 +982,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/powerpoint-to-flashcards', '/youtube-to-flashcards', '/pdf-to-flashcards', '/pricing'],
-    llmsSummary: 'Bis zu 60 Minuten (Free) oder 4 Stunden (Mopiq Pro) Vorlesungs-Audio direkt in Karteikarten und Quizze transkribieren.',
+    llmsSummary: 'Vorlesungs-Audio (inklusive längerer Aufnahmen mit Mopiq Pro) direkt in Karteikarten und Quizze transkribieren.',
   },
   '/notes-to-flashcards': {
     path: '/notes-to-flashcards',
@@ -1024,7 +1024,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Auf jedem Gerät wiederholen', body: 'Alles wird automatisch zwischen iPhone, iPad, Mac, Android und Web synchronisiert.' },
     ],
     limitsSummary: {
-      free: 'Im kostenlosen Tarif mit 30 Wiederholungen/Tag und 5-Plattform-Sync enthalten.',
+      free: 'Im kostenlosen Tarif mit täglichem Kartenkontingent und 5-Plattform-Sync enthalten.',
       pro: 'Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze und Duplikaterkennung frei.',
     },
     faqs: [
@@ -1086,7 +1086,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'Kann ich Quizze direkt aus einem PDF oder Vorlesungsfolien erstellen?',
-        a: 'Ja. Lade ein PDF (bis zu 300 Seiten), eine PowerPoint-Datei, ein Word-Dokument oder eine Audioaufnahme hoch, erstelle den Stapel und starte sofort den KI-Quiz-Modus.',
+        a: 'Ja. Lade ein umfangreiches PDF, eine PowerPoint-Datei, ein Word-Dokument oder eine Audioaufnahme hoch, erstelle den Stapel und starte sofort den KI-Quiz-Modus.',
       },
       {
         q: 'Gibt es KI-Quizze auf iPhone, Android und im Web?',
@@ -1136,7 +1136,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Jede Struktur mit SRS meistern', body: 'Jedes verdeckte Label wird zu einer Spaced-Repetition-Karte, synchronisiert auf allen 5 Plattformen.' },
     ],
     limitsSummary: {
-      free: 'Erstellung von Bildokklusionskarten, .apkg-Import und Lernen sind im kostenlosen Tarif (30 Karten/Tag) enthalten.',
+      free: 'Erstellung von Bildokklusionskarten, .apkg-Import und Lernen sind im kostenlosen Tarif mit täglichem Kartenkontingent enthalten.',
       pro: 'Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen und große Anatomie-.apkg-Importe frei.',
     },
     faqs: [
@@ -1146,7 +1146,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Funktionieren Anki-Bildokklusionskarten nach dem Import einer .apkg-Datei?',
-        a: 'Ja. Mopiq übernimmt Anki-Bildokklusionskarten beim Import von .apkg-Stapeln bis zu 500 MB.',
+        a: 'Ja. Mopiq übernimmt Anki-Bildokklusionskarten beim Import regulärer und großer .apkg-Stapel.',
       },
     ],
     relatedPaths: ['/use-cases/anatomy', '/use-cases/medical-school', '/anki-import', '/compare/mopiq-vs-anki'],
@@ -1192,7 +1192,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Täglich fällige Karten durchgehen', body: 'Kurze tägliche Einheiten halten tausende Fakten über ganze Semester und Staatsexamina hinweg abrufbereit.' },
     ],
     limitsSummary: {
-      free: 'Kostenloser Tarif: bis zu 30 Spaced-Repetition-Wiederholungen/Tag + 1 Streak-Freeze-Slot auf allen 5 Plattformen.',
+      free: 'Kostenloser Tarif: kostenlose tägliche Spaced-Repetition-Wiederholungen + 1 Streak-Freeze-Slot auf allen 5 Plattformen.',
       pro: 'Mopiq Pro: unbegrenzte tägliche Kartenwiederholungen, KI-optimierte Wiederholungsplanung und 2 Streak-Freeze-Slots.',
     },
     faqs: [
@@ -1213,19 +1213,19 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'KI-Lerntools',
     breadcrumbName: 'Anki-(.apkg)-Import',
-    pill: '📦 Bis 500 MB · Bilder, Lückentext & Okklusion',
+    pill: '📦 Große .apkg-Stapel · Bilder, Lückentext & Okklusion',
     title: 'Anki-Stapel (.apkg) in Mopiq importieren — iPhone, Android & Web',
     description:
-      'Importiere Anki-.apkg-Dateien bis zu 500 MB — inklusive Bildern, Audio, Lückentexten, Bildokklusion und Mehrfach-Stapel-Paketen — in Mopiq auf iOS, Android und im Web.',
+      'Importiere große Anki-.apkg-Dateien — inklusive Bildern, Audio, Lückentexten, Bildokklusion und Mehrfach-Stapel-Paketen — in Mopiq auf iOS, Android und im Web.',
     h1Before: 'Importiere deine',
     h1Highlight: 'Anki-Stapel (.apkg)',
     h1After: 'mit Bildern, Lückentext & Okklusion',
     quickAnswer:
-      'Mopiq importiert reguläre Anki-.apkg-Dateien bis zu 500 MB direkt auf iPhone, iPad, Mac, Android und auf mopiq.app. Bilder, Audio, Lückentexte, Bildokklusionsmasken und Mehrfach-Stapel-Pakete werden sauber übernommen — und synchronisieren sofort über alle fünf Plattformen ohne Desktop-Add-ons.',
+      'Mopiq importiert reguläre und große Anki-.apkg-Dateien direkt auf iPhone, iPad, Mac, Android und auf mopiq.app. Bilder, Audio, Lückentexte, Bildokklusionsmasken und Mehrfach-Stapel-Pakete werden sauber übernommen — und synchronisieren sofort über alle fünf Plattformen ohne Desktop-Add-ons.',
     highlights: [
       {
         tone: 'sky',
-        pill: 'Bis zu 500 MB',
+        pill: 'Große Stapel',
         heading: 'Schafft große Medizin- & Sprach-.apkg-Dateien',
         body: 'Importiere medienreiche Stapel und Pakete mit mehreren Unterstapeln ohne kaputte Bilder oder verlorene Formatierung. Mehrfach-Stapel-.apkg-Importe bleiben sauber gegliedert.',
       },
@@ -1248,8 +1248,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Überall automatisch weiterlernen', body: 'Deine importierten Karten synchronisieren sofort über alle 5 Plattformen — ganz ohne manuellen Sync-Button.' },
     ],
     limitsSummary: {
-      free: 'Der kostenlose Tarif unterstützt .apkg-Importe (im Rahmen der Free-Stapel-/Dateilimits) und 30 Kartenwiederholungen/Tag.',
-      pro: 'Mopiq Pro schaltet große .apkg-Importe (bis zu 500 MB), unbegrenzte tägliche Wiederholungen und KI-Duplikatbereinigung frei.',
+      free: 'Der kostenlose Tarif unterstützt .apkg-Importe (im Rahmen der Free-Stapel-/Dateilimits) und ein tägliches Kartenkontingent.',
+      pro: 'Mopiq Pro schaltet große .apkg-Importe, unbegrenzte tägliche Wiederholungen und KI-Duplikatbereinigung frei.',
     },
     faqs: [
       {
@@ -1266,7 +1266,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-anki', '/best-anki-alternatives', '/image-occlusion', '/use-cases/medical-school'],
-    llmsSummary: 'Schritt-für-Schritt-Anleitung zum Import von Anki-(.apkg)-Stapeln bis 500 MB mit Bildern, Lückentext und Bildokklusion in Mopiq.',
+    llmsSummary: 'Schritt-für-Schritt-Anleitung zum Import großer Anki-(.apkg)-Stapel mit Bildern, Lückentext und Bildokklusion in Mopiq.',
   },
   '/use-cases/medical-school': {
     path: '/use-cases/medical-school',
@@ -1276,12 +1276,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '🩺 Medizin · Physikum · Staatsexamen · USMLE',
     title: 'KI-Karteikarten für Medizinstudium, Examen & USMLE | Mopiq',
     description:
-      'Schneller Medizin lernen mit Mopiq: 300-Seiten-Skripte und 4-Stunden-Vorlesungen in Karteikarten verwandeln, Anki-.apkg-Stapel importieren, Anatomie-Diagramme verdecken und auf 5 Plattformen synchronisieren.',
+      'Schneller Medizin lernen mit Mopiq: umfangreiche Skripte und lange Vorlesungsaufnahmen in Karteikarten verwandeln, Anki-.apkg-Stapel importieren, Anatomie-Diagramme verdecken und auf 5 Plattformen synchronisieren.',
     h1Before: 'Gemacht für',
     h1Highlight: 'Medizinstudium,',
     h1After: 'Examen, USMLE & MCAT',
     quickAnswer:
-      'Medizinstudierende nutzen Mopiq, um umfangreiche Vorlesungs-PDFs (bis zu 300 Seiten), PowerPoint-Foliensätze und aufgezeichnete Vorlesungen (bis zu 4 Stunden mit Pro) in Spaced-Repetition-Karteikarten, automatisch erkannte 1-Tipp-Anatomie-Bildokklusion und prüfungsnahe Multiple-Choice-Quizze zu verwandeln — während bestehende Anki-.apkg-Stapel nahtlos auf iPhone, iPad, Mac, Android und im Web mitlaufen.',
+      'Medizinstudierende nutzen Mopiq, um umfangreiche Vorlesungs-PDFs, PowerPoint-Foliensätze und aufgezeichnete Vorlesungen (inklusive längerer Aufnahmen mit Pro) in Spaced-Repetition-Karteikarten, automatisch erkannte 1-Tipp-Anatomie-Bildokklusion und prüfungsnahe Multiple-Choice-Quizze zu verwandeln — während bestehende Anki-.apkg-Stapel nahtlos auf iPhone, iPad, Mac, Android und im Web mitlaufen.',
     highlights: [
       {
         tone: 'peach',
@@ -1293,7 +1293,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'sky',
         pill: 'Anki-kompatibel',
         heading: 'Stapel aus höheren Semestern per .apkg mitnehmen',
-        body: 'Importiere .apkg-Stapel bis 500 MB inklusive Lückentexten, Bildern und Bildokklusion — und entferne doppelte Karten mit Mopiq Pro.',
+        body: 'Importiere große .apkg-Stapel inklusive Lückentexten, Bildern und Bildokklusion — und entferne doppelte Karten mit Mopiq Pro.',
       },
       {
         tone: 'lilac',
@@ -1308,13 +1308,13 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Prüfungstag mit KI-Quizzen simulieren', body: 'Starte Multiple-Choice-Quizze zu schwachen Themenblöcken und kläre Fehler direkt mit Frag die KI.' },
     ],
     limitsSummary: {
-      free: 'Kostenloser Tarif: 30 Karten/Tag, 300-Seiten-PDFs, 60 Min. Audio, Bildokklusion und 5-Plattform-Sync.',
-      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen für intensive Klausurphasen, unbegrenzte KI-Quizze, 4 Std. Audio, 500-MB-.apkg-Importe und Duplikatbereinigung.',
+      free: 'Kostenloser Tarif: tägliches Kartenkontingent, umfangreiche PDFs, Vorlesungs-Audio, Bildokklusion und 5-Plattform-Sync.',
+      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen für intensive Klausurphasen, unbegrenzte KI-Quizze, längere Vorlesungsaufnahmen, große .apkg-Importe und Duplikatbereinigung.',
     },
     faqs: [
       {
         q: 'Kann ich große Medizin-Anki-Stapel in Mopiq importieren?',
-        a: 'Ja. Mopiq importiert .apkg-Pakete bis zu 500 MB und übernimmt Lückentextkarten, Bilder, Audio und Bildokklusionsmasken.',
+        a: 'Ja. Mopiq importiert große .apkg-Pakete und übernimmt Lückentextkarten, Bilder, Audio und Bildokklusionsmasken.',
       },
       {
         q: 'Hilft Mopiq bei Anatomie-Abbildungen und Stoffwechselwegen?',
@@ -1359,13 +1359,13 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'Pflege-Folien oder Lehrbuch-PDFs hochladen', body: 'Lade PDFs (bis zu 300 Seiten) oder PowerPoint-Folien zu Innerer Medizin, Pharmakologie oder Pädiatrie in Mopiq hoch.' },
+      { n: '1', title: 'Pflege-Folien oder Lehrbuch-PDFs hochladen', body: 'Lade umfangreiche PDFs oder PowerPoint-Folien zu Innerer Medizin, Pharmakologie oder Pädiatrie in Mopiq hoch.' },
       { n: '2', title: 'Quizzen & Begründungen verstehen', body: 'Nutze den KI-Quiz-Modus und Frag die KI, um das „Warum“ hinter jeder Pflegemaßnahme zu durchdringen.' },
       { n: '3', title: 'Lernserie ohne Druck halten', body: 'Automatische Streak-Freezes schützen deinen Lernrhythmus in stressigen Praxiswochen.' },
     ],
     limitsSummary: {
-      free: 'Dauerhaft kostenlos: 30 Karten/Tag, 300-Seiten-PDFs, 60 Min. Audio, 1 Streak-Freeze-Slot und 5-Plattform-Sync.',
-      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze, 4 Std. Vorlesungs-Audio und 2 Streak-Freeze-Slots.',
+      free: 'Dauerhaft kostenlos: tägliches Kartenkontingent, umfangreiche PDFs, Vorlesungs-Audio, 1 Streak-Freeze-Slot und 5-Plattform-Sync.',
+      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze, längere Vorlesungsaufnahmen und 2 Streak-Freeze-Slots.',
     },
     faqs: [
       {
@@ -1411,7 +1411,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'mint',
         pill: 'Anki-Anatomie',
         heading: 'Vollständiger .apkg-Bildokklusions-Import',
-        body: 'Du hast bereits Anatomie-.apkg-Stapel von Kommilitonen? Importiere sie sauber bis zu 500 MB.',
+        body: 'Du hast bereits große Anatomie-.apkg-Stapel von Kommilitonen? Importiere sie sauber inklusive aller Masken.',
       },
     ],
     steps: [
@@ -1420,7 +1420,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Gezielt fürs Testat wiederholen', body: 'Nutze täglich Spaced Repetition und am Abend vor dem Präpkurs-Testat den gefilterten Lernmodus.' },
     ],
     limitsSummary: {
-      free: 'Bildokklusion und 30 Wiederholungen/Tag sind auf allen 5 Plattformen kostenlos enthalten.',
+      free: 'Bildokklusion und kostenlose tägliche Wiederholungen sind auf allen 5 Plattformen enthalten.',
       pro: 'Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen vor Testaten und große .apkg-Importe frei.',
     },
     faqs: [
@@ -1476,13 +1476,13 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Frag die KI nach Beispielsätzen & Nuancen', body: 'Unsicher bei einer Redewendung oder Grammatikregel? Tippe auf Frag die KI für wörtliche Übersetzungen, Gebrauchsnuancen und weitere Beispiele.' },
     ],
     limitsSummary: {
-      free: 'Dauerhaft kostenlos: 30 Karten/Tag, umgekehrte & Lückentextkarten, Tabellen- & .apkg-Import sowie 5-Plattform-Sync.',
+      free: 'Dauerhaft kostenlos: tägliches Kartenkontingent, umgekehrte & Lückentextkarten, Tabellen- & .apkg-Import sowie 5-Plattform-Sync.',
       pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze & Frag-die-KI-Nuancenerklärungen sowie 2 Streak-Freezes.',
     },
     faqs: [
       {
         q: 'Kann Mopiq japanische, spanische oder französische Anki-Stapel importieren?',
-        a: 'Ja. Importiere jeden Sprach-.apkg-Stapel bis zu 500 MB — inklusive Audioclips, Bildern und Lückentextkarten.',
+        a: 'Ja. Importiere reguläre und große Sprach-.apkg-Stapel — inklusive Audioclips, Bildern und Lückentextkarten.',
       },
       {
         q: 'Unterstützt Mopiq Sprachausgabe (Text-to-Speech) für Sprachkarten?',
@@ -1500,12 +1500,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ Jurastudium · Staatsexamen · Bar Exam',
     title: 'KI-Karteikarten für Jurastudium, Staatsexamen & Bar Exam | Mopiq',
     description:
-      'Verwandle Falllösungen, Skripte und 300-Seiten-PDFs mit Mopiq in präzise Definitions- und Meinungsstreit-Karteikarten sowie juristische Übungsquizze.',
+      'Verwandle Falllösungen, Skripte und umfangreiche PDFs mit Mopiq in präzise Definitions- und Meinungsstreit-Karteikarten sowie juristische Übungsquizze.',
     h1Before: 'Beherrsche',
     h1Highlight: 'Definitionen & Prüfungsschemata',
     h1After: 'für Klausuren und Examen',
     quickAnswer:
-      'Jurastudierende und Examenskandidaten nutzen Mopiq, um umfangreiche Skripte, Fallbücher (PDFs bis zu 300 Seiten), Word-Zusammenfassungen und Vorlesungsaufnahmen in präzise Definitionskarten, Lückentext-Tatbestandsmerkmale und KI-Multiple-Choice-Quizze zu verwandeln — synchronisiert auf Mac, iPhone, iPad, Android und im Web.',
+      'Jurastudierende und Examenskandidaten nutzen Mopiq, um umfangreiche Skripte, Fallbuch-PDFs, Word-Zusammenfassungen und Vorlesungsaufnahmen in präzise Definitionskarten, Lückentext-Tatbestandsmerkmale und KI-Multiple-Choice-Quizze zu verwandeln — synchronisiert auf Mac, iPhone, iPad, Android und im Web.',
     highlights: [
       {
         tone: 'lilac',
@@ -1527,18 +1527,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'Skript oder Fallbuch-PDF hochladen', body: 'Importiere Word-(.docx)-Skripte, PDFs bis zu 300 Seiten oder aufgezeichnete Vorlesungen.' },
+      { n: '1', title: 'Skript oder Fallbuch-PDF hochladen', body: 'Importiere Word-(.docx)-Skripte, umfangreiche PDFs oder aufgezeichnete Vorlesungen.' },
       { n: '2', title: 'Täglich mit Spaced Repetition wiederholen', body: 'Halte Zivilrecht, Strafrecht und Öffentliches Recht das ganze Semester über präsent statt erst kurz vor dem Examen zu pauken.' },
       { n: '3', title: 'Unter Zeitdruck testen', body: 'Nutze den KI-Quiz-Modus und den integrierten Lerntimer, um deine Abrufgeschwindigkeit zu schärfen.' },
     ],
     limitsSummary: {
-      free: 'Dauerhaft kostenlos: 30 Karten/Tag, 300-Seiten-PDFs, Word-Import, 60 Min. Audio und 5-Plattform-Sync.',
-      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen in der Examensvorbereitung, unbegrenzte KI-Quizze und 4 Std. Vorlesungs-Transkription.',
+      free: 'Dauerhaft kostenlos: tägliches Kartenkontingent, umfangreiche PDFs, Word-Import, Vorlesungs-Audio und 5-Plattform-Sync.',
+      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen in der Examensvorbereitung, unbegrenzte KI-Quizze und längere Vorlesungs-Transkriptionen.',
     },
     faqs: [
       {
         q: 'Kommt Mopiq mit langen juristischen Word-(.docx)-Skripten und PDFs klar?',
-        a: 'Ja. Mopiq verarbeitet Word-Dokumente und PDFs bis zu 300 Seiten mit einer Seitenauswahl, damit du Rechtsgebiet für Rechtsgebiet saubere Stapel aufbaust.',
+        a: 'Ja. Mopiq verarbeitet Word-Dokumente und umfangreiche PDFs mit einer Seitenauswahl, damit du Rechtsgebiet für Rechtsgebiet saubere Stapel aufbaust.',
       },
       {
         q: 'Bleiben meine Lernunterlagen privat?',
@@ -1561,7 +1561,7 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'iPhone, iPad & Mac',
     h1After: '(kostenlos starten, 4,7★)',
     quickAnswer:
-      'Mopiq für Apple-Geräte ist eine native Karteikarten- und Spaced-Repetition-App mit 4,7★ aus über 1.407 US-App-Store-Bewertungen. Kostenlos auf iPhone, iPad und Mac mit KI-Karteikarten aus 9 Quellen, 1-Tipp-Bildokklusion via Apple Vision, .apkg-Import bis 500 MB, fertigen Stapeln mit Pro und sofortigem Sync mit Android und Web.',
+      'Mopiq für Apple-Geräte ist eine native Karteikarten- und Spaced-Repetition-App mit 4,7★ aus über 1.407 US-App-Store-Bewertungen. Kostenlos auf iPhone, iPad und Mac mit KI-Karteikarten aus 9 Quellen, 1-Tipp-Bildokklusion via Apple Vision, großem .apkg-Import, fertigen Stapeln mit Pro und sofortigem Sync mit Android und Web.',
     highlights: [
       {
         tone: 'sky',
@@ -1573,7 +1573,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'lilac',
         pill: 'Kostenloser Download',
         heading: 'Keine 24,99-$-Vorab-Paywall',
-        body: 'Starte kostenlos auf iPhone, iPad und Mac (30 Karten/Tag, 300-Seiten-PDFs, 60 Min. Audio, .apkg-Import). Auf Mopiq Pro kannst du jederzeit upgraden.',
+        body: 'Starte kostenlos auf iPhone, iPad und Mac (tägliches Kartenkontingent, umfangreiche PDFs, Vorlesungs-Audio, .apkg-Import). Auf Mopiq Pro kannst du jederzeit upgraden.',
       },
       {
         tone: 'mint',
@@ -1588,8 +1588,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Auf jedem anderen Gerät weitermachen', body: 'Deine Karten, Serien und dein Lernplan bleiben über Mac, iPad, iPhone, Android und Web synchron.' },
     ],
     limitsSummary: {
-      free: 'Kostenlos auf iPhone, iPad & Mac: 30 Karten/Tag, 300-Seiten-PDFs, 60 Min. Audio, .apkg-Import, 5-Plattform-Sync.',
-      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze, fertige Stapel, 4 Std. Audio und Duplikatbereinigung.',
+      free: 'Kostenlos auf iPhone, iPad & Mac: tägliches Kartenkontingent, umfangreiche PDFs, Vorlesungs-Audio, .apkg-Import, 5-Plattform-Sync.',
+      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze, fertige Stapel, längere Vorlesungsaufnahmen und Duplikatbereinigung.',
     },
     faqs: [
       {
@@ -1644,8 +1644,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Täglich mit Spaced Repetition lernen', body: 'Halte deine Lernserie über Android, Web und Apple-Geräte hinweg am Laufen.' },
     ],
     limitsSummary: {
-      free: 'Kostenlos bei Google Play: 30 Karten/Tag, 300-Seiten-PDFs, 60 Min. Audio und 5-Plattform-Sync.',
-      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze & Frag die KI, 4 Std. Audio-Transkription und 2 Streak-Freezes.',
+      free: 'Kostenlos bei Google Play: tägliches Kartenkontingent, umfangreiche PDFs, Vorlesungs-Audio und 5-Plattform-Sync.',
+      pro: 'Mopiq Pro: unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze & Frag die KI, längere Vorlesungs-Transkriptionen und 2 Streak-Freezes.',
     },
     faqs: [
       {
@@ -1671,7 +1671,7 @@ export const ABOUT_PAGE = {
   h1Before: 'Gebaut, damit dein Lernstoff',
   h1Highlight: 'wirklich hängen bleibt',
   leadText:
-    'Mopiq ist eine KI-Karteikarten- und Spaced-Repetition-App für iPhone, iPad, Mac, Android und das Web (mopiq.app). Mit 4,7★ aus über 1.407 US-App-Store-Bewertungen hilft Mopiq Studierenden dabei, eigene PDFs (bis zu 300 Seiten), PowerPoint-Folien, Word-Dokumente, Vorlesungs-Audio (bis zu 4 Stunden mit Pro), YouTube-Videos, Lehrbuchfotos, Notizen, Tabellen und Anki-(.apkg)-Stapel in Karteikarten, automatisch erkannte Bildokklusionskarten und KI-Quizze zu verwandeln.',
+    'Mopiq ist eine KI-Karteikarten- und Spaced-Repetition-App für iPhone, iPad, Mac, Android und das Web (mopiq.app). Mit 4,7★ aus über 1.407 US-App-Store-Bewertungen hilft Mopiq Studierenden dabei, eigene umfangreiche PDFs, PowerPoint-Folien, Word-Dokumente, Vorlesungs-Audio (inklusive längerer Aufnahmen mit Pro), YouTube-Videos, Lehrbuchfotos, Notizen, Tabellen und Anki-(.apkg)-Stapel in Karteikarten, automatisch erkannte Bildokklusionskarten und KI-Quizze zu verwandeln.',
   whyHeading: '💡 Warum wir Mopiq entwickelt haben',
   whyBody:
     'Spaced Repetition zählt zu den wirkungsvollsten Lernmethoden überhaupt — und doch mussten sich Studierende lange zwischen mächtiger, aber einschüchternder Alt-Software oder verspielten Karteikarten-Apps voller Werbung und Paywalls entscheiden. Mopiq bringt moderne KI-Stapelerstellung, klares natives Design und ernsthaftes Active Recall in einem ruhigen Lernbereich zusammen.',
@@ -1708,7 +1708,7 @@ export const FAQ_PAGE = {
   h1Before: 'Fragen zu Mopiq?',
   h1Highlight: 'Klare Antworten.',
   summaryText:
-    'Mopiq ist auf iPhone, iPad, Mac, Android und im Web kostenlos startklar — inklusive 30 Spaced-Repetition-Karten/Tag, PDFs bis zu 300 Seiten, 60 Minuten Vorlesungs-Audio-Transkription, Anki-(.apkg)-Import und 1 Streak-Freeze. Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze & Frag-die-KI-Erklärungen, KI-optimierte Planung, 4 Stunden Audio-Transkription, Duplikatbereinigung und 2 Streak-Freezes frei.',
+    'Mopiq ist auf iPhone, iPad, Mac, Android und im Web kostenlos startklar — inklusive täglichem Kartenkontingent, umfangreichen PDFs, Vorlesungs-Audio-Transkription, Anki-(.apkg)-Import und 1 Streak-Freeze. Mopiq Pro schaltet unbegrenzte tägliche Wiederholungen, unbegrenzte KI-Quizze & Frag-die-KI-Erklärungen, KI-optimierte Planung, längere Vorlesungs-Audio-Transkriptionen, Duplikatbereinigung und 2 Streak-Freezes frei.',
   productHeading: '📚 Fragen zu Produkt, KI & Lernen',
   billingHeading: '💎 Fragen zu Abrechnung & Mopiq Pro',
   helpHeading: '💬 Du brauchst noch Hilfe?',
@@ -1733,11 +1733,11 @@ export const FAQ_PAGE = {
     },
     {
       q: 'Wird wirklich alles aus meinen eigenen Unterlagen erstellt?',
-      a: 'Ja, genau darum geht es. Lade deine Notizen, Lehrbücher, Folien oder eine aufgezeichnete Vorlesung hoch — jede Karte und jedes Quiz entsteht aus genau dem Stoff, der in deiner Prüfung vorkommt, nicht aus zufälligen Internetinhalten.\n\nMopiq verarbeitet PDFs (bis zu 300 Seiten), Folien, Word-Dokumente, Fotos deiner Notizen oder Lehrbuchseiten, Vorlesungs-Audio, YouTube-Videos, eingefügten Text und Tabellen. Du kannst außerdem bestehende Anki-Stapel importieren oder, wenn du noch kein Material hast, einfach dein Thema beschreiben und loslegen.',
+      a: 'Ja, genau darum geht es. Lade deine Notizen, Lehrbücher, Folien oder eine aufgezeichnete Vorlesung hoch — jede Karte und jedes Quiz entsteht aus genau dem Stoff, der in deiner Prüfung vorkommt, nicht aus zufälligen Internetinhalten.\n\nMopiq verarbeitet umfangreiche PDFs, Folien, Word-Dokumente, Fotos deiner Notizen oder Lehrbuchseiten, Vorlesungs-Audio, YouTube-Videos, eingefügten Text und Tabellen. Du kannst außerdem bestehende Anki-Stapel importieren oder, wenn du noch kein Material hast, einfach dein Thema beschreiben und loslegen.',
     },
     {
       q: 'Kann ich meine Stapel aus Anki importieren?',
-      a: 'Ja. Exportiere einen Stapel aus Anki als .apkg-Datei (bis zu 500 MB) und importiere ihn in Mopiq — in der App oder im Web. Deine Karten werden inklusive Bildern, Lückentexten und Bildokklusion übernommen, sodass du deine vorhandenen Stapel direkt weiterlernen kannst.',
+      a: 'Ja. Exportiere einen Stapel aus Anki als .apkg-Datei und importiere ihn in Mopiq — in der App oder im Web, auch bei großen Stapeln. Deine Karten werden inklusive Bildern, Lückentexten und Bildokklusion übernommen, sodass du deine vorhandenen Stapel direkt weiterlernen kannst.',
     },
     {
       q: 'Kann ich Mopiq für jedes Fach und jede Sprache nutzen?',
@@ -1745,7 +1745,7 @@ export const FAQ_PAGE = {
     },
     {
       q: 'Ist Mopiq kostenlos, und welche Tarife und Limits gibt es?',
-      a: 'Ja, du kannst Mopiq dauerhaft kostenlos nutzen — ganz ohne Kreditkarte. Ein kostenloses Konto umfasst eigene Stapel, Sync über iPhone, iPad, Mac, Android und Web, bis zu 30 Karten pro Tag mit Spaced Repetition, KI-Quizze im Rahmen deines Tageskontingents, PDF-Uploads bis zu 300 Seiten, Vorlesungs-Audio-Transkription bis zu 60 Minuten sowie 1 Streak-Freeze-Slot.\n\nWenn du ohne Tageslimits lernen möchtest, schaltet Mopiq Pro unbegrenzte tägliche Kartenwiederholungen, unbegrenzte KI-Quizfragen, KI-optimierte Wiederholungsplanung, fertige Stapel in der Apple-App, Vorlesungs-Audio-Transkription bis zu 4 Stunden und 2 Streak-Freeze-Slots frei. Pro gibt es als Monats- oder vergünstigtes Jahresabo in deiner Landeswährung im App Store, bei Google Play oder unter mopiq.app/pricing.\n\nAbos verlängern sich automatisch, bis sie gekündigt werden. Du kannst jederzeit vor dem Verlängerungsdatum über den App Store, Google Play oder deinen Paddle-Beleg kündigen — Pro bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv.',
+      a: 'Ja, du kannst Mopiq dauerhaft kostenlos nutzen — ganz ohne Kreditkarte. Ein kostenloses Konto umfasst eigene Stapel, Sync über iPhone, iPad, Mac, Android und Web, ein tägliches Kartenkontingent mit Spaced Repetition, KI-Quizze im Rahmen deines Tageskontingents, umfangreiche PDF-Uploads, Vorlesungs-Audio-Transkription sowie 1 Streak-Freeze-Slot.\n\nWenn du ohne Tageslimits lernen möchtest, schaltet Mopiq Pro unbegrenzte tägliche Kartenwiederholungen, unbegrenzte KI-Quizfragen, KI-optimierte Wiederholungsplanung, fertige Stapel in der Apple-App, erweiterte Transkription für längere Vorlesungsaufnahmen und 2 Streak-Freeze-Slots frei. Pro gibt es als Monats- oder vergünstigtes Jahresabo in deiner Landeswährung im App Store, bei Google Play oder unter mopiq.app/pricing.\n\nAbos verlängern sich automatisch, bis sie gekündigt werden. Du kannst jederzeit vor dem Verlängerungsdatum über den App Store, Google Play oder deinen Paddle-Beleg kündigen — Pro bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv.',
     },
     {
       q: 'Warum ist Mopiq so erschwinglich?',

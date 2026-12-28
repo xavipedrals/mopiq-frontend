@@ -42,6 +42,7 @@ const MIME_TYPES = {
   '.mp4': 'video/mp4',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 function buildSitemapXml() {
@@ -98,9 +99,9 @@ function buildLlmsTxt() {
     `- Platforms: iPhone, iPad, Mac, Android, and Web (${SITE_URL})`,
     `- App Store: ${APP_STORE_URL} (${APP_RATING.value}/5 across ${APP_RATING.count}+ US ratings)`,
     `- Google Play: ${GOOGLE_PLAY_URL}`,
-    '- Free Plan: Forever free, no card required — create decks, sync across all 5 platforms, study up to 30 cards/day with adaptive spaced repetition, try AI quizzes, upload PDFs up to 300 pages, transcribe lecture audio up to 60 minutes, import Anki (.apkg) decks, and hold 1 streak freeze slot.',
-    `- Paid Plan (${PLAN_NAME}): Unlimited daily flashcard reviews, unlimited AI quiz questions and explanations, AI-optimised review scheduling, ready-to-study premade decks in the Apple app, lecture audio transcription up to 4 hours, larger Anki (.apkg) imports up to 500 MB, and 2 streak freeze slots.`,
-    '- Supported AI sources: PDF (up to 300 pages), PowerPoint/slides, Word docs, lecture audio, YouTube videos, photos/OCR, pasted notes, spreadsheets, and Anki (.apkg) files.',
+    '- Free Plan: Forever free, no card required — create decks, sync across all 5 platforms, study with adaptive spaced repetition within the daily free allowance, try AI quizzes, upload PDFs, transcribe lecture audio, import Anki (.apkg) decks, and hold 1 streak freeze slot.',
+    `- Paid Plan (${PLAN_NAME}): Unlimited daily flashcard reviews, unlimited AI quiz questions and explanations, AI-optimised review scheduling, ready-to-study premade decks in the Apple app, extended lecture audio transcription, larger Anki (.apkg) imports, and 2 streak freeze slots.`,
+    '- Supported AI sources: PDF, PowerPoint/slides, Word docs, lecture audio, YouTube videos, photos/OCR, pasted notes, spreadsheets, and Anki (.apkg) files.',
     `- Localized Guide & Comparison Pages: Available in ${localeSummary} (linked via hreflang and top language selector).`,
     `- Localized Help Center (/support): Available in all 14 Mopiq web languages — ${supportLocaleSummary}.`,
     '',

@@ -16,42 +16,42 @@ export const COMPARISON_PAGES = [
     pill: '⚖️ Comparison · Updated 2026',
     title: 'Mopiq vs Anki (2026): Which Flashcard App Is Better for You?',
     description:
-      'Honest comparison of Mopiq and Anki: AI flashcards from PDFs/slides/audio/YouTube, .apkg import up to 500 MB, auto image occlusion, spaced repetition, platforms, and pricing.',
+      'Honest comparison of Mopiq and Anki: AI flashcards from PDFs/slides/audio/YouTube, .apkg import, auto image occlusion, spaced repetition, platforms, and pricing.',
     h1Before: 'Mopiq vs Anki:',
     h1Highlight: 'which flashcard app',
     h1After: 'fits your workflow?',
     quickAnswer:
-      'Choose Mopiq if you want AI flashcards from PDFs (up to 300 pages), slides, lecture audio, and YouTube, auto-detected image occlusion, AI quizzes, and free sync across iPhone, iPad, Mac, Android, and web—while keeping full .apkg Anki deck import. Choose Anki if you want free open-source desktop/Android software, FSRS scheduling today, and thousands of community add-ons.',
+      'Choose Mopiq if you want AI flashcards from PDFs, slides, lecture audio, and YouTube, auto-detected image occlusion, AI quizzes, and free sync across iPhone, iPad, Mac, Android, and web—while keeping full .apkg Anki deck import. Choose Anki if you want free open-source desktop/Android software, FSRS scheduling today, and thousands of community add-ons.',
     competitorName: 'Anki',
     tableColumns: ['Feature', 'Mopiq (Free / Pro)', 'Anki (Desktop / Mobile)'],
     tableRows: [
       ['Platforms & Cloud Sync', 'iPhone, iPad, Mac, Android & Web (Free sync)', 'Desktop & Android Free · iOS $24.99 upfront'],
-      ['AI Flashcards from PDF / Slides / Audio / YouTube', '✓ Built-in (300p PDF, PPT, Word, 4h audio, OCR)', '— Manual or third-party add-ons'],
-      ['Anki (.apkg) Compatibility', '✓ Import up to 500 MB (images, cloze & IO)', '✓ Native format + export'],
+      ['AI Flashcards from PDF / Slides / Audio / YouTube', '✓ Built-in (PDF, PPT, Word, audio, OCR)', '— Manual or third-party add-ons'],
+      ['Anki (.apkg) Compatibility', '✓ Full .apkg import (images, cloze & IO)', '✓ Native format + export'],
       ['Image Occlusion', '✓ 1-tap auto-detected labels + manual editor', '✓ Built-in manual masks & add-ons'],
       ['AI Quizzes & Tutor', '✓ Multiple-choice quizzes + Ask AI on any card', '— Not built in'],
       ['Spaced Repetition', 'Adaptive SM-2 + AI-optimised scheduling (Pro)', 'SM-2 & FSRS built in'],
       ['Setup & Design', 'Modern native UI, ready in seconds', 'Power-user UI; steepest learning curve'],
-      ['Pricing', 'Free forever (30 cards/day) · Optional Mopiq Pro', 'Free Desktop/Android · $24.99 one-time iOS'],
+      ['Pricing', 'Free forever (daily card allowance) · Optional Mopiq Pro', 'Free Desktop/Android · $24.99 one-time iOS'],
     ],
     highlights: [
       {
         tone: 'lilac',
         pill: 'Zero friction',
         heading: 'Bring your existing Anki decks with you',
-        body: 'Export any deck from Anki as an .apkg file (up to 500 MB) and import it on mobile or web. Mopiq preserves your images, cloze deletions, and image occlusion cards so you never start from scratch.',
+        body: 'Export any deck from Anki as an .apkg file and import it on mobile or web. Mopiq preserves your images, cloze deletions, and image occlusion cards so you never start from scratch.',
       },
       {
         tone: 'sky',
         pill: 'Built-in AI',
         heading: 'Skip hours of manual card typing',
-        body: 'Upload a 300-page PDF, PowerPoint deck, Word doc, textbook photo, YouTube lecture, or recorded audio—Mopiq turns your exact course material into basic, cloze, and quiz cards in seconds.',
+        body: 'Upload a textbook PDF, PowerPoint deck, Word doc, textbook photo, YouTube lecture, or recorded audio—Mopiq turns your exact course material into basic, cloze, and quiz cards in seconds.',
       },
       {
         tone: 'mint',
         pill: '5 platforms',
         heading: 'No $24.99 iPhone paywall to get started',
-        body: 'Start free across iPhone, iPad, Mac, Android, and browser with one synced account. Upgrade to Mopiq Pro only when you want unlimited daily reviews, unlimited AI quizzes, and 4-hour audio transcription.',
+        body: 'Start free across iPhone, iPad, Mac, Android, and browser with one synced account. Upgrade to Mopiq Pro only when you want unlimited daily reviews, unlimited AI quizzes, and extended lecture audio transcription.',
       },
     ],
     pickMopiq: [
@@ -67,13 +67,13 @@ export const COMPARISON_PAGES = [
     ],
     steps: [
       { n: '1', title: 'Export .apkg from Anki', body: 'Open Anki, choose File → Export, and save your deck as an Anki Deck Package (.apkg) with media included.' },
-      { n: '2', title: 'Import into Mopiq (up to 500 MB)', body: 'Upload your .apkg on iPhone, iPad, Mac, Android, or mopiq.app—images, cloze cards, and image occlusion come across intact.' },
+      { n: '2', title: 'Import into Mopiq', body: 'Upload your .apkg on iPhone, iPad, Mac, Android, or mopiq.app—images, cloze cards, and image occlusion come across intact.' },
       { n: '3', title: 'Study everywhere automatically', body: 'Review with spaced repetition, run AI quizzes, and keep your decks synced across all 5 platforms.' },
     ],
     faqs: [
       {
         q: 'Can I import my Anki (.apkg) decks into Mopiq?',
-        a: 'Yes. Export your deck from Anki as an .apkg file (up to 500 MB) and import it into Mopiq on iOS, Android, or the web. Images, cloze cards, and image occlusion cards transfer across cleanly.',
+        a: 'Yes. Export your deck from Anki as an .apkg file and import it into Mopiq on iOS, Android, or the web. Images, cloze cards, and image occlusion cards transfer across cleanly.',
       },
       {
         q: 'Does Mopiq use spaced repetition like Anki?',
@@ -81,7 +81,7 @@ export const COMPARISON_PAGES = [
       },
       {
         q: 'Is Mopiq free on iPhone unlike AnkiMobile?',
-        a: 'Yes. Mopiq is free to download and use on iPhone, iPad, Mac, Android, and web (up to 30 cards/day, 300-page PDFs, 60-min audio, and .apkg import). Mopiq Pro removes daily caps.',
+        a: 'Yes. Mopiq is free to download and use on iPhone, iPad, Mac, Android, and web (including a daily card allowance, PDF uploads, lecture audio, and .apkg import). Mopiq Pro removes daily caps.',
       },
       {
         q: 'Who should stick with classic Anki?',
@@ -104,17 +104,17 @@ export const COMPARISON_PAGES = [
     h1Highlight: 'built for real retention,',
     h1After: 'not just night-before cramming',
     quickAnswer:
-      'Choose Mopiq if you want true adaptive spaced repetition, AI flashcards built from your own PDFs (up to 300 pages), slides, audio, and YouTube lectures, auto image occlusion, and Anki .apkg import across iPhone, iPad, Mac, Android, and web. Choose Quizlet if your #1 priority is searching millions of public student-made study sets.',
+      'Choose Mopiq if you want true adaptive spaced repetition, AI flashcards built from your own PDFs, slides, audio, and YouTube lectures, auto image occlusion, and Anki .apkg import across iPhone, iPad, Mac, Android, and web. Choose Quizlet if your #1 priority is searching millions of public student-made study sets.',
     competitorName: 'Quizlet',
     tableColumns: ['Feature', 'Mopiq (Free / Pro)', 'Quizlet (Free / Plus)'],
     tableRows: [
       ['Adaptive Spaced Repetition', '✓ Core engine (Again / Hard / Good / Easy)', '— Removed classic Long-Term Learning; limited Learn mode'],
-      ['AI from PDF / Slides / Audio / YouTube', '✓ All 9 sources (300p PDF, 4h audio, OCR)', 'Partial (Magic Notes from text/docs; strict free caps)'],
+      ['AI from PDF / Slides / Audio / YouTube', '✓ All 9 sources (PDF, slides, Word, audio, OCR)', 'Partial (Magic Notes from text/docs; strict free caps)'],
       ['Image Occlusion', '✓ Auto-detected diagram masks', 'Basic manual diagram sets (Plus)'],
-      ['Anki (.apkg) Import', '✓ Up to 500 MB with images & cloze', '— Not supported'],
+      ['Anki (.apkg) Import', '✓ Full .apkg import with images & cloze', '— Not supported'],
       ['AI Quizzes & Ask AI Tutor', '✓ Mock exams + Ask AI on any card', 'Practice tests & Q-Chat (Plus)'],
       ['Public User-Made Sets', 'Premade decks in Apple app + link sharing', '✓ Largest public user library'],
-      ['Free Plan Ads & Limits', 'Clean, ad-free · 30 cards/day + full 5-platform sync', 'Ad-supported · Learn & Test modes heavily paywalled'],
+      ['Free Plan Ads & Limits', 'Clean, ad-free · Daily card allowance + full 5-platform sync', 'Ad-supported · Learn & Test modes heavily paywalled'],
     ],
     highlights: [
       {
@@ -176,19 +176,19 @@ export const COMPARISON_PAGES = [
     pill: '⚖️ Comparison · Updated 2026',
     title: 'Mopiq vs Gizmo (2026): Calm Focus vs Gamified Hearts',
     description:
-      'Compare Mopiq and Gizmo AI: no hearts/lives penalties, Anki .apkg import, auto image occlusion, 300-page PDFs, 4-hour lecture audio, and 5-platform sync.',
+      'Compare Mopiq and Gizmo AI: no hearts/lives penalties, Anki .apkg import, auto image occlusion, large PDFs, lecture audio, and 5-platform sync.',
     h1Before: 'Mopiq vs Gizmo:',
     h1Highlight: 'serious active recall',
     h1After: 'with zero heart-system lockouts',
     quickAnswer:
-      'Choose Mopiq if you want calm, uninterrupted spaced repetition with no “hearts/lives” penalty when you miss a question, plus Anki .apkg import up to 500 MB, auto-detected image occlusion, 300-page PDFs, and native Mac/iPad/iPhone/Android/web apps. Choose Gizmo if you want Duolingo-style XP, hearts, and multiplayer leagues.',
+      'Choose Mopiq if you want calm, uninterrupted spaced repetition with no “hearts/lives” penalty when you miss a question, plus Anki .apkg import, auto-detected image occlusion, PDF uploads, and native Mac/iPad/iPhone/Android/web apps. Choose Gizmo if you want Duolingo-style XP, hearts, and multiplayer leagues.',
     competitorName: 'Gizmo',
     tableColumns: ['Feature', 'Mopiq (Free / Pro)', 'Gizmo AI'],
     tableRows: [
       ['Wrong-Answer Penalties', '✓ None — missed cards simply come back sooner', 'Free plan uses Hearts (lives) that deplete on mistakes'],
-      ['Anki (.apkg) Import', '✓ Up to 500 MB (images, cloze & image occlusion)', '— Not focused on full .apkg deck migration'],
+      ['Anki (.apkg) Import', '✓ Full .apkg import (images, cloze & image occlusion)', '— Not focused on full .apkg deck migration'],
       ['Auto Image Occlusion', '✓ 1-tap auto-detected masks for diagrams/anatomy', 'Basic image cards'],
-      ['AI Sources', 'PDF (300p), PPT, Word, Audio (4h), YouTube, OCR, Notes', 'PDF, PPT, YouTube, Notes'],
+      ['AI Sources', 'PDF, PPT, Word, Audio, YouTube, OCR, Notes', 'PDF, PPT, YouTube, Notes'],
       ['Card Types', 'Basic, Cloze, Reversed, Image Occlusion + Quizzes', 'Fill-in-blank, MCQ, Memorise loop'],
       ['Native Platforms', 'iPhone, iPad, Mac, Android & Web', 'iOS, Android & Web'],
       ['Gamification Style', 'Daily goals, study timer & streak freezes', 'XP, Hearts, coins & social leagues'],
@@ -204,7 +204,7 @@ export const COMPARISON_PAGES = [
         tone: 'sky',
         pill: 'Deep subjects',
         heading: 'Built for dense exams, diagrams, and long lectures',
-        body: 'Upload 300-page PDFs, transcribe up to 4 hours of lecture audio on Pro, mask anatomy diagrams with auto image occlusion, and bring in 500 MB Anki decks.',
+        body: 'Upload textbook PDFs, transcribe long lecture audio on Pro, mask anatomy diagrams with auto image occlusion, and bring in large Anki decks.',
       },
       {
         tone: 'lilac',
@@ -215,7 +215,7 @@ export const COMPARISON_PAGES = [
     ],
     pickMopiq: [
       'You find heart/life systems frustrating during exam prep and want mistakes to trigger smart review instead of lockouts.',
-      'You need Anki .apkg import, auto image occlusion, or long lecture audio transcription (up to 4 hours on Pro).',
+      'You need Anki .apkg import, auto image occlusion, or long lecture audio transcription.',
       'You want native iPhone, iPad, Mac, Android, and web apps with a calm, focused study timer.',
     ],
     pickCompetitor: [
@@ -229,7 +229,7 @@ export const COMPARISON_PAGES = [
       },
       {
         q: 'Can Mopiq turn PDFs, PowerPoints, and YouTube into flashcards like Gizmo?',
-        a: 'Yes—plus Word docs, textbook photos (OCR), lecture audio (up to 60 min Free / 4 hr Pro), spreadsheets, and Anki .apkg files.',
+        a: 'Yes—plus Word docs, textbook photos (OCR), lecture audio, spreadsheets, and Anki .apkg files.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-knowt', '/compare/mopiq-vs-anki', '/pdf-to-flashcards', '/best-flashcard-apps'],
@@ -248,14 +248,14 @@ export const COMPARISON_PAGES = [
     h1Highlight: 'native spaced repetition',
     h1After: 'vs free Quizlet-style learn mode',
     quickAnswer:
-      'Choose Mopiq if you want native apps across iPhone, iPad, Mac, Android, and web, true Anki-compatible spaced repetition, .apkg import up to 500 MB, auto-detected image occlusion, and an ad-free UI built for heavy exam prep. Choose Knowt if you want a free Quizlet Learn clone with a large library of AP and high-school study guides.',
+      'Choose Mopiq if you want native apps across iPhone, iPad, Mac, Android, and web, true Anki-compatible spaced repetition, full .apkg import, auto-detected image occlusion, and an ad-free UI built for heavy exam prep. Choose Knowt if you want a free Quizlet Learn clone with a large library of AP and high-school study guides.',
     competitorName: 'Knowt',
     tableColumns: ['Feature', 'Mopiq (Free / Pro)', 'Knowt (Free / Plus / Ultra)'],
     tableRows: [
       ['Core Study Engine', 'Anki-style spaced repetition (Again/Hard/Good/Easy)', 'Quizlet-style Learn, Spaced Repetition & Match'],
-      ['Anki (.apkg) Import', '✓ Up to 500 MB (images, cloze & image occlusion)', 'Basic / limited compared to Quizlet import'],
+      ['Anki (.apkg) Import', '✓ Full .apkg import (images, cloze & image occlusion)', 'Basic / limited compared to Quizlet import'],
       ['Auto Image Occlusion', '✓ 1-tap auto-detected masks', '— Not a core diagram-masking tool'],
-      ['AI Sources', 'PDF (300p), Slides, Word, Audio (4h), YouTube, OCR', 'Notes, PDFs, Lectures, YouTube (credit/tier limits)'],
+      ['AI Sources', 'PDF, Slides, Word, Audio, YouTube, OCR', 'Notes, PDFs, Lectures, YouTube (credit/tier limits)'],
       ['Native Mac App', '✓ Native iPhone, iPad, Mac, Android & Web', 'Web, iOS & Android'],
       ['Ad-Free Experience', '✓ Ad-free on Free & Mopiq Pro', 'Ads on Free tier'],
     ],
@@ -264,7 +264,7 @@ export const COMPARISON_PAGES = [
         tone: 'sky',
         pill: 'Built for depth',
         heading: 'Auto image occlusion + full Anki .apkg import',
-        body: 'For university, medical, nursing, and anatomy exams, Mopiq goes beyond term-definition lists with cloze deletions, auto-masked diagrams, and 500 MB .apkg imports.',
+        body: 'For university, medical, nursing, and anatomy exams, Mopiq goes beyond term-definition lists with cloze deletions, auto-masked diagrams, and full .apkg imports.',
       },
       {
         tone: 'mint',
@@ -295,7 +295,7 @@ export const COMPARISON_PAGES = [
       },
       {
         q: 'How does Mopiq compare to Knowt for medical or university exams?',
-        a: 'Mopiq is better suited to heavy university and medical study thanks to auto-detected image occlusion, 500 MB Anki .apkg import, 300-page PDF generation, and 4-hour lecture audio transcription on Pro.',
+        a: 'Mopiq is better suited to heavy university and medical study thanks to auto-detected image occlusion, large Anki .apkg imports, PDF generation, and extended lecture audio transcription on Pro.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-quizlet', '/compare/mopiq-vs-gizmo', '/quizlet-alternatives', '/image-occlusion'],
@@ -320,9 +320,9 @@ export const COMPARISON_PAGES = [
     tableRows: [
       ['Primary Workflow', 'Cards-first: upload material → study in seconds', 'Notes-first: write structured outlines → inline cards'],
       ['Learning Curve', 'Minutes — intuitive on phone, tablet & desktop', 'Steeper — portals, descriptors, slash commands'],
-      ['AI from PDF / Slides / Audio / YouTube', '✓ Included (300p PDF, 4h audio on Pro)', '✓ Available (requires AI tier / credits)'],
+      ['AI from PDF / Slides / Audio / YouTube', '✓ Included (PDF, slides, Word, audio, YouTube, OCR)', '✓ Available (requires AI tier / credits)'],
       ['Mobile Experience', 'Native iOS, iPadOS, macOS & Android apps', 'Feature-rich, denser on small phone screens'],
-      ['Anki (.apkg) Import', '✓ Up to 500 MB with media, cloze & IO', '✓ Supported'],
+      ['Anki (.apkg) Import', '✓ Full .apkg import with media, cloze & IO', '✓ Supported'],
       ['Note-Taking & PDF Annotation', 'Focused on flashcards, quizzes & Ask AI', '✓ Full bidirectional outliner & PDF highlighter'],
       ['Spaced Repetition', 'Adaptive SM-2 + AI scheduling (Pro)', 'SM-2 & FSRS'],
     ],
@@ -381,13 +381,13 @@ export const COMPARISON_PAGES = [
     h1Highlight: 'two modern Anki alternatives,',
     h1After: 'compared honestly',
     quickAnswer:
-      'Choose Mopiq if you want deeper AI creation from 9 sources (including 300-page PDFs, PowerPoint, Word, and 4-hour lecture audio), built-in AI mock quizzes, Ask AI card explanations, auto-detected image occlusion, and native Mac + iPhone + iPad + Android + web apps. Choose Noji if you primarily want to browse its 50,000+ community shared decks.',
+      'Choose Mopiq if you want deeper AI creation from 9 sources (including PDFs, PowerPoint, Word, and lecture audio), built-in AI mock quizzes, Ask AI card explanations, auto-detected image occlusion, and native Mac + iPhone + iPad + Android + web apps. Choose Noji if you primarily want to browse its 50,000+ community shared decks.',
     competitorName: 'Noji',
     tableColumns: ['Feature', 'Mopiq (Free / Pro)', 'Noji (formerly AnkiPro)'],
     tableRows: [
-      ['AI Deck Sources', 'PDF (300p), Slides, Word, Audio (4h), YouTube, OCR, Notes, CSV', 'Notes, PDFs, Photos, YouTube'],
+      ['AI Deck Sources', 'PDF, Slides, Word, Audio, YouTube, OCR, Notes, CSV', 'Notes, PDFs, Photos, YouTube'],
       ['AI Mock Quizzes & Ask AI Tutor', '✓ Built-in quizzes + Ask AI chat on any card', 'Focused primarily on card flipping'],
-      ['Anki (.apkg) Import', '✓ Up to 500 MB (images, cloze & image occlusion)', '✓ Supported'],
+      ['Anki (.apkg) Import', '✓ Full .apkg import (images, cloze & image occlusion)', '✓ Supported'],
       ['Auto Image Occlusion', '✓ 1-tap auto-detected labels + manual editor', '✓ Manual image occlusion'],
       ['Platforms', 'Native iPhone, iPad, Mac, Android & Web', 'iOS, Android & Web'],
       ['Community Deck Catalog', 'Curated premade decks (Apple app) + link sharing', '✓ Large 50,000+ community deck catalog'],
@@ -397,7 +397,7 @@ export const COMPARISON_PAGES = [
       {
         tone: 'lilac',
         pill: 'More AI tools',
-        heading: 'Quizzes, Ask AI, and 4-hour lecture audio included',
+        heading: 'Quizzes, Ask AI, and extended lecture audio included',
         body: 'Mopiq doesn’t stop at generating flashcards—it lets you quiz yourself with multiple-choice mock exams, ask an AI tutor to explain any card like you’re 5, and transcribe long lectures.',
       },
       {
@@ -414,7 +414,7 @@ export const COMPARISON_PAGES = [
       },
     ],
     pickMopiq: [
-      'You want to turn your own lectures (PDFs up to 300 pages, slides, Word docs, 4-hour audio, YouTube) into both flashcards and AI quizzes.',
+      'You want to turn your own lectures (PDFs, slides, Word docs, lecture audio, YouTube) into both flashcards and AI quizzes.',
       'You want Ask AI explanations directly inside your study session and 1-tap auto image occlusion.',
       'You study on Mac as well as iPhone, iPad, Android, and web.',
     ],
@@ -425,7 +425,7 @@ export const COMPARISON_PAGES = [
     faqs: [
       {
         q: 'Can I move my Anki decks to Mopiq as easily as Noji?',
-        a: 'Yes. Mopiq imports standard .apkg packages up to 500 MB—including images, cloze cards, image occlusion, and multi-deck packages.',
+        a: 'Yes. Mopiq imports standard .apkg packages—including images, cloze cards, image occlusion, and multi-deck packages.',
       },
       {
         q: 'Does Mopiq have a Mac app?',
@@ -448,12 +448,12 @@ export const COMPARISON_PAGES = [
     h1Highlight: 'AI from your materials',
     h1After: 'vs expert-certified decks',
     quickAnswer:
-      'Choose Mopiq if you want to build flashcards and AI quizzes from your own PDFs (up to 300 pages), slides, audio, and YouTube videos, import Anki .apkg decks, and use auto image occlusion on a generous free plan. Choose Brainscape if you want its curated library of certified exam decks (MCAT, Bar, Wine/WSET) with 1–5 confidence ratings.',
+      'Choose Mopiq if you want to build flashcards and AI quizzes from your own PDFs, slides, audio, and YouTube videos, import Anki .apkg decks, and use auto image occlusion on a generous free plan. Choose Brainscape if you want its curated library of certified exam decks (MCAT, Bar, Wine/WSET) with 1–5 confidence ratings.',
     competitorName: 'Brainscape',
     tableColumns: ['Feature', 'Mopiq (Free / Pro)', 'Brainscape (Free / Pro)'],
     tableRows: [
       ['AI from PDF / Slides / Audio / YouTube', '✓ All 9 sources built in', 'Basic AI card helper on paid tier'],
-      ['Anki (.apkg) Import', '✓ Up to 500 MB (media, cloze & IO)', '— CSV/manual import only'],
+      ['Anki (.apkg) Import', '✓ Full .apkg import (media, cloze & IO)', '— CSV/manual import only'],
       ['Image Occlusion', '✓ Auto-detected masks + editor', '— Not supported'],
       ['Card Types & Quizzes', 'Basic, Cloze, Reversed, Image Occlusion, AI Quizzes', 'Front/Back flashcards'],
       ['Rating Scale', 'Anki-style 4-button (Again, Hard, Good, Easy)', '1–5 Confidence-Based Repetition'],
@@ -476,7 +476,7 @@ export const COMPARISON_PAGES = [
       {
         tone: 'mint',
         pill: 'Anki-ready',
-        heading: 'Full .apkg import up to 500 MB',
+        heading: 'Full .apkg import with media intact',
         body: 'Already have Anki decks from classmates or upperclassmen? Import them straight into Mopiq with images and cloze cards intact.',
       },
     ],
@@ -492,7 +492,7 @@ export const COMPARISON_PAGES = [
     faqs: [
       {
         q: 'Can I import spreadsheets or CSV decks like Brainscape into Mopiq?',
-        a: 'Yes. Mopiq imports CSV/TSV spreadsheets and pasted tables, plus Anki .apkg files up to 500 MB.',
+        a: 'Yes. Mopiq imports CSV/TSV spreadsheets and pasted tables, plus Anki .apkg files.',
       },
       {
         q: 'Does Mopiq support image occlusion and cloze cards?',
@@ -515,10 +515,10 @@ export const COMPARISON_PAGES = [
     h1Highlight: 'Anki alternatives',
     h1After: 'in 2026 (honest breakdown)',
     quickAnswer:
-      'The best Anki alternative depends on why you are leaving Anki. Mopiq is the best all-around alternative for students who want AI flashcards from PDFs/slides/audio/YouTube, 500 MB .apkg import, auto image occlusion, and free 5-platform sync (iPhone, iPad, Mac, Android, web). RemNote wins for notes-first outliners, Noji for community decks, and Gizmo for gamified drills.',
+      'The best Anki alternative depends on why you are leaving Anki. Mopiq is the best all-around alternative for students who want AI flashcards from PDFs/slides/audio/YouTube, full .apkg import, auto image occlusion, and free 5-platform sync (iPhone, iPad, Mac, Android, web). RemNote wins for notes-first outliners, Noji for community decks, and Gizmo for gamified drills.',
     tableColumns: ['App', 'Best For', '.apkg Import', 'AI Deck Creation', 'Platforms & Starting Price'],
     tableRows: [
-      ['Mopiq', 'AI from PDF/audio/slides + modern 5-platform sync', '✓ Up to 500 MB', '✓ 9 sources + Quizzes + Ask AI', 'iOS, iPad, Mac, Android, Web · Free / Pro'],
+      ['Mopiq', 'AI from PDF/audio/slides + modern 5-platform sync', '✓ Full .apkg', '✓ 9 sources + Quizzes + Ask AI', 'iOS, iPad, Mac, Android, Web · Free / Pro'],
       ['RemNote', 'Notes-first outliner + inline cards + FSRS', '✓ Supported', '✓ AI tier / credits', 'Desktop, Mobile, Web · Free / Pro + AI'],
       ['Noji (AnkiPro)', 'Simple Anki UI + large community deck catalog', '✓ Supported', '✓ Notes, PDF, Photo, YouTube', 'iOS, Android, Web · Free / Subscription'],
       ['Gizmo', 'Duolingo-style gamified drills & XP leagues', 'Limited', '✓ PDF, PPT, YouTube, Notes', 'iOS, Android, Web · Free (Hearts) / Paid'],
@@ -530,7 +530,7 @@ export const COMPARISON_PAGES = [
         name: '1. Mopiq — Best overall modern Anki alternative with built-in AI',
         tone: 'sky',
         summary:
-          'Mopiq combines Anki-compatible spaced repetition and 500 MB .apkg import (preserving images, cloze, and image occlusion) with fast AI creation from 300-page PDFs, PowerPoint slides, Word docs, up to 4 hours of lecture audio, YouTube videos, and textbook photos. Syncs free across iPhone, iPad, Mac, Android, and web.',
+          'Mopiq combines Anki-compatible spaced repetition and full .apkg import (preserving images, cloze, and image occlusion) with fast AI creation from PDFs, PowerPoint slides, Word docs, lecture audio, YouTube videos, and textbook photos. Syncs free across iPhone, iPad, Mac, Android, and web.',
         bestFor: 'Medical, nursing, law, STEM, and language students who want Anki’s retention without the 2006 UI or manual card grind.',
         tradeoff: 'Does not run desktop Anki Python add-ons; FSRS is on our near-term roadmap (uses adaptive SM-2 + Pro AI scheduling today).',
       },
@@ -562,11 +562,11 @@ export const COMPARISON_PAGES = [
     faqs: [
       {
         q: 'Which Anki alternative is free on iPhone?',
-        a: 'Mopiq is free to download and use on iPhone, iPad, Mac, Android, and web (up to 30 cards/day, 300-page PDFs, 60-min audio, and .apkg import), whereas official AnkiMobile costs $24.99 upfront.',
+        a: 'Mopiq is free to download and use on iPhone, iPad, Mac, Android, and web (with a daily card allowance, PDF uploads, lecture audio, and .apkg import), whereas official AnkiMobile costs $24.99 upfront.',
       },
       {
         q: 'Can I bring my AnKing or classmate .apkg decks to an Anki alternative?',
-        a: 'Yes—Mopiq imports .apkg files up to 500 MB (including multi-deck packages, images, cloze cards, and image occlusion) directly on mobile or web.',
+        a: 'Yes—Mopiq imports .apkg files (including multi-deck packages, images, cloze cards, and image occlusion) directly on mobile or web.',
       },
       {
         q: 'When should I just stay on original Anki?',
@@ -604,9 +604,9 @@ export const COMPARISON_PAGES = [
         name: '1. Mopiq — Best all-around AI flashcard & spaced repetition app',
         tone: 'sky',
         summary:
-          'Built from the ground up for active recall: upload PDFs (up to 300 pages), slides, Word docs, lecture audio, YouTube, or textbook photos and study with flashcards, auto image occlusion, AI mock quizzes, Ask AI, and spaced repetition across all 5 platforms.',
+          'Built from the ground up for active recall: upload PDFs, slides, Word docs, lecture audio, YouTube, or textbook photos and study with flashcards, auto image occlusion, AI mock quizzes, Ask AI, and spaced repetition across all 5 platforms.',
         bestFor: 'Students who want fast AI deck creation from their own syllabus plus serious long-term retention.',
-        tradeoff: 'Free plan caps daily reviews at 30 cards/day; unlimited reviews require Mopiq Pro.',
+        tradeoff: 'Free plan includes a daily review allowance; unlimited reviews require Mopiq Pro.',
       },
       {
         name: '2. Anki — Best for open-source power users',
@@ -640,7 +640,7 @@ export const COMPARISON_PAGES = [
       },
       {
         q: 'What is the best AI flashcard app from PDFs and lecture slides?',
-        a: 'Mopiq accepts PDFs up to 300 pages, PowerPoint slides, Word documents, and lecture audio (up to 4 hours on Pro), generating flashcards, cloze cards, and quizzes strictly from your material.',
+        a: 'Mopiq accepts PDFs, PowerPoint slides, Word documents, and lecture audio, generating flashcards, cloze cards, and quizzes strictly from your material.',
       },
     ],
     relatedPaths: ['/best-anki-alternatives', '/quizlet-alternatives', '/ai-flashcard-maker', '/pricing'],
@@ -701,7 +701,7 @@ export const COMPARISON_PAGES = [
       },
       {
         q: 'Does Mopiq charge for spaced repetition?',
-        a: 'No. Spaced repetition is included on Mopiq’s Free plan (up to 30 cards/day across all 5 platforms). Mopiq Pro unlocks unlimited daily reviews and AI-optimised scheduling.',
+        a: 'No. Spaced repetition is included on Mopiq’s Free plan (within a daily card allowance across all 5 platforms). Mopiq Pro unlocks unlimited daily reviews and AI-optimised scheduling.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-quizlet', '/compare/mopiq-vs-knowt', '/best-flashcard-apps', '/spaced-repetition'],

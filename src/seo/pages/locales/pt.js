@@ -13,42 +13,42 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ Comparativo · Atualizado em 2026',
     title: 'Mopiq vs Anki (2026): Qual App de Flashcards É Melhor para Você?',
     description:
-      'Comparação honesta entre Mopiq e Anki: flashcards com IA de PDFs/slides/áudio/YouTube, importação .apkg de até 500 MB, oclusão de imagem automática, repetição espaçada, plataformas e preços.',
+      'Comparação honesta entre Mopiq e Anki: flashcards com IA de PDFs/slides/áudio/YouTube, importação de baralhos Anki (.apkg), oclusão de imagem automática, repetição espaçada, plataformas e preços.',
     h1Before: 'Mopiq vs Anki:',
     h1Highlight: 'qual app de flashcards',
     h1After: 'combina com a sua rotina?',
     quickAnswer:
-      'Escolha o Mopiq se você quer flashcards com IA a partir de PDFs (até 300 páginas), slides, áudio de aulas e YouTube, oclusão de imagem detectada automaticamente, quizzes com IA e sincronização gratuita entre iPhone, iPad, Mac, Android e web — mantendo importação completa de baralhos .apkg do Anki. Escolha o Anki se você prefere software open-source gratuito no desktop/Android, agendamento FSRS hoje e milhares de add-ons da comunidade.',
+      'Escolha o Mopiq se você quer flashcards com IA a partir de PDFs extensos, slides, áudio de aulas e YouTube, oclusão de imagem detectada automaticamente, quizzes com IA e sincronização gratuita entre iPhone, iPad, Mac, Android e web — mantendo importação completa de baralhos .apkg do Anki. Escolha o Anki se você prefere software open-source gratuito no desktop/Android, agendamento FSRS hoje e milhares de add-ons da comunidade.',
     competitorName: 'Anki',
     tableColumns: ['Recurso', 'Mopiq (Grátis / Pro)', 'Anki (Desktop / Mobile)'],
     tableRows: [
       ['Plataformas e Sincronização na Nuvem', 'iPhone, iPad, Mac, Android e Web (sincronização grátis)', 'Desktop e Android grátis · iOS US$ 24,99 pagamento único'],
-      ['Flashcards com IA de PDF / Slides / Áudio / YouTube', '✓ Integrado (PDF de 300 p., PPT, Word, áudio de 4h, OCR)', '— Manual ou via add-ons de terceiros'],
-      ['Compatibilidade com Anki (.apkg)', '✓ Importação de até 500 MB (imagens, Cloze e oclusão)', '✓ Formato nativo + exportação'],
+      ['Flashcards com IA de PDF / Slides / Áudio / YouTube', '✓ Integrado (PDFs extensos, PPT, Word, áudio de aulas, OCR)', '— Manual ou via add-ons de terceiros'],
+      ['Compatibilidade com Anki (.apkg)', '✓ Importação completa de .apkg (imagens, Cloze e oclusão)', '✓ Formato nativo + exportação'],
       ['Oclusão de Imagem', '✓ Detecção automática de rótulos em 1 toque + editor manual', '✓ Máscaras manuais integradas e add-ons'],
       ['Quizzes com IA e Tutor', '✓ Quizzes de múltipla escolha + Pergunte à IA em qualquer cartão', '— Não integrado'],
       ['Repetição Espaçada', 'SM-2 adaptativo + agendamento otimizado por IA (Pro)', 'SM-2 e FSRS integrados'],
       ['Configuração e Design', 'Interface nativa moderna, pronta em segundos', 'Interface para usuários avançados; curva de aprendizado mais íngreme'],
-      ['Preços', 'Grátis para sempre (30 cartões/dia) · Mopiq Pro opcional', 'Desktop/Android grátis · US$ 24,99 únicos no iOS'],
+      ['Preços', 'Grátis para sempre (revisões diárias gratuitas) · Mopiq Pro opcional', 'Desktop/Android grátis · US$ 24,99 únicos no iOS'],
     ],
     highlights: [
       {
         tone: 'lilac',
         pill: 'Zero atrito',
         heading: 'Traga seus baralhos do Anki com você',
-        body: 'Exporte qualquer baralho do Anki como arquivo .apkg (até 500 MB) e importe no celular ou na web. O Mopiq preserva suas imagens, cartões Cloze e cartões de oclusão de imagem para você não começar do zero.',
+        body: 'Exporte qualquer baralho do Anki como arquivo .apkg e importe no celular ou na web. O Mopiq preserva suas imagens, cartões Cloze e cartões de oclusão de imagem para você não começar do zero.',
       },
       {
         tone: 'sky',
         pill: 'IA integrada',
         heading: 'Economize horas digitando cartões à mão',
-        body: 'Envie um PDF de até 300 páginas, apresentação em PowerPoint, documento Word, foto de livro, aula no YouTube ou áudio gravado — o Mopiq transforma o seu material exato em cartões básicos, Cloze e quizzes em segundos.',
+        body: 'Envie um PDF extenso, apresentação em PowerPoint, documento Word, foto de livro, aula no YouTube ou áudio gravado — o Mopiq transforma o seu material exato em cartões básicos, Cloze e quizzes em segundos.',
       },
       {
         tone: 'mint',
         pill: '5 plataformas',
         heading: 'Sem pagar US$ 24,99 no iPhone para começar',
-        body: 'Comece grátis no iPhone, iPad, Mac, Android e navegador com uma única conta sincronizada. Assine o Mopiq Pro apenas quando quiser revisões diárias ilimitadas, quizzes com IA ilimitados e transcrição de áudio de até 4 horas.',
+        body: 'Comece grátis no iPhone, iPad, Mac, Android e navegador com uma única conta sincronizada. Assine o Mopiq Pro apenas quando quiser revisões diárias ilimitadas, quizzes com IA ilimitados e transcrição estendida de áudio de aulas.',
       },
     ],
     pickMopiq: [
@@ -64,13 +64,13 @@ export const PAGES_BY_BASE_PATH = {
     ],
     steps: [
       { n: '1', title: 'Exporte o .apkg do Anki', body: 'Abra o Anki, acesse Arquivo → Exportar e salve seu baralho como Pacote de Baralho do Anki (.apkg) com mídia incluída.' },
-      { n: '2', title: 'Importe no Mopiq (até 500 MB)', body: 'Envie seu .apkg no iPhone, iPad, Mac, Android ou mopiq.app — imagens, cartões Cloze e oclusão de imagem chegam intactos.' },
+      { n: '2', title: 'Importe no Mopiq (.apkg)', body: 'Envie seu .apkg no iPhone, iPad, Mac, Android ou mopiq.app — imagens, cartões Cloze e oclusão de imagem chegam intactos.' },
       { n: '3', title: 'Estude em qualquer lugar automaticamente', body: 'Revise com repetição espaçada, faça quizzes com IA e mantenha seus baralhos sincronizados nas 5 plataformas.' },
     ],
     faqs: [
       {
         q: 'Posso importar meus baralhos do Anki (.apkg) para o Mopiq?',
-        a: 'Sim. Exporte seu baralho do Anki como arquivo .apkg (até 500 MB) e importe no Mopiq no iOS, Android ou web. Imagens, cartões Cloze e cartões de oclusão de imagem são importados perfeitamente.',
+        a: 'Sim. Exporte seu baralho do Anki como arquivo .apkg e importe no Mopiq no iOS, Android ou web. Imagens, cartões Cloze e cartões de oclusão de imagem são importados perfeitamente.',
       },
       {
         q: 'O Mopiq usa repetição espaçada como o Anki?',
@@ -78,7 +78,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'O Mopiq é gratuito no iPhone, diferente do AnkiMobile?',
-        a: 'Sim. O Mopiq é grátis para baixar e usar no iPhone, iPad, Mac, Android e web (até 30 cartões/dia, PDFs de até 300 páginas, 60 min de áudio e importação .apkg). O Mopiq Pro remove os limites diários.',
+        a: 'Sim. O Mopiq é grátis para baixar e usar no iPhone, iPad, Mac, Android e web, com cota diária gratuita de cartões, envio de PDFs, transcrição de áudio de aulas e importação de baralhos .apkg. O Mopiq Pro remove os limites diários.',
       },
       {
         q: 'Quem deve continuar no Anki clássico?',
@@ -101,17 +101,17 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'feito para retenção real,',
     h1After: 'não só para decorar na véspera',
     quickAnswer:
-      'Escolha o Mopiq se você quer repetição espaçada adaptativa de verdade, flashcards com IA criados dos seus próprios PDFs (até 300 páginas), slides, áudios e aulas do YouTube, oclusão de imagem automática e importação .apkg do Anki no iPhone, iPad, Mac, Android e web. Escolha o Quizlet se sua prioridade número 1 for pesquisar milhões de listas públicas criadas por outros estudantes.',
+      'Escolha o Mopiq se você quer repetição espaçada adaptativa de verdade, flashcards com IA criados dos seus próprios PDFs extensos, slides, áudios e aulas do YouTube, oclusão de imagem automática e importação .apkg do Anki no iPhone, iPad, Mac, Android e web. Escolha o Quizlet se sua prioridade número 1 for pesquisar milhões de listas públicas criadas por outros estudantes.',
     competitorName: 'Quizlet',
     tableColumns: ['Recurso', 'Mopiq (Grátis / Pro)', 'Quizlet (Grátis / Plus)'],
     tableRows: [
       ['Repetição Espaçada Adaptativa', '✓ Motor principal (Novamente / Difícil / Bom / Fácil)', '— Removeu o Long-Term Learning clássico; modo Aprender limitado'],
-      ['IA de PDF / Slides / Áudio / YouTube', '✓ Todas as 9 fontes (PDF de 300 p., áudio de 4h, OCR)', 'Parcial (Magic Notes de texto/docs; limites rígidos no grátis)'],
+      ['IA de PDF / Slides / Áudio / YouTube', '✓ Todas as 9 fontes (PDFs extensos, áudio de aulas, OCR)', 'Parcial (Magic Notes de texto/docs; limites rígidos no grátis)'],
       ['Oclusão de Imagem', '✓ Máscaras automáticas em diagramas', 'Diagramas manuais básicos (Plus)'],
-      ['Importação Anki (.apkg)', '✓ Até 500 MB com imagens e Cloze', '— Não suportado'],
+      ['Importação Anki (.apkg)', '✓ Importações grandes de .apkg com imagens e Cloze', '— Não suportado'],
       ['Quizzes com IA e Tutor Pergunte à IA', '✓ Simulados + Pergunte à IA em qualquer cartão', 'Testes práticos e Q-Chat (Plus)'],
       ['Conjuntos Públicos de Usuários', 'Baralhos prontos no app Apple + compartilhamento por link', '✓ Maior biblioteca pública de usuários'],
-      ['Anúncios e Limites no Plano Grátis', 'Limpo e sem anúncios · 30 cartões/dia + sincronização nas 5 plataformas', 'Com anúncios · Modos Aprender e Avaliar muito limitados pelo paywall'],
+      ['Anúncios e Limites no Plano Grátis', 'Limpo e sem anúncios · Cota diária gratuita de cartões + sincronização nas 5 plataformas', 'Com anúncios · Modos Aprender e Avaliar muito limitados pelo paywall'],
     ],
     highlights: [
       {
@@ -173,19 +173,19 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ Comparativo · Atualizado em 2026',
     title: 'Mopiq vs Gizmo (2026): Foco Tranquilo vs Corações Gamificados',
     description:
-      'Compare Mopiq e Gizmo AI: sem penalidade de corações/vidas, importação .apkg do Anki, oclusão de imagem automática, PDFs de 300 páginas, áudio de aula de 4h e sincronização em 5 plataformas.',
+      'Compare Mopiq e Gizmo AI: sem penalidade de corações/vidas, importação .apkg do Anki, oclusão de imagem automática, PDFs extensos, transcrição de áudio de aulas e sincronização em 5 plataformas.',
     h1Before: 'Mopiq vs Gizmo:',
     h1Highlight: 'recordação ativa séria',
     h1After: 'sem bloqueios por falta de corações',
     quickAnswer:
-      'Escolha o Mopiq se você quer repetição espaçada calma e ininterrupta, sem penalidade de “corações/vidas” ao errar uma pergunta, além de importação .apkg do Anki até 500 MB, oclusão de imagem automática, PDFs de 300 páginas e apps nativos para Mac, iPad, iPhone, Android e web. Escolha o Gizmo se você prefere XP no estilo Duolingo, corações e ligas multiplayer.',
+      'Escolha o Mopiq se você quer repetição espaçada calma e ininterrupta, sem penalidade de “corações/vidas” ao errar uma pergunta, além de importações grandes de .apkg do Anki, oclusão de imagem automática, PDFs extensos e apps nativos para Mac, iPad, iPhone, Android e web. Escolha o Gizmo se você prefere XP no estilo Duolingo, corações e ligas multiplayer.',
     competitorName: 'Gizmo',
     tableColumns: ['Recurso', 'Mopiq (Grátis / Pro)', 'Gizmo AI'],
     tableRows: [
       ['Penalidades por Erro', '✓ Nenhuma — cartões errados simplesmente voltam antes', 'Plano gratuito usa Corações (vidas) que acabam ao errar'],
-      ['Importação Anki (.apkg)', '✓ Até 500 MB (imagens, Cloze e oclusão de imagem)', '— Não focado em migração completa de baralhos .apkg'],
+      ['Importação Anki (.apkg)', '✓ Importações grandes de .apkg (imagens, Cloze e oclusão de imagem)', '— Não focado em migração completa de baralhos .apkg'],
       ['Oclusão de Imagem Automática', '✓ Máscaras detectadas em 1 toque para diagramas/anatomia', 'Cartões de imagem básicos'],
-      ['Fontes de IA', 'PDF (300 p.), PPT, Word, Áudio (4h), YouTube, OCR, Notas', 'PDF, PPT, YouTube, Notas'],
+      ['Fontes de IA', 'PDFs extensos, PPT, Word, Áudio de aulas, YouTube, OCR, Notas', 'PDF, PPT, YouTube, Notas'],
       ['Tipos de Cartão', 'Básico, Cloze, Invertido, Oclusão de Imagem + Quizzes', 'Preencher lacunas, múltipla escolha, loop de memorização'],
       ['Plataformas Nativas', 'iPhone, iPad, Mac, Android e Web', 'iOS, Android e Web'],
       ['Estilo de Gamificação', 'Metas diárias, timer de estudo e congelamento de sequência', 'XP, Corações, moedas e ligas sociais'],
@@ -201,7 +201,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'sky',
         pill: 'Matérias densas',
         heading: 'Feito para provas pesadas, diagramas e aulas longas',
-        body: 'Envie PDFs de 300 páginas, transcreva até 4 horas de áudio de aula no Pro, oculte rótulos em diagramas de anatomia com oclusão automática e importe baralhos do Anki de até 500 MB.',
+        body: 'Envie PDFs extensos, conte com transcrição estendida de áudio de aulas no Pro, oculte rótulos em diagramas de anatomia com oclusão automática e faça importações grandes de baralhos do Anki (.apkg).',
       },
       {
         tone: 'lilac',
@@ -212,7 +212,7 @@ export const PAGES_BY_BASE_PATH = {
     ],
     pickMopiq: [
       'Você acha sistemas de corações/vidas frustrantes na preparação para provas e quer que erros gerem revisões inteligentes em vez de bloqueios.',
-      'Você precisa de importação .apkg do Anki, oclusão de imagem automática ou transcrição de aulas longas (até 4 horas no Pro).',
+      'Você precisa de importação .apkg do Anki, oclusão de imagem automática ou transcrição estendida de áudio de aulas no Pro.',
       'Você quer apps nativos para iPhone, iPad, Mac, Android e web com um timer de estudo tranquilo e focado.',
     ],
     pickCompetitor: [
@@ -226,7 +226,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'O Mopiq transforma PDFs, PowerPoints e YouTube em flashcards como o Gizmo?',
-        a: 'Sim — além de documentos Word, fotos de livros (OCR), áudios de aula (até 60 min Grátis / 4h Pro), planilhas e arquivos .apkg do Anki.',
+        a: 'Sim — além de documentos Word, fotos de livros (OCR), áudio de aulas (com transcrição estendida no Pro), planilhas e arquivos .apkg do Anki.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-knowt', '/compare/mopiq-vs-anki', '/pdf-to-flashcards', '/best-flashcard-apps'],
@@ -245,14 +245,14 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'repetição espaçada nativa',
     h1After: 'vs modo Aprender estilo Quizlet',
     quickAnswer:
-      'Escolha o Mopiq se você quer apps nativos para iPhone, iPad, Mac, Android e web, repetição espaçada compatível com o Anki, importação .apkg de até 500 MB, oclusão de imagem automática e interface sem anúncios pensada para provas pesadas. Escolha o Knowt se você busca um clone gratuito do modo Aprender do Quizlet com uma grande biblioteca de guias de estudo para AP e ensino médio.',
+      'Escolha o Mopiq se você quer apps nativos para iPhone, iPad, Mac, Android e web, repetição espaçada compatível com o Anki, importação completa de baralhos Anki (.apkg), oclusão de imagem automática e interface sem anúncios pensada para provas pesadas. Escolha o Knowt se você busca um clone gratuito do modo Aprender do Quizlet com uma grande biblioteca de guias de estudo para AP e ensino médio.',
     competitorName: 'Knowt',
     tableColumns: ['Recurso', 'Mopiq (Grátis / Pro)', 'Knowt (Grátis / Plus / Ultra)'],
     tableRows: [
       ['Motor Principal de Estudo', 'Repetição espaçada estilo Anki (Novamente/Difícil/Bom/Fácil)', 'Modo Aprender estilo Quizlet, Repetição Espaçada e Combinar'],
-      ['Importação Anki (.apkg)', '✓ Até 500 MB (imagens, Cloze e oclusão de imagem)', 'Básica / limitada em comparação com a importação do Quizlet'],
+      ['Importação Anki (.apkg)', '✓ Importações grandes de .apkg (imagens, Cloze e oclusão de imagem)', 'Básica / limitada em comparação com a importação do Quizlet'],
       ['Oclusão de Imagem Automática', '✓ Máscaras detectadas em 1 toque', '— Não é uma ferramenta central de mascaramento de diagramas'],
-      ['Fontes de IA', 'PDF (300 p.), Slides, Word, Áudio (4h), YouTube, OCR', 'Notas, PDFs, Aulas, YouTube (limites por créditos/planos)'],
+      ['Fontes de IA', 'PDFs extensos, Slides, Word, Áudio de aulas, YouTube, OCR', 'Notas, PDFs, Aulas, YouTube (limites por créditos/planos)'],
       ['App Nativo para Mac', '✓ Nativo para iPhone, iPad, Mac, Android e Web', 'Web, iOS e Android'],
       ['Experiência Sem Anúncios', '✓ Sem anúncios no plano Grátis e no Mopiq Pro', 'Anúncios no plano gratuito'],
     ],
@@ -261,7 +261,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'sky',
         pill: 'Feito para profundidade',
         heading: 'Oclusão de imagem automática + importação .apkg completa',
-        body: 'Para provas universitárias, medicina, enfermagem e anatomia, o Mopiq vai muito além de listas de termo e definição, oferecendo lacunas Cloze, diagramas mascarados automaticamente e importações .apkg de até 500 MB.',
+        body: 'Para provas universitárias, medicina, enfermagem e anatomia, o Mopiq vai muito além de listas de termo e definição, oferecendo lacunas Cloze, diagramas mascarados automaticamente e importações grandes de .apkg.',
       },
       {
         tone: 'mint',
@@ -292,7 +292,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Como o Mopiq se compara ao Knowt para medicina ou faculdade?',
-        a: 'O Mopiq é mais indicado para estudos universitários e médicos intensos graças à oclusão de imagem detectada automaticamente, importação .apkg do Anki até 500 MB, geração a partir de PDFs de até 300 páginas e transcrição de aulas de até 4 horas no Pro.',
+        a: 'O Mopiq é mais indicado para estudos universitários e médicos intensos graças à oclusão de imagem detectada automaticamente, importações grandes de .apkg do Anki, geração a partir de PDFs extensos e transcrição estendida de áudio de aulas no Pro.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-quizlet', '/compare/mopiq-vs-gizmo', '/quizlet-alternatives', '/image-occlusion'],
@@ -317,9 +317,9 @@ export const PAGES_BY_BASE_PATH = {
     tableRows: [
       ['Fluxo Principal', 'Foco em cartões: envie o material → estude em segundos', 'Foco em notas: escreva tópicos estruturados → cartões inline'],
       ['Curva de Aprendizado', 'Minutos — intuitivo no celular, tablet e desktop', 'Mais íngreme — portais, descritores, comandos com barra'],
-      ['IA de PDF / Slides / Áudio / YouTube', '✓ Incluído (PDF de 300 p., áudio de 4h no Pro)', '✓ Disponível (exige plano IA / créditos)'],
+      ['IA de PDF / Slides / Áudio / YouTube', '✓ Incluído (PDFs extensos e transcrição estendida de áudio no Pro)', '✓ Disponível (exige plano IA / créditos)'],
       ['Experiência Mobile', 'Apps nativos para iOS, iPadOS, macOS e Android', 'Rico em recursos, porém mais denso em telas pequenas'],
-      ['Importação Anki (.apkg)', '✓ Até 500 MB com mídia, Cloze e oclusão', '✓ Suportado'],
+      ['Importação Anki (.apkg)', '✓ Importações grandes de .apkg com mídia, Cloze e oclusão', '✓ Suportado'],
       ['Anotações e Marcação de PDF', 'Focado em flashcards, quizzes e Pergunte à IA', '✓ Outliner bidirecional completo e marcador de PDF'],
       ['Repetição Espaçada', 'SM-2 adaptativo + agendamento por IA (Pro)', 'SM-2 e FSRS'],
     ],
@@ -378,13 +378,13 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'duas alternativas modernas ao Anki,',
     h1After: 'comparadas com honestidade',
     quickAnswer:
-      'Escolha o Mopiq se você quer criação por IA mais completa com 9 fontes (incluindo PDFs de 300 páginas, PowerPoint, Word e áudio de aulas de até 4 horas), simulados com IA integrados, explicações com Pergunte à IA nos cartões, oclusão de imagem automática e apps nativos para Mac, iPhone, iPad, Android e web. Escolha o Noji se você quer principalmente explorar seu catálogo de mais de 50.000 baralhos da comunidade.',
+      'Escolha o Mopiq se você quer criação por IA mais completa com 9 fontes (incluindo PDFs extensos, PowerPoint, Word e transcrição estendida de áudio de aulas), simulados com IA integrados, explicações com Pergunte à IA nos cartões, oclusão de imagem automática e apps nativos para Mac, iPhone, iPad, Android e web. Escolha o Noji se você quer principalmente explorar seu catálogo de mais de 50.000 baralhos da comunidade.',
     competitorName: 'Noji',
     tableColumns: ['Recurso', 'Mopiq (Grátis / Pro)', 'Noji (antigo AnkiPro)'],
     tableRows: [
-      ['Fontes de IA para Baralhos', 'PDF (300 p.), Slides, Word, Áudio (4h), YouTube, OCR, Notas, CSV', 'Notas, PDFs, Fotos, YouTube'],
+      ['Fontes de IA para Baralhos', 'PDFs extensos, Slides, Word, Áudio de aulas, YouTube, OCR, Notas, CSV', 'Notas, PDFs, Fotos, YouTube'],
       ['Simulados com IA e Tutor Pergunte à IA', '✓ Quizzes integrados + chat Pergunte à IA em qualquer cartão', 'Focado principalmente na revisão de cartões'],
-      ['Importação Anki (.apkg)', '✓ Até 500 MB (imagens, Cloze e oclusão de imagem)', '✓ Suportado'],
+      ['Importação Anki (.apkg)', '✓ Importações grandes de .apkg (imagens, Cloze e oclusão de imagem)', '✓ Suportado'],
       ['Oclusão de Imagem Automática', '✓ Detecção automática de rótulos em 1 toque + editor manual', '✓ Oclusão de imagem manual'],
       ['Plataformas', 'Nativo para iPhone, iPad, Mac, Android e Web', 'iOS, Android e Web'],
       ['Catálogo de Baralhos da Comunidade', 'Baralhos prontos selecionados (app Apple) + compartilhamento por link', '✓ Grande catálogo com 50.000+ baralhos da comunidade'],
@@ -394,7 +394,7 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'lilac',
         pill: 'Mais ferramentas de IA',
-        heading: 'Quizzes, Pergunte à IA e áudio de aulas de até 4 horas incluídos',
+        heading: 'Quizzes, Pergunte à IA e áudio de aulas incluídos',
         body: 'O Mopiq não para na geração de flashcards — ele permite testar seus conhecimentos com simulados de múltipla escolha, pedir ao tutor de IA para explicar qualquer cartão de forma simples e transcrever aulas longas.',
       },
       {
@@ -411,7 +411,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     pickMopiq: [
-      'Você quer transformar suas próprias aulas (PDFs de até 300 páginas, slides, Word, áudio de até 4 horas, YouTube) tanto em flashcards quanto em quizzes com IA.',
+      'Você quer transformar suas próprias aulas (PDFs extensos, slides, Word, áudio de aulas, YouTube) tanto em flashcards quanto em quizzes com IA.',
       'Você quer explicações com Pergunte à IA diretamente durante o estudo e oclusão de imagem automática em 1 toque.',
       'Você estuda no Mac além do iPhone, iPad, Android e web.',
     ],
@@ -422,7 +422,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'É tão fácil trazer meus baralhos do Anki para o Mopiq quanto para o Noji?',
-        a: 'Sim. O Mopiq importa pacotes .apkg padrão de até 500 MB — incluindo imagens, cartões Cloze, oclusão de imagem e pacotes com múltiplos baralhos.',
+        a: 'Sim. O Mopiq suporta importações grandes de pacotes .apkg padrão — incluindo imagens, cartões Cloze, oclusão de imagem e pacotes com múltiplos baralhos.',
       },
       {
         q: 'O Mopiq tem aplicativo para Mac?',
@@ -445,12 +445,12 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'IA dos seus materiais',
     h1After: 'vs baralhos certificados por especialistas',
     quickAnswer:
-      'Escolha o Mopiq se você quer criar flashcards e quizzes com IA a partir dos seus próprios PDFs (até 300 páginas), slides, áudios e vídeos do YouTube, importar baralhos .apkg do Anki e usar oclusão de imagem automática em um plano gratuito generoso. Escolha o Brainscape se você procura a biblioteca curada de baralhos certificados para exames (MCAT, Bar, Vinhos/WSET) com notas de confiança de 1 a 5.',
+      'Escolha o Mopiq se você quer criar flashcards e quizzes com IA a partir dos seus próprios PDFs extensos, slides, áudios e vídeos do YouTube, importar baralhos .apkg do Anki e usar oclusão de imagem automática em um plano gratuito generoso. Escolha o Brainscape se você procura a biblioteca curada de baralhos certificados para exames (MCAT, Bar, Vinhos/WSET) com notas de confiança de 1 a 5.',
     competitorName: 'Brainscape',
     tableColumns: ['Recurso', 'Mopiq (Grátis / Pro)', 'Brainscape (Grátis / Pro)'],
     tableRows: [
       ['IA de PDF / Slides / Áudio / YouTube', '✓ Todas as 9 fontes integradas', 'Assistente básico de IA no plano pago'],
-      ['Importação Anki (.apkg)', '✓ Até 500 MB (mídia, Cloze e oclusão)', '— Apenas CSV/importação manual'],
+      ['Importação Anki (.apkg)', '✓ Importações grandes de .apkg (mídia, Cloze e oclusão)', '— Apenas CSV/importação manual'],
       ['Oclusão de Imagem', '✓ Máscaras automáticas + editor', '— Não suportado'],
       ['Tipos de Cartão e Quizzes', 'Básico, Cloze, Invertido, Oclusão de Imagem, Quizzes IA', 'Flashcards frente e verso'],
       ['Escala de Avaliação', '4 botões estilo Anki (Novamente, Difícil, Bom, Fácil)', 'Repetição por Confiança de 1 a 5'],
@@ -473,7 +473,7 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'mint',
         pill: 'Pronto para Anki',
-        heading: 'Importação completa de .apkg de até 500 MB',
+        heading: 'Importação completa de baralhos Anki (.apkg)',
         body: 'Já tem baralhos do Anki de colegas ou veteranos? Importe direto para o Mopiq com imagens e cartões Cloze preservados.',
       },
     ],
@@ -489,7 +489,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'Posso importar planilhas ou baralhos CSV como no Brainscape para o Mopiq?',
-        a: 'Sim. O Mopiq importa planilhas CSV/TSV e tabelas coladas, além de arquivos .apkg do Anki de até 500 MB.',
+        a: 'Sim. O Mopiq importa planilhas CSV/TSV e tabelas coladas, além de baralhos Anki (.apkg) grandes.',
       },
       {
         q: 'O Mopiq suporta oclusão de imagem e cartões Cloze?',
@@ -512,10 +512,10 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'alternativas ao Anki',
     h1After: 'em 2026 (análise honesta)',
     quickAnswer:
-      'A melhor alternativa ao Anki depende do motivo pelo qual você quer mudar. O Mopiq é a melhor alternativa geral para estudantes que querem flashcards com IA de PDFs/slides/áudio/YouTube, importação .apkg de 500 MB, oclusão de imagem automática e sincronização grátis nas 5 plataformas (iPhone, iPad, Mac, Android e web). O RemNote vence para outliners focados em notas, o Noji para baralhos da comunidade e o Gizmo para treinos gamificados.',
+      'A melhor alternativa ao Anki depende do motivo pelo qual você quer mudar. O Mopiq é a melhor alternativa geral para estudantes que querem flashcards com IA de PDFs/slides/áudio/YouTube, importações grandes de .apkg, oclusão de imagem automática e sincronização grátis nas 5 plataformas (iPhone, iPad, Mac, Android e web). O RemNote vence para outliners focados em notas, o Noji para baralhos da comunidade e o Gizmo para treinos gamificados.',
     tableColumns: ['App', 'Melhor Para', 'Importação .apkg', 'Criação com IA', 'Plataformas e Preço Inicial'],
     tableRows: [
-      ['Mopiq', 'IA de PDF/áudio/slides + sincronização moderna em 5 plataformas', '✓ Até 500 MB', '✓ 9 fontes + Quizzes + Pergunte à IA', 'iOS, iPad, Mac, Android, Web · Grátis / Pro'],
+      ['Mopiq', 'IA de PDF/áudio/slides + sincronização moderna em 5 plataformas', '✓ Importações grandes', '✓ 9 fontes + Quizzes + Pergunte à IA', 'iOS, iPad, Mac, Android, Web · Grátis / Pro'],
       ['RemNote', 'Outliner focado em notas + cartões inline + FSRS', '✓ Suportado', '✓ Plano IA / créditos', 'Desktop, Mobile, Web · Grátis / Pro + IA'],
       ['Noji (AnkiPro)', 'Interface simples do Anki + catálogo grande da comunidade', '✓ Suportado', '✓ Notas, PDF, Foto, YouTube', 'iOS, Android, Web · Grátis / Assinatura'],
       ['Gizmo', 'Treinos gamificados estilo Duolingo e ligas de XP', 'Limitada', '✓ PDF, PPT, YouTube, Notas', 'iOS, Android, Web · Grátis (Corações) / Pago'],
@@ -527,7 +527,7 @@ export const PAGES_BY_BASE_PATH = {
         name: '1. Mopiq — Melhor alternativa moderna ao Anki com IA integrada',
         tone: 'sky',
         summary:
-          'O Mopiq combina repetição espaçada compatível com o Anki e importação .apkg de até 500 MB (preservando imagens, Cloze e oclusão de imagem) com criação rápida por IA de PDFs de até 300 páginas, slides em PowerPoint, documentos Word, até 4 horas de áudio de aula, vídeos do YouTube e fotos de livros. Sincroniza grátis entre iPhone, iPad, Mac, Android e web.',
+          'O Mopiq combina repetição espaçada compatível com o Anki e importações grandes de .apkg (preservando imagens, Cloze e oclusão de imagem) com criação rápida por IA de PDFs extensos, slides em PowerPoint, documentos Word, áudio de aulas, vídeos do YouTube e fotos de livros. Sincroniza grátis entre iPhone, iPad, Mac, Android e web.',
         bestFor: 'Estudantes de medicina, enfermagem, direito, exatas e idiomas que querem a retenção do Anki sem a interface de 2006 ou o trabalho braçal de criar cartões.',
         tradeoff: 'Não executa add-ons Python do Anki desktop; o FSRS está no nosso roadmap de curto prazo (hoje usa SM-2 adaptativo + agendamento por IA no Pro).',
       },
@@ -559,11 +559,11 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'Qual alternativa ao Anki é gratuita no iPhone?',
-        a: 'O Mopiq é gratuito para baixar e usar no iPhone, iPad, Mac, Android e web (até 30 cartões/dia, PDFs de até 300 páginas, 60 min de áudio e importação .apkg), enquanto o AnkiMobile oficial custa US$ 24,99.',
+        a: 'O Mopiq é gratuito para baixar e usar no iPhone, iPad, Mac, Android e web (com cota diária gratuita de cartões, envio de PDFs, transcrição de áudio de aulas e importação .apkg), enquanto o AnkiMobile oficial custa US$ 24,99.',
       },
       {
         q: 'Posso trazer meus baralhos .apkg do AnKing ou de colegas para uma alternativa ao Anki?',
-        a: 'Sim — o Mopiq importa arquivos .apkg de até 500 MB (incluindo pacotes com múltiplos baralhos, imagens, cartões Cloze e oclusão de imagem) direto no celular ou na web.',
+        a: 'Sim — o Mopiq suporta importações grandes de .apkg (incluindo pacotes com múltiplos baralhos, imagens, cartões Cloze e oclusão de imagem) direto no celular ou na web.',
       },
       {
         q: 'Quando vale a pena continuar no Anki original?',
@@ -601,9 +601,9 @@ export const PAGES_BY_BASE_PATH = {
         name: '1. Mopiq — Melhor app completo de flashcards com IA e repetição espaçada',
         tone: 'sky',
         summary:
-          'Feito do zero para recordação ativa: envie PDFs (até 300 páginas), slides, documentos Word, áudios de aula, YouTube ou fotos de livros e estude com flashcards, oclusão de imagem automática, simulados com IA, Pergunte à IA e repetição espaçada nas 5 plataformas.',
+          'Feito do zero para recordação ativa: envie PDFs extensos, slides, documentos Word, áudios de aula, YouTube ou fotos de livros e estude com flashcards, oclusão de imagem automática, simulados com IA, Pergunte à IA e repetição espaçada nas 5 plataformas.',
         bestFor: 'Estudantes que querem criar baralhos rápido com IA a partir da própria matéria e garantir retenção séria a longo prazo.',
-        tradeoff: 'O plano gratuito limita as revisões a 30 cartões/dia; revisões ilimitadas exigem o Mopiq Pro.',
+        tradeoff: 'O plano gratuito tem uma cota diária de revisões; revisões diárias ilimitadas exigem o Mopiq Pro.',
       },
       {
         name: '2. Anki — Melhor para usuários avançados de software open-source',
@@ -637,7 +637,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Qual é o melhor app de flashcards com IA a partir de PDFs e slides de aula?',
-        a: 'O Mopiq aceita PDFs de até 300 páginas, slides em PowerPoint, documentos Word e áudio de aulas (até 4 horas no Pro), gerando flashcards, cartões Cloze e quizzes estritamente do seu material.',
+        a: 'O Mopiq aceita PDFs extensos, slides em PowerPoint, documentos Word e áudio de aulas (com transcrição estendida no Pro), gerando flashcards, cartões Cloze e quizzes estritamente do seu material.',
       },
     ],
     relatedPaths: ['/best-anki-alternatives', '/quizlet-alternatives', '/ai-flashcard-maker', '/pricing'],
@@ -698,7 +698,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'O Mopiq cobra pela repetição espaçada?',
-        a: 'Não. A repetição espaçada está incluída no plano gratuito do Mopiq (até 30 cartões/dia nas 5 plataformas). O Mopiq Pro libera revisões diárias ilimitadas e agendamento otimizado por IA.',
+        a: 'Não. A repetição espaçada está incluída no plano gratuito do Mopiq, com revisões diárias gratuitas nas 5 plataformas. O Mopiq Pro libera revisões diárias ilimitadas e agendamento otimizado por IA.',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-quizlet', '/compare/mopiq-vs-knowt', '/best-flashcard-apps', '/spaced-repetition'],
@@ -712,12 +712,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '✨ 9 Fontes · 1 Espaço de Estudo',
     title: 'Criador de Flashcards com IA — Transforme Qualquer Material em Cartões | Mopiq',
     description:
-      'Gere flashcards precisos, cartões Cloze e quizzes a partir de PDFs (até 300 páginas), slides, documentos Word, áudio de aulas, vídeos do YouTube, fotos, notas e baralhos do Anki.',
+      'Gere flashcards precisos, cartões Cloze e quizzes a partir de PDFs extensos, slides, documentos Word, áudio de aulas, vídeos do YouTube, fotos, notas e baralhos do Anki.',
     h1Before: 'O',
     h1Highlight: 'criador de flashcards com IA',
     h1After: 'baseado 100% nos seus próprios materiais',
     quickAnswer:
-      'O criador de flashcards com IA do Mopiq transforma seus próprios PDFs (até 300 páginas), slides em PowerPoint, documentos Word, áudio de aulas (até 4 horas no Pro), vídeos do YouTube, fotos de livros (OCR), notas coladas e planilhas em cartões Básicos e Cloze, além de quizzes com IA — sincronizados no iPhone, iPad, Mac, Android e web.',
+      'O criador de flashcards com IA do Mopiq transforma seus próprios PDFs extensos, slides em PowerPoint, documentos Word, áudio de aulas (com transcrição estendida no Pro), vídeos do YouTube, fotos de livros (OCR), notas coladas e planilhas em cartões Básicos e Cloze, além de quizzes com IA — sincronizados no iPhone, iPad, Mac, Android e web.',
     highlights: [
       {
         tone: 'lilac',
@@ -744,8 +744,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Estude nas 5 plataformas', body: 'Revise na hora com repetição espaçada no iPhone, iPad, Mac, Android ou navegador.' },
     ],
     limitsSummary: {
-      free: 'Grátis para sempre (sem cartão): PDFs de até 300 páginas, 60 min de áudio de aula, cota diária de quizzes com IA, 30 cartões/dia de revisão e sincronização em 5 plataformas.',
-      pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA e Pergunte à IA ilimitados, 4 horas de áudio de aula, agendamento otimizado por IA e limpeza de duplicados.',
+      free: 'Grátis para sempre (sem cartão): envio de PDFs extensos, transcrição de áudio de aulas, cota diária de quizzes com IA, revisões diárias gratuitas e sincronização em 5 plataformas.',
+      pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA e Pergunte à IA ilimitados, transcrição estendida de áudio de aulas, agendamento otimizado por IA e limpeza de duplicados.',
     },
     faqs: [
       {
@@ -765,21 +765,21 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'Ferramentas IA',
     breadcrumbName: 'PDF para Flashcards',
-    pill: '📄 Até 300 Páginas · Seletor de Páginas',
-    title: 'PDF para Flashcards com IA (Até 300 Páginas) | Mopiq',
+    pill: '📄 PDFs Extensos · Seletor de Páginas',
+    title: 'PDF para Flashcards com IA — PDFs Extensos e Livros | Mopiq',
     description:
-      'Transforme capítulos de livros, apostilas em PDF e artigos de até 300 páginas em flashcards de repetição espaçada e quizzes com IA no iPhone, iPad, Mac, Android e web.',
+      'Transforme capítulos de livros, apostilas em PDF e artigos extensos em flashcards de repetição espaçada e quizzes com IA no iPhone, iPad, Mac, Android e web.',
     h1Before: 'Transforme qualquer',
     h1Highlight: 'PDF em flashcards',
-    h1After: 'em segundos (até 300 páginas)',
+    h1After: 'em segundos',
     quickAnswer:
-      'O Mopiq converte PDFs de até 300 páginas em cartões Básicos e Cloze, além de quizzes com IA. Selecione os intervalos exatos de páginas de um livro ou apostila, adicione instruções de foco e estude o baralho imediatamente com repetição espaçada adaptativa no iPhone, iPad, Mac, Android e web.',
+      'O Mopiq converte PDFs extensos em cartões Básicos e Cloze, além de quizzes com IA. Selecione os intervalos exatos de páginas de um livro ou apostila, adicione instruções de foco e estude o baralho imediatamente com repetição espaçada adaptativa no iPhone, iPad, Mac, Android e web.',
     highlights: [
       {
         tone: 'lilac',
-        pill: 'Limite de 300 páginas',
+        pill: 'PDFs extensos',
         heading: 'Aguenta capítulos inteiros e pacotes de slides',
-        body: 'Não perca tempo dividindo PDFs em arquivos minúsculos de 10 páginas. Envie arquivos de até 300 páginas diretamente pela web ou pelo app.',
+        body: 'Não perca tempo dividindo PDFs em arquivos minúsculos de 10 páginas. Envie PDFs extensos diretamente pela web ou pelo app.',
       },
       {
         tone: 'sky',
@@ -795,18 +795,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'Envie seu PDF (até 300 páginas)', body: 'Carregue um capítulo de livro, apostila da disciplina ou slides exportados em PDF no app ou em mopiq.app.' },
+      { n: '1', title: 'Envie seu PDF', body: 'Carregue um capítulo de livro, apostila da disciplina ou slides exportados em PDF no app ou em mopiq.app.' },
       { n: '2', title: 'Selecione páginas e foco', body: 'Marque as páginas desejadas e, se quiser, diga ao Mopiq o que priorizar (ex.: medicamentos, fórmulas, datas).' },
       { n: '3', title: 'Revise e domine o conteúdo', body: 'Estude com recordação ativa, faça simulados com IA e sincronize em todos os seus dispositivos.' },
     ],
     limitsSummary: {
-      free: 'O plano gratuito inclui envio de PDFs de até 300 páginas, 30 revisões de cartões/dia e sincronização nas 5 plataformas.',
+      free: 'O plano gratuito inclui envio de PDFs extensos, cota diária gratuita de cartões e sincronização nas 5 plataformas.',
       pro: 'O Mopiq Pro desbloqueia revisões diárias ilimitadas, quizzes com IA ilimitados, explicações Pergunte à IA e detecção de cartões duplicados.',
     },
     faqs: [
       {
-        q: 'Qual o tamanho máximo de PDF que o Mopiq transforma em flashcards?',
-        a: 'O Mopiq aceita PDFs de até 300 páginas e permite escolher intervalos específicos para você focar em um capítulo ou módulo por vez.',
+        q: 'O Mopiq consegue transformar PDFs longos e capítulos de livros em flashcards?',
+        a: 'Sim. O Mopiq aceita PDFs extensos e permite escolher intervalos específicos de páginas para você focar em um capítulo ou módulo por vez.',
       },
       {
         q: 'PDF para flashcards funciona na web e no Android, não só no iPhone?',
@@ -814,7 +814,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/powerpoint-to-flashcards', '/notes-to-flashcards', '/ai-quiz-generator', '/use-cases/medical-school'],
-    llmsSummary: 'Como o Mopiq converte PDFs de até 300 páginas com seleção de páginas em flashcards de repetição espaçada e quizzes.',
+    llmsSummary: 'Como o Mopiq converte PDFs extensos com seleção de páginas em flashcards de repetição espaçada e quizzes.',
   },
   '/powerpoint-to-flashcards': {
     path: '/powerpoint-to-flashcards',
@@ -856,7 +856,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Estude com repetição espaçada', body: 'Avalie cada cartão como Novamente, Difícil, Bom ou Fácil para os pontos difíceis voltarem antes da prova.' },
     ],
     limitsSummary: {
-      free: 'O plano gratuito aceita envio de slides, 30 revisões/dia e sincronização nas 5 plataformas.',
+      free: 'O plano gratuito aceita envio de slides, revisões diárias gratuitas e sincronização nas 5 plataformas.',
       pro: 'O Mopiq Pro remove os limites diários de revisões e quizzes com IA e adiciona agendamento otimizado por IA.',
     },
     faqs: [
@@ -912,7 +912,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Fixe com repetição espaçada', body: 'Revise os cartões pendentes em poucos minutos por dia para o conteúdo realmente ficar até a prova.' },
     ],
     limitsSummary: {
-      free: 'Incluído no plano gratuito com 30 revisões/dia e sincronização nas 5 plataformas.',
+      free: 'Incluído no plano gratuito com revisões diárias gratuitas e sincronização nas 5 plataformas.',
       pro: 'O Mopiq Pro libera revisões diárias ilimitadas, quizzes com IA ilimitados e explicações com Pergunte à IA.',
     },
     faqs: [
@@ -933,20 +933,20 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'Ferramentas IA',
     breadcrumbName: 'Áudio para Flashcards',
-    pill: '🎧 60 Min Grátis · Até 4 Horas no Pro',
-    title: 'Áudio de Aulas para Flashcards com IA (Até 4 Horas) | Mopiq',
+    pill: '🎧 Áudio de Aulas · Transcrição Estendida no Pro',
+    title: 'Áudio de Aulas para Flashcards com IA | Mopiq',
     description:
-      'Transcreva aulas gravadas e notas de voz (até 60 minutos grátis e até 4 horas no Mopiq Pro) diretamente em flashcards de repetição espaçada e quizzes com IA.',
+      'Transcreva aulas gravadas e notas de voz — com transcrição estendida no Mopiq Pro — diretamente em flashcards de repetição espaçada e quizzes com IA.',
     h1Before: 'Transforme',
     h1Highlight: 'aulas gravadas',
     h1After: 'em flashcards e quizzes',
     quickAnswer:
-      'Envie ou grave o áudio da aula no Mopiq para transcrever até 60 minutos no plano gratuito — ou até 4 horas no Mopiq Pro — e gerar automaticamente flashcards de repetição espaçada e quizzes com IA. Tudo sincronizado no iPhone, iPad, Mac, Android e web.',
+      'Envie ou grave o áudio da aula no Mopiq para transcrever no plano gratuito — ou com transcrição estendida de áudio de aulas no Mopiq Pro — e gerar automaticamente flashcards de repetição espaçada e quizzes com IA. Tudo sincronizado no iPhone, iPad, Mac, Android e web.',
     highlights: [
       {
         tone: 'lilac',
         pill: 'Aulas longas',
-        heading: 'Até 60 minutos grátis, até 4 horas com o Mopiq Pro',
+        heading: 'Transcrição de aulas no plano grátis e estendida no Mopiq Pro',
         body: 'Feito para aulas universitárias reais, seminários e blocos intensivos — não apenas clipes curtos de 5 minutos.',
       },
       {
@@ -963,18 +963,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'Envie ou grave o áudio da aula', body: 'Adicione uma gravação da disciplina ou nota de voz direto no Mopiq (até 60 min Grátis / 4h Pro).' },
+      { n: '1', title: 'Envie ou grave o áudio da aula', body: 'Adicione uma gravação da disciplina ou nota de voz direto no Mopiq, com transcrição estendida disponível no Pro.' },
       { n: '2', title: 'Transcreva e gere cartões', body: 'O Mopiq transcreve a fala e monta flashcards limpos focados nos fatos cobráveis.' },
       { n: '3', title: 'Revise com SRS e quizzes', body: 'Treine o baralho com repetição espaçada e quizzes de múltipla escolha com IA antes da prova.' },
     ],
     limitsSummary: {
-      free: 'Plano gratuito: transcreva áudio de aula de até 60 minutos por arquivo, mais 30 revisões de cartões/dia.',
-      pro: 'Mopiq Pro: transcreva áudio de aula de até 4 horas, mais revisões diárias e quizzes com IA ilimitados.',
+      free: 'Plano gratuito: transcrição de áudio de aulas incluída, além de revisões diárias gratuitas.',
+      pro: 'Mopiq Pro: transcrição estendida de áudio de aulas longas, mais revisões diárias e quizzes com IA ilimitados.',
     },
     faqs: [
       {
-        q: 'Qual a duração máxima de gravação de aula que o Mopiq processa?',
-        a: 'Contas gratuitas transcrevem áudio de aula de até 60 minutos. O Mopiq Pro estende a transcrição para até 4 horas por aula.',
+        q: 'O Mopiq consegue processar gravações longas de aulas?',
+        a: 'Sim. Contas gratuitas incluem transcrição de áudio de aulas, e o Mopiq Pro libera transcrição estendida para aulas mais longas e seminários.',
       },
       {
         q: 'Áudio para flashcards funciona em português e outros idiomas?',
@@ -982,7 +982,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/powerpoint-to-flashcards', '/youtube-to-flashcards', '/pdf-to-flashcards', '/pricing'],
-    llmsSummary: 'Transcreva até 60 minutos (Grátis) ou 4 horas (Mopiq Pro) de áudio de aula diretamente em flashcards e quizzes.',
+    llmsSummary: 'Transcreva áudio de aulas (com transcrição estendida no Mopiq Pro) diretamente em flashcards e quizzes.',
   },
   '/notes-to-flashcards': {
     path: '/notes-to-flashcards',
@@ -1024,7 +1024,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Revise em todos os aparelhos', body: 'Sincronize automaticamente entre iPhone, iPad, Mac, Android e web.' },
     ],
     limitsSummary: {
-      free: 'Incluído no plano gratuito com 30 revisões/dia e sincronização nas 5 plataformas.',
+      free: 'Incluído no plano gratuito com revisões diárias gratuitas e sincronização nas 5 plataformas.',
       pro: 'O Mopiq Pro libera revisões diárias ilimitadas, quizzes com IA ilimitados e detecção de duplicados.',
     },
     faqs: [
@@ -1086,7 +1086,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'Posso gerar quizzes direto de um PDF ou de slides de aula?',
-        a: 'Sim. Envie um PDF (até 300 páginas), apresentação PowerPoint, documento Word ou áudio para criar o baralho e inicie o Modo Quiz com IA na hora.',
+        a: 'Sim. Envie um PDF extenso, apresentação PowerPoint, documento Word ou áudio para criar o baralho e inicie o Modo Quiz com IA na hora.',
       },
       {
         q: 'Os quizzes com IA funcionam no iPhone, Android e web?',
@@ -1136,7 +1136,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Domine cada estrutura com SRS', body: 'Cada rótulo oculto vira um cartão de repetição espaçada sincronizado nas 5 plataformas.' },
     ],
     limitsSummary: {
-      free: 'Criação de oclusão de imagem, importação .apkg e estudo estão disponíveis no plano gratuito (30 cartões/dia).',
+      free: 'Criação de oclusão de imagem, importação .apkg e estudo estão disponíveis no plano gratuito com cota diária gratuita de cartões.',
       pro: 'O Mopiq Pro libera revisões diárias ilimitadas e importação de baralhos .apkg grandes de anatomia.',
     },
     faqs: [
@@ -1146,7 +1146,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Os cartões de Oclusão de Imagem do Anki funcionam quando importo um .apkg?',
-        a: 'Sim. O Mopiq preserva os cartões de oclusão de imagem do Anki ao importar baralhos .apkg de até 500 MB.',
+        a: 'Sim. O Mopiq preserva os cartões de oclusão de imagem do Anki ao importar baralhos .apkg, inclusive arquivos grandes.',
       },
     ],
     relatedPaths: ['/use-cases/anatomy', '/use-cases/medical-school', '/anki-import', '/compare/mopiq-vs-anki'],
@@ -1192,7 +1192,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Revise os cartões do dia', body: 'Sessões diárias curtas mantêm milhares de conceitos frescos ao longo de semestres e concursos.' },
     ],
     limitsSummary: {
-      free: 'Plano gratuito: até 30 revisões com repetição espaçada/dia + 1 espaço de congelamento de sequência nas 5 plataformas.',
+      free: 'Plano gratuito: revisões diárias gratuitas com repetição espaçada + 1 espaço de congelamento de sequência nas 5 plataformas.',
       pro: 'Mopiq Pro: revisões diárias ilimitadas, agendamento otimizado por IA e 2 espaços de congelamento de sequência.',
     },
     faqs: [
@@ -1213,19 +1213,19 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'Ferramentas IA',
     breadcrumbName: 'Importar Anki (.apkg)',
-    pill: '📦 Até 500 MB · Imagens, Cloze e Oclusão',
+    pill: '📦 Importações Grandes de .apkg · Imagens, Cloze e Oclusão',
     title: 'Importar Baralhos Anki (.apkg) para o Mopiq — iPhone, Android e Web',
     description:
-      'Importe arquivos .apkg do Anki de até 500 MB — incluindo imagens, áudio, lacunas Cloze, oclusão de imagem e pacotes com vários baralhos — no Mopiq para iOS, Android e web.',
+      'Importe baralhos Anki (.apkg), inclusive arquivos grandes — com imagens, áudio, lacunas Cloze, oclusão de imagem e pacotes com vários baralhos — no Mopiq para iOS, Android e web.',
     h1Before: 'Importe seus',
     h1Highlight: 'baralhos Anki (.apkg)',
     h1After: 'com imagens, Cloze e oclusão intactos',
     quickAnswer:
-      'O Mopiq importa arquivos .apkg padrão do Anki de até 500 MB diretamente no iPhone, iPad, Mac, Android e mopiq.app. Imagens, áudio, lacunas Cloze, máscaras de oclusão de imagem e pacotes com vários baralhos chegam preservados — e sincronizam imediatamente nas cinco plataformas sem precisar de add-ons no desktop.',
+      'O Mopiq importa arquivos .apkg padrão do Anki — inclusive baralhos grandes — diretamente no iPhone, iPad, Mac, Android e mopiq.app. Imagens, áudio, lacunas Cloze, máscaras de oclusão de imagem e pacotes com vários baralhos chegam preservados — e sincronizam imediatamente nas cinco plataformas sem precisar de add-ons no desktop.',
     highlights: [
       {
         tone: 'sky',
-        pill: 'Até 500 MB',
+        pill: 'Baralhos grandes',
         heading: 'Suporta arquivos .apkg gigantes de medicina e idiomas',
         body: 'Traga baralhos cheios de mídia e pacotes com múltiplos sub-baralhos sem imagens quebradas nem formatação perdida. Pacotes multi-baralho permitem navegar por cada sub-baralho com clareza.',
       },
@@ -1248,8 +1248,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Estude em todo lugar automaticamente', body: 'Seus cartões importados sincronizam nas 5 plataformas na hora — sem botão manual de sincronização.' },
     ],
     limitsSummary: {
-      free: 'O plano gratuito suporta importações .apkg (dentro dos limites de arquivo/baralho do plano gratuito) e 30 revisões de cartões/dia.',
-      pro: 'O Mopiq Pro libera importações .apkg grandes (até 500 MB), revisões diárias ilimitadas e limpeza de duplicados por IA.',
+      free: 'O plano gratuito suporta importações .apkg (dentro dos limites de arquivo/baralho do plano gratuito) e revisões diárias gratuitas.',
+      pro: 'O Mopiq Pro libera importações grandes de .apkg, revisões diárias ilimitadas e limpeza de duplicados por IA.',
     },
     faqs: [
       {
@@ -1266,7 +1266,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-anki', '/best-anki-alternatives', '/image-occlusion', '/use-cases/medical-school'],
-    llmsSummary: 'Guia passo a passo para importar baralhos Anki (.apkg) de até 500 MB com imagens, Cloze e oclusão de imagem no Mopiq.',
+    llmsSummary: 'Guia passo a passo para importar baralhos Anki (.apkg) grandes com imagens, Cloze e oclusão de imagem no Mopiq.',
   },
   '/use-cases/medical-school': {
     path: '/use-cases/medical-school',
@@ -1276,12 +1276,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '🩺 Medicina · Residência · USMLE · MCAT',
     title: 'Flashcards com IA para Medicina, Residência, USMLE e MCAT | Mopiq',
     description:
-      'Estude medicina mais rápido com o Mopiq: transforme PDFs de 300 páginas e aulas de 4 horas em flashcards, importe baralhos .apkg do Anki, mascare diagramas de anatomia e sincronize em 5 plataformas.',
+      'Estude medicina mais rápido com o Mopiq: transforme PDFs extensos e áudio de aulas longas em flashcards, importe baralhos .apkg do Anki, mascare diagramas de anatomia e sincronize em 5 plataformas.',
     h1Before: 'Feito para',
     h1Highlight: 'medicina,',
     h1After: 'residência, USMLE e MCAT',
     quickAnswer:
-      'Estudantes de medicina usam o Mopiq para transformar PDFs densos (até 300 páginas), slides em PowerPoint e aulas gravadas (até 4 horas no Pro) em flashcards de repetição espaçada, oclusão de imagem automática para anatomia e quizzes de múltipla escolha no estilo de prova — importando baralhos .apkg do Anki no iPhone, iPad, Mac, Android e web.',
+      'Estudantes de medicina usam o Mopiq para transformar PDFs densos e extensos, slides em PowerPoint e aulas gravadas (com transcrição estendida no Pro) em flashcards de repetição espaçada, oclusão de imagem automática para anatomia e quizzes de múltipla escolha no estilo de prova — importando baralhos .apkg do Anki no iPhone, iPad, Mac, Android e web.',
     highlights: [
       {
         tone: 'peach',
@@ -1293,7 +1293,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'sky',
         pill: 'Compatível com Anki',
         heading: 'Traga os baralhos .apkg dos veteranos',
-        body: 'Importe baralhos .apkg de até 500 MB com lacunas Cloze, imagens e oclusão de imagem intactos — e limpe cartões duplicados com o Mopiq Pro.',
+        body: 'Faça importações grandes de baralhos .apkg com lacunas Cloze, imagens e oclusão de imagem intactos — e limpe cartões duplicados com o Mopiq Pro.',
       },
       {
         tone: 'lilac',
@@ -1308,13 +1308,13 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Simule a prova com Quizzes com IA', body: 'Faça quizzes de múltipla escolha nos módulos mais fracos e use o Pergunte à IA para esclarecer qualquer erro.' },
     ],
     limitsSummary: {
-      free: 'Plano gratuito: 30 cartões/dia, PDFs de 300 páginas, 60 min de áudio, oclusão de imagem e sincronização em 5 plataformas.',
-      pro: 'Mopiq Pro: revisões diárias ilimitadas para semanas de prova pesadas, quizzes com IA ilimitados, 4 horas de áudio, importações .apkg de até 500 MB e limpeza de duplicados.',
+      free: 'Plano gratuito: cota diária gratuita de cartões, PDFs extensos, transcrição de áudio de aulas, oclusão de imagem e sincronização em 5 plataformas.',
+      pro: 'Mopiq Pro: revisões diárias ilimitadas para semanas de prova pesadas, quizzes com IA ilimitados, transcrição estendida de áudio de aulas, importações grandes de .apkg e limpeza de duplicados.',
     },
     faqs: [
       {
         q: 'Posso importar baralhos grandes de medicina do Anki para o Mopiq?',
-        a: 'Sim. O Mopiq importa pacotes .apkg de até 500 MB, preservando cartões Cloze, imagens, áudio e máscaras de oclusão de imagem.',
+        a: 'Sim. O Mopiq suporta importações grandes de pacotes .apkg, preservando cartões Cloze, imagens, áudio e máscaras de oclusão de imagem.',
       },
       {
         q: 'O Mopiq ajuda com diagramas de anatomia e vias metabólicas?',
@@ -1359,13 +1359,13 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'Envie slides de enfermagem ou PDFs', body: 'Carregue PDFs de clínica médica, farmacologia ou pediatria (até 300 páginas) ou slides em PowerPoint no Mopiq.' },
+      { n: '1', title: 'Envie slides de enfermagem ou PDFs', body: 'Carregue PDFs extensos de clínica médica, farmacologia ou pediatria ou slides em PowerPoint no Mopiq.' },
       { n: '2', title: 'Faça quizzes e peça explicações claras', body: 'Use o Modo Quiz com IA e o Pergunte à IA para entender o “porquê” por trás de cada conduta.' },
       { n: '3', title: 'Mantenha sua sequência sem estresse', body: 'Congelamentos automáticos de sequência protegem seu ritmo durante semanas puxadas de estágio.' },
     ],
     limitsSummary: {
-      free: 'Grátis para sempre: 30 cartões/dia, PDFs de 300 páginas, 60 min de áudio, 1 espaço de congelamento de sequência e sincronização em 5 plataformas.',
-      pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA ilimitados, 4 horas de áudio de aula e 2 espaços de congelamento de sequência.',
+      free: 'Grátis para sempre: cota diária gratuita de cartões, PDFs extensos, transcrição de áudio de aulas, 1 espaço de congelamento de sequência e sincronização em 5 plataformas.',
+      pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA ilimitados, transcrição estendida de áudio de aulas e 2 espaços de congelamento de sequência.',
     },
     faqs: [
       {
@@ -1411,7 +1411,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'mint',
         pill: 'Anatomia do Anki',
         heading: 'Importação completa de Oclusão de Imagem em .apkg',
-        body: 'Já tem baralhos .apkg de anatomia passados por colegas? Importe tudo de forma limpa até 500 MB.',
+        body: 'Já tem baralhos .apkg de anatomia passados por colegas? Importe tudo de forma limpa, inclusive arquivos grandes.',
       },
     ],
     steps: [
@@ -1420,7 +1420,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Treine para as provas práticas', body: 'Use repetição espaçada todos os dias e estudo filtrado na véspera da prova prática.' },
     ],
     limitsSummary: {
-      free: 'Oclusão de imagem e 30 revisões/dia incluídos gratuitamente em todas as 5 plataformas.',
+      free: 'Oclusão de imagem e revisões diárias gratuitas incluídas em todas as 5 plataformas.',
       pro: 'O Mopiq Pro libera revisões diárias ilimitadas para revisão intensiva de provas práticas e importações .apkg grandes.',
     },
     faqs: [
@@ -1476,13 +1476,13 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Peça exemplos e nuances no Pergunte à IA', body: 'Travou em uma expressão idiomática ou regra gramatical? Toque em Pergunte à IA para ver tradução literal, notas de uso e exemplos extras.' },
     ],
     limitsSummary: {
-      free: 'Grátis para sempre: 30 cartões/dia, cartões Invertidos e Cloze, importação de planilhas e .apkg, e sincronização em 5 plataformas.',
+      free: 'Grátis para sempre: cota diária gratuita de cartões, cartões Invertidos e Cloze, importação de planilhas e .apkg, e sincronização em 5 plataformas.',
       pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA e explicações de nuances no Pergunte à IA ilimitados, e 2 congelamentos de sequência.',
     },
     faqs: [
       {
         q: 'O Mopiq consegue importar baralhos de japonês, espanhol ou francês do Anki?',
-        a: 'Sim. Importe qualquer baralho de idiomas em .apkg de até 500 MB — incluindo clipes de áudio, imagens e cartões Cloze.',
+        a: 'Sim. Importe baralhos de idiomas em .apkg, inclusive arquivos grandes — com clipes de áudio, imagens e cartões Cloze.',
       },
       {
         q: 'O Mopiq tem suporte a texto para fala (TTS) para cartões de idiomas?',
@@ -1500,12 +1500,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ Direito · OAB · Bar Exam · Jurisprudência',
     title: 'Flashcards com IA para Direito, OAB e Concursos Jurídicos | Mopiq',
     description:
-      'Transforme resumos de jurisprudência, doutrinas e PDFs de legislação de até 300 páginas em flashcards jurídicos objetivos e quizzes de aplicação com o Mopiq.',
+      'Transforme resumos de jurisprudência, doutrinas e PDFs extensos de legislação em flashcards jurídicos objetivos e quizzes de aplicação com o Mopiq.',
     h1Before: 'Fixe',
     h1Highlight: 'lei seca, doutrina',
     h1After: 'e jurisprudência para provas e exames da ordem',
     quickAnswer:
-      'Estudantes de Direito e concurseiros usam o Mopiq para transformar apostilas, resumos, PDFs de legislação (até 300 páginas), documentos Word e aulas gravadas em flashcards objetivos de regras jurídicas, testes Cloze de requisitos legais e quizzes de múltipla escolha com IA — sincronizados no Mac, iPhone, iPad, Android e web.',
+      'Estudantes de Direito e concurseiros usam o Mopiq para transformar apostilas, resumos, PDFs extensos de legislação, documentos Word e aulas gravadas em flashcards objetivos de regras jurídicas, testes Cloze de requisitos legais e quizzes de múltipla escolha com IA — sincronizados no Mac, iPhone, iPad, Android e web.',
     highlights: [
       {
         tone: 'lilac',
@@ -1527,18 +1527,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'Envie seu resumo ou PDF de legislação', body: 'Importe resumos em Word (.docx), PDFs de até 300 páginas ou aulas gravadas.' },
+      { n: '1', title: 'Envie seu resumo ou PDF de legislação', body: 'Importe resumos em Word (.docx), PDFs extensos ou aulas gravadas.' },
       { n: '2', title: 'Revise regras diariamente com repetição espaçada', body: 'Mantenha Civil, Penal, Constitucional, Processo e Administrativo afiados o ano todo em vez de acumular tudo na reta final.' },
       { n: '3', title: 'Treine sob pressão de prova', body: 'Use o Modo Quiz com IA e o timer de estudo integrado para ganhar velocidade na recordação.' },
     ],
     limitsSummary: {
-      free: 'Grátis para sempre: 30 cartões/dia, PDFs de 300 páginas, importação de Word, 60 min de áudio e sincronização em 5 plataformas.',
-      pro: 'Mopiq Pro: revisões diárias ilimitadas na reta final de provas e concursos, quizzes com IA ilimitados e transcrição de aulas de até 4 horas.',
+      free: 'Grátis para sempre: cota diária gratuita de cartões, PDFs extensos, importação de Word, transcrição de áudio de aulas e sincronização em 5 plataformas.',
+      pro: 'Mopiq Pro: revisões diárias ilimitadas na reta final de provas e concursos, quizzes com IA ilimitados e transcrição estendida de áudio de aulas.',
     },
     faqs: [
       {
         q: 'O Mopiq dá conta de resumos jurídicos longos em Word (.docx) e PDF?',
-        a: 'Sim. O Mopiq aceita documentos Word e PDFs de até 300 páginas, com seletor de páginas para você montar baralhos matéria por matéria.',
+        a: 'Sim. O Mopiq aceita documentos Word e PDFs extensos, com seletor de páginas para você montar baralhos matéria por matéria.',
       },
       {
         q: 'Meu material de estudo permanece privado?',
@@ -1561,7 +1561,7 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'iPhone, iPad e Mac',
     h1After: '(grátis para começar, 4,7★)',
     quickAnswer:
-      'O Mopiq para dispositivos Apple é um app nativo de flashcards e repetição espaçada avaliado em 4,7★ com mais de 1.407 avaliações na App Store dos EUA. Grátis para baixar no iPhone, iPad e Mac, traz flashcards com IA de 9 fontes, oclusão de imagem em 1 toque com Apple Vision, importação .apkg de até 500 MB, baralhos prontos no Pro e sincronização instantânea com Android e web.',
+      'O Mopiq para dispositivos Apple é um app nativo de flashcards e repetição espaçada avaliado em 4,7★ com mais de 1.407 avaliações na App Store dos EUA. Grátis para baixar no iPhone, iPad e Mac, traz flashcards com IA de 9 fontes, oclusão de imagem em 1 toque com Apple Vision, importação de baralhos Anki (.apkg), baralhos prontos no Pro e sincronização instantânea com Android e web.',
     highlights: [
       {
         tone: 'sky',
@@ -1573,7 +1573,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'lilac',
         pill: 'Grátis para baixar',
         heading: 'Sem paywall inicial de US$ 24,99',
-        body: 'Comece a estudar grátis no iPhone, iPad e Mac (30 cartões/dia, PDFs de 300 páginas, 60 min de áudio, importação .apkg). Assine o Mopiq Pro quando quiser.',
+        body: 'Comece a estudar grátis no iPhone, iPad e Mac (com cota diária gratuita de cartões, envio de PDFs, transcrição de áudio de aulas e importação .apkg). Assine o Mopiq Pro quando quiser.',
       },
       {
         tone: 'mint',
@@ -1588,8 +1588,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Continue em qualquer outro aparelho', body: 'Seus cartões, sequências e agenda ficam sincronizados entre Mac, iPad, iPhone, Android e web.' },
     ],
     limitsSummary: {
-      free: 'Grátis no iPhone, iPad e Mac: 30 cartões/dia, PDFs de 300 páginas, 60 min de áudio, importação .apkg e sincronização em 5 plataformas.',
-      pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA ilimitados, baralhos prontos, 4 horas de áudio e limpeza de duplicados.',
+      free: 'Grátis no iPhone, iPad e Mac: cota diária gratuita de cartões, PDFs extensos, transcrição de áudio de aulas, importação .apkg e sincronização em 5 plataformas.',
+      pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA ilimitados, baralhos prontos, transcrição estendida de áudio de aulas e limpeza de duplicados.',
     },
     faqs: [
       {
@@ -1644,8 +1644,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'Revise todos os dias com repetição espaçada', body: 'Mantenha sua sequência ativa entre Android, web e dispositivos Apple.' },
     ],
     limitsSummary: {
-      free: 'Grátis no Google Play: 30 cartões/dia, PDFs de 300 páginas, 60 min de áudio e sincronização em 5 plataformas.',
-      pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA e Pergunte à IA ilimitados, transcrição de áudio de até 4 horas e 2 congelamentos de sequência.',
+      free: 'Grátis no Google Play: cota diária gratuita de cartões, PDFs extensos, transcrição de áudio de aulas e sincronização em 5 plataformas.',
+      pro: 'Mopiq Pro: revisões diárias ilimitadas, quizzes com IA e Pergunte à IA ilimitados, transcrição estendida de áudio de aulas e 2 congelamentos de sequência.',
     },
     faqs: [
       {
@@ -1671,7 +1671,7 @@ export const ABOUT_PAGE = {
   h1Before: 'Feito para o que você estuda',
   h1Highlight: 'realmente ficar na memória',
   leadText:
-    'O Mopiq é um aplicativo de flashcards com IA e repetição espaçada disponível para iPhone, iPad, Mac, Android e web (mopiq.app). Avaliado em 4,7★ em mais de 1.407 avaliações na App Store dos EUA, o Mopiq ajuda estudantes a transformar seus próprios PDFs (até 300 páginas), slides em PowerPoint, documentos Word, áudio de aulas (até 4 horas no Pro), vídeos do YouTube, fotos de livros, notas, planilhas e baralhos do Anki (.apkg) em flashcards, cartões de oclusão de imagem detectados automaticamente e quizzes com IA.',
+    'O Mopiq é um aplicativo de flashcards com IA e repetição espaçada disponível para iPhone, iPad, Mac, Android e web (mopiq.app). Avaliado em 4,7★ em mais de 1.407 avaliações na App Store dos EUA, o Mopiq ajuda estudantes a transformar seus próprios PDFs extensos, slides em PowerPoint, documentos Word, áudio de aulas (com transcrição estendida no Pro), vídeos do YouTube, fotos de livros, notas, planilhas e baralhos do Anki (.apkg) em flashcards, cartões de oclusão de imagem detectados automaticamente e quizzes com IA.',
   whyHeading: '💡 Por que criamos o Mopiq',
   whyBody:
     'A repetição espaçada é uma das ferramentas de aprendizagem de maior impacto já criadas, mas estudantes sempre precisaram escolher entre softwares antigos poderosos e intimidadores ou apps gamificados cheios de anúncios e paywalls. O Mopiq reúne criação moderna de baralhos com IA, design nativo limpo e recordação ativa séria em um único espaço tranquilo.',
@@ -1701,13 +1701,13 @@ export const ABOUT_PAGE = {
 export const FAQ_PAGE = {
   title: 'FAQ do Mopiq — Planos, Limites Grátis, Importação Anki, IA e Dispositivos',
   description:
-    'Respostas para todas as dúvidas comuns sobre o Mopiq Flashcards: limites do plano gratuito, Mopiq Pro, importação de baralhos .apkg do Anki, limites de PDF/áudio, repetição espaçada, privacidade e dispositivos.',
+    'Respostas para todas as dúvidas comuns sobre o Mopiq Flashcards: o que está incluído no plano gratuito, Mopiq Pro, importação de baralhos .apkg do Anki, suporte a PDF e áudio, repetição espaçada, privacidade e dispositivos.',
   breadcrumbName: 'FAQ e Ajuda',
   pill: '❓ FAQ do Mopiq · Atualizado em 2026',
   h1Before: 'Dúvidas sobre o Mopiq?',
   h1Highlight: 'Respostas diretas.',
   summaryText:
-    'O Mopiq é grátis para começar no iPhone, iPad, Mac, Android e web — incluindo 30 cartões/dia com repetição espaçada, PDFs de até 300 páginas, transcrição de áudio de aulas de até 60 minutos, importação de baralhos .apkg do Anki e 1 congelamento de sequência. O Mopiq Pro desbloqueia revisões diárias ilimitadas, quizzes com IA e explicações Pergunte à IA ilimitados, agendamento otimizado por IA, transcrição de áudio de até 4 horas, limpeza de duplicados e 2 congelamentos de sequência.',
+    'O Mopiq é grátis para começar no iPhone, iPad, Mac, Android e web — incluindo cota diária gratuita de cartões com repetição espaçada, envio de PDFs extensos, transcrição de áudio de aulas, importação de baralhos .apkg do Anki e 1 congelamento de sequência. O Mopiq Pro desbloqueia revisões diárias ilimitadas, quizzes com IA e explicações Pergunte à IA ilimitados, agendamento otimizado por IA, transcrição estendida de áudio de aulas, limpeza de duplicados e 2 congelamentos de sequência.',
   productHeading: '📚 Produto, IA e Estudos',
   billingHeading: '💎 Cobrança e Mopiq Pro',
   helpHeading: '💬 Ainda precisa de ajuda?',
@@ -1732,11 +1732,11 @@ export const FAQ_PAGE = {
     },
     {
       q: 'Tudo é criado a partir dos meus próprios materiais?',
-      a: 'Sim, esse é o objetivo. Envie suas notas, livros, slides ou uma aula gravada, e cada cartão e quiz é gerado exatamente do que vai cair na sua prova — não de conteúdo aleatório da internet.\n\nO Mopiq aceita PDFs (até 300 páginas), slides, documentos Word, fotos das suas anotações ou de livros, áudio de aulas, vídeos do YouTube, texto colado e planilhas. Você também pode importar um baralho existente do Anki ou, se ainda não tiver material, descrever o tema e começar dali.',
+      a: 'Sim, esse é o objetivo. Envie suas notas, livros, slides ou uma aula gravada, e cada cartão e quiz é gerado exatamente do que vai cair na sua prova — não de conteúdo aleatório da internet.\n\nO Mopiq aceita PDFs extensos, slides, documentos Word, fotos das suas anotações ou de livros, áudio de aulas, vídeos do YouTube, texto colado e planilhas. Você também pode importar um baralho existente do Anki ou, se ainda não tiver material, descrever o tema e começar dali.',
     },
     {
       q: 'Posso importar meus baralhos do Anki?',
-      a: 'Sim. Exporte um baralho do Anki como arquivo .apkg (até 500 MB) e importe no Mopiq, pelo app ou pela web. Seus cartões são trazidos junto com imagens, cartões Cloze e oclusão de imagem, para você continuar estudando os baralhos que já tem.',
+      a: 'Sim. Exporte um baralho do Anki como arquivo .apkg e importe no Mopiq, pelo app ou pela web. Seus cartões são trazidos junto com imagens, cartões Cloze e oclusão de imagem, para você continuar estudando os baralhos que já tem.',
     },
     {
       q: 'Posso usar para qualquer matéria e qualquer idioma?',
@@ -1744,7 +1744,7 @@ export const FAQ_PAGE = {
     },
     {
       q: 'É grátis? Quais são os planos e limites?',
-      a: 'Sim, você pode usar o Mopiq de graça pelo tempo que quiser — sem cadastrar cartão. A conta gratuita inclui criar seus próprios baralhos, sincronizar entre iPhone, iPad, Mac, Android e web, estudar até 30 cartões por dia com repetição espaçada, testar quizzes com IA dentro da cota diária, enviar PDFs de até 300 páginas, transcrever áudio de aulas de até 60 minutos e manter 1 espaço de congelamento de sequência.\n\nQuando quiser estudar sem limites diários, o Mopiq Pro libera revisões diárias ilimitadas, questões de quiz com IA ilimitadas, agendamento de revisões otimizado por IA, baralhos prontos para estudo no app Apple, transcrição de áudio de aulas de até 4 horas e 2 espaços de congelamento de sequência. O Pro está disponível em plano mensal ou anual com desconto na sua moeda local na App Store, Google Play ou em mopiq.app/pricing.\n\nAs assinaturas renovam automaticamente até serem canceladas. Cancele quando quiser pela App Store, Google Play ou pelo recibo da Paddle antes da data de renovação, e o Pro continua ativo até o fim do período já pago.',
+      a: 'Sim, você pode usar o Mopiq de graça pelo tempo que quiser — sem cadastrar cartão. A conta gratuita inclui criar seus próprios baralhos, sincronizar entre iPhone, iPad, Mac, Android e web, revisar com repetição espaçada dentro da cota diária gratuita de cartões, testar quizzes com IA dentro da cota diária, enviar PDFs extensos, transcrever áudio de aulas e manter 1 espaço de congelamento de sequência.\n\nQuando quiser estudar sem limites diários, o Mopiq Pro libera revisões diárias ilimitadas, questões de quiz com IA ilimitadas, agendamento de revisões otimizado por IA, baralhos prontos para estudo no app Apple, transcrição estendida de áudio de aulas e 2 espaços de congelamento de sequência. O Pro está disponível em plano mensal ou anual com desconto na sua moeda local na App Store, Google Play ou em mopiq.app/pricing.\n\nAs assinaturas renovam automaticamente até serem canceladas. Cancele quando quiser pela App Store, Google Play ou pelo recibo da Paddle antes da data de renovação, e o Pro continua ativo até o fim do período já pago.',
     },
     {
       q: 'Por que o Mopiq é tão acessível?',

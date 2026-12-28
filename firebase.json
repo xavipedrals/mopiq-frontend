@@ -13,6 +13,14 @@
         "headers": [{ "key": "Content-Type", "value": "application/json" }]
       },
       {
+        "source": "/offer",
+        "headers": [
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "Cache-Control", "value": "no-store" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        ]
+      },
+      {
         "source": "/offer/**",
         "headers": [
           { "key": "Referrer-Policy", "value": "no-referrer" },

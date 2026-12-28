@@ -83,7 +83,7 @@ export const HOME_FAQ_ITEMS = [
       [
         {
           type: 'text',
-          text: 'Mopiq takes PDFs (up to 300 pages), slides, Word documents, photos of your notes or a textbook page, lecture audio, YouTube videos, pasted text and spreadsheets. You can also import an existing Anki deck, or, if you have no material yet, describe the topic and start from there.',
+          text: 'Mopiq takes PDFs, slides, Word documents, photos of your notes or a textbook page, lecture audio, YouTube videos, pasted text and spreadsheets. You can also import an existing Anki deck, or, if you have no material yet, describe the topic and start from there.',
         },
       ],
     ],
@@ -94,7 +94,7 @@ export const HOME_FAQ_ITEMS = [
       [
         {
           type: 'text',
-          text: 'Yes. Export a deck from Anki as an .apkg file (up to 500 MB) and import it into Mopiq, in the app or on the web. Your cards come across, including images, cloze cards and image occlusion, so you can keep studying the decks you already have.',
+          text: 'Yes. Export a deck from Anki as an .apkg file and import it into Mopiq, in the app or on the web. Your cards come across, including images, cloze cards and image occlusion, so you can keep studying the decks you already have.',
         },
       ],
     ],
@@ -122,13 +122,13 @@ export const HOME_FAQ_ITEMS = [
       [
         {
           type: 'text',
-          text: 'Yes, you can use Mopiq for free, for as long as you like — no card required. A free account includes creating your own decks, syncing across iPhone, iPad, Mac, Android and web, studying up to 30 cards per day with spaced repetition, trying AI quizzes within your daily allowance, uploading PDFs up to 300 pages, transcribing lecture audio up to 60 minutes, and holding 1 streak freeze slot.',
+          text: 'Yes, you can use Mopiq for free, for as long as you like — no card required. A free account includes creating your own decks, syncing across iPhone, iPad, Mac, Android and web, a daily spaced repetition card allowance, trying AI quizzes within your daily allowance, uploading PDFs, transcribing lecture audio, and holding 1 streak freeze slot.',
         },
       ],
       [
         {
           type: 'text',
-          text: 'When you want to study without daily caps, Mopiq Pro unlocks unlimited daily card reviews, unlimited AI quiz questions, AI-optimised review scheduling, ready-to-study premade decks in the Apple app, lecture audio transcription up to 4 hours, and 2 streak freeze slots. Pro is available as a monthly or discounted yearly plan in your local currency on the App Store, Google Play, or at ',
+          text: 'When you want to study without daily caps, Mopiq Pro unlocks unlimited daily card reviews, unlimited AI quiz questions, AI-optimised review scheduling, ready-to-study premade decks in the Apple app, extended lecture audio transcription, and 2 streak freeze slots. Pro is available as a monthly or discounted yearly plan in your local currency on the App Store, Google Play, or at ',
         },
         { type: 'route', to: '/pricing', label: 'mopiq.app/pricing' },
         { type: 'text', text: '.' },

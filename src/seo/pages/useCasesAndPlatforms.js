@@ -12,12 +12,12 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
     pill: '🩺 Medicine · USMLE · MCAT',
     title: 'AI Flashcards for Medical School, USMLE & MCAT | Mopiq',
     description:
-      'Study medicine faster with Mopiq: turn 300-page lecture PDFs and 4-hour lectures into flashcards, import Anki .apkg decks, mask anatomy diagrams, and sync across 5 platforms.',
+      'Study medicine faster with Mopiq: turn lecture PDFs and recorded lectures into flashcards, import Anki .apkg decks, mask anatomy diagrams, and sync across 5 platforms.',
     h1Before: 'Built for',
     h1Highlight: 'medical school,',
     h1After: 'USMLE & MCAT retention',
     quickAnswer:
-      'Medical and pre-med students use Mopiq to turn dense lecture PDFs (up to 300 pages), PowerPoint decks, and recorded lectures (up to 4 hours on Pro) into spaced repetition flashcards, 1-tap auto-detected anatomy image occlusion, and board-style multiple-choice quizzes—while importing existing Anki .apkg decks across iPhone, iPad, Mac, Android, and web.',
+      'Medical and pre-med students use Mopiq to turn dense lecture PDFs, PowerPoint decks, and recorded lectures into spaced repetition flashcards, 1-tap auto-detected anatomy image occlusion, and board-style multiple-choice quizzes—while importing existing Anki .apkg decks across iPhone, iPad, Mac, Android, and web.',
     highlights: [
       {
         tone: 'peach',
@@ -29,7 +29,7 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
         tone: 'sky',
         pill: 'Anki compatible',
         heading: 'Bring your upperclassmen .apkg decks',
-        body: 'Import .apkg decks up to 500 MB with cloze deletions, images, and image occlusion intact—plus clean out duplicate cards with Mopiq Pro.',
+        body: 'Import large .apkg decks with cloze deletions, images, and image occlusion intact—plus clean out duplicate cards with Mopiq Pro.',
       },
       {
         tone: 'lilac',
@@ -44,13 +44,13 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
       { n: '3', title: 'Simulate exam day with AI Quizzes', body: 'Run multiple-choice quizzes on weak units and let Ask AI clarify any missed concept.' },
     ],
     limitsSummary: {
-      free: 'Free plan: 30 cards/day, 300-page PDFs, 60-min audio, image occlusion, and 5-platform sync.',
-      pro: 'Mopiq Pro: unlimited daily card reviews for heavy exam blocks, unlimited AI quizzes, 4-hour audio, 500 MB .apkg imports, and duplicate cleanup.',
+      free: 'Free plan: daily card reviews, PDF uploads, lecture audio, image occlusion, and 5-platform sync.',
+      pro: 'Mopiq Pro: unlimited daily card reviews for heavy exam blocks, unlimited AI quizzes, extended lecture audio, larger .apkg imports, and duplicate cleanup.',
     },
     faqs: [
       {
         q: 'Can I import large medical Anki decks into Mopiq?',
-        a: 'Yes. Mopiq imports .apkg packages up to 500 MB, preserving cloze cards, images, audio, and image occlusion masks.',
+        a: 'Yes. Mopiq imports large .apkg packages, preserving cloze cards, images, audio, and image occlusion masks.',
       },
       {
         q: 'Does Mopiq help with anatomy diagrams and pathways?',
@@ -95,13 +95,13 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
       },
     ],
     steps: [
-      { n: '1', title: 'Upload nursing slides or textbook PDFs', body: 'Drop med-surg, pharm, or peds PDFs (up to 300 pages) or PowerPoint decks into Mopiq.' },
+      { n: '1', title: 'Upload nursing slides or textbook PDFs', body: 'Drop med-surg, pharm, or peds PDFs or PowerPoint decks into Mopiq.' },
       { n: '2', title: 'Quiz & ask for plain-language rationales', body: 'Use AI Quiz Mode and Ask AI to understand the “why” behind every intervention.' },
       { n: '3', title: 'Keep a streak without stress', body: 'Automatic streak freezes protect your study rhythm during busy clinical weeks.' },
     ],
     limitsSummary: {
-      free: 'Free forever: 30 cards/day, 300-page PDFs, 60-min audio, 1 streak freeze slot, and 5-platform sync.',
-      pro: 'Mopiq Pro: unlimited daily reviews, unlimited AI quizzes, 4-hour lecture audio, and 2 streak freeze slots.',
+      free: 'Free forever: daily card reviews, PDF uploads, lecture audio, 1 streak freeze slot, and 5-platform sync.',
+      pro: 'Mopiq Pro: unlimited daily reviews, unlimited AI quizzes, extended lecture audio, and 2 streak freeze slots.',
     },
     faqs: [
       {
@@ -147,7 +147,7 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
         tone: 'mint',
         pill: 'Anki anatomy',
         heading: 'Full .apkg Image Occlusion import',
-        body: 'Already have anatomy .apkg decks from classmates? Import them cleanly up to 500 MB.',
+        body: 'Already have anatomy .apkg decks from classmates? Import them cleanly with masks and images intact.',
       },
     ],
     steps: [
@@ -156,7 +156,7 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
       { n: '3', title: 'Drill before lab practicals', body: 'Use spaced repetition daily and filtered study the night before your practical exam.' },
     ],
     limitsSummary: {
-      free: 'Image occlusion and 30 reviews/day are included free on all 5 platforms.',
+      free: 'Image occlusion and a daily review allowance are included free on all 5 platforms.',
       pro: 'Mopiq Pro unlocks unlimited daily reviews for lab practical cramming and large .apkg imports.',
     },
     faqs: [
@@ -212,13 +212,13 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
       { n: '3', title: 'Ask AI for example sentences & nuance', body: 'Stuck on an idiom or grammar point? Tap Ask AI for literal translations, usage notes, and extra examples.' },
     ],
     limitsSummary: {
-      free: 'Free forever: 30 cards/day, Reversed & Cloze cards, spreadsheet & .apkg import, and 5-platform sync.',
+      free: 'Free forever: daily card reviews, Reversed & Cloze cards, spreadsheet & .apkg import, and 5-platform sync.',
       pro: 'Mopiq Pro: unlimited daily reviews, unlimited AI quizzes & Ask AI nuance explanations, and 2 streak freezes.',
     },
     faqs: [
       {
         q: 'Can Mopiq import Japanese, Spanish, or French Anki decks?',
-        a: 'Yes. Import any language .apkg deck up to 500 MB—including audio clips, images, and cloze cards.',
+        a: 'Yes. Import language .apkg decks—including audio clips, images, and cloze cards.',
       },
       {
         q: 'Does Mopiq support text-to-speech for language cards?',
@@ -236,12 +236,12 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
     pill: '⚖️ Law School · Bar Exam · Case Briefs',
     title: 'AI Flashcards for Law School & Bar Exam Prep | Mopiq',
     description:
-      'Turn case briefs, outlines, and 300-page statutory PDFs into black-letter law flashcards and issue-spotting quizzes with Mopiq.',
+      'Turn case briefs, outlines, and statutory PDFs into black-letter law flashcards and issue-spotting quizzes with Mopiq.',
     h1Before: 'Lock in',
     h1Highlight: 'black-letter law',
     h1After: '& case rules for finals and the Bar',
     quickAnswer:
-      'Law students and Bar candidates use Mopiq to turn dense outlines, casebooks (PDFs up to 300 pages), Word docs, and recorded lectures into crisp rule-statement flashcards, cloze element tests, and AI multiple-choice quizzes—synced across Mac, iPhone, iPad, Android, and web.',
+      'Law students and Bar candidates use Mopiq to turn dense outlines, casebook PDFs, Word docs, and recorded lectures into crisp rule-statement flashcards, cloze element tests, and AI multiple-choice quizzes—synced across Mac, iPhone, iPad, Android, and web.',
     highlights: [
       {
         tone: 'lilac',
@@ -263,18 +263,18 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
       },
     ],
     steps: [
-      { n: '1', title: 'Upload your outline or casebook PDF', body: 'Import Word (.docx) outlines, PDFs up to 300 pages, or recorded lectures.' },
+      { n: '1', title: 'Upload your outline or casebook PDF', body: 'Import Word (.docx) outlines, PDFs, or recorded lectures.' },
       { n: '2', title: 'Drill rules daily with spaced repetition', body: 'Keep Contracts, Torts, CivPro, ConLaw, and Evidence sharp all semester instead of cramming in reading week.' },
       { n: '3', title: 'Test under exam pressure', body: 'Use AI Quiz Mode and the built-in study timer to sharpen recall speed.' },
     ],
     limitsSummary: {
-      free: 'Free forever: 30 cards/day, 300-page PDFs, Word imports, 60-min audio, and 5-platform sync.',
-      pro: 'Mopiq Pro: unlimited daily reviews during finals/Bar prep, unlimited AI quizzes, and 4-hour lecture transcription.',
+      free: 'Free forever: daily card reviews, PDF uploads, Word imports, lecture audio, and 5-platform sync.',
+      pro: 'Mopiq Pro: unlimited daily reviews during finals/Bar prep, unlimited AI quizzes, and extended lecture transcription.',
     },
     faqs: [
       {
         q: 'Can Mopiq handle long Word (.docx) law outlines and PDFs?',
-        a: 'Yes. Mopiq accepts Word documents and PDFs up to 300 pages, with a page selector so you can build decks subject by subject.',
+        a: 'Yes. Mopiq accepts Word documents and large PDFs, with a page selector so you can build decks subject by subject.',
       },
       {
         q: 'Is my study material kept private?',
@@ -297,7 +297,7 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
     h1Highlight: 'iPhone, iPad & Mac',
     h1After: '(free to start, 4.7★)',
     quickAnswer:
-      'Mopiq for Apple devices is a native flashcard and spaced repetition app rated 4.7★ across 1,407+ US App Store ratings. Free to download on iPhone, iPad, and Mac with AI flashcards from 9 sources, 1-tap Apple Vision image occlusion, .apkg import up to 500 MB, premade decks on Pro, and instant sync with Android and web.',
+      'Mopiq for Apple devices is a native flashcard and spaced repetition app rated 4.7★ across 1,407+ US App Store ratings. Free to download on iPhone, iPad, and Mac with AI flashcards from 9 sources, 1-tap Apple Vision image occlusion, full .apkg import, premade decks on Pro, and instant sync with Android and web.',
     highlights: [
       {
         tone: 'sky',
@@ -309,7 +309,7 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
         tone: 'lilac',
         pill: 'Free to download',
         heading: 'No $24.99 upfront paywall',
-        body: 'Start studying free on iPhone, iPad, and Mac (30 cards/day, 300-page PDFs, 60-min audio, .apkg import). Upgrade to Mopiq Pro anytime.',
+        body: 'Start studying free on iPhone, iPad, and Mac (with daily card reviews, PDF uploads, lecture audio, and .apkg import). Upgrade to Mopiq Pro anytime.',
       },
       {
         tone: 'mint',
@@ -324,8 +324,8 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
       { n: '3', title: 'Pick up on any other device', body: 'Your cards, streaks, and schedule stay synced across Mac, iPad, iPhone, Android, and web.' },
     ],
     limitsSummary: {
-      free: 'Free on iPhone, iPad & Mac: 30 cards/day, 300-page PDFs, 60-min audio, .apkg import, 5-platform sync.',
-      pro: 'Mopiq Pro: unlimited daily reviews, unlimited AI quizzes, premade decks, 4-hour audio, and duplicate cleanup.',
+      free: 'Free on iPhone, iPad & Mac: daily card reviews, PDF uploads, lecture audio, .apkg import, and 5-platform sync.',
+      pro: 'Mopiq Pro: unlimited daily reviews, unlimited AI quizzes, premade decks, extended lecture audio, and duplicate cleanup.',
     },
     faqs: [
       {
@@ -380,8 +380,8 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
       { n: '3', title: 'Review daily with spaced repetition', body: 'Keep your streak going across Android, web, and Apple devices.' },
     ],
     limitsSummary: {
-      free: 'Free on Google Play: 30 cards/day, 300-page PDFs, 60-min audio, and 5-platform sync.',
-      pro: 'Mopiq Pro: unlimited daily reviews, unlimited AI quizzes & Ask AI, 4-hour audio transcription, and 2 streak freezes.',
+      free: 'Free on Google Play: daily card reviews, PDF uploads, lecture audio, and 5-platform sync.',
+      pro: 'Mopiq Pro: unlimited daily reviews, unlimited AI quizzes & Ask AI, extended audio transcription, and 2 streak freezes.',
     },
     faqs: [
       {
@@ -425,7 +425,7 @@ export const USE_CASE_AND_PLATFORM_PAGES = [
     h1Highlight: 'Straight answers.',
     h1After: '',
     quickAnswer:
-      'Mopiq is free to use across iPhone, iPad, Mac, Android, and web (30 cards/day, 300-page PDFs, 60-min audio, .apkg import, 1 streak freeze). Mopiq Pro removes daily caps and adds unlimited AI quizzes, 4-hour audio transcription, AI-optimised scheduling, duplicate detection, and 2 streak freezes.',
+      'Mopiq is free to use across iPhone, iPad, Mac, Android, and web (including daily card reviews, PDF uploads, lecture audio, .apkg import, and 1 streak freeze). Mopiq Pro removes daily caps and adds unlimited AI quizzes, extended audio transcription, AI-optimised scheduling, duplicate detection, and 2 streak freezes.',
     llmsSummary: 'Complete categorized FAQ hub on mopiq.app covering free limits, Mopiq Pro, .apkg import, AI sources, devices, and privacy.',
   },
 ];

@@ -16,7 +16,7 @@ export const APP_STORE_URL = 'https://apps.apple.com/app/anki-flashcards-study-d
 export const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.mopiq.app';
 
 export const OG_IMAGE = `${SITE_URL}/marketing/hero-sync.png`;
-export const LOGO_URL = `${SITE_URL}/logo-small.svg`;
+export const LOGO_URL = `${SITE_URL}/icon-512.png`;
 
 export const APP_RATING = {
   value: '4.7',
@@ -24,7 +24,7 @@ export const APP_RATING = {
 };
 
 export const SUMMARY_SENTENCE =
-  'Mopiq is an AI flashcard and spaced repetition app for iPhone, iPad, Mac, Android, and the web that turns PDFs (up to 300 pages), slides, Word documents, lecture audio, YouTube videos, photos, notes, spreadsheets, and Anki (.apkg) decks into flashcards, quizzes, and image occlusion cards.';
+  'Mopiq is an AI flashcard and spaced repetition app for iPhone, iPad, Mac, Android, and the web that turns PDFs, slides, Word documents, lecture audio, YouTube videos, photos, notes, spreadsheets, and Anki (.apkg) decks into flashcards, quizzes, and image occlusion cards.';
 
 export const SAME_AS_URLS = [
   APP_STORE_URL,
@@ -32,8 +32,8 @@ export const SAME_AS_URLS = [
 ];
 
 export const FEATURE_LIST = [
-  'AI flashcard generation from PDFs (up to 300 pages), PowerPoint slides, Word documents, lecture audio (up to 4 hours on Pro), YouTube videos, textbook/note photos (OCR), pasted notes, and spreadsheets',
-  'Anki (.apkg) deck import up to 500 MB with images, cloze deletions, and image occlusion preserved',
+  'AI flashcard generation from PDFs, PowerPoint slides, Word documents, lecture audio, YouTube videos, textbook/note photos (OCR), pasted notes, and spreadsheets',
+  'Anki (.apkg) deck import with images, cloze deletions, and image occlusion preserved',
   'Adaptive spaced repetition (Again, Hard, Good, Easy intervals with AI-optimised scheduling on Mopiq Pro)',
   'Auto-detected image occlusion masks for anatomy, diagrams, and maps',
   'AI multiple-choice quizzes and mock exams built from your own study materials',
@@ -100,7 +100,7 @@ export function buildSoftwareApplicationJsonLd() {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Free forever plan (30 cards/day, cross-device sync, PDF & .apkg import); optional Mopiq Pro monthly or yearly subscription for unlimited daily reviews and AI quizzes.',
+      description: 'Free forever plan (daily card allowance, cross-device sync, PDF & .apkg import); optional Mopiq Pro monthly or yearly subscription for unlimited daily reviews and AI quizzes.',
     },
   };
 }

@@ -362,7 +362,7 @@
           </template>
         </div>
       </div>
-      <div v-if="!(isEmptyLibrary && isListRoute)" class="sidebar-add">
+      <div v-if="!((isEmptyLibrary || showSkeleton) && isListRoute)" class="sidebar-add">
         <button type="button" class="add-btn" data-testid="library-add-deck" @click="openAddDeckInFolder">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>

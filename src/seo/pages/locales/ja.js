@@ -16,42 +16,42 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ 徹底比較 · 2026年最新版',
     title: 'Mopiq vs Anki（2026年比較）：あなたに合うフラッシュカードアプリはどっち？',
     description:
-      'MopiqとAnkiを正直に比較。PDF・スライド・音声・YouTubeからのAIカード生成、最大500 MBの.apkgインポート、自動画像穴埋め、間隔反復、対応端末、料金まで詳しく解説。',
+      'MopiqとAnkiを正直に比較。PDF・スライド・音声・YouTubeからのAIカード生成、大容量の.apkgインポート、自動画像穴埋め、間隔反復、対応端末、料金まで詳しく解説。',
     h1Before: 'Mopiq vs Anki：',
     h1Highlight: 'どちらのフラッシュカードアプリ',
     h1After: 'があなたの学習に合う？',
     quickAnswer:
-      '最大300ページのPDF・スライド・講義音声・YouTubeからのAIフラッシュカード生成、自動検出の画像穴埋め（Image Occlusion）、AIクイズ、iPhone・iPad・Mac・Android・Webの無料同期に加え、既存のAnki（.apkg）デッキもそのまま取り込みたいならMopiqが最適です。PC・Androidの無料オープンソース環境、今すぐ使えるFSRSスケジュール、豊富なコミュニティ製アドオンを重視するならAnkiが向いています。',
+      '大容量PDF・スライド・講義音声・YouTubeからのAIフラッシュカード生成、自動検出の画像穴埋め（Image Occlusion）、AIクイズ、iPhone・iPad・Mac・Android・Webの無料同期に加え、既存のAnki（.apkg）デッキもそのまま取り込みたいならMopiqが最適です。PC・Androidの無料オープンソース環境、今すぐ使えるFSRSスケジュール、豊富なコミュニティ製アドオンを重視するならAnkiが向いています。',
     competitorName: 'Anki',
     tableColumns: ['機能', 'Mopiq（無料 / Pro）', 'Anki（PC / モバイル）'],
     tableRows: [
       ['対応端末・クラウド同期', 'iPhone・iPad・Mac・Android・Web（無料同期）', 'PC・Androidは無料 · iOS版は買い切り$24.99'],
-      ['PDF・スライド・音声・YouTubeからAI生成', '✓ 標準搭載（300P PDF、PPT、Word、4時間音声、OCR）', '— 手動作成または外部アドオンが必要'],
-      ['Anki（.apkg）互換性', '✓ 最大500 MBまでインポート（画像・穴埋め・画像穴埋め対応）', '✓ ネイティブ形式・エクスポート対応'],
+      ['PDF・スライド・音声・YouTubeからAI生成', '✓ 標準搭載（大容量PDF、PPT、Word、長時間講義音声、OCR）', '— 手動作成または外部アドオンが必要'],
+      ['Anki（.apkg）互換性', '✓ 大容量の.apkgインポート対応（画像・穴埋め・画像穴埋め対応）', '✓ ネイティブ形式・エクスポート対応'],
       ['画像穴埋め（Image Occlusion）', '✓ ワンタップ自動ラベル検出＋手動編集', '✓ 手動マスク標準搭載・アドオン対応'],
       ['AIクイズ・AIチューター', '✓ 4択模擬クイズ＋カードごとにAsk AIで質問', '— 標準搭載なし'],
       ['間隔反復アルゴリズム', '適応型SM-2＋AI最適化スケジュール（Pro）', 'SM-2・FSRS標準搭載'],
       ['導入のしやすさ・UI', 'モダンなネイティブUI、数秒で学習開始', '上級者向けUI・初期設定の学習コストが高め'],
-      ['料金', 'ずっと無料（1日30枚）· 任意でMopiq Pro', 'PC・Android無料 · iOSは$24.99買い切り'],
+      ['料金', 'ずっと無料（毎日の復習枠付き）· 任意でMopiq Pro', 'PC・Android無料 · iOSは$24.99買い切り'],
     ],
     highlights: [
       {
         tone: 'lilac',
         pill: '移行もスムーズ',
         heading: '今あるAnkiデッキをそのまま持ち込める',
-        body: 'Ankiからデッキを.apkgファイル（最大500 MB）として書き出し、モバイルやWebから取り込むだけ。画像、穴埋めカード、画像穴埋めカードもそのまま引き継げるため、最初から作り直す必要はありません。',
+        body: 'Ankiからデッキを.apkgファイルとして書き出し、モバイルやWebから取り込むだけ。画像、穴埋めカード、画像穴埋めカードもそのまま引き継げるため、最初から作り直す必要はありません。',
       },
       {
         tone: 'sky',
         pill: 'AI標準搭載',
         heading: '何時間もかかる手入力をスキップ',
-        body: '最大300ページのPDF、PowerPointスライド、Word文書、教科書の写真、YouTube講義、録音音声をアップロードするだけで、自分の授業教材から通常・穴埋め・クイズ形式のカードを数秒で生成します。',
+        body: '大容量PDF、PowerPointスライド、Word文書、教科書の写真、YouTube講義、録音音声をアップロードするだけで、自分の授業教材から通常・穴埋め・クイズ形式のカードを数秒で生成します。',
       },
       {
         tone: 'mint',
         pill: '5プラットフォーム対応',
         heading: 'iPhoneでも$24.99の初期課金なしで始められる',
-        body: '1つの同期アカウントでiPhone・iPad・Mac・Android・ブラウザから無料でスタート。1日の復習枚数無制限、AIクイズ無制限、最大4時間の音声文字起こしが必要になった時だけMopiq Proへアップグレードできます。',
+        body: '1つの同期アカウントでiPhone・iPad・Mac・Android・ブラウザから無料でスタート。1日の復習枚数無制限、AIクイズ無制限、長時間の講義音声文字起こしが必要になった時だけMopiq Proへアップグレードできます。',
       },
     ],
     pickMopiq: [
@@ -67,13 +67,13 @@ export const PAGES_BY_BASE_PATH = {
     ],
     steps: [
       { n: '1', title: 'Ankiから.apkgを書き出す', body: 'Ankiを開き「ファイル → 書き出す」から、メディアを含めたAnkiデッキパッケージ（.apkg）として保存します。' },
-      { n: '2', title: 'Mopiqにインポート（最大500 MB）', body: 'iPhone・iPad・Mac・Android・mopiq.appから.apkgをアップロード。画像・穴埋め・画像穴埋めも崩れず取り込めます。' },
+      { n: '2', title: 'Mopiqに.apkgをインポート', body: 'iPhone・iPad・Mac・Android・mopiq.appから.apkgをアップロード。画像・穴埋め・画像穴埋めも崩れず取り込めます。' },
       { n: '3', title: 'すべての端末で自動同期して学習', body: '間隔反復での復習やAIクイズを行いながら、5つのプラットフォームすべてで学習進捗を自動同期できます。' },
     ],
     faqs: [
       {
         q: 'Anki（.apkg）のデッキをMopiqにインポートできますか？',
-        a: 'はい。Ankiから最大500 MBまでの.apkgファイルとして書き出し、iOS・Android・Web版のMopiqに取り込めます。画像、穴埋めカード、画像穴埋めカードもきれいに移行されます。',
+        a: 'はい。Ankiから.apkgファイルとして書き出し、iOS・Android・Web版のMopiqに取り込めます。大容量デッキでも、画像、穴埋めカード、画像穴埋めカードまできれいに移行されます。',
       },
       {
         q: 'MopiqもAnkiと同じ間隔反復を使っていますか？',
@@ -81,7 +81,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'AnkiMobileと違い、MopiqはiPhoneでも無料ですか？',
-        a: 'はい。MopiqはiPhone・iPad・Mac・Android・Webすべて無料でダウンロードして利用できます（1日30枚までの復習、最大300ページのPDF、最大60分の音声、.apkgインポートに対応）。Mopiq Proで1日の上限が解除されます。',
+        a: 'はい。MopiqはiPhone・iPad・Mac・Android・Webすべて無料でダウンロードして利用できます（無料の1日あたりの復習枠、PDFアップロード、講義音声文字起こし、.apkgインポートに対応）。Mopiq Proで1日の復習上限が解除されます。',
       },
       {
         q: '従来のAnkiを使い続けたほうがいいのはどんな人ですか？',
@@ -89,7 +89,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/anki-import', '/best-anki-alternatives', '/compare/mopiq-vs-noji', '/compare/mopiq-vs-remnote'],
-    llmsSummary: 'MopiqとAnkiの比較：AIカード生成、最大500 MBの.apkgインポート、料金、それぞれに向くユーザー像を解説。',
+    llmsSummary: 'MopiqとAnkiの比較：AIカード生成、大容量の.apkgインポート、料金、それぞれに向くユーザー像を解説。',
   },
   '/compare/mopiq-vs-quizlet': {
     path: '/compare/mopiq-vs-quizlet',
@@ -104,17 +104,17 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: '一夜漬けではなく長期定着',
     h1After: 'のための学習設計',
     quickAnswer:
-      '本格的な適応型間隔反復、自分のPDF（最大300ページ）・スライド・音声・YouTube講義からのAIフラッシュカード生成、自動画像穴埋め、Anki .apkgインポート、そして5プラットフォーム対応を求めるならMopiqが最適です。他の学生が公開している膨大な学習セットを検索して使いたい場合はQuizletが向いています。',
+      '本格的な適応型間隔反復、自分の大容量PDF・スライド・音声・YouTube講義からのAIフラッシュカード生成、自動画像穴埋め、Anki .apkgインポート、そして5プラットフォーム対応を求めるならMopiqが最適です。他の学生が公開している膨大な学習セットを検索して使いたい場合はQuizletが向いています。',
     competitorName: 'Quizlet',
     tableColumns: ['機能', 'Mopiq（無料 / Pro）', 'Quizlet（無料 / Plus）'],
     tableRows: [
       ['適応型間隔反復', '✓ コア機能として標準搭載（もう一度 / 難しい / 良い / 簡単）', '— 従来の長期学習は廃止・学習モードに制限あり'],
-      ['PDF・スライド・音声・YouTubeからAI生成', '✓ 全9ソース対応（300P PDF、4時間音声、OCR）', '一部対応（テキスト・資料からのMagic Notes、無料上限が厳しめ）'],
+      ['PDF・スライド・音声・YouTubeからAI生成', '✓ 全9ソース対応（大容量PDF、長時間講義音声、OCR）', '一部対応（テキスト・資料からのMagic Notes、無料上限が厳しめ）'],
       ['画像穴埋め（Image Occlusion）', '✓ 図表ラベルの自動検出マスク', '基本的な手動図表セット（Plus限定）'],
-      ['Anki（.apkg）インポート', '✓ 最大500 MB（画像・穴埋め対応）', '— 非対応'],
+      ['Anki（.apkg）インポート', '✓ 大容量の.apkgインポート（画像・穴埋め対応）', '— 非対応'],
       ['AIクイズ・Ask AIチューター', '✓ 模擬試験クイズ＋カードごとのAsk AI', '模擬テスト・Q-Chat（Plus限定）'],
       ['ユーザー公開学習セット', 'Apple版に既製デッキ収録＋リンク共有', '✓ 世界最大級のユーザー公開ライブラリ'],
-      ['無料プランの広告と制限', '完全広告なし · 1日30枚＋5プラットフォーム同期', '広告あり · 学習モード・テストモードは有料制限が強い'],
+      ['無料プランの広告と制限', '完全広告なし · 無料の1日あたりの復習枠＋5プラットフォーム同期', '広告あり · 学習モード・テストモードは有料制限が強い'],
     ],
     highlights: [
       {
@@ -176,19 +176,19 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ 徹底比較 · 2026年最新版',
     title: 'Mopiq vs Gizmo（2026年比較）：集中できる間隔反復 vs ハート制ゲーミフィケーション',
     description:
-      'MopiqとGizmo AIを比較。ハート（ライフ）制限なし、最大500 MBのAnki .apkgインポート、自動画像穴埋め、300ページPDF、4時間講義音声、5プラットフォーム同期を解説。',
+      'MopiqとGizmo AIを比較。ハート（ライフ）制限なし、大容量のAnki .apkgインポート、自動画像穴埋め、大容量PDF、長時間講義音声、5プラットフォーム同期を解説。',
     h1Before: 'Mopiq vs Gizmo：',
     h1Highlight: 'ハート制限ゼロで集中できる',
     h1After: '本格的なアクティブリコール',
     quickAnswer:
-      '間違えても「ハート（ライフ）」が減って学習が止まることのない落ち着いた間隔反復、最大500 MBのAnki .apkgインポート、自動画像穴埋め、最大300ページのPDF対応、iPhone・iPad・Mac・Android・Webのネイティブ体験を求めるならMopiqが最適です。Duolingo風のXP・ハート・マルチプレイヤーリーグを楽しみたいならGizmoが向いています。',
+      '間違えても「ハート（ライフ）」が減って学習が止まることのない落ち着いた間隔反復、大容量のAnki .apkgインポート、自動画像穴埋め、大容量PDF対応、iPhone・iPad・Mac・Android・Webのネイティブ体験を求めるならMopiqが最適です。Duolingo風のXP・ハート・マルチプレイヤーリーグを楽しみたいならGizmoが向いています。',
     competitorName: 'Gizmo',
     tableColumns: ['機能', 'Mopiq（無料 / Pro）', 'Gizmo AI'],
     tableRows: [
       ['誤答ペナルティ', '✓ なし — 間違えたカードは早めに再出題されるだけ', '無料プランは誤答で消費されるハート（ライフ）制'],
-      ['Anki（.apkg）インポート', '✓ 最大500 MB（画像・穴埋め・画像穴埋め対応）', '— 本格的な.apkgデッキ移行には非注力'],
+      ['Anki（.apkg）インポート', '✓ 大容量の.apkgインポート（画像・穴埋め・画像穴埋め対応）', '— 本格的な.apkgデッキ移行には非注力'],
       ['自動画像穴埋め', '✓ 図表・解剖図のラベルをワンタップ自動マスク', '基本的な画像カードのみ'],
-      ['AI入力ソース', 'PDF（300P）、PPT、Word、音声（4時間）、YouTube、OCR、ノート', 'PDF、PPT、YouTube、ノート'],
+      ['AI入力ソース', '大容量PDF、PPT、Word、講義音声、YouTube、OCR、ノート', 'PDF、PPT、YouTube、ノート'],
       ['カード形式', '通常、穴埋め、反転、画像穴埋め＋AIクイズ', '穴埋め、4択、暗記ループ'],
       ['対応プラットフォーム', 'iPhone・iPad・Mac・Android・Web', 'iOS・Android・Web'],
       ['モチベーション機能', '1日の目標、学習タイマー、ストリークフリーズ', 'XP、ハート、コイン、ソーシャルリーグ'],
@@ -204,7 +204,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'sky',
         pill: '専門科目に強い',
         heading: '難関試験・図表・長時間の講義に対応',
-        body: '最大300ページのPDF、Proで最大4時間の講義音声文字起こし、自動画像穴埋めによる解剖図マスク、500 MBのAnkiデッキ取り込みまで本格対応しています。',
+        body: '大容量PDF、Proでの長時間の講義音声文字起こし、自動画像穴埋めによる解剖図マスク、大容量のAnki（.apkg）デッキ取り込みまで本格対応しています。',
       },
       {
         tone: 'lilac',
@@ -215,7 +215,7 @@ export const PAGES_BY_BASE_PATH = {
     ],
     pickMopiq: [
       '試験勉強中にハート（ライフ）制限で中断されたくなく、間違えたカードをそのまま効率よく復習したい。',
-      'Anki .apkgインポート、自動画像穴埋め、長時間の講義音声文字起こし（Proで最大4時間）が必要。',
+      'Anki .apkgインポート、自動画像穴埋め、長時間の講義音声文字起こし（Pro対応）が必要。',
       'iPhone・iPad・Mac・Android・Webのすべてで、落ち着いたタイマー付きのネイティブ学習環境を使いたい。',
     ],
     pickCompetitor: [
@@ -229,7 +229,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'MopiqもGizmoのようにPDF・PowerPoint・YouTubeからカードを作れますか？',
-        a: 'はい。さらにWord文書、教科書の写真（OCR）、講義音声（無料60分 / Pro 4時間）、スプレッドシート、Anki .apkgファイルにも対応しています。',
+        a: 'はい。さらにWord文書、教科書の写真（OCR）、講義音声（無料プラン対応 / Proは長時間対応）、スプレッドシート、Anki .apkgファイルにも対応しています。',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-knowt', '/compare/mopiq-vs-anki', '/pdf-to-flashcards', '/best-flashcard-apps'],
@@ -248,14 +248,14 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: '広告なしのネイティブ間隔反復',
     h1After: 'vs 無料Quizlet風学習モード',
     quickAnswer:
-      'iPhone・iPad・Mac・Android・Webのネイティブアプリ、本格的なAnki互換の間隔反復、最大500 MBの.apkgインポート、自動画像穴埋め、そして難関試験向けの広告なしUIを求めるならMopiqが最適です。無料でQuizlet風の学習モードを使いたい方や、AP・高校向けの公開学習ガイドを活用したい方にはKnowtが向いています。',
+      'iPhone・iPad・Mac・Android・Webのネイティブアプリ、本格的なAnki互換の間隔反復、大容量の.apkgインポート、自動画像穴埋め、そして難関試験向けの広告なしUIを求めるならMopiqが最適です。無料でQuizlet風の学習モードを使いたい方や、AP・高校向けの公開学習ガイドを活用したい方にはKnowtが向いています。',
     competitorName: 'Knowt',
     tableColumns: ['機能', 'Mopiq（無料 / Pro）', 'Knowt（Free / Plus / Ultra）'],
     tableRows: [
       ['コア学習エンジン', 'Anki式間隔反復（もう一度 / 難しい / 良い / 簡単）', 'Quizlet風の学習・間隔反復・マッチ'],
-      ['Anki（.apkg）インポート', '✓ 最大500 MB（画像・穴埋め・画像穴埋め対応）', 'Quizlet取り込み中心で限定的'],
+      ['Anki（.apkg）インポート', '✓ 大容量の.apkgインポート（画像・穴埋め・画像穴埋め対応）', 'Quizlet取り込み中心で限定的'],
       ['自動画像穴埋め', '✓ ワンタップ自動マスク検出', '— 本格的な図表マスク機能はなし'],
-      ['AI入力ソース', 'PDF（300P）、スライド、Word、音声（4時間）、YouTube、OCR', 'ノート、PDF、講義、YouTube（クレジット・プラン制限あり）'],
+      ['AI入力ソース', '大容量PDF、スライド、Word、講義音声、YouTube、OCR', 'ノート、PDF、講義、YouTube（クレジット・プラン制限あり）'],
       ['ネイティブMacアプリ', '✓ iPhone・iPad・Mac・Android・Webすべて対応', 'Web・iOS・Android'],
       ['広告なし体験', '✓ 無料プラン・Mopiq Proともに完全広告なし', '無料プランは広告あり'],
     ],
@@ -263,8 +263,8 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'sky',
         pill: '高度な専門学習向け',
-        heading: '自動画像穴埋め＋500 MBのAnki .apkgインポート',
-        body: '大学・医学・看護・解剖学の試験では単純な用語暗記だけでは足りません。Mopiqなら穴埋めカード、自動マスク図表、500 MBの.apkg取り込みまで網羅します。',
+        heading: '自動画像穴埋め＋大容量のAnki .apkgインポート',
+        body: '大学・医学・看護・解剖学の試験では単純な用語暗記だけでは足りません。Mopiqなら穴埋めカード、自動マスク図表、大容量の.apkg取り込みまで網羅します。',
       },
       {
         tone: 'mint',
@@ -295,7 +295,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: '医学部や大学の試験対策ではMopiqとKnowtのどちらが向いていますか？',
-        a: '自動検出の画像穴埋め、最大500 MBのAnki .apkgインポート、最大300ページのPDF対応、Proで最大4時間の講義音声文字起こしを備えるMopiqのほうが、大学・専門試験の学習に適しています。',
+        a: '自動検出の画像穴埋め、大容量のAnki .apkgインポート、大容量PDF対応、Proでの長時間の講義音声文字起こしを備えるMopiqのほうが、大学・専門試験の学習に適しています。',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-quizlet', '/compare/mopiq-vs-gizmo', '/quizlet-alternatives', '/image-occlusion'],
@@ -320,9 +320,9 @@ export const PAGES_BY_BASE_PATH = {
     tableRows: [
       ['基本ワークフロー', 'カード優先：教材をアップロードして数秒で学習開始', 'ノート優先：構造化アウトラインを書いてカード化'],
       ['習得のしやすさ', '数分で直感的に使える（スマホ・タブレット・PC）', '高め（ポータル・デスクリプタ・スラッシュ記法など）'],
-      ['PDF・スライド・音声・YouTubeからAI生成', '✓ 標準搭載（300P PDF、Proで4時間音声）', '✓ 利用可能（AIプラン・クレジットが必要）'],
+      ['PDF・スライド・音声・YouTubeからAI生成', '✓ 標準搭載（大容量PDF、Proで長時間講義音声）', '✓ 利用可能（AIプラン・クレジットが必要）'],
       ['モバイル体験', 'iOS・iPadOS・macOS・Androidネイティブアプリ', '高機能だがスマホ画面では情報密度が高め'],
-      ['Anki（.apkg）インポート', '✓ 最大500 MB（メディア・穴埋め・画像穴埋め対応）', '✓ 対応'],
+      ['Anki（.apkg）インポート', '✓ 大容量の.apkgインポート（メディア・穴埋め・画像穴埋め対応）', '✓ 対応'],
       ['ノート作成・PDF注釈', 'フラッシュカード・クイズ・Ask AIに特化', '✓ 双方向リンクアウトライナー・PDFハイライト搭載'],
       ['間隔反復', '適応型SM-2＋AI最適化スケジュール（Pro）', 'SM-2・FSRS対応'],
     ],
@@ -381,13 +381,13 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: '2つのモダンAnki代替アプリ',
     h1After: 'を正直に比較',
     quickAnswer:
-      '9種類の教材（最大300ページのPDF、PowerPoint、Word、最大4時間の講義音声を含む）からの高度なAI生成、内蔵のAI模擬クイズ、カードごとのAsk AI解説、自動画像穴埋め、そしてMac・iPhone・iPad・Android・Webのネイティブ対応を求めるならMopiqが最適です。50,000以上のコミュニティ共有デッキから探して使いたい場合はNojiが向いています。',
+      '9種類の教材（大容量PDF、PowerPoint、Word、長時間の講義音声を含む）からの高度なAI生成、内蔵のAI模擬クイズ、カードごとのAsk AI解説、自動画像穴埋め、そしてMac・iPhone・iPad・Android・Webのネイティブ対応を求めるならMopiqが最適です。50,000以上のコミュニティ共有デッキから探して使いたい場合はNojiが向いています。',
     competitorName: 'Noji',
     tableColumns: ['機能', 'Mopiq（無料 / Pro）', 'Noji（旧AnkiPro）'],
     tableRows: [
-      ['AIデッキ生成ソース', 'PDF（300P）、スライド、Word、音声（4時間）、YouTube、OCR、ノート、CSV', 'ノート、PDF、写真、YouTube'],
+      ['AIデッキ生成ソース', '大容量PDF、スライド、Word、講義音声、YouTube、OCR、ノート、CSV', 'ノート、PDF、写真、YouTube'],
       ['AI模擬クイズ・Ask AIチューター', '✓ 標準搭載（4択クイズ＋カードごとのAsk AI）', 'カードめくり学習が中心'],
-      ['Anki（.apkg）インポート', '✓ 最大500 MB（画像・穴埋め・画像穴埋め対応）', '✓ 対応'],
+      ['Anki（.apkg）インポート', '✓ 大容量の.apkgインポート（画像・穴埋め・画像穴埋め対応）', '✓ 対応'],
       ['自動画像穴埋め', '✓ ワンタップ自動ラベル検出＋手動編集', '✓ 手動での画像穴埋め'],
       ['対応プラットフォーム', 'ネイティブiPhone・iPad・Mac・Android・Web', 'iOS・Android・Web'],
       ['コミュニティデッキ数', '厳選された既製デッキ（Apple版）＋リンク共有', '✓ 50,000以上の大型コミュニティカタログ'],
@@ -397,7 +397,7 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'lilac',
         pill: '豊富なAI学習ツール',
-        heading: 'AIクイズ・Ask AI・最大4時間の講義音声文字起こしまで内蔵',
+        heading: 'AIクイズ・Ask AI・長時間の講義音声文字起こしまで内蔵',
         body: 'Mopiqはカードを作って終わりではありません。4択の模擬試験クイズで実力を測り、難しいカードはAsk AIに噛み砕いて説明させ、長時間の講義録音からもそのままカード化できます。',
       },
       {
@@ -414,7 +414,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     pickMopiq: [
-      '自分の講義資料（最大300ページのPDF、スライド、Word、4時間音声、YouTube）からフラッシュカードとAIクイズの両方を作りたい。',
+      '自分の講義資料（大容量PDF、スライド、Word、長時間講義音声、YouTube）からフラッシュカードとAIクイズの両方を作りたい。',
       '学習画面からすぐ使えるAsk AI解説や、ワンタップ自動画像穴埋めを活用したい。',
       'iPhone・iPad・Android・Webに加えて、Macでも快適に学習したい。',
     ],
@@ -425,7 +425,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'Nojiと同じようにAnkiデッキをMopiqへ移行できますか？',
-        a: 'はい。Mopiqは最大500 MBまでの標準.apkgパッケージに対応し、画像・穴埋め・画像穴埋め・複数デッキ構成をそのままインポートできます。',
+        a: 'はい。Mopiqは大容量の標準.apkgパッケージに対応し、画像・穴埋め・画像穴埋め・複数デッキ構成をそのままインポートできます。',
       },
       {
         q: 'MopiqにはMacアプリがありますか？',
@@ -448,12 +448,12 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: '自分の教材からAI生成',
     h1After: 'vs 専門家監修の公式デッキ',
     quickAnswer:
-      '自分のPDF（最大300ページ）・スライド・講義音声・YouTube動画からフラッシュカードやAIクイズを作成し、Anki .apkgインポートや自動画像穴埋めを充実した無料プランから使いたいならMopiqが最適です。MCAT・司法試験・ワイン（WSET）などの認定済み公式デッキを1〜5の自信度評価で学びたいならBrainscapeが向いています。',
+      '自分の大容量PDF・スライド・講義音声・YouTube動画からフラッシュカードやAIクイズを作成し、Anki .apkgインポートや自動画像穴埋めを充実した無料プランから使いたいならMopiqが最適です。MCAT・司法試験・ワイン（WSET）などの認定済み公式デッキを1〜5の自信度評価で学びたいならBrainscapeが向いています。',
     competitorName: 'Brainscape',
     tableColumns: ['機能', 'Mopiq（無料 / Pro）', 'Brainscape（Free / Pro）'],
     tableRows: [
       ['PDF・スライド・音声・YouTubeからAI生成', '✓ 全9ソース標準搭載', '有料プランに基本的なAIカード補助あり'],
-      ['Anki（.apkg）インポート', '✓ 最大500 MB（メディア・穴埋め・画像穴埋め対応）', '— CSV・手動インポートのみ'],
+      ['Anki（.apkg）インポート', '✓ 大容量の.apkgインポート（メディア・穴埋め・画像穴埋め対応）', '— CSV・手動インポートのみ'],
       ['画像穴埋め（Image Occlusion）', '✓ 自動ラベル検出マスク＋エディタ', '— 非対応'],
       ['カード形式とクイズ', '通常、穴埋め、反転、画像穴埋め、AIクイズ', '表・裏の通常フラッシュカード中心'],
       ['復習評価スケール', 'Anki式4ボタン（もう一度 / 難しい / 良い / 簡単）', '1〜5段階の自信度ベース反復'],
@@ -476,7 +476,7 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'mint',
         pill: 'Anki資産を活用',
-        heading: '最大500 MBの.apkgフルインポート',
+        heading: '大容量の.apkgフルインポート',
         body: '先輩やクラスメイトからもらったAnkiデッキも、画像や穴埋めを保ったままMopiqにそのまま取り込めます。',
       },
     ],
@@ -492,7 +492,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'BrainscapeのようにスプレッドシートやCSVからインポートできますか？',
-        a: 'はい。MopiqはCSV・TSVスプレッドシートや表の貼り付けに加え、最大500 MBのAnki .apkgインポートにも対応しています。',
+        a: 'はい。MopiqはCSV・TSVスプレッドシートや表の貼り付けに加え、大容量のAnki .apkgインポートにも対応しています。',
       },
       {
         q: 'Mopiqは画像穴埋めや穴埋めカードに対応していますか？',
@@ -515,10 +515,10 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'Anki代替アプリ',
     h1After: '（用途別の正直比較）',
     quickAnswer:
-      '最適なAnki代替アプリは、Ankiから乗り換えたい理由によって決まります。PDF・スライド・音声・YouTubeからのAIカード生成、500 MBの.apkgインポート、自動画像穴埋め、5プラットフォーム無料同期（iPhone・iPad・Mac・Android・Web）を求めるなら総合力でMopiqが最有力です。ノート一体型ならRemNote、公開デッキ目当てならNoji、ゲーム感覚ならGizmoが候補になります。',
+      '最適なAnki代替アプリは、Ankiから乗り換えたい理由によって決まります。PDF・スライド・音声・YouTubeからのAIカード生成、大容量の.apkgインポート、自動画像穴埋め、5プラットフォーム無料同期（iPhone・iPad・Mac・Android・Web）を求めるなら総合力でMopiqが最有力です。ノート一体型ならRemNote、公開デッキ目当てならNoji、ゲーム感覚ならGizmoが候補になります。',
     tableColumns: ['アプリ', '強み・向いている用途', '.apkgインポート', 'AIデッキ生成', '対応端末と料金の目安'],
     tableRows: [
-      ['Mopiq', 'PDF・音声・スライドからAI生成＋5端末モダン同期', '✓ 最大500 MB', '✓ 9ソース＋クイズ＋Ask AI', 'iOS・iPad・Mac・Android・Web · 無料 / Pro'],
+      ['Mopiq', 'PDF・音声・スライドからAI生成＋5端末モダン同期', '✓ 大容量対応', '✓ 9ソース＋クイズ＋Ask AI', 'iOS・iPad・Mac・Android・Web · 無料 / Pro'],
       ['RemNote', 'アウトライナーノート＋インラインカード＋FSRS', '✓ 対応', '✓ AIプラン・クレジット制', 'PC・モバイル・Web · 無料 / Pro＋AI'],
       ['Noji (AnkiPro)', 'シンプルなAnki風UI＋大規模コミュニティデッキ', '✓ 対応', '✓ ノート・PDF・写真・YouTube', 'iOS・Android・Web · 無料 / 有料'],
       ['Gizmo', 'Duolingo風のゲーム感覚ドリル・XPリーグ', '限定的', '✓ PDF・PPT・YouTube・ノート', 'iOS・Android・Web · 無料（ハート制） / 有料'],
@@ -530,7 +530,7 @@ export const PAGES_BY_BASE_PATH = {
         name: '1. Mopiq — AI内蔵の総合力No.1モダンAnki代替アプリ',
         tone: 'sky',
         summary:
-          'Anki互換の間隔反復と最大500 MBの.apkgインポート（画像・穴埋め・画像穴埋め保持）に加え、最大300ページのPDF、PowerPoint、Word、最大4時間の講義音声、YouTube、教科書写真からの高速AI生成を統合。iPhone・iPad・Mac・Android・Webで無料同期できます。',
+          'Anki互換の間隔反復と大容量の.apkgインポート（画像・穴埋め・画像穴埋め保持）に加え、大容量PDF、PowerPoint、Word、長時間の講義音声、YouTube、教科書写真からの高速AI生成を統合。iPhone・iPad・Mac・Android・Webで無料同期できます。',
         bestFor: '古いUIや手作業のカード作成に疲れた医学生・看護学生・法学生・理系・語学学習者。',
         tradeoff: 'PC版AnkiのPythonアドオンは非対応。FSRSは今後のロードマップ予定（現在は適応型SM-2＋ProのAI最適化スケジュールを採用）。',
       },
@@ -562,11 +562,11 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'iPhoneで無料で使えるAnki代替アプリはどれですか？',
-        a: 'MopiqはiPhone・iPad・Mac・Android・Webすべて無料でダウンロード・利用できます（1日30枚、300ページPDF、60分音声、.apkgインポート対応）。公式AnkiMobileのように$24.99の初期課金は不要です。',
+        a: 'MopiqはiPhone・iPad・Mac・Android・Webすべて無料でダウンロード・利用できます（無料の1日あたりの復習枠、大容量PDF、講義音声、.apkgインポートに対応）。公式AnkiMobileのように$24.99の初期課金は不要です。',
       },
       {
         q: 'AnKingや先輩からもらった.apkgデッキも移行できますか？',
-        a: 'はい。Mopiqは最大500 MBの.apkgファイル（複数デッキ構成、画像、穴埋め、画像穴埋めを含む）をモバイルやWebから直接インポートできます。',
+        a: 'はい。Mopiqは大容量の.apkgファイル（複数デッキ構成、画像、穴埋め、画像穴埋めを含む）をモバイルやWebから直接インポートできます。',
       },
       {
         q: '本家Ankiのまま使い続けたほうがよいケースは？',
@@ -604,9 +604,9 @@ export const PAGES_BY_BASE_PATH = {
         name: '1. Mopiq — 総合力No.1のAIフラッシュカード＆間隔反復アプリ',
         tone: 'sky',
         summary:
-          'アクティブリコールのためにゼロから設計。最大300ページのPDF、スライド、Word、講義音声、YouTube、教科書写真を取り込み、フラッシュカード・自動画像穴埋め・AI模擬クイズ・Ask AI・間隔反復を5プラットフォームで同期できます。',
+          'アクティブリコールのためにゼロから設計。大容量PDF、スライド、Word、講義音声、YouTube、教科書写真を取り込み、フラッシュカード・自動画像穴埋め・AI模擬クイズ・Ask AI・間隔反復を5プラットフォームで同期できます。',
         bestFor: '自分のシラバスから素早くデッキを作り、本格的に長期定着させたい学生・資格受験生。',
-        tradeoff: '無料プランは1日30枚までの復習上限あり。無制限に復習するにはMopiq Proが必要。',
+        tradeoff: '無料プランには1日あたりの復習上限あり。無制限に復習するにはMopiq Proが必要。',
       },
       {
         name: '2. Anki — オープンソース＆カスタマイズ重視の上級者向け',
@@ -640,7 +640,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'PDFや講義スライドからAIでカードを作れる一番良いアプリは？',
-        a: 'Mopiqは最大300ページのPDF、PowerPointスライド、Word文書、講義音声（Proで最大4時間）に対応し、アップロードした資料の内容だけからカード・穴埋め・クイズを作成します。',
+        a: 'Mopiqは大容量PDF、PowerPointスライド、Word文書、講義音声（Proは長時間対応）に対応し、アップロードした資料の内容だけからカード・穴埋め・クイズを作成します。',
       },
     ],
     relatedPaths: ['/best-anki-alternatives', '/quizlet-alternatives', '/ai-flashcard-maker', '/pricing'],
@@ -701,7 +701,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Mopiqの間隔反復は有料ですか？',
-        a: 'いいえ。間隔反復は無料プランに含まれています（5プラットフォーム同期・1日30枚まで）。Mopiq Proで1日の復習無制限とAI最適化スケジュールが解放されます。',
+        a: 'いいえ。間隔反復は無料プランに含まれています（5プラットフォーム同期・無料の1日あたりの復習枠付き）。Mopiq Proで1日の復習無制限とAI最適化スケジュールが解放されます。',
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-quizlet', '/compare/mopiq-vs-knowt', '/best-flashcard-apps', '/spaced-repetition'],
@@ -715,12 +715,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '✨ 9つの教材ソース · 1つの学習ワークスペース',
     title: 'AIフラッシュカード作成ツール — あらゆる教材を暗記カード化 | Mopiq',
     description:
-      '最大300ページのPDF、スライド、Word文書、講義音声、YouTube動画、写真、ノート、Ankiデッキから正確なフラッシュカード・穴埋め・クイズをAIで自動生成。',
+      '大容量PDF、スライド、Word文書、講義音声、YouTube動画、写真、ノート、Ankiデッキから正確なフラッシュカード・穴埋め・クイズをAIで自動生成。',
     h1Before: 'あなたの教材だけから作る',
     h1Highlight: 'AIフラッシュカード作成',
     h1After: 'ツール',
     quickAnswer:
-      'MopiqのAIフラッシュカード作成ツールは、最大300ページのPDF、PowerPointスライド、Word文書、講義音声（Proで最大4時間）、YouTube動画、教科書写真（OCR）、貼り付けノート、スプレッドシートから通常・穴埋めカードとAIクイズを自動生成。iPhone・iPad・Mac・Android・Webのすべてに即時同期されます。',
+      'MopiqのAIフラッシュカード作成ツールは、大容量PDF、PowerPointスライド、Word文書、講義音声（Proは長時間対応）、YouTube動画、教科書写真（OCR）、貼り付けノート、スプレッドシートから通常・穴埋めカードとAIクイズを自動生成。iPhone・iPad・Mac・Android・Webのすべてに即時同期されます。',
     highlights: [
       {
         tone: 'lilac',
@@ -747,8 +747,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: '5プラットフォームですぐ学習', body: 'iPhone・iPad・Mac・Android・ブラウザのどこでも、間隔反復で今すぐ復習を始められます。' },
     ],
     limitsSummary: {
-      free: 'ずっと無料（カード登録不要）：300ページまでのPDF、60分までの講義音声、毎日のAIクイズ枠、1日30枚の復習、5プラットフォーム同期。',
-      pro: 'Mopiq Pro：1日の復習無制限、AIクイズ＆Ask AI無制限、最大4時間の講義音声文字起こし、AI最適化スケジュール、重複カード整理。',
+      free: 'ずっと無料（カード登録不要）：大容量PDF、講義音声、毎日のAIクイズ枠、無料の1日あたりの復習枠、5プラットフォーム同期。',
+      pro: 'Mopiq Pro：1日の復習無制限、AIクイズ＆Ask AI無制限、長時間の講義音声文字起こし、AI最適化スケジュール、重複カード整理。',
     },
     faqs: [
       {
@@ -768,21 +768,21 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'AI学習ツール',
     breadcrumbName: 'PDFからフラッシュカード',
-    pill: '📄 最大300ページ · ページ指定対応',
-    title: 'PDFからAIでフラッシュカードを作成（最大300ページ対応）| Mopiq',
+    pill: '📄 大容量PDF対応 · ページ指定対応',
+    title: 'PDFからAIでフラッシュカードを作成（大容量PDF対応）| Mopiq',
     description:
-      '教科書の章、講義PDF、論文（最大300ページ）を間隔反復フラッシュカードとAIクイズへ自動変換。iPhone・iPad・Mac・Android・Web対応。',
+      '教科書の章、講義PDF、論文などの大容量PDFを間隔反復フラッシュカードとAIクイズへ自動変換。iPhone・iPad・Mac・Android・Web対応。',
     h1Before: 'あらゆる',
     h1Highlight: 'PDFをフラッシュカード',
-    h1After: 'に数秒で変換（最大300ページ）',
+    h1After: 'に数秒で変換',
     quickAnswer:
-      'Mopiqは最大300ページまでのPDFを通常・穴埋めフラッシュカードとAIクイズへ自動変換します。教科書やレジュメから試験範囲のページだけを指定し、重視したい指示を添えるだけで、iPhone・iPad・Mac・Android・Webすべてで適応型間隔反復をすぐ始められます。',
+      'Mopiqは大容量PDFを通常・穴埋めフラッシュカードとAIクイズへ自動変換します。教科書やレジュメから試験範囲のページだけを指定し、重視したい指示を添えるだけで、iPhone・iPad・Mac・Android・Webすべてで適応型間隔反復をすぐ始められます。',
     highlights: [
       {
         tone: 'lilac',
-        pill: '最大300ページ',
+        pill: '大容量PDF対応',
         heading: '分厚い教科書の章や配布スライドも分割不要',
-        body: '10ページごとにPDFを切り分ける手間はもう不要。最大300ページのファイルをWebでもアプリでもそのままアップロードできます。',
+        body: '10ページごとにPDFを切り分ける手間はもう不要。分厚い教科書の章や長文の大容量PDFファイルをWebでもアプリでもそのままアップロードできます。',
       },
       {
         tone: 'sky',
@@ -798,18 +798,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'PDFをアップロード（最大300ページ）', body: '教科書の章、講義プリント、スライド書き出しPDFをアプリまたはmopiq.appにドロップします。' },
+      { n: '1', title: 'PDFをアップロード', body: '教科書の章、講義プリント、スライド書き出しPDFをアプリまたはmopiq.appにドロップします。' },
       { n: '2', title: 'ページ範囲と重点を指定', body: '対象ページを選び、必要に応じて重点指示（薬品名、公式、年号など）を入力します。' },
       { n: '3', title: '復習して確実に定着', body: 'アクティブリコールとAIクイズで知識を固め、全端末で進捗を同期します。' },
     ],
     limitsSummary: {
-      free: '無料プラン：最大300ページのPDFアップロード、1日30枚の復習、5プラットフォーム同期に対応。',
+      free: '無料プラン：PDFアップロード、無料の1日あたりの復習枠、5プラットフォーム同期に対応。',
       pro: 'Mopiq Pro：1日の復習無制限、AIクイズ無制限、Ask AI解説、重複カード検出を解放。',
     },
     faqs: [
       {
         q: '何ページまでのPDFをフラッシュカードに変換できますか？',
-        a: '最大300ページまでのPDFに対応しています。ページ範囲指定機能で、1章ごと・試験単元ごとに絞って生成することも可能です。',
+        a: '分厚い教科書の章や長文の大容量PDFにも対応しています。ページ範囲指定機能で、1章ごと・試験単元ごとに絞って生成することも可能です。',
       },
       {
         q: 'iPhoneだけでなくWebやAndroidでもPDFから作成できますか？',
@@ -817,7 +817,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/powerpoint-to-flashcards', '/notes-to-flashcards', '/ai-quiz-generator', '/use-cases/medical-school'],
-    llmsSummary: 'ページ指定機能付きで最大300ページのPDFを間隔反復フラッシュカードとクイズに変換するMopiqの機能紹介。',
+    llmsSummary: 'ページ指定機能付きで大容量PDFを間隔反復フラッシュカードとクイズに変換するMopiqの機能紹介。',
   },
   '/powerpoint-to-flashcards': {
     path: '/powerpoint-to-flashcards',
@@ -859,7 +859,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: '間隔反復で試験日まで定着', body: '「もう一度・難しい・良い・簡単」で評価するだけで、苦手な講義内容が試験前に自動で再出題されます。' },
     ],
     limitsSummary: {
-      free: '無料プラン：スライドアップロード、1日30枚の復習、5プラットフォーム同期に対応。',
+      free: '無料プラン：スライドアップロード、無料の1日あたりの復習枠、5プラットフォーム同期に対応。',
       pro: 'Mopiq Pro：1日の復習数・AIクイズの上限解除とAI最適化スケジュールを利用可能。',
     },
     faqs: [
@@ -915,7 +915,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: '間隔反復でしっかり定着', body: '1日わずかな時間の復習で、動画で学んだ知識を試験当日まで忘れずにキープできます。' },
     ],
     limitsSummary: {
-      free: '無料プランで利用可能（1日30枚の復習、5プラットフォーム同期付き）。',
+      free: '無料プランで利用可能（無料の1日あたりの復習枠、5プラットフォーム同期付き）。',
       pro: 'Mopiq Pro：1日の復習無制限、AIクイズ無制限、Ask AI解説無制限を解放。',
     },
     faqs: [
@@ -936,20 +936,20 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'AI学習ツール',
     breadcrumbName: '音声からフラッシュカード',
-    pill: '🎧 無料60分 · Pro最大4時間対応',
-    title: '講義音声をAIでフラッシュカード化（最大4時間対応）| Mopiq',
+    pill: '🎧 講義音声文字起こし · Proは長時間対応',
+    title: '講義音声をAIでフラッシュカード化（長時間講義対応）| Mopiq',
     description:
-      '録音した講義やボイスメモ（無料プランは最大60分、Mopiq Proは最大4時間）を文字起こしし、間隔反復フラッシュカードとAIクイズへ自動変換。',
+      '録音した講義やボイスメモ（Mopiq Proなら長時間の講義にも対応）を文字起こしし、間隔反復フラッシュカードとAIクイズへ自動変換。',
     h1Before: '録音した',
     h1Highlight: '講義音声',
     h1After: 'をフラッシュカード＆クイズに',
     quickAnswer:
-      'Mopiqに講義音声をアップロードまたは録音するだけで、無料プランでは最大60分、Mopiq Proでは最大4時間まで文字起こしし、間隔反復フラッシュカードとAIクイズを自動作成。iPhone・iPad・Mac・Android・Webすべてにスムーズに同期されます。',
+      'Mopiqに講義音声をアップロードまたは録音するだけで、無料プランでも通常の講義音声を、Mopiq Proなら長時間の講義音声まで文字起こしし、間隔反復フラッシュカードとAIクイズを自動作成。iPhone・iPad・Mac・Android・Webすべてにスムーズに同期されます。',
     highlights: [
       {
         tone: 'lilac',
         pill: '長時間講義に対応',
-        heading: '無料プランで最大60分、Mopiq Proなら最大4時間',
+        heading: '無料プランで講義音声に対応、Mopiq Proならさらに長時間まで',
         body: '数分のボイスメモだけでなく、大学の90分講義や連続ゼミ、医学部の長時間レクチャーにも余裕で対応する設計です。',
       },
       {
@@ -966,18 +966,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: '講義音声をアップロードまたは録音', body: '授業の録音ファイルやボイスメモをMopiqに追加します（無料最大60分 / Pro最大4時間）。' },
+      { n: '1', title: '講義音声をアップロードまたは録音', body: '授業の録音ファイルやボイスメモをMopiqに追加します（Proなら長時間の講義音声にも対応）。' },
       { n: '2', title: '文字起こし＆カード自動生成', body: 'Mopiqが講義内容を文字起こしし、試験に出やすい要点を整理したカードを作成します。' },
       { n: '3', title: '間隔反復とAIクイズで総仕上げ', body: '日々の間隔反復と4択模擬クイズで、テスト前に確実に定着させます。' },
     ],
     limitsSummary: {
-      free: '無料プラン：1ファイル最大60分までの講義音声文字起こし＋1日30枚の復習に対応。',
-      pro: 'Mopiq Pro：最大4時間までの講義音声文字起こし＋1日の復習・AIクイズ無制限。',
+      free: '無料プラン：講義音声の文字起こし＋無料の1日あたりの復習枠に対応。',
+      pro: 'Mopiq Pro：長時間の講義音声文字起こし＋1日の復習・AIクイズ無制限。',
     },
     faqs: [
       {
         q: 'どれくらいの長さの講義録音まで処理できますか？',
-        a: '無料アカウントでは最大60分まで、Mopiq Proでは1講義あたり最大4時間までの音声文字起こしに対応しています。',
+        a: '無料アカウントでも通常の講義音声の文字起こしに対応しており、Mopiq Proではさらに長時間の講義音声まで処理できます。',
       },
       {
         q: '日本語やその他の言語の音声にも対応していますか？',
@@ -985,7 +985,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/powerpoint-to-flashcards', '/youtube-to-flashcards', '/pdf-to-flashcards', '/pricing'],
-    llmsSummary: '無料最大60分・Mopiq Pro最大4時間の講義音声を文字起こししてフラッシュカードとクイズを作る機能紹介。',
+    llmsSummary: '講義音声（Mopiq Proでは長時間対応）を文字起こししてフラッシュカードとクイズを作る機能紹介。',
   },
   '/notes-to-flashcards': {
     path: '/notes-to-flashcards',
@@ -1027,7 +1027,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'すべての端末で復習', body: 'iPhone・iPad・Mac・Android・Webへ自動同期され、いつでも続きから学習できます。' },
     ],
     limitsSummary: {
-      free: '無料プランで利用可能（1日30枚の復習、5プラットフォーム同期付き）。',
+      free: '無料プランで利用可能（無料の1日あたりの復習枠、5プラットフォーム同期付き）。',
       pro: 'Mopiq Pro：1日の復習無制限、AIクイズ無制限、重複カード検出を利用可能。',
     },
     faqs: [
@@ -1089,7 +1089,7 @@ export const PAGES_BY_BASE_PATH = {
     faqs: [
       {
         q: 'PDFや講義スライドから直接クイズを作れますか？',
-        a: 'はい。最大300ページのPDF、PowerPoint、Word、講義音声からデッキを作成し、そのままAIクイズモードをすぐ実行できます。',
+        a: 'はい。大容量PDF、PowerPoint、Word、講義音声からデッキを作成し、そのままAIクイズモードをすぐ実行できます。',
       },
       {
         q: 'AIクイズはiPhone・Android・Webすべてで使えますか？',
@@ -1139,7 +1139,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: '間隔反復で全構造をマスター', body: '各マスクが独立した間隔反復カードになり、5プラットフォームすべてで同期学習できます。' },
     ],
     limitsSummary: {
-      free: '無料プラン：画像穴埋めカードの作成、.apkgインポート、学習（1日30枚まで）を利用可能。',
+      free: '無料プラン：画像穴埋めカードの作成、.apkgインポート、無料の1日あたりの復習枠を利用可能。',
       pro: 'Mopiq Pro：1日の復習無制限と大容量の解剖学.apkgデッキ取り込みを解放。',
     },
     faqs: [
@@ -1149,7 +1149,7 @@ export const PAGES_BY_BASE_PATH = {
       },
       {
         q: 'Ankiの.apkgをインポートした時、画像穴埋めカードも正常に動きますか？',
-        a: 'はい。最大500 MBまでの.apkgデッキに含まれるAnkiの画像穴埋めカードをそのまま保持して取り込めます。',
+        a: 'はい。大容量の.apkgデッキに含まれるAnkiの画像穴埋めカードをそのまま保持して取り込めます。',
       },
     ],
     relatedPaths: ['/use-cases/anatomy', '/use-cases/medical-school', '/anki-import', '/compare/mopiq-vs-anki'],
@@ -1195,7 +1195,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: '毎日少しずつ復習を続ける', body: '短時間の継続で、数千件の知識を学期末や国家試験まで鮮明に維持できます。' },
     ],
     limitsSummary: {
-      free: '無料プラン：1日30枚までの間隔反復復習＋ストリークフリーズ1枠（全5プラットフォーム同期）。',
+      free: '無料プラン：無料の1日あたりの間隔反復復習枠＋ストリークフリーズ1枠（全5プラットフォーム同期）。',
       pro: 'Mopiq Pro：1日の復習枚数無制限、AI最適化スケジュール、ストリークフリーズ2枠。',
     },
     faqs: [
@@ -1216,19 +1216,19 @@ export const PAGES_BY_BASE_PATH = {
     kind: 'feature',
     categoryLabel: 'AI学習ツール',
     breadcrumbName: 'Anki（.apkg）インポート',
-    pill: '📦 最大500 MB · 画像・穴埋め・画像穴埋め対応',
+    pill: '📦 大容量.apkg対応 · 画像・穴埋め・画像穴埋め対応',
     title: 'Anki（.apkg）デッキをMopiqにインポート — iPhone・Android・Web',
     description:
-      '最大500 MBまでのAnki .apkgファイル（画像、音声、穴埋め、画像穴埋め、複数デッキ構成を含む）をiOS・Android・Web版のMopiqへ簡単に取り込む方法。',
+      '大容量のAnki .apkgファイル（画像、音声、穴埋め、画像穴埋め、複数デッキ構成を含む）をiOS・Android・Web版のMopiqへ簡単に取り込む方法。',
     h1Before: '手持ちの',
     h1Highlight: 'Anki（.apkg）デッキ',
     h1After: 'を画像・穴埋めごとそのまま移行',
     quickAnswer:
-      'Mopiqは最大500 MBまでの標準Anki .apkgファイルをiPhone・iPad・Mac・Android・mopiq.appから直接インポートできます。画像、音声、穴埋めカード、画像穴埋めマスク、複数デッキパッケージまで崩れず移行でき、PCアドオン不要で5プラットフォームすべてへ即時同期されます。',
+      'Mopiqは大容量の標準Anki .apkgファイルをiPhone・iPad・Mac・Android・mopiq.appから直接インポートできます。画像、音声、穴埋めカード、画像穴埋めマスク、複数デッキパッケージまで崩れず移行でき、PCアドオン不要で5プラットフォームすべてへ即時同期されます。',
     highlights: [
       {
         tone: 'sky',
-        pill: '最大500 MB対応',
+        pill: '大容量.apkg対応',
         heading: '医学部や語学の大容量.apkgファイルも安心',
         body: '画像や音声が豊富なデッキや複数デッキ入りパッケージも、メディア崩れなく取り込めます。複数デッキ構成の.apkgはサブデッキごとに見やすく展開されます。',
       },
@@ -1251,8 +1251,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'すべての端末で自動同期して復習', body: '取り込んだカードは5つのプラットフォームすべてへ即座に同期され、手動同期ボタンを押す必要もありません。' },
     ],
     limitsSummary: {
-      free: '無料プラン：無料プランの上限内での.apkgインポートと1日30枚の復習に対応。',
-      pro: 'Mopiq Pro：大容量.apkgインポート（最大500 MB）、1日の復習無制限、AI重複カード整理を解放。',
+      free: '無料プラン：無料プランの範囲内での.apkgインポートと無料の1日あたりの復習枠に対応。',
+      pro: 'Mopiq Pro：大容量の.apkgインポート、1日の復習無制限、AI重複カード整理を解放。',
     },
     faqs: [
       {
@@ -1269,7 +1269,7 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     relatedPaths: ['/compare/mopiq-vs-anki', '/best-anki-alternatives', '/image-occlusion', '/use-cases/medical-school'],
-    llmsSummary: '画像・穴埋め・画像穴埋めを含む最大500 MBのAnki（.apkg）デッキをMopiqへ取り込む手順と対応仕様。',
+    llmsSummary: '画像・穴埋め・画像穴埋めを含む大容量のAnki（.apkg）デッキをMopiqへ取り込む手順と対応仕様。',
   },
   '/use-cases/medical-school': {
     path: '/use-cases/medical-school',
@@ -1279,12 +1279,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '🩺 医学部 · USMLE · MCAT',
     title: '医学部・USMLE・MCAT対策向けAIフラッシュカード | Mopiq',
     description:
-      '医学の勉強を効率化：最大300ページの講義PDFや4時間講義からカード作成、Anki .apkgインポート、解剖図の自動画像穴埋め、5端末同期に対応。',
+      '医学の勉強を効率化：大容量の講義PDFや長時間の講義音声からカード作成、Anki .apkgインポート、解剖図の自動画像穴埋め、5端末同期に対応。',
     h1Before: '膨大な知識を定着させる',
     h1Highlight: '医学部・USMLE・MCAT',
     h1After: '対策のための設計',
     quickAnswer:
-      '医学生や予備校生はMopiqを使い、最大300ページの講義PDF・PowerPoint・録音講義（Proで最大4時間）を間隔反復カード、ワンタップ自動検出の解剖学画像穴埋め、試験形式の4択クイズに変換しています。既存のAnki .apkgデッキもiPhone・iPad・Mac・Android・Webへそのまま持ち込めます。',
+      '医学生や予備校生はMopiqを使い、大容量の講義PDF・PowerPoint・録音講義（Proは長時間対応）を間隔反復カード、ワンタップ自動検出の解剖学画像穴埋め、試験形式の4択クイズに変換しています。既存のAnki .apkgデッキもiPhone・iPad・Mac・Android・Webへそのまま持ち込めます。',
     highlights: [
       {
         tone: 'peach',
@@ -1295,7 +1295,7 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'sky',
         pill: 'Anki資産をそのまま活用',
-        heading: '先輩や定番の.apkgデッキを最大500 MBまで取り込み',
+        heading: '先輩や定番の大容量.apkgデッキもそのまま取り込み',
         body: '穴埋め・画像・画像穴埋めを保ったまま.apkgをインポートでき、Mopiq Proなら重複カードの整理も自動で行えます。',
       },
       {
@@ -1311,13 +1311,13 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'AIクイズで本番さながらの総点検', body: '苦手な単元を4択クイズでテストし、間違えた概念はAsk AIで腑に落とします。' },
     ],
     limitsSummary: {
-      free: '無料プラン：1日30枚、300ページPDF、60分音声、画像穴埋め、5プラットフォーム同期。',
-      pro: 'Mopiq Pro：試験前の大量復習を支える無制限レビュー、AIクイズ無制限、4時間音声、500 MB .apkg取り込み、重複整理。',
+      free: '無料プラン：無料の1日あたりの復習枠、PDFアップロード、講義音声、画像穴埋め、5プラットフォーム同期。',
+      pro: 'Mopiq Pro：試験前の大量復習を支える無制限レビュー、AIクイズ無制限、長時間の講義音声文字起こし、大容量の.apkgインポート、重複整理。',
     },
     faqs: [
       {
         q: '医学部向けの大容量AnkiデッキもMopiqにインポートできますか？',
-        a: 'はい。最大500 MBまでの.apkgパッケージに対応し、穴埋めカード・画像・音声・画像穴埋めマスクをそのまま移行できます。',
+        a: 'はい。大容量の.apkgパッケージに対応し、穴埋めカード・画像・音声・画像穴埋めマスクをそのまま移行できます。',
       },
       {
         q: '解剖図や生化学の経路図の暗記にも役立ちますか？',
@@ -1362,13 +1362,13 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: '看護スライドや教科書PDFをアップロード', body: '成人看護・薬理・小児などのPDF（最大300ページ）やPowerPointをMopiqに入れます。' },
+      { n: '1', title: '看護スライドや教科書PDFをアップロード', body: '成人看護・薬理・小児などの大容量PDFやPowerPointをMopiqに入れます。' },
       { n: '2', title: 'クイズ＆Ask AIで根拠をわかりやすく整理', body: 'AIクイズモードとAsk AIを使い、すべての看護介入の「なぜ」を自分の言葉で納得します。' },
       { n: '3', title: '無理なく学習ストリークを維持', body: '忙しい実習週間でも、自動ストリークフリーズが学習リズムを守ってくれます。' },
     ],
     limitsSummary: {
-      free: 'ずっと無料：1日30枚、300ページPDF、60分音声、ストリークフリーズ1枠、5プラットフォーム同期。',
-      pro: 'Mopiq Pro：1日の復習無制限、AIクイズ無制限、4時間講義音声、ストリークフリーズ2枠。',
+      free: 'ずっと無料：無料の1日あたりの復習枠、PDFアップロード、講義音声、ストリークフリーズ1枠、5プラットフォーム同期。',
+      pro: 'Mopiq Pro：1日の復習無制限、AIクイズ無制限、長時間の講義音声文字起こし、ストリークフリーズ2枠。',
     },
     faqs: [
       {
@@ -1413,7 +1413,7 @@ export const PAGES_BY_BASE_PATH = {
       {
         tone: 'mint',
         pill: 'Anki解剖学デッキ対応',
-        heading: '最大500 MBの.apkg画像穴埋めインポート',
+        heading: '大容量の.apkg画像穴埋めインポート',
         body: 'クラスメイトと共有している解剖学の.apkgデッキも、マスクを崩さずそのまま取り込めます。',
       },
     ],
@@ -1423,7 +1423,7 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: '実習テスト前に徹底反復', body: '普段は間隔反復で定着させ、実技試験の前夜は絞り込み学習で総仕上げできます。' },
     ],
     limitsSummary: {
-      free: '無料プラン：画像穴埋め機能と1日30枚の復習を全5プラットフォームで利用可能。',
+      free: '無料プラン：画像穴埋め機能と無料の1日あたりの復習枠を全5プラットフォームで利用可能。',
       pro: 'Mopiq Pro：実技試験前の無制限復習と大容量.apkgインポートを解放。',
     },
     faqs: [
@@ -1479,13 +1479,13 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'ニュアンスや追加例文をAsk AIに質問', body: 'イディオムや文法の違いで迷ったら、Ask AIで直訳・使い分け・追加の例文をすぐ確認できます。' },
     ],
     limitsSummary: {
-      free: 'ずっと無料：1日30枚、反転・穴埋めカード、スプレッドシート＆.apkgインポート、5プラットフォーム同期。',
+      free: 'ずっと無料：無料の1日あたりの復習枠、反転・穴埋めカード、スプレッドシート＆.apkgインポート、5プラットフォーム同期。',
       pro: 'Mopiq Pro：1日の復習無制限、AIクイズ＆Ask AIニュアンス解説無制限、ストリークフリーズ2枠。',
     },
     faqs: [
       {
         q: '英語・スペイン語・フランス語・日本語などのAnki語学デッキをインポートできますか？',
-        a: 'はい。音声クリップ・画像・穴埋めカードを含む最大500 MBまでの語学.apkgデッキを取り込めます。',
+        a: 'はい。音声クリップ・画像・穴埋めカードを含む大容量の語学.apkgデッキを取り込めます。',
       },
       {
         q: '語学カードの音声読み上げ（TTS）には対応していますか？',
@@ -1503,12 +1503,12 @@ export const PAGES_BY_BASE_PATH = {
     pill: '⚖️ 法学部・ロースクール · 司法試験 · 判例整理',
     title: '法科大学院・司法試験・Bar Exam対策向けAIフラッシュカード | Mopiq',
     description:
-      '判例要約、まとめノート、最大300ページの法令・テキストPDFを条文・規範フラッシュカードと論点確認クイズへ自動変換。',
+      '判例要約、まとめノート、大容量の法令・テキストPDFを条文・規範フラッシュカードと論点確認クイズへ自動変換。',
     h1Before: '期末・司法試験に向けて定着させる',
     h1Highlight: '条文・判例規範',
     h1After: 'と要件の正確な暗記',
     quickAnswer:
-      '法学生や司法試験・Bar Exam受験生はMopiqを使い、膨大なアウトライン、判例集PDF（最大300ページ）、Word文書、録音講義を明快な規範カード、要件の穴埋めカード、AI 4択クイズへ変換。Mac・iPhone・iPad・Android・Webのすべてで同期学習できます。',
+      '法学生や司法試験・Bar Exam受験生はMopiqを使い、膨大なアウトライン、大容量の判例集PDF、Word文書、録音講義を明快な規範カード、要件の穴埋めカード、AI 4択クイズへ変換。Mac・iPhone・iPad・Android・Webのすべてで同期学習できます。',
     highlights: [
       {
         tone: 'lilac',
@@ -1530,18 +1530,18 @@ export const PAGES_BY_BASE_PATH = {
       },
     ],
     steps: [
-      { n: '1', title: 'アウトラインや判例集PDFをアップロード', body: 'Word（.docx）のまとめ、最大300ページのPDF、録音講義を取り込みます。' },
+      { n: '1', title: 'アウトラインや判例集PDFをアップロード', body: 'Word（.docx）のまとめ、大容量PDF、録音講義を取り込みます。' },
       { n: '2', title: '間隔反復で毎日少しずつ規範を維持', body: '試験直前に詰め込むのではなく、契約法・不法行為法・民事訴訟法・憲法・証拠法を学期中ずっと鮮明に保てます。' },
       { n: '3', title: '試験本番を意識した演習', body: 'AIクイズモードと内蔵の学習タイマーで、制限時間内に正確に思い出すスピードを磨きます。' },
     ],
     limitsSummary: {
-      free: 'ずっと無料：1日30枚、300ページPDF、Word取り込み、60分音声、5プラットフォーム同期。',
-      pro: 'Mopiq Pro：試験直前期の無制限復習、AIクイズ無制限、最大4時間の講義音声文字起こし。',
+      free: 'ずっと無料：無料の1日あたりの復習枠、PDFアップロード、Word取り込み、講義音声、5プラットフォーム同期。',
+      pro: 'Mopiq Pro：試験直前期の無制限復習、AIクイズ無制限、長時間の講義音声文字起こし。',
     },
     faqs: [
       {
         q: '長文のWord（.docx）アウトラインや法律テキストPDFも処理できますか？',
-        a: 'はい。Word文書と最大300ページのPDFに対応しており、ページ指定機能で科目・単元ごとにデッキを作成できます。',
+        a: 'はい。Word文書と大容量PDFに対応しており、ページ指定機能で科目・単元ごとにデッキを作成できます。',
       },
       {
         q: 'アップロードしたまとめノートや判例メモのプライバシーは守られますか？',
@@ -1564,7 +1564,7 @@ export const PAGES_BY_BASE_PATH = {
     h1Highlight: 'iPhone・iPad・Mac版Mopiq',
     h1After: '（無料スタート・4.7★）',
     quickAnswer:
-      'Appleデバイス向けMopiqは、米国App Storeで1,407件以上の評価・総合4.7★を獲得しているネイティブフラッシュカード＆間隔反復アプリです。iPhone・iPad・Macで無料ダウンロードでき、9ソースからのAI生成、Apple Visionによるワンタップ画像穴埋め、最大500 MBの.apkgインポート、Proの既製デッキ、さらにAndroid・Webとの即時同期に対応します。',
+      'Appleデバイス向けMopiqは、米国App Storeで1,407件以上の評価・総合4.7★を獲得しているネイティブフラッシュカード＆間隔反復アプリです。iPhone・iPad・Macで無料ダウンロードでき、9ソースからのAI生成、Apple Visionによるワンタップ画像穴埋め、大容量の.apkgインポート、Proの既製デッキ、さらにAndroid・Webとの即時同期に対応します。',
     highlights: [
       {
         tone: 'sky',
@@ -1576,7 +1576,7 @@ export const PAGES_BY_BASE_PATH = {
         tone: 'lilac',
         pill: '無料ダウンロード',
         heading: '$24.99の初期買い切りなしで今すぐ開始',
-        body: 'iPhone・iPad・Macで無料から学習スタート（1日30枚、300ページPDF、60分音声、.apkgインポート対応）。必要に応じていつでもMopiq Proへアップグレードできます。',
+        body: 'iPhone・iPad・Macで無料から学習スタート（無料の1日あたりの復習枠、PDFアップロード、講義音声、.apkgインポート対応）。必要に応じていつでもMopiq Proへアップグレードできます。',
       },
       {
         tone: 'mint',
@@ -1591,8 +1591,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: 'どの端末からでも続きを学習', body: 'カード・連続記録・復習スケジュールはMac・iPad・iPhone・Android・Webのすべてで自動同期されます。' },
     ],
     limitsSummary: {
-      free: 'iPhone・iPad・Mac無料プラン：1日30枚、300ページPDF、60分音声、.apkgインポート、5プラットフォーム同期。',
-      pro: 'Mopiq Pro：1日の復習無制限、AIクイズ無制限、既製デッキ、4時間音声、重複カード整理。',
+      free: 'iPhone・iPad・Mac無料プラン：無料の1日あたりの復習枠、PDFアップロード、講義音声、.apkgインポート、5プラットフォーム同期。',
+      pro: 'Mopiq Pro：1日の復習無制限、AIクイズ無制限、既製デッキ、長時間の講義音声文字起こし、重複カード整理。',
     },
     faqs: [
       {
@@ -1647,8 +1647,8 @@ export const PAGES_BY_BASE_PATH = {
       { n: '3', title: '毎日の間隔反復で記憶を定着', body: 'Android・Web・Appleデバイスのどこからでも連続学習記録をキープできます。' },
     ],
     limitsSummary: {
-      free: 'Google Play無料プラン：1日30枚、300ページPDF、60分音声、5プラットフォーム同期。',
-      pro: 'Mopiq Pro：1日の復習無制限、AIクイズ＆Ask AI無制限、最大4時間の音声文字起こし、ストリークフリーズ2枠。',
+      free: 'Google Play無料プラン：無料の1日あたりの復習枠、PDFアップロード、講義音声、5プラットフォーム同期。',
+      pro: 'Mopiq Pro：1日の復習無制限、AIクイズ＆Ask AI無制限、長時間の講義音声文字起こし、ストリークフリーズ2枠。',
     },
     faqs: [
       {
@@ -1674,7 +1674,7 @@ export const ABOUT_PAGE = {
   h1Before: '学んだことが',
   h1Highlight: 'しっかり記憶に残る',
   leadText:
-    'Mopiqは、iPhone・iPad・Mac・Android・Web（mopiq.app）のすべてで使えるAIフラッシュカード＆間隔反復アプリです。米国App Storeで1,407件以上の評価・4.7★を獲得しており、最大300ページのPDF、PowerPointスライド、Word文書、講義音声（Proで最大4時間）、YouTube動画、教科書の写真、ノート、スプレッドシート、Anki（.apkg）デッキを、フラッシュカード・自動検出の画像穴埋めカード・AIクイズへと変えることができます。',
+    'Mopiqは、iPhone・iPad・Mac・Android・Web（mopiq.app）のすべてで使えるAIフラッシュカード＆間隔反復アプリです。米国App Storeで1,407件以上の評価・4.7★を獲得しており、大容量PDF、PowerPointスライド、Word文書、講義音声（Proは長時間対応）、YouTube動画、教科書の写真、ノート、スプレッドシート、Anki（.apkg）デッキを、フラッシュカード・自動検出の画像穴埋めカード・AIクイズへと変えることができます。',
   whyHeading: '💡 Mopiqを作った理由',
   whyBody:
     '間隔反復はこれまでに発明された中でも最も効率の高い学習法のひとつです。しかし従来の学生は、高機能でもとっつきにくい古いソフトか、広告と課金壁だらけのゲーム系暗記アプリの二択を迫られてきました。Mopiqは最新のAIデッキ生成、洗練されたネイティブデザイン、本格的なアクティブリコールを1つの落ち着いたワークスペースにまとめています。',
@@ -1709,7 +1709,7 @@ export const FAQ_PAGE = {
   h1Before: 'Mopiqの疑問に',
   h1Highlight: '率直にお答えします。',
   summaryText:
-    'MopiqはiPhone・iPad・Mac・Android・Webで無料スタート可能（1日30枚の間隔反復復習、最大300ページのPDF、最大60分の講義音声文字起こし、Anki .apkgインポート、ストリークフリーズ1枠）。Mopiq Proでは1日の復習無制限、AIクイズ＆Ask AI解説無制限、AI最適化スケジュール、最大4時間の音声文字起こし、重複カード整理、ストリークフリーズ2枠が解放されます。',
+    'MopiqはiPhone・iPad・Mac・Android・Webで無料スタート可能（無料の1日あたりの間隔反復復習枠、PDFアップロード、講義音声文字起こし、Anki .apkgインポート、ストリークフリーズ1枠）。Mopiq Proでは1日の復習無制限、AIクイズ＆Ask AI解説無制限、AI最適化スケジュール、長時間の講義音声文字起こし、重複カード整理、ストリークフリーズ2枠が解放されます。',
   productHeading: '📚 機能・AI・学習方法に関する質問',
   billingHeading: '💎 料金・Mopiq Proに関する質問',
   helpHeading: '💬 まだお困りですか？',
@@ -1734,11 +1734,11 @@ export const FAQ_PAGE = {
     },
     {
       q: 'すべて自分の教材だけから作成されますか？',
-      a: 'はい、それがMopiqの核心です。自分のノート、教科書、スライド、録音講義をアップロードすれば、ネット上の無関係な情報ではなく、まさにあなたの試験に出る内容だけからカードとクイズを作成します。\n\nPDF（最大300ページ）、スライド、Word文書、ノートや教科書の写真、講義音声、YouTube動画、貼り付けテキスト、スプレッドシートに対応。既存のAnkiデッキのインポートや、教材が手元にない時はトピック名から始めることもできます。',
+      a: 'はい、それがMopiqの核心です。自分のノート、教科書、スライド、録音講義をアップロードすれば、ネット上の無関係な情報ではなく、まさにあなたの試験に出る内容だけからカードとクイズを作成します。\n\n大容量PDF、スライド、Word文書、ノートや教科書の写真、講義音声、YouTube動画、貼り付けテキスト、スプレッドシートに対応。既存のAnkiデッキのインポートや、教材が手元にない時はトピック名から始めることもできます。',
     },
     {
       q: 'Ankiのデッキをインポートできますか？',
-      a: 'はい。Ankiから最大500 MBまでの.apkgファイルとしてデッキを書き出し、アプリまたはWeb版のMopiqにインポートできます。画像、穴埋めカード、画像穴埋めカードも含めて移行されるため、手持ちのデッキをそのまま学習し続けられます。',
+      a: 'はい。Ankiから.apkgファイルとしてデッキを書き出し、アプリまたはWeb版のMopiqにインポートできます。大容量デッキでも画像、穴埋めカード、画像穴埋めカードも含めて移行されるため、手持ちのデッキをそのまま学習し続けられます。',
     },
     {
       q: 'あらゆる科目や言語で使えますか？',
@@ -1746,7 +1746,7 @@ export const FAQ_PAGE = {
     },
     {
       q: '無料で使えますか？料金プランと上限を教えてください。',
-      a: 'はい、クレジットカード登録なしでずっと無料で使えます。無料アカウントには、デッキ作成、iPhone・iPad・Mac・Android・Webの5プラットフォーム同期、1日30枚までの間隔反復学習、毎日のAIクイズ枠、最大300ページのPDFアップロード、最大60分の講義音声文字起こし、ストリークフリーズ1枠が含まれます。\n\n1日の上限を気にせず学びたい場合は、Mopiq Proで毎日の復習無制限、AIクイズ無制限、AI最適化スケジュール、Apple版の既製デッキ、最大4時間の講義音声文字起こし、ストリークフリーズ2枠が解放されます。ProはApp Store、Google Play、または mopiq.app/pricing にて現地通貨の月額・お得な年額プランで提供しています。\n\nサブスクリプションは解約するまで自動更新されます。更新日前にApp Store、Google Play、またはPaddleの領収書リンクからいつでも解約でき、支払い済み期間の終了までPro機能を利用できます。',
+      a: 'はい、クレジットカード登録なしでずっと無料で使えます。無料アカウントには、デッキ作成、iPhone・iPad・Mac・Android・Webの5プラットフォーム同期、無料の1日あたりの間隔反復復習枠、毎日のAIクイズ枠、PDFアップロード、講義音声文字起こし、ストリークフリーズ1枠が含まれます。\n\n1日の上限を気にせず学びたい場合は、Mopiq Proで毎日の復習無制限、AIクイズ無制限、AI最適化スケジュール、Apple版の既製デッキ、長時間の講義音声文字起こし、ストリークフリーズ2枠が解放されます。ProはApp Store、Google Play、または mopiq.app/pricing にて現地通貨の月額・お得な年額プランで提供しています。\n\nサブスクリプションは解約するまで自動更新されます。更新日前にApp Store、Google Play、またはPaddleの領収書リンクからいつでも解約でき、支払い済み期間の終了までPro機能を利用できます。',
     },
     {
       q: 'Mopiqはなぜ手頃な価格なのですか？',
