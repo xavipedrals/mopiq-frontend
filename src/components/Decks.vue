@@ -127,6 +127,14 @@
             </button>
           </div>
 
+          <div v-else-if="page === 'quizlet'" class="step">
+            <QuizletImportPanel
+              :busy="saving"
+              :external-error="formError"
+              @continue="continueQuizlet"
+            />
+          </div>
+
           <form v-else-if="page === 'spreadsheet'" class="step" @submit.prevent="continueSpreadsheet">
             <h2 id="add-deck-sheets-title" class="page-title left">{{ $t('decks.spreadsheetTitle') }}</h2>
             <p class="page-body left">{{ $t('decks.addSpreadsheetBody') }}</p>
@@ -212,6 +220,7 @@ import { MAX_DECK_NAME_LENGTH } from '../api/emptyDeck';
 import { APP_STORE_URL } from '../constants';
 import DeckTopicsPicker from './DeckTopicsPicker.vue';
 import MagicImportPanel from './MagicImportPanel.vue';
+import QuizletImportPanel from './QuizletImportPanel.vue';
 import { MAGIC_SOURCES, magicImportRoute } from '../study/magicImport';
 import {
   autoDetectSpreadsheet,
@@ -234,7 +243,7 @@ const MAGIC_COLORS = [
 
 export default {
   name: 'CreateDeckSheet',
-  components: { DeckTopicsPicker, MagicImportPanel, AutomaticTopicTile, TablerIcon },
+  components: { DeckTopicsPicker, MagicImportPanel, QuizletImportPanel, AutomaticTopicTile, TablerIcon },
   props: {
     open: { type: Boolean, default: false },
     isPremium: { type: Boolean, default: false },
@@ -251,6 +260,8 @@ export default {
       topicSuggestion: { phase: 'idle' },
       pasteText: '',
       detectedCards: [],
+      quizletText: '',
+      quizletCards: [],
       detectTimer: 0,
       formError: '',
       appOnlyNameKey: 'decks.magicAiPrompt',
@@ -285,6 +296,7 @@ export default {
         setName: 'add-deck-name-title',
         pickTopic: 'add-deck-topic-title',
         magic: 'add-deck-magic-title',
+        quizlet: 'add-deck-quizlet-title',
         spreadsheet: 'add-deck-sheets-title',
         magicImport: 'add-deck-import-title',
         appOnly: 'add-deck-app-title',
@@ -297,6 +309,7 @@ export default {
       return {
         options: 'sheet-options',
         magic: 'sheet-magic',
+        quizlet: 'sheet-wide',
         spreadsheet: 'sheet-wide',
         magicImport: 'sheet-wide',
         pickTopic: 'sheet-topics',
@@ -329,7 +342,7 @@ export default {
       this.resetCreateForm();
     },
     page(page) {
-      if (['setName', 'pickTopic', 'spreadsheet'].includes(page)) {
+      if (['setName', 'pickTopic', 'spreadsheet', 'quizlet'].includes(page)) {
         if (this.automaticTopic) this._topicModel?.nameChanged(this.name);
       } else this._topicModel?.cancel();
       if (page !== 'magicImport') {
@@ -397,6 +410,10 @@ export default {
     },
     selectMagic(option) {
       const route = magicImportRoute(option.id);
+      if (route === 'quizlet') {
+        this.go('quizlet');
+        return;
+      }
       if (route === 'spreadsheet') {
         this.go('spreadsheet');
         return;
@@ -453,6 +470,15 @@ export default {
         this.formError = this.$t('decks.spreadsheetReadError');
       }
     },
+    continueQuizlet({ text, cards }) {
+      this.quizletText = text;
+      this.quizletCards = cards;
+      this.name = this.$t('decks.quizletDefaultDeckName');
+      this.formError = '';
+      this.topicPurpose = 'quizlet';
+      this.topicDraft = this.topicId;
+      this.go('pickTopic');
+    },
     continueSpreadsheet() {
       const text = this.pasteText.trim();
       if (!text) {
@@ -483,6 +509,13 @@ export default {
       if (!this.automaticTopic) this._topicModel.cancel();
       else this._topicModel.nameChanged(this.name);
 
+      if (this.topicPurpose === 'quizlet') {
+        await this.createFromSpreadsheet({
+          text: this.quizletText,
+          cards: this.quizletCards,
+        });
+        return;
+      }
       if (this.topicPurpose === 'spreadsheet') {
         await this.createFromSpreadsheet();
         return;
@@ -513,16 +546,16 @@ export default {
         this.saving = false;
       }
     },
-    async createFromSpreadsheet() {
+    async createFromSpreadsheet(override = null) {
       if (this.saving) return;
-      const text = this.pasteText.trim();
+      const text = (override ? override.text : this.pasteText).trim();
       if (!text) {
         this.formError = this.$t('decks.spreadsheetEmpty');
         return;
       }
-      const cards = this.detectedCards.length
-        ? this.detectedCards
-        : autoDetectSpreadsheet(text).cards;
+      const cards = override?.cards?.length
+        ? override.cards
+        : (this.detectedCards.length ? this.detectedCards : autoDetectSpreadsheet(text).cards);
       if (!cards.length) {
         this.formError = this.$t('decks.spreadsheetNoCards');
         return;

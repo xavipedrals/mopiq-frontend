@@ -682,22 +682,54 @@ export async function createDeck({ name, topic }) {
   });
 }
 
+const IMPORT_CARDS_BATCH_SIZE = 250;
 const SPREADSHEET_CARD_BATCH = 80;
+
+async function invokeImportCardsBatch(deckId, batchCards, fallback) {
+  const token = await getAccessToken();
+  const { data, error } = await supabase.functions.invoke('import_cards_batch_v1', {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: { deckId, cards: batchCards },
+  });
+  if (error) {
+    const status = error.context?.status;
+    let body = null;
+    try {
+      body = typeof error.context?.json === 'function'
+        ? await error.context.json()
+        : null;
+    } catch {
+      body = null;
+    }
+    if (status === 404 && body?.code !== 'deck_not_found') {
+      return { unavailable: true };
+    }
+    throw new Error(body?.error || error.message || fallback);
+  }
+  if (!data || !Array.isArray(data.results) || data.results.length !== batchCards.length) {
+    throw new Error(data?.error || fallback);
+  }
+  const failed = data.results.find((row) => row.status !== 'ok');
+  if (failed) {
+    throw new Error(failed.error || fallback);
+  }
+  return { unavailable: false, results: data.results };
+}
 
 export async function importSpreadsheetCards(deck, cards, {
   subdeckId,
   startPosition = 0,
 } = {}) {
   const folderId = subdeckId ?? rootFolderId(parseDeckFolders(deck.decks, deck.name)) ?? 0;
-  const created = [];
-  for (let offset = 0; offset < cards.length; offset += SPREADSHEET_CARD_BATCH) {
-    const batch = cards.slice(offset, offset + SPREADSHEET_CARD_BATCH);
-    const operations = batch.map((card, index) => {
-      const cardId = crypto.randomUUID();
-      const noteId = crypto.randomUUID();
-      const { fields, noteModelId } = spreadsheetCardFields(card);
-      const position = startPosition + offset + index;
-      created.push({
+  const updatedAt = new Date().toISOString();
+  const prepared = cards.map((card, index) => {
+    const cardId = crypto.randomUUID();
+    const noteId = crypto.randomUUID();
+    const { fields, noteModelId } = spreadsheetCardFields(card);
+    const position = startPosition + index;
+    const tags = card.tags || ['from-spreadsheet'];
+    return {
+      created: {
         id: cardId,
         question: fields[0],
         answer: fields[1],
@@ -710,13 +742,13 @@ export async function importSpreadsheetCards(deck, cards, {
         noteId,
         noteGuid: noteId,
         noteModelId,
-        tags: card.tags || ['from-spreadsheet'],
-        updatedAt: new Date().toISOString(),
+        tags,
+        updatedAt,
         dueDate: null,
         reviewCount: 0,
         state: 'NEW',
-      });
-      return bulkOp(index + 1, 'card', 'create', cardId, {
+      },
+      payload: {
         deckId: deck.id,
         cardId,
         noteId,
@@ -725,18 +757,36 @@ export async function importSpreadsheetCards(deck, cards, {
         question: fields[0],
         answer: fields[1],
         subdeckId: folderId,
-        tags: card.tags || ['from-spreadsheet'],
+        tags,
         noteModelId,
         templateIndex: 0,
         position,
         hasImage: false,
         hasAudio: false,
-        updatedAt: new Date().toISOString(),
-      });
-    });
-    await invokeBulkSync(operations, 'Could not import these cards');
+        updatedAt,
+      },
+    };
+  });
+
+  let useLegacyBulkSync = false;
+  for (let offset = 0; offset < prepared.length; offset += IMPORT_CARDS_BATCH_SIZE) {
+    const batch = prepared.slice(offset, offset + IMPORT_CARDS_BATCH_SIZE);
+    if (!useLegacyBulkSync) {
+      const res = await invokeImportCardsBatch(
+        deck.id,
+        batch.map((item) => item.payload),
+        'Could not import these cards',
+      );
+      if (!res.unavailable) continue;
+      useLegacyBulkSync = true;
+    }
+    for (let sub = 0; sub < batch.length; sub += SPREADSHEET_CARD_BATCH) {
+      const chunk = batch.slice(sub, sub + SPREADSHEET_CARD_BATCH);
+      const operations = chunk.map((item, idx) => bulkOp(idx + 1, 'card', 'create', item.payload.cardId, item.payload));
+      await invokeBulkSync(operations, 'Could not import these cards');
+    }
   }
-  return created;
+  return prepared.map((item) => item.created);
 }
 
 const OCCLUSION_CARD_BATCH = 80;

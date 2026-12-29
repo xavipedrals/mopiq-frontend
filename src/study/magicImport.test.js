@@ -44,8 +44,9 @@ import {
 } from './magicImport.js';
 
 describe('magic import routing', () => {
-  it('sends spreadsheet to the importer and Anki plus other new-deck sources to a job', () => {
+  it('sends spreadsheet and Quizlet to their importers and Anki plus other new-deck sources to a job', () => {
     assert.equal(magicImportRoute('sheets'), 'spreadsheet');
+    assert.equal(magicImportRoute('quizlet'), 'quizlet');
     assert.equal(magicImportRoute('anki'), 'job');
     assert.equal(magicImportRoute('pdf'), 'job');
     assert.equal(magicImportRoute('aiPrompt'), 'job');
@@ -55,8 +56,10 @@ describe('magic import routing', () => {
   it('keeps Anki off the add-to-deck list', () => {
     const ids = sourcesForExistingDeck().map((source) => source.id);
     assert.equal(ids.includes('anki'), false);
+    assert.equal(ids.includes('quizlet'), true);
     assert.equal(ids.includes('sheets'), true);
     assert.equal(magicImportRoute('anki', { existingDeck: true }), 'rejected');
+    assert.equal(magicImportRoute('quizlet', { existingDeck: true }), 'quizlet');
     assert.equal(magicImportRoute('paste', { existingDeck: true }), 'job');
   });
 
@@ -67,7 +70,7 @@ describe('magic import routing', () => {
     for (const id of ['pdf', 'powerpoint', 'word', 'photo', 'audioFile', 'anki']) {
       assert.equal(isFileDropSource(id), true);
     }
-    for (const id of ['aiPrompt', 'paste', 'sheets', 'youtube']) {
+    for (const id of ['aiPrompt', 'quizlet', 'paste', 'sheets', 'youtube']) {
       assert.equal(isFileDropSource(id), false);
     }
     assert.equal(MAGIC_SOURCES.some((source) => source.id === 'record'), false);

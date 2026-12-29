@@ -10,6 +10,7 @@ export const MAX_SPREADSHEET_CHARS = 400_000;
 export const MAX_SPREADSHEET_BYTES = 2 * 1024 * 1024;
 export const MAX_SPREADSHEET_CARDS = 2_000;
 export const SPREADSHEET_TAG = 'from-spreadsheet';
+export const QUIZLET_TAG = 'from-quizlet';
 
 const HEADER_PAIRS = new Set([
   'term|definition',
@@ -43,12 +44,24 @@ export function defaultSpreadsheetSettings() {
   };
 }
 
+export function unescapeCustomDelimiter(value) {
+  return String(value || '')
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, '\t');
+}
+
+function cleanInput(text) {
+  let cleaned = String(text || '');
+  if (cleaned.startsWith('\uFEFF')) cleaned = cleaned.slice(1);
+  return cleaned.trim();
+}
+
 export function termSeparator(settings) {
   switch (settings.termDelimiter) {
     case 'tab': return '\t';
     case 'comma': return ',';
     case 'semicolon': return ';';
-    case 'custom': return String(settings.customTermDelimiter || '');
+    case 'custom': return unescapeCustomDelimiter(settings.customTermDelimiter);
     default: return '\t';
   }
 }
@@ -56,8 +69,9 @@ export function termSeparator(settings) {
 export function cardSeparator(settings) {
   switch (settings.cardDelimiter) {
     case 'newLine': return '\n';
+    case 'blankLine': return '\n\n';
     case 'semicolon': return ';';
-    case 'custom': return String(settings.customCardDelimiter || '');
+    case 'custom': return unescapeCustomDelimiter(settings.customCardDelimiter);
     default: return '\n';
   }
 }
@@ -66,8 +80,8 @@ export function detectSpreadsheetSettings(text) {
   return autoDetectSpreadsheet(text).settings;
 }
 
-export function autoDetectSpreadsheet(text) {
-  const trimmed = String(text || '').trim();
+export function autoDetectSpreadsheet(text, { sourceTag = SPREADSHEET_TAG } = {}) {
+  const trimmed = cleanInput(text);
   if (!trimmed) {
     return { settings: defaultSpreadsheetSettings(), cards: [], confidence: 0 };
   }
@@ -75,7 +89,7 @@ export function autoDetectSpreadsheet(text) {
   let best = null;
   let bestScore = -Infinity;
   for (const candidate of candidateSettings(trimmed)) {
-    const cards = parseSpreadsheet(trimmed, candidate);
+    const cards = parseSpreadsheet(trimmed, candidate, { sourceTag });
     const score = scoreSettings(trimmed, candidate, cards);
     if (score > bestScore) {
       bestScore = score;
@@ -89,8 +103,12 @@ export function autoDetectSpreadsheet(text) {
   return best || { settings: defaultSpreadsheetSettings(), cards: [], confidence: 0 };
 }
 
-export function parseSpreadsheet(text, settings = defaultSpreadsheetSettings()) {
-  const trimmed = String(text || '').trim();
+export function parseSpreadsheet(
+  text,
+  settings = defaultSpreadsheetSettings(),
+  { sourceTag = SPREADSHEET_TAG } = {},
+) {
+  const trimmed = cleanInput(text);
   if (!trimmed) return [];
   const termSep = termSeparator(settings);
   const cardSep = cardSeparator(settings);
@@ -98,16 +116,38 @@ export function parseSpreadsheet(text, settings = defaultSpreadsheetSettings()) 
 
   const rows = splitCards(trimmed, cardSep, termSep);
   const dataRows = settings.skipHeader && rows.length ? rows.slice(1) : rows;
+  const preserveTwoColumns = shouldPreserveTwoColumns(dataRows, termSep, sourceTag);
   const cards = [];
   for (const row of dataRows) {
-    const fields = splitFields(row, termSep);
-    if (fields.length < 2) continue;
-    const question = String(fields[0] || '').trim();
-    const answer = String(fields[1] || '').trim();
+    let rawQuestion;
+    let rawAnswer;
+    if (preserveTwoColumns) {
+      const pair = splitIntoTwoFields(row, termSep);
+      if (!pair) continue;
+      [rawQuestion, rawAnswer] = pair;
+    } else {
+      const fields = splitFields(row, termSep);
+      if (fields.length < 2) continue;
+      [rawQuestion, rawAnswer] = fields;
+    }
+    const question = String(rawQuestion || '').trim();
+    const answer = String(rawAnswer || '').trim();
     if (!question || !answer) continue;
-    cards.push({ question, answer, tags: [SPREADSHEET_TAG] });
+    cards.push({ question, answer, tags: [sourceTag] });
   }
   return cards;
+}
+
+function shouldPreserveTwoColumns(dataRows, termSep, sourceTag) {
+  if (sourceTag === QUIZLET_TAG) return true;
+  let twoFieldRows = 0;
+  let multiFieldRows = 0;
+  for (const row of dataRows) {
+    const count = splitFields(row, termSep).map((field) => field.trim()).filter(Boolean).length;
+    if (count === 2) twoFieldRows += 1;
+    else if (count > 2) multiFieldRows += 1;
+  }
+  return twoFieldRows > 0 && twoFieldRows >= multiFieldRows;
 }
 
 function candidateSettings(text) {
@@ -117,15 +157,16 @@ function candidateSettings(text) {
     { delimiter: 'semicolon', custom: '|' },
     { delimiter: 'custom', custom: '|' },
     { delimiter: 'custom', custom: ' - ' },
-    { delimiter: 'custom', custom: '\t' },
+    { delimiter: 'custom', custom: '::' },
+    { delimiter: 'custom', custom: ' — ' },
   ];
-  const sample = text.slice(0, 8_000);
+  const normalizedSample = text.slice(0, 8_000).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   termCandidates = termCandidates.filter((candidate) => {
     const sep = termSeparator({
       termDelimiter: candidate.delimiter,
       customTermDelimiter: candidate.custom,
     });
-    return sample.includes(sep);
+    return normalizedSample.includes(sep);
   });
   if (!termCandidates.length) {
     termCandidates = [
@@ -139,6 +180,12 @@ function candidateSettings(text) {
     { delimiter: 'newLine', custom: '---' },
     { delimiter: 'semicolon', custom: '---' },
   ];
+  if (normalizedSample.includes('\n\n')) {
+    cardCandidates.push({ delimiter: 'blankLine', custom: '---' });
+  }
+  if (normalizedSample.includes('---')) {
+    cardCandidates.push({ delimiter: 'custom', custom: '---' });
+  }
 
   const results = [];
   for (const term of termCandidates) {
@@ -239,9 +286,13 @@ function mostCommon(values) {
 }
 
 function splitCards(text, cardSep, termSep) {
-  const normalized = cardSep === '\n'
+  const normalized = cardSep.includes('\n')
     ? text.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
     : text;
+
+  if (cardSep === '\n\n') {
+    return splitBlankLineBlocks(normalized);
+  }
 
   if (cardSep === '\n' && (termSep === ',' || termSep === ';')) {
     return splitCsvLines(normalized);
@@ -255,6 +306,63 @@ function splitCards(text, cardSep, termSep) {
   return splitBySeparator(normalized, cardSep)
     .map((part) => part.trim())
     .filter(Boolean);
+}
+
+function splitBlankLineBlocks(text) {
+  const blocks = [];
+  let currentLines = [];
+  for (const line of text.split('\n')) {
+    if (!line.trim()) {
+      if (currentLines.length) {
+        blocks.push(currentLines.join('\n'));
+        currentLines = [];
+      }
+    } else {
+      currentLines.push(line);
+    }
+  }
+  if (currentLines.length) blocks.push(currentLines.join('\n'));
+  return blocks;
+}
+
+function splitIntoTwoFields(row, separator) {
+  if (separator === ',' || separator === ';') {
+    let inQuotes = false;
+    for (let i = 0; i < row.length; i += 1) {
+      const ch = row[i];
+      if (ch === '"') {
+        if (inQuotes && row[i + 1] === '"') {
+          i += 1;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === separator && !inQuotes) {
+        const leftRaw = row.slice(0, i).trim();
+        const rightRaw = row.slice(i + 1).trim();
+        return [unquote(leftRaw), unquoteIfSingleQuotedField(rightRaw)];
+      }
+    }
+    return null;
+  }
+  const index = row.indexOf(separator);
+  if (index === -1) return null;
+  const leftRaw = row.slice(0, index).trim();
+  const rightRaw = row.slice(index + separator.length).trim();
+  return [unquote(leftRaw), unquoteIfSingleQuotedField(rightRaw)];
+}
+
+function unquoteIfSingleQuotedField(value) {
+  if (value.length < 2 || value[0] !== '"' || value[value.length - 1] !== '"') return value;
+  for (let i = 1; i < value.length - 1; i += 1) {
+    if (value[i] === '"') {
+      if (i + 1 < value.length - 1 && value[i + 1] === '"') {
+        i += 1;
+        continue;
+      }
+      return value;
+    }
+  }
+  return unquote(value);
 }
 
 function splitFields(row, separator) {

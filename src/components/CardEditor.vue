@@ -345,7 +345,16 @@
             @done="onMagicImported"
           />
         </div>
-        <form v-else class="import-body" @submit.prevent="importCards">
+        <div v-else-if="importPage === 'quizlet'" class="import-body">
+          <QuizletImportPanel
+            :show-title="false"
+            :existing-deck="true"
+            :busy="importing"
+            :external-error="importError"
+            @continue="importQuizletCards"
+          />
+        </div>
+        <form v-else class="import-body" @submit.prevent="importCards()">
           <p>{{ $t('decks.addSpreadsheetBody') }}</p>
           <input
             ref="importFile"
@@ -481,6 +490,7 @@ import {
   updateDeckCard,
 } from '../api/mopiq';
 import MagicImportPanel from './MagicImportPanel.vue';
+import QuizletImportPanel from './QuizletImportPanel.vue';
 import AdditionalGenerationBanner from './AdditionalGenerationBanner.vue';
 import ImageOcclusionEditor from './ImageOcclusionEditor.vue';
 import TablerIcon from './TablerIcon.vue';
@@ -513,7 +523,7 @@ import {
 
 export default {
   name: 'CardEditor',
-  components: { AdditionalGenerationBanner, EditorContent, ImageOcclusionEditor, MagicImportPanel, SkeletonBlock, TablerIcon },
+  components: { AdditionalGenerationBanner, EditorContent, ImageOcclusionEditor, MagicImportPanel, QuizletImportPanel, SkeletonBlock, TablerIcon },
   props: {
     open: { type: Boolean, default: false },
     embedded: { type: Boolean, default: false },
@@ -1126,7 +1136,9 @@ export default {
       const route = magicImportRoute(option.id, { existingDeck: true });
       if (route === 'rejected') return;
       this.importSource = option.id;
-      this.importPage = route === 'spreadsheet' ? 'spreadsheet' : 'job';
+      if (route === 'quizlet') this.importPage = 'quizlet';
+      else if (route === 'spreadsheet') this.importPage = 'spreadsheet';
+      else this.importPage = 'job';
       this.importError = '';
     },
     onAdditionalGenerationSubmitted() {
@@ -1162,16 +1174,19 @@ export default {
         this.importError = this.$t('decks.spreadsheetReadError');
       }
     },
-    async importCards() {
+    async importQuizletCards({ text, cards }) {
+      await this.importCards({ text, cards });
+    },
+    async importCards(override = null) {
       if (this.importing || !this.deck) return;
-      const text = this.pasteText.trim();
+      const text = (override ? override.text : this.pasteText).trim();
       if (!text) {
         this.importError = this.$t('decks.spreadsheetEmpty');
         return;
       }
-      const cards = this.detectedCards.length
-        ? this.detectedCards
-        : autoDetectSpreadsheet(text).cards;
+      const cards = override?.cards?.length
+        ? override.cards
+        : (this.detectedCards.length ? this.detectedCards : autoDetectSpreadsheet(text).cards);
       if (!cards.length) {
         this.importError = this.$t('decks.spreadsheetNoCards');
         return;

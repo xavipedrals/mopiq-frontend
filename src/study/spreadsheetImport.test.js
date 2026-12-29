@@ -5,6 +5,7 @@ import {
   decodeSpreadsheetBytes,
   detectSpreadsheetSettings,
   parseSpreadsheet,
+  QUIZLET_TAG,
   wrapSpreadsheetField,
 } from './spreadsheetImport.js';
 
@@ -148,6 +149,41 @@ describe('autoDetectSpreadsheet', () => {
     assert.equal(result.cards.length, 3);
     assert.equal(result.cards[0].question, 'front');
     assert.equal(result.cards[0].answer, 'back');
+  });
+
+  it('detects all four Quizlet export formats and preserves commas in definitions', () => {
+    const pairs = [
+      ['¿Qué cavidad recibe la sangre de las venas cavas?', 'La aurícula derecha.'],
+      ['¿Dónde se localiza el nodo sinusal?', 'En la aurícula derecha, cerca de la desembocadura de la vena cava superior.'],
+      ['¿Qué voltaje representa 1 mm vertical con una calibración de 10 mm/mV?', '0,1 mV.'],
+      ['¿Qué derivaciones del ECG exploran la cara inferior?', 'II, III y aVF.'],
+    ];
+    const formats = [
+      { term: 'tab', card: 'newLine', text: pairs.map(([q, a]) => `${q}\t${a}`).join('\n') },
+      { term: 'comma', card: 'semicolon', text: `${pairs.map(([q, a]) => `${q},${a}`).join(';')};` },
+      { term: 'tab', card: 'semicolon', text: `${pairs.map(([q, a]) => `${q}\t${a}`).join(';')};` },
+      { term: 'comma', card: 'newLine', text: pairs.map(([q, a]) => `${q},${a}`).join('\n') },
+    ];
+    for (const fmt of formats) {
+      const result = autoDetectSpreadsheet(fmt.text, { sourceTag: QUIZLET_TAG });
+      assert.equal(result.settings.termDelimiter, fmt.term);
+      assert.equal(result.settings.cardDelimiter, fmt.card);
+      assert.equal(result.cards.length, pairs.length);
+      assert.equal(result.cards[1].answer, 'En la aurícula derecha, cerca de la desembocadura de la vena cava superior.');
+      assert.equal(result.cards[2].answer, '0,1 mV.');
+      assert.equal(result.cards[3].answer, 'II, III y aVF.');
+      assert.ok(result.cards.every((c) => c.tags.includes(QUIZLET_TAG)));
+    }
+  });
+
+  it('detects blank-line multiline Quizlet exports and strips UTF-8 BOM', () => {
+    const text = '\uFEFFPhotosynthesis\tConverts light to energy\nOccurs in chloroplasts\n\nMitosis\tCell division\nProduces identical cells';
+    const result = autoDetectSpreadsheet(text, { sourceTag: QUIZLET_TAG });
+    assert.equal(result.settings.termDelimiter, 'tab');
+    assert.equal(result.settings.cardDelimiter, 'blankLine');
+    assert.equal(result.cards.length, 2);
+    assert.equal(result.cards[0].question, 'Photosynthesis');
+    assert.equal(result.cards[0].answer, 'Converts light to energy\nOccurs in chloroplasts');
   });
 });
 

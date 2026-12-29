@@ -78,6 +78,11 @@ const ICONS = {
     'M12 12l-8 -4.5',
     'M16 5.25l-8 4.5',
   ],
+  quizlet: [
+    'M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z',
+    'M12 8a3 3 0 0 1 3 3v2a3 3 0 0 1 -6 0v-2a3 3 0 0 1 3 -3z',
+    'M13 14l2.5 2.5',
+  ],
   paste: [
     'M5 3m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z',
     'M9 7l6 0',
@@ -123,6 +128,7 @@ export const MAGIC_SOURCES = [
   { id: 'audioFile', titleKey: 'decks.magicAudioFile', edge: 'create_deck_from_audio', icon: ICONS.headphones },
   { id: 'photo', titleKey: 'decks.magicPhoto', edge: 'create_deck_from_file', icon: ICONS.camera },
   { id: 'anki', titleKey: 'decks.magicAnki', edge: 'import_anki_package', icon: ICONS.box },
+  { id: 'quizlet', titleKey: 'decks.magicQuizlet', edge: '', icon: ICONS.quizlet },
   { id: 'paste', titleKey: 'decks.magicPaste', edge: 'create_deck_from_text', icon: ICONS.paste },
   { id: 'sheets', titleKey: 'decks.magicSheets', edge: '', icon: ICONS.table },
   { id: 'youtube', titleKey: 'decks.magicYoutube', edge: 'create_deck_from_text', icon: ICONS.youtube },
@@ -140,6 +146,7 @@ export function magicImportRoute(sourceId, { existingDeck = false } = {}) {
   const source = MAGIC_SOURCES.find((item) => item.id === sourceId);
   if (!source) return 'rejected';
   if (source.id === 'anki') return existingDeck ? 'rejected' : 'job';
+  if (source.id === 'quizlet') return 'quizlet';
   if (source.id === 'sheets') return 'spreadsheet';
   return 'job';
 }
