@@ -34,6 +34,7 @@ const PricingPage = () => import('./components/Pricing.vue');
 const RefundPolicy = () => import('./components/RefundPolicy.vue');
 const WelcomePage = () => import('./components/Welcome.vue');
 const OnboardingPage = () => import('./components/Onboarding.vue');
+const AuthActionPage = () => import('./components/AuthAction.vue');
 
 const routes: RouteRecordRaw[] = [
   { path: '/', component: HomePage },
@@ -94,6 +95,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/privacy', component: PrivacyPolicy },
   { path: '/delete-account', component: DeleteAccount, meta: { skipAuthReady: true } },
   { path: '/delete-data', component: DeleteData, meta: { skipAuthReady: true } },
+  { path: '/auth/action', component: AuthActionPage, meta: { skipAuthReady: true } },
   { path: '/refund', component: RefundPolicy },
   ...SUPPORT_LOCALES.map((loc) => ({
     path: buildSupportPath(loc.code),

@@ -2,10 +2,13 @@ import { httpsCallable } from 'firebase/functions';
 import {
   GoogleAuthProvider,
   OAuthProvider,
+  applyActionCode,
+  checkActionCode,
   createUserWithEmailAndPassword,
   deleteUser,
   getAdditionalUserInfo,
   onAuthStateChanged,
+  reload,
   sendPasswordResetEmail,
   signInWithCustomToken,
   signInWithEmailAndPassword,
@@ -26,9 +29,11 @@ import {
   sessionMatchesFirebaseUser,
   tokenLooksExpired,
 } from './sessionIdentity';
+import { runEmailVerificationFlow } from './emailAction';
 
 const getSupabaseTokens = httpsCallable(functions, 'getSupabaseTokensV1');
 const sendSignupVerificationEmail = httpsCallable(functions, 'sendSignupVerificationEmailV1');
+const sendVerificationEmailCallable = httpsCallable(functions, 'sendVerificationEmailV1');
 
 let readyResolve;
 export const authReady = new Promise((resolve) => {
@@ -366,6 +371,37 @@ export async function signInWithImpersonationToken(token) {
 
 export async function resetPassword(email) {
   await sendPasswordResetEmail(auth, email);
+}
+
+async function reloadCurrentFirebaseUserSnapshot() {
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous) {
+    return { signedIn: false, email: '', emailVerified: false };
+  }
+  await reload(user);
+  const refreshed = auth.currentUser;
+  if (!refreshed || refreshed.uid !== user.uid) {
+    return { signedIn: false, email: '', emailVerified: false };
+  }
+  return {
+    signedIn: true,
+    email: refreshed.email || '',
+    emailVerified: Boolean(refreshed.emailVerified),
+  };
+}
+
+export async function verifyEmailActionCode(oobCode) {
+  return runEmailVerificationFlow(oobCode, {
+    checkActionCode: (code) => checkActionCode(auth, code),
+    applyActionCode: (code) => applyActionCode(auth, code),
+    waitForAuthReady: () => authReady,
+    reloadCurrentUser: reloadCurrentFirebaseUserSnapshot,
+  });
+}
+
+export async function requestVerificationEmailResend() {
+  const result = await sendVerificationEmailCallable();
+  return result?.data || { status: 'sent' };
 }
 
 export async function logout() {

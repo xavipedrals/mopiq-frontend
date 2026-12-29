@@ -5,7 +5,8 @@
         "appIDs": ["24Q78SLQKT.com.bestindieapps.Anki"],
         "components": [
           {"/": "/shared/*", "comment": "Existing shared deck links."},
-          {"/": "/offer/*", "comment": "Private purchase invitations, validated in the app."}
+          {"/": "/offer/*", "comment": "Private purchase invitations, validated in the app."},
+          {"/": "/auth/action", "comment": "Email verification links handled inside the app."}
         ]
       }
     ]

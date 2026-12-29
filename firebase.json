@@ -27,6 +27,14 @@
           { "key": "Cache-Control", "value": "no-store" },
           { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
         ]
+      },
+      {
+        "source": "/auth/action",
+        "headers": [
+          { "key": "Referrer-Policy", "value": "no-referrer" },
+          { "key": "Cache-Control", "value": "no-store" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        ]
       }
     ],
     "rewrites": [
@@ -41,6 +49,7 @@
       { "source": "/profile/**", "destination": "/index.html" },
       { "source": "/welcome", "destination": "/index.html" },
       { "source": "/onboarding", "destination": "/index.html" },
+      { "source": "/auth/action", "destination": "/index.html" },
       { "source": "/shared/**", "destination": "/index.html" }
     ]
   }

@@ -196,6 +196,15 @@ export function seoForPath(path) {
       canonicalPath: buildLocalizedGeoPath(parsed.basePath, parsed.locale),
     };
   }
+  if (clean === '/auth/action') {
+    return {
+      title: 'Verify your email — Mopiq',
+      description: 'Confirm your email address for Mopiq.',
+      indexable: false,
+      canonicalPath: null,
+      hasHreflang: false,
+    };
+  }
   return {
     titleKey: 'seo.appTitle',
     descriptionKey: 'seo.homeDescription',
