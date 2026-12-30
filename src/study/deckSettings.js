@@ -27,6 +27,38 @@ export const DECK_PRESETS = [
     },
   },
   {
+    id: 3,
+    key: 'fsrs6',
+    scheduler: 'fsrs6',
+    fsrsConfig: {
+      version: 6,
+      desiredRetention: 0.9,
+      maxIntervalDays: 3650,
+      learningStepsMinutes: [1, 10],
+      relearningStepsMinutes: [10],
+    },
+    newCardsConfig: {
+      learningStepsMinutes: [1, 10],
+      graduationIntervalDays: 1,
+      easyGraduationIntervalDays: 4,
+      defaultEaseFactor: 2500,
+    },
+    reviewCardsConfig: {
+      maxReviewsPerDay: 200,
+      intervalModifier: 1,
+      maxIntervalDays: 3650,
+      easyBonusMultiplier: 1.3,
+      hardFactor: 1.2,
+    },
+    lapseCardsConfig: {
+      leechFails: 8,
+      minIntervalDays: 1,
+      relearningStepsMinutes: [10],
+      leechAction: 1,
+      rehabilitationIntervalMultiplier: 0,
+    },
+  },
+  {
     id: 1,
     key: 'medical',
     newCardsConfig: {
@@ -129,6 +161,16 @@ export function expandPreset(extra, presetId) {
     ...(next.lapseCardsConfig || {}),
     ...preset.lapseCardsConfig,
   };
+  if (preset.scheduler === 'fsrs6') {
+    next.scheduler = 'fsrs6';
+    next.fsrsConfig = {
+      ...preset.fsrsConfig,
+      ...(next.fsrsConfig && typeof next.fsrsConfig === 'object' ? next.fsrsConfig : {}),
+      version: 6,
+    };
+  } else if (next.scheduler === 'fsrs6') {
+    next.scheduler = 'sm2';
+  }
   return next;
 }
 
@@ -140,6 +182,11 @@ export function applyDeckSettings(extra, settings = {}) {
     next = expandPreset(next, presetId);
   } else {
     next.presetId = presetId;
+    if (presetId === 3) {
+      next.scheduler = 'fsrs6';
+    } else if (next.scheduler === 'fsrs6') {
+      next.scheduler = 'sm2';
+    }
   }
 
   const newCfg = { ...(next.newCardsConfig || {}) };

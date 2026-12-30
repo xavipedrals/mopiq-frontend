@@ -109,7 +109,7 @@
         @study-more="openStudyMore"
       />
       <div v-else-if="current" class="board">
-        <div class="card-stage">
+        <div class="card-stage" :class="{ 'is-new-card': isCurrentCardNew, 'has-new-card-banner': showNewCardBanner }">
           <StudyAnswerToast
             v-if="feedbackEase && toastPosition !== 'hide'"
             :ease="feedbackEase"
@@ -125,6 +125,30 @@
             :style="{ colorScheme: studyScheme }"
             title="Flashcard"
           ></iframe>
+          <Transition name="new-card-toast" mode="out-in">
+            <div
+              v-if="showNewCardBanner"
+              :key="current.id"
+              class="new-card-banner-slot"
+              role="status"
+              data-testid="study-new-card-banner"
+            >
+              <div class="new-card-banner">
+                <svg class="new-card-seedling" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20v-9m0 0c0-4.2 3-7 7-7 0 4.2-2.8 7-7 7Zm0 3c0-3.8-2.6-6.2-6.5-6.2 0 3.8 2.5 6.2 6.5 6.2Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="new-card-text">{{ $t('study.newCardBanner') }}</span>
+                <span class="new-card-badge">{{ $t('study.newCardBadge') }}</span>
+              </div>
+            </div>
+          </Transition>
           <form v-if="writing" class="write-box" @submit.prevent="submitWrittenAnswer">
             <textarea
               ref="writeInput"
@@ -360,7 +384,7 @@ import {
   revealIoEnhancedFrames,
 } from '../study/cardHtml';
 import { applyQuota, FREE_CARD_DAILY_LIMIT, isDailyLimitReached } from '../study/freeStudyQuota';
-import { applyAnswer, formatInterval, previewIntervals } from '../study/scheduler';
+import { applyAnswer, formatInterval, previewIntervals, STATES } from '../study/scheduler';
 import { buildStudyQueues, createStudyQueue } from '../study/queue';
 import { deckReviewSync } from '../study/reviewSync';
 import { getTheme, getThemePreference, setThemePreference, subscribeTheme } from '../theme/theme';
@@ -644,6 +668,12 @@ export default {
     },
     writing() {
       return this.typeAnswerMode && !this.showAnswer;
+    },
+    isCurrentCardNew() {
+      return Boolean(this.current && (this.current.state || STATES.NEW) === STATES.NEW);
+    },
+    showNewCardBanner() {
+      return this.isCurrentCardNew && !this.showAnswer && !this.writing;
     },
     showsKeycaps() {
       return this.showKeycaps && this.keyboardAvailable && !this.writing && !this.keyboardTyping && !this.inlineInputFocused;
@@ -1460,7 +1490,9 @@ export default {
       const previous = this.current;
       const durationMs = Date.now() - this.shownAt;
       const reviewedAt = new Date();
-      const updated = this.customMode ? applyFilteredAnswer(previous, ease, this.deck.config) : applyAnswer(previous, ease, this.deck.config);
+      const updated = this.customMode
+        ? applyFilteredAnswer(previous, ease, this.deck.config, reviewedAt)
+        : applyAnswer(previous, ease, this.deck.config, reviewedAt);
       if (this.customMode) {
         this.customResults = [...this.customResults.filter(result => result.id !== previous.id), {id: previous.id, answer: ease, card: updated}];
       }
@@ -1860,6 +1892,15 @@ html[data-theme='dark'] .board {
   flex: 1 1 auto;
   min-height: 240px;
   overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card-stage.is-new-card {
+  border: 2px solid #5eead4;
+  box-shadow: 0 6px 22px 0 rgba(13, 148, 136, 0.09), var(--card-shadow);
+}
+html[data-theme='dark'] .card-stage.is-new-card {
+  border: 2px solid rgba(45, 212, 191, 0.48);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.08), var(--card-shadow);
 }
 .card-frame {
   flex: 1 1 auto;
@@ -1869,6 +1910,85 @@ html[data-theme='dark'] .board {
   border: none;
   background: var(--study-webview);
   color-scheme: inherit;
+}
+.card-stage.has-new-card-banner .card-frame {
+  margin-bottom: 10px;
+}
+.new-card-banner-slot {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 16px;
+  max-height: 88px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.new-card-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  max-width: 100%;
+  padding: 8px 12px 8px 15px;
+  border-radius: 15px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.new-card-seedling {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: #0d9488;
+}
+.new-card-text {
+  line-height: 1.25;
+}
+.new-card-badge {
+  flex: 0 0 auto;
+  margin-left: 3px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: #115e59;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+html[data-theme='dark'] .new-card-banner {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(45, 212, 191, 0.28);
+  color: #5eead4;
+}
+html[data-theme='dark'] .new-card-seedling {
+  color: #2dd4bf;
+}
+html[data-theme='dark'] .new-card-badge {
+  background: rgba(20, 184, 166, 0.22);
+  color: #99f6e4;
+}
+.new-card-toast-enter-active {
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-bottom 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.new-card-toast-leave-active {
+  transition: opacity 0.16s ease-in,
+    transform 0.16s ease-in,
+    max-height 0.16s ease-in,
+    padding-bottom 0.16s ease-in;
+}
+.new-card-toast-enter-from,
+.new-card-toast-leave-to {
+  opacity: 0;
+  transform: translateY(6px) scale(0.985);
+  max-height: 0;
+  padding-bottom: 0;
 }
 .controls { flex: 0 0 auto; margin-top: 16px; }
 .front-row {
@@ -2136,6 +2256,12 @@ html[data-theme='dark'] .board {
 }
 @media (max-width: 640px) {
   .top { grid-template-columns: minmax(44px, 1fr) minmax(0, 225px) minmax(44px, 1fr); }
+  .new-card-banner {
+    width: 100%;
+  }
+  .new-card-badge {
+    margin-left: auto;
+  }
   .front-row {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
@@ -2150,7 +2276,10 @@ html[data-theme='dark'] .board {
   .grades { grid-template-columns: 1fr 1fr; gap: 12px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .grade { transition: none; }
+  .grade,
+  .card-stage,
+  .new-card-toast-enter-active,
+  .new-card-toast-leave-active { transition: none; }
 }
 </style>
 

@@ -1,3 +1,5 @@
+import { previewFsrs6Intervals, scheduleFsrs6 } from './fsrs6.js';
+
 const STATES = {
   NEW: 'NEW',
   LEARNING: 'LEARNING',
@@ -304,19 +306,36 @@ function updateRelearning(card, answer, config) {
   return setDue(next);
 }
 
-export function applyAnswer(card, answer, config) {
+function clearStaleFsrsFields(next) {
+  if (next.fsrsStability != null || next.fsrsDifficulty != null || next.fsrsStep != null) {
+    next.fsrsStability = null;
+    next.fsrsDifficulty = null;
+    next.fsrsStep = null;
+  }
+  return next;
+}
+
+export function applyAnswer(card, answer, config, now = new Date()) {
+  if (config?.isFsrs6) {
+    return scheduleFsrs6(card, answer, config, now);
+  }
   const state = card.state || STATES.NEW;
+  let next;
   if (state === STATES.NEW || state === STATES.LEARNING) {
-    return updateLearning(card, answer, config);
+    next = updateLearning(card, answer, config);
+  } else if (state === STATES.REVIEW) {
+    next = updateReview(card, answer, config);
+  } else {
+    next = updateRelearning(card, answer, config);
   }
-  if (state === STATES.REVIEW) {
-    return updateReview(card, answer, config);
-  }
-  return updateRelearning(card, answer, config);
+  return clearStaleFsrsFields(next);
 }
 
 // Matches iOS CardStatusExtra.getTimeEstimatesInSecs — no ease-factor side effects.
-export function previewIntervals(card, config) {
+export function previewIntervals(card, config, now = new Date()) {
+  if (config?.isFsrs6) {
+    return previewFsrs6Intervals(card, config, now);
+  }
   const state = card.state || STATES.NEW;
   if (state === STATES.NEW || state === STATES.LEARNING) {
     return {

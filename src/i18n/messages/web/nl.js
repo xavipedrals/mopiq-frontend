@@ -193,6 +193,7 @@ export default {
   },
   "settings": {
     "generalBody": "Nieuwe en moeilijkere flitskaarten worden vaker getoond, oudere en makkelijkere kaarten minder vaak.",
+    "fsrs6Body": "Modern geheugenmodel-algoritme (dezelfde engine als Anki) dat intervallen aanpast aan de moeilijkheidsgraad en stabiliteit van elke kaart voor minder herhalingen en beter onthouden.",
     "medicalBody": "Langere leerstappen, afgestemd op uitgebreide medische leerstof.",
     "languagesBody": "Toont in het begin veel nieuwe woorden en helpt je ze te onthouden. Afgestemd op woordenschat, grammatica en spelling.",
     "nameRequired": "Vul een naam voor de kaartenset in.",

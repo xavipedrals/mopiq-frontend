@@ -1,4 +1,5 @@
 import { normalizeCardFont } from './deckSettings.js';
+import { isFsrs6Enabled, parseFsrs6Config } from './fsrs6.js';
 
 const DEFAULTS = {
   newCardsPerDay: 20,
@@ -56,5 +57,9 @@ export function parseDeckConfig(extraConfig) {
     autoplayAudio: extra.autoplayAudio === true,
     fixTextContrast: extra.fixTextContrast !== false,
     cardFont: normalizeCardFont(extra.cardFont),
+    presetId: Number(extra.presetId) || 0,
+    scheduler: typeof extra.scheduler === 'string' ? extra.scheduler : (Number(extra.presetId) === 3 ? 'fsrs6' : 'sm2'),
+    isFsrs6: isFsrs6Enabled(extra),
+    fsrsConfig: parseFsrs6Config(extra, lapseCfg),
   };
 }

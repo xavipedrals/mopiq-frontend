@@ -193,6 +193,7 @@ export default {
   },
   "settings": {
     "generalBody": "Nya och svårare minneskort visas oftare, medan äldre och lättare kort kommer tillbaka mer sällan.",
+    "fsrs6Body": "Modern minnesmodellalgoritm (samma motor som Anki) som anpassar intervallen efter varje korts svårighetsgrad och stabilitet för färre repetitioner och bättre minne.",
     "medicalBody": "Längre inlärningssteg, anpassade för omfattande medicinskt material.",
     "languagesBody": "Visar många nya ord tidigt och hjälper dig sedan att minnas dem. Anpassat för ordförråd, grammatik och stavning.",
     "nameRequired": "Ange ett namn på kortleken.",

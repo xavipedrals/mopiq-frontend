@@ -100,8 +100,20 @@ export function mapStudyBundleRow(row) {
       firstReviewedAt: null,
       lastAnswerGiven: null,
       suspended: false,
+      fsrsStability: null,
+      fsrsDifficulty: null,
+      fsrsStep: null,
     };
   }
+  const fsrsStability = row.fsrs_stability != null && Number.isFinite(Number(row.fsrs_stability))
+    ? Number(row.fsrs_stability)
+    : null;
+  const fsrsDifficulty = row.fsrs_difficulty != null && Number.isFinite(Number(row.fsrs_difficulty))
+    ? Number(row.fsrs_difficulty)
+    : null;
+  const fsrsStep = row.fsrs_step != null && Number.isFinite(Number(row.fsrs_step))
+    ? Math.trunc(Number(row.fsrs_step))
+    : null;
   return {
     ...card,
     state: row.state || 'NEW',
@@ -115,6 +127,9 @@ export function mapStudyBundleRow(row) {
     firstReviewedAt: row.first_reviewed_at || null,
     lastAnswerGiven: row.last_answer_given || null,
     suspended: Boolean(row.suspended),
+    fsrsStability,
+    fsrsDifficulty,
+    fsrsStep,
   };
 }
 

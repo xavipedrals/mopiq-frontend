@@ -289,9 +289,17 @@ export async function fetchCardsPage(
   };
 }
 
+function isMissingRpcError(error) {
+  if (!error) return false;
+  const code = String(error.code || '');
+  const msg = String(error.message || '');
+  return code === 'PGRST202' || code === '42883' || msg.includes('Could not find the function');
+}
+
 export async function fetchAllStudyCards(deckId) {
   const all = [];
   let cursor = null;
+  let rpcName = 'get_deck_study_bundle_v2';
   for (;;) {
     const params = {
       p_deck_id: deckId,
@@ -301,7 +309,11 @@ export async function fetchAllStudyCards(deckId) {
       params.p_cursor_position = cursor.position;
       params.p_cursor_id = cursor.id;
     }
-    const { data, error } = await supabase.rpc('get_deck_study_bundle', params);
+    let { data, error } = await supabase.rpc(rpcName, params);
+    if (error && rpcName === 'get_deck_study_bundle_v2' && isMissingRpcError(error)) {
+      rpcName = 'get_deck_study_bundle';
+      ({ data, error } = await supabase.rpc(rpcName, params));
+    }
     throwIfError(error, 'Could not load cards');
     const page = data || [];
     all.push(...page.map(mapStudyBundleRow));
@@ -544,6 +556,13 @@ export async function submitReview({ deckId, card, previous, answer, durationMs,
         intervalSecs: card.intervalSecs || 0,
         state: card.state,
         lapseCount: card.lapseCount || 0,
+        ...(Number.isFinite(card.fsrsStability) && Number.isFinite(card.fsrsDifficulty)
+          ? {
+              fsrsStability: card.fsrsStability,
+              fsrsDifficulty: card.fsrsDifficulty,
+              fsrsStep: Number.isInteger(card.fsrsStep) ? card.fsrsStep : null,
+            }
+          : {}),
       }),
     },
     {

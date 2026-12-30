@@ -193,6 +193,7 @@ export default {
   },
   "settings": {
     "generalBody": "Nye og sværere huskekort vises oftere, mens ældre og lettere kort kommer tilbage sjældnere.",
+    "fsrs6Body": "Moderne hukommelsesmodel-algoritme (samme motor som Anki), der tilpasser intervaller til hvert korts sværhedsgrad og stabilitet for færre gennemgange og bedre indlæring.",
     "medicalBody": "Længere indlæringstrin, tilpasset omfattende medicinsk stof.",
     "languagesBody": "Viser mange nye ord tidligt og hjælper dig derefter med at huske dem. Tilpasset ordforråd, grammatik og stavning.",
     "nameRequired": "Indtast et navn til kortsættet.",

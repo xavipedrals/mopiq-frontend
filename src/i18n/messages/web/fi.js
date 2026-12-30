@@ -193,6 +193,7 @@ export default {
   },
   "settings": {
     "generalBody": "Uudet ja vaikeammat muistikortit näytetään useammin, vanhemmat ja helpommat harvemmin.",
+    "fsrs6Body": "Moderni muistimallialgoritmi (sama moottori kuin Ankissa), joka mukauttaa kertausvälit kunkin kortin vaikeuteen ja pysyvyyteen vähentäen kertausta ja parantaen muistamista.",
     "medicalBody": "Pidemmät oppimisvaiheet, jotka on sovitettu laajoihin lääketieteellisiin aineistoihin.",
     "languagesBody": "Näyttää aluksi paljon uusia sanoja ja auttaa sitten muistamaan ne. Sovitettu sanastoon, kielioppiin ja oikeinkirjoitukseen.",
     "nameRequired": "Anna pakan nimi.",
