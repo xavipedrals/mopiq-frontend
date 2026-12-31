@@ -15,7 +15,12 @@ export function effectiveContentMode(row) {
 }
 
 export function isPostgresDeck(mode) {
-  return mode === 'postgres' || mode === 'postgres_content' || mode === 'postgresContent';
+  return (
+    mode === 'postgres'
+    || mode === 'postgres_content'
+    || mode === 'postgresContent'
+    || mode === 'postgres_base_plus_overlay'
+  );
 }
 
 function deckCapabilities(mode, creatorId, supabaseUid) {

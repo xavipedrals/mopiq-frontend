@@ -514,6 +514,7 @@ export default extendReleaseMessages('en', {
     addSubfolder: 'Add subfolder',
     addSubfolderMessage: 'This folder will be added inside {folder}',
     folderName: 'Folder name',
+    folderNamePlaceholder: 'Folder name',
     renameFolder: 'Rename folder',
     deleteFolder: 'Delete folder',
     deleteFolderMessage: 'Are you sure you want to delete this folder? This action cannot be undone. Cards under this folder will be deleted too',

@@ -510,6 +510,7 @@ export default extendReleaseMessages('it', {
     addSubfolder: 'Aggiungi sottocartella',
     addSubfolderMessage: 'Questa cartella verrà aggiunta in {folder}',
     folderName: 'Nome della cartella',
+    folderNamePlaceholder: 'Nome della cartella',
     renameFolder: 'Rinomina cartella',
     deleteFolder: 'Elimina cartella',
     deleteFolderMessage: 'Vuoi eliminare questa cartella? L’azione non può essere annullata. Anche le carte in questa cartella verranno eliminate',

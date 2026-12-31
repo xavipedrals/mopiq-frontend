@@ -339,14 +339,24 @@ test('Prod Free Quota -> RevenueCat Webhook Premium -> Continued Study Unlock (W
       // Card 1 (28 -> 29): allowed
       await page.getByRole('button', { name: /Show answer/i }).click();
       if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(500);
+      const syncCard1 = page.waitForResponse(
+        (res) => res.url().includes('/functions/v1/bulk_sync') && res.ok(),
+        { timeout: 20_000 },
+      );
       await page.locator('button.grade.good').click();
+      await syncCard1;
       if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(600);
 
       // Card 2 (29 -> 30): triggers free daily limit modal mid-session
       await expect(page.getByRole('button', { name: /Show answer/i })).toBeVisible({ timeout: 15_000 });
       await page.getByRole('button', { name: /Show answer/i }).click();
       if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(500);
+      const syncCard2 = page.waitForResponse(
+        (res) => res.url().includes('/functions/v1/bulk_sync') && res.ok(),
+        { timeout: 20_000 },
+      );
       await page.locator('button.grade.good').click();
+      await syncCard2;
 
       const limitDialog = page.locator('.limit-root');
       await expect(limitDialog).toBeVisible({ timeout: 15_000 });
@@ -356,7 +366,7 @@ test('Prod Free Quota -> RevenueCat Webhook Premium -> Continued Study Unlock (W
 
       // Prove dismissing and re-entering without upgrading stays blocked.
       await limitDialog.locator('button.limit-later').click();
-      await expect(page).toHaveURL(new RegExp(`/decks/${deckId}`), { timeout: 15_000 });
+      await expect(page).toHaveURL(new RegExp(`/decks/${deckId}(?:\\?.*)?$`), { timeout: 15_000 });
       await page.goto(`/decks/${deckId}/study`);
       await expect(page.locator('.limit-root')).toBeVisible({ timeout: 15_000 });
       if (process.env.E2E_VIDEO === '1') await page.waitForTimeout(900);

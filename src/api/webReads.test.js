@@ -21,7 +21,17 @@ describe('webReads mappers', () => {
     assert.equal(effectiveContentMode({ content_mode: 'file', content_mode_2: 'postgres' }), 'postgres');
     assert.equal(effectiveContentMode({ content_mode: 'file' }), 'legacy_firebase_file');
     assert.equal(isPostgresDeck('postgres'), true);
+    assert.equal(isPostgresDeck('postgres_base_plus_overlay'), true);
     assert.equal(isPostgresDeck('legacy_firebase_file'), false);
+    const premade = mapUserDeckRow({
+      id: 'deck-pm',
+      content_mode: 'postgres_base_plus_overlay',
+      content_mode_2: 'postgres_base_plus_overlay',
+      creator_id: 'user-1',
+    }, 'user-1');
+    assert.equal(premade.canStudy, true);
+    assert.equal(premade.canEdit, true);
+    assert.equal(premade.canManage, true);
   });
 
   it('maps an owned deck row for the website', () => {

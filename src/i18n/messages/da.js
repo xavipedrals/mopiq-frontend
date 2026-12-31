@@ -381,6 +381,7 @@ export default extendReleaseMessages("da", mergeCatalog(mergeCatalog(mergeCatalo
     "addSubfolder": "Tilføj undermappe",
     "addSubfolderMessage": "Denne mappe vil blive tilføjet i {folder}",
     "folderName": "Mappenavn",
+    "folderNamePlaceholder": "Mappenavn",
     "renameFolder": "Omdøb mappe",
     "deleteFolder": "Slet mappe",
     "deleteFolderMessage": "Er du sikker på, at du vil slette denne mappe? Denne handling kan ikke fortrydes. Kort under denne mappe vil også blive slettet",

@@ -381,6 +381,7 @@ export default extendReleaseMessages("zh-Hans", mergeCatalog(mergeCatalog(mergeC
     "addSubfolder": "添加子文件夹",
     "addSubfolderMessage": "该文件夹将被添加到{folder}里面",
     "folderName": "文件夹名称",
+    "folderNamePlaceholder": "文件夹名称",
     "renameFolder": "重命名文件夹",
     "deleteFolder": "删除文件夹",
     "deleteFolderMessage": "您确定要删除该文件夹吗？此操作无法撤消。该文件夹下的卡片也会被删除",

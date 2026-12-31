@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mopiq.app/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://mopiq.app/pricing</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://mopiq.app/privacy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://mopiq.app/terms</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://mopiq.app/refund</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://mopiq.app/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -95,7 +95,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -116,7 +116,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/it/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -137,7 +137,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -179,7 +179,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/nb/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -200,7 +200,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/nl/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -221,7 +221,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/sv/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/he/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -263,7 +263,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fi/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -284,7 +284,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/da/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -305,7 +305,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/zh-Hans/support</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/support"/>
@@ -326,7 +326,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/compare/mopiq-vs-anki</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
@@ -339,7 +339,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/compare/mopiq-vs-quizlet</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
@@ -352,7 +352,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/compare/mopiq-vs-gizmo</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
@@ -365,7 +365,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/compare/mopiq-vs-knowt</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
@@ -378,7 +378,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/compare/mopiq-vs-remnote</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
@@ -391,7 +391,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/compare/mopiq-vs-noji</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/compare/mopiq-vs-brainscape</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
@@ -417,7 +417,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/best-anki-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
@@ -430,7 +430,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/best-flashcard-apps</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
@@ -443,7 +443,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/quizlet-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
@@ -456,7 +456,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ai-flashcard-maker</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
@@ -469,7 +469,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pdf-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
@@ -482,7 +482,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/powerpoint-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
@@ -495,7 +495,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/youtube-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
@@ -508,7 +508,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/audio-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
@@ -521,7 +521,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/notes-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
@@ -534,7 +534,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ai-quiz-generator</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
@@ -547,7 +547,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/image-occlusion</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
@@ -560,7 +560,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/spaced-repetition</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
@@ -573,7 +573,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/anki-import</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
@@ -586,7 +586,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/use-cases/medical-school</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
@@ -599,7 +599,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/use-cases/nursing</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
@@ -612,7 +612,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/use-cases/anatomy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
@@ -625,7 +625,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/use-cases/language-learning</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
@@ -638,7 +638,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/use-cases/law</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
@@ -651,7 +651,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ios</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
@@ -664,7 +664,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/android</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
@@ -677,7 +677,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/about</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
@@ -690,7 +690,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/faq</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
@@ -703,7 +703,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/compare/mopiq-vs-anki</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
@@ -716,7 +716,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/compare/mopiq-vs-quizlet</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
@@ -729,7 +729,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/compare/mopiq-vs-gizmo</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
@@ -742,7 +742,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/compare/mopiq-vs-knowt</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
@@ -755,7 +755,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/compare/mopiq-vs-remnote</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
@@ -768,7 +768,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/compare/mopiq-vs-noji</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
@@ -781,7 +781,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/compare/mopiq-vs-brainscape</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
@@ -794,7 +794,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/best-anki-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
@@ -807,7 +807,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/best-flashcard-apps</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
@@ -820,7 +820,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/quizlet-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
@@ -833,7 +833,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/ai-flashcard-maker</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
@@ -846,7 +846,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/pdf-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
@@ -859,7 +859,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/powerpoint-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
@@ -872,7 +872,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/youtube-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
@@ -885,7 +885,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/audio-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
@@ -898,7 +898,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/notes-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
@@ -911,7 +911,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/ai-quiz-generator</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
@@ -924,7 +924,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/image-occlusion</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
@@ -937,7 +937,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/spaced-repetition</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
@@ -950,7 +950,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/anki-import</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
@@ -963,7 +963,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/use-cases/medical-school</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
@@ -976,7 +976,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/use-cases/nursing</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
@@ -989,7 +989,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/use-cases/anatomy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
@@ -1002,7 +1002,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/use-cases/language-learning</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
@@ -1015,7 +1015,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/use-cases/law</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
@@ -1028,7 +1028,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/ios</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
@@ -1041,7 +1041,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/android</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
@@ -1054,7 +1054,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/about</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
@@ -1067,7 +1067,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/es/faq</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
@@ -1080,7 +1080,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/compare/mopiq-vs-anki</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
@@ -1093,7 +1093,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/compare/mopiq-vs-quizlet</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
@@ -1106,7 +1106,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/compare/mopiq-vs-gizmo</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
@@ -1119,7 +1119,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/compare/mopiq-vs-knowt</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
@@ -1132,7 +1132,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/compare/mopiq-vs-remnote</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
@@ -1145,7 +1145,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/compare/mopiq-vs-noji</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
@@ -1158,7 +1158,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/compare/mopiq-vs-brainscape</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
@@ -1171,7 +1171,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/best-anki-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
@@ -1184,7 +1184,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/best-flashcard-apps</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
@@ -1197,7 +1197,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/quizlet-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
@@ -1210,7 +1210,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/ai-flashcard-maker</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
@@ -1223,7 +1223,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/pdf-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
@@ -1236,7 +1236,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/powerpoint-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
@@ -1249,7 +1249,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/youtube-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
@@ -1262,7 +1262,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/audio-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
@@ -1275,7 +1275,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/notes-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
@@ -1288,7 +1288,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/ai-quiz-generator</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
@@ -1301,7 +1301,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/image-occlusion</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
@@ -1314,7 +1314,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/spaced-repetition</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
@@ -1327,7 +1327,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/anki-import</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
@@ -1340,7 +1340,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/use-cases/medical-school</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
@@ -1353,7 +1353,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/use-cases/nursing</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
@@ -1366,7 +1366,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/use-cases/anatomy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
@@ -1379,7 +1379,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/use-cases/language-learning</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
@@ -1392,7 +1392,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/use-cases/law</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
@@ -1405,7 +1405,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/ios</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
@@ -1418,7 +1418,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/android</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
@@ -1431,7 +1431,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/about</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
@@ -1444,7 +1444,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/de/faq</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
@@ -1457,7 +1457,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/compare/mopiq-vs-anki</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
@@ -1470,7 +1470,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/compare/mopiq-vs-quizlet</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
@@ -1483,7 +1483,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/compare/mopiq-vs-gizmo</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
@@ -1496,7 +1496,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/compare/mopiq-vs-knowt</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
@@ -1509,7 +1509,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/compare/mopiq-vs-remnote</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
@@ -1522,7 +1522,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/compare/mopiq-vs-noji</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
@@ -1535,7 +1535,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/compare/mopiq-vs-brainscape</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
@@ -1548,7 +1548,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/best-anki-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
@@ -1561,7 +1561,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/best-flashcard-apps</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
@@ -1574,7 +1574,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/quizlet-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
@@ -1587,7 +1587,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/ai-flashcard-maker</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
@@ -1600,7 +1600,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/pdf-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
@@ -1613,7 +1613,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/powerpoint-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
@@ -1626,7 +1626,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/youtube-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
@@ -1639,7 +1639,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/audio-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
@@ -1652,7 +1652,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/notes-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
@@ -1665,7 +1665,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/ai-quiz-generator</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
@@ -1678,7 +1678,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/image-occlusion</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
@@ -1691,7 +1691,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/spaced-repetition</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
@@ -1704,7 +1704,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/anki-import</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
@@ -1717,7 +1717,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/use-cases/medical-school</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
@@ -1730,7 +1730,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/use-cases/nursing</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
@@ -1743,7 +1743,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/use-cases/anatomy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
@@ -1756,7 +1756,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/use-cases/language-learning</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
@@ -1769,7 +1769,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/use-cases/law</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
@@ -1782,7 +1782,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/ios</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
@@ -1795,7 +1795,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/android</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
@@ -1808,7 +1808,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/about</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
@@ -1821,7 +1821,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/fr/faq</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
@@ -1834,7 +1834,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/compare/mopiq-vs-anki</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
@@ -1847,7 +1847,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/compare/mopiq-vs-quizlet</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
@@ -1860,7 +1860,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/compare/mopiq-vs-gizmo</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
@@ -1873,7 +1873,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/compare/mopiq-vs-knowt</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
@@ -1886,7 +1886,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/compare/mopiq-vs-remnote</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
@@ -1899,7 +1899,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/compare/mopiq-vs-noji</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
@@ -1912,7 +1912,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/compare/mopiq-vs-brainscape</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
@@ -1925,7 +1925,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/best-anki-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
@@ -1938,7 +1938,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/best-flashcard-apps</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
@@ -1951,7 +1951,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/quizlet-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
@@ -1964,7 +1964,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/ai-flashcard-maker</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
@@ -1977,7 +1977,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/pdf-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
@@ -1990,7 +1990,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/powerpoint-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
@@ -2003,7 +2003,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/youtube-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
@@ -2016,7 +2016,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/audio-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
@@ -2029,7 +2029,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/notes-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
@@ -2042,7 +2042,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/ai-quiz-generator</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
@@ -2055,7 +2055,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/image-occlusion</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
@@ -2068,7 +2068,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/spaced-repetition</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
@@ -2081,7 +2081,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/anki-import</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
@@ -2094,7 +2094,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/use-cases/medical-school</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
@@ -2107,7 +2107,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/use-cases/nursing</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
@@ -2120,7 +2120,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/use-cases/anatomy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
@@ -2133,7 +2133,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/use-cases/language-learning</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
@@ -2146,7 +2146,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/use-cases/law</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
@@ -2159,7 +2159,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/ios</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
@@ -2172,7 +2172,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/android</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
@@ -2185,7 +2185,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/about</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
@@ -2198,7 +2198,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/pt/faq</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>
@@ -2211,7 +2211,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/compare/mopiq-vs-anki</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-anki"/>
@@ -2224,7 +2224,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/compare/mopiq-vs-quizlet</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-quizlet"/>
@@ -2237,7 +2237,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/compare/mopiq-vs-gizmo</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-gizmo"/>
@@ -2250,7 +2250,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/compare/mopiq-vs-knowt</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-knowt"/>
@@ -2263,7 +2263,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/compare/mopiq-vs-remnote</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-remnote"/>
@@ -2276,7 +2276,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/compare/mopiq-vs-noji</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-noji"/>
@@ -2289,7 +2289,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/compare/mopiq-vs-brainscape</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/compare/mopiq-vs-brainscape"/>
@@ -2302,7 +2302,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/best-anki-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-anki-alternatives"/>
@@ -2315,7 +2315,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/best-flashcard-apps</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/best-flashcard-apps"/>
@@ -2328,7 +2328,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/quizlet-alternatives</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/quizlet-alternatives"/>
@@ -2341,7 +2341,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/ai-flashcard-maker</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-flashcard-maker"/>
@@ -2354,7 +2354,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/pdf-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/pdf-to-flashcards"/>
@@ -2367,7 +2367,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/powerpoint-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/powerpoint-to-flashcards"/>
@@ -2380,7 +2380,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/youtube-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/youtube-to-flashcards"/>
@@ -2393,7 +2393,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/audio-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/audio-to-flashcards"/>
@@ -2406,7 +2406,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/notes-to-flashcards</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/notes-to-flashcards"/>
@@ -2419,7 +2419,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/ai-quiz-generator</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ai-quiz-generator"/>
@@ -2432,7 +2432,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/image-occlusion</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/image-occlusion"/>
@@ -2445,7 +2445,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/spaced-repetition</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/spaced-repetition"/>
@@ -2458,7 +2458,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/anki-import</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/anki-import"/>
@@ -2471,7 +2471,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/use-cases/medical-school</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/medical-school"/>
@@ -2484,7 +2484,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/use-cases/nursing</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/nursing"/>
@@ -2497,7 +2497,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/use-cases/anatomy</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/anatomy"/>
@@ -2510,7 +2510,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/use-cases/language-learning</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/language-learning"/>
@@ -2523,7 +2523,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/use-cases/law</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/use-cases/law"/>
@@ -2536,7 +2536,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/ios</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/ios"/>
@@ -2549,7 +2549,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/android</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/android"/>
@@ -2562,7 +2562,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/about</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/about"/>
@@ -2575,7 +2575,7 @@
   </url>
   <url>
     <loc>https://mopiq.app/ja/faq</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mopiq.app/faq"/>

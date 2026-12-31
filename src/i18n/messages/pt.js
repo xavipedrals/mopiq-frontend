@@ -510,6 +510,7 @@ export default extendReleaseMessages('pt', {
     addSubfolder: 'Adicionar subpasta',
     addSubfolderMessage: 'Esta pasta será adicionada dentro de {folder}',
     folderName: 'Nome da pasta',
+    folderNamePlaceholder: 'Nome da pasta',
     renameFolder: 'Renomear pasta',
     deleteFolder: 'Eliminar pasta',
     deleteFolderMessage: 'Tem a certeza de que quer eliminar esta pasta? Esta ação não pode ser anulada. Os cartões desta pasta também serão eliminados',

@@ -381,6 +381,7 @@ export default extendReleaseMessages("he", mergeCatalog(mergeCatalog(mergeCatalo
     "addSubfolder": "הוסף תיקיית משנה",
     "addSubfolderMessage": "תיקיה זו תתווסף בתוך {folder}",
     "folderName": "שם התיקיה",
+    "folderNamePlaceholder": "שם התיקיה",
     "renameFolder": "שנה את שם התיקיה",
     "deleteFolder": "מחק תיקייה",
     "deleteFolderMessage": "האם אתה בטוח שברצונך למחוק את התיקיה הזו? לא ניתן לבטל פעולה זו. גם כרטיסים מתחת לתיקיה זו יימחקו",

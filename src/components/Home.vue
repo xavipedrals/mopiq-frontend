@@ -788,7 +788,7 @@
 </template>
 
 <script>
-import { APP_STORE_URL, GOOGLE_PLAY_URL, HELP_CENTER_URL } from '../constants';
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from '../constants';
 import { trackAnonymousLandingVisit } from '../analytics';
 import { authReady, isLoggedIn } from '../auth/session';
 import { getTheme, setTheme, subscribeTheme } from '../theme/theme';
@@ -814,7 +814,6 @@ export default {
     return {
       storeUrl: APP_STORE_URL,
       playUrl: GOOGLE_PLAY_URL,
-      helpUrl: HELP_CENTER_URL,
       loginOpen: false,
       currentTheme: getTheme(),
       unsubscribeTheme: null,

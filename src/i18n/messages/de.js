@@ -510,6 +510,7 @@ export default extendReleaseMessages('de', {
     addSubfolder: 'Unterordner hinzufügen',
     addSubfolderMessage: 'Dieser Ordner wird in {folder} hinzugefügt',
     folderName: 'Ordnername',
+    folderNamePlaceholder: 'Ordnername',
     renameFolder: 'Ordner umbenennen',
     deleteFolder: 'Ordner löschen',
     deleteFolderMessage: 'Möchtest du diesen Ordner wirklich löschen? Das kann nicht rückgängig gemacht werden. Karten in diesem Ordner werden ebenfalls gelöscht',

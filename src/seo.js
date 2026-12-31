@@ -1,5 +1,5 @@
 import { SITE_URL } from './constants';
-import { t, localeTag } from './i18n';
+import { getLocale, t, localeTag } from './i18n';
 import { seoForPath } from './seoPaths';
 import {
   DEFAULT_GEO_LOCALE,
@@ -167,12 +167,11 @@ function writeSeoToDom(spec, cleanPath, localePack) {
     ? null
     : `${SITE_URL}${spec.canonicalPath === '/' ? '/' : spec.canonicalPath}`;
 
-  if (spec.hasHreflang) {
-    document.documentElement.lang = locale;
-  }
+  const activeLocale = spec.hasHreflang ? locale : getLocale();
+  document.documentElement.lang = activeLocale;
   document.documentElement.dir = basePath === '/support'
     ? getSupportLocaleInfo(locale).dir
-    : 'ltr';
+    : (activeLocale === 'he' ? 'rtl' : 'ltr');
 
   document.title = title;
   upsertMeta('name', 'description', description);

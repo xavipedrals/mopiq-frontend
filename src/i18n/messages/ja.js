@@ -510,6 +510,7 @@ export default extendReleaseMessages('ja', {
     addSubfolder: 'サブフォルダを追加',
     addSubfolderMessage: 'このフォルダは {folder} の中に追加されます',
     folderName: 'フォルダ名',
+    folderNamePlaceholder: 'フォルダ名',
     renameFolder: 'フォルダ名を変更',
     deleteFolder: 'フォルダを削除',
     deleteFolderMessage: 'このフォルダを削除しますか？この操作は取り消せません。このフォルダのカードも削除されます',

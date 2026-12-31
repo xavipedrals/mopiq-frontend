@@ -381,6 +381,7 @@ export default extendReleaseMessages("fi", mergeCatalog(mergeCatalog(mergeCatalo
     "addSubfolder": "Lisää alikansio",
     "addSubfolderMessage": "Tämä kansio lisätään sisään {folder}",
     "folderName": "Kansion nimi",
+    "folderNamePlaceholder": "Kansion nimi",
     "renameFolder": "Nimeä kansio uudelleen",
     "deleteFolder": "Poista kansio",
     "deleteFolderMessage": "Haluatko varmasti poistaa tämän kansion? Tätä toimintoa ei voi kumota. Myös tämän kansion kortit poistetaan",

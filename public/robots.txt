@@ -25,6 +25,5 @@ Disallow: /login
 Disallow: /welcome
 Disallow: /onboarding
 Disallow: /auth/action
-Disallow: /offer
 
 Sitemap: https://mopiq.app/sitemap.xml

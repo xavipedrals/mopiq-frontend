@@ -510,6 +510,7 @@ export default extendReleaseMessages('fr', {
     addSubfolder: 'Ajouter un sous-dossier',
     addSubfolderMessage: 'Ce dossier sera ajouté dans {folder}',
     folderName: 'Nom du dossier',
+    folderNamePlaceholder: 'Nom du dossier',
     renameFolder: 'Renommer le dossier',
     deleteFolder: 'Supprimer le dossier',
     deleteFolderMessage: 'Voulez-vous vraiment supprimer ce dossier ? Cette action est irréversible. Les cartes de ce dossier seront aussi supprimées',

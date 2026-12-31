@@ -381,6 +381,7 @@ export default extendReleaseMessages("sv", mergeCatalog(mergeCatalog(mergeCatalo
     "addSubfolder": "Lägg till undermapp",
     "addSubfolderMessage": "Den här mappen kommer att läggas till i {folder}",
     "folderName": "Mappnamn",
+    "folderNamePlaceholder": "Mappnamn",
     "renameFolder": "Byt namn på mapp",
     "deleteFolder": "Ta bort mapp",
     "deleteFolderMessage": "Är du säker på att du vill ta bort den här mappen? Denna åtgärd kan inte ångras. Kort under denna mapp kommer också att raderas",

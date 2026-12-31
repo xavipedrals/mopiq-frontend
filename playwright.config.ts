@@ -10,6 +10,8 @@ const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1'
   || process.env.E2E_BROWSE_VIEWER_PROD === '1'
   || process.env.E2E_LIBRARY_FOLDERS_PROD === '1'
   || process.env.E2E_LIBRARY_FOLDER_SORTING_PROD === '1'
+  || process.env.E2E_QUIZLET_IMPORT_PROD === '1'
+  || process.env.E2E_DECK_DUPLICATES_PROD === '1'
   || process.env.E2E_FSRS6_200_PROD === '1'
   || process.env.E2E_FSRS6_TRANSITION_PROD === '1'
   || process.env.E2E_FILTERED_STUDY_PROD === '1'
@@ -161,6 +163,28 @@ export default defineConfig({
       name: 'library-folder-sorting-prod',
       testMatch: '**/library-folder-sorting-prod.live.spec.ts',
       timeout: 300_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'quizlet-import-prod',
+      testMatch: '**/quizlet-import-prod.live.spec.ts',
+      timeout: 300_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'deck-duplicates-prod',
+      testMatch: '**/deck-duplicates-prod.live.spec.ts',
+      timeout: 420_000,
       use: {
         trace: 'off',
         video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },

@@ -192,6 +192,7 @@ export function seoForPath(path) {
       locale: parsed.locale,
       basePath: parsed.basePath,
       hasHreflang: true,
+      hreflangGroup: 'geo',
       indexable: true,
       canonicalPath: buildLocalizedGeoPath(parsed.basePath, parsed.locale),
     };

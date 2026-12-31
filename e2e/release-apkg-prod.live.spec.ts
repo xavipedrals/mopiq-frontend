@@ -654,24 +654,61 @@ test('Pre-release 2/4 (Free — blocked without paying): Captain Hook APKG over 
   }
 });
 
+async function signInDisposablePremiumUser(page: Page, user: DisposablePremiumSession): Promise<void> {
+  await page.goto('/login');
+  await page.locator('input[type="email"]').fill(user.email);
+  await page.locator('input[type="password"]').fill(user.password);
+  await page.locator('button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/decks/, { timeout: 60_000 });
+  await expect(page.getByRole('button', { name: /Add a deck/i })).toBeVisible({ timeout: 30_000 });
+}
+
+async function maybeCreateDisposablePremium(label: string): Promise<DisposablePremiumSession | null> {
+  const hasExplicitCreds = Boolean(
+    (process.env.E2E_ANKI_EMAIL && process.env.E2E_ANKI_PASSWORD)
+      || process.env.E2E_STORAGE_STATE
+      || process.env.E2E_MANUAL_LOGIN === '1',
+  );
+  if (hasExplicitCreds) return null;
+  const proxySecret = loadOptionalEnvKey('E2E_GRANT_TEST_PREMIUM_SECRET');
+  if (!proxySecret) return null;
+  return createDisposablePremiumProdUser(proxySecret, label);
+}
+
 test('Pre-release 3/4 (Premium — succeeds over Free limit): Captain Hook APKG imports, browses, studies & cleans up', async ({ page }, testInfo) => {
   test.skip(
     process.env.E2E_RELEASE_PROD !== '1',
     'Pre-release production E2E test only; run `npm run test:e2e:release-prod` before a web release.',
   );
 
-  await runSuccessfulApkgImportFlow({
-    page,
-    testInfo,
-    label: 'premium-over-free-limit',
-    apkgPath: process.env.E2E_OVER_LIMIT_APKG_PATH || DEFAULT_OVER_LIMIT_APKG_PATH,
-    expectedCards: Number(process.env.E2E_OVER_LIMIT_EXPECTED_CARDS || DEFAULT_OVER_LIMIT_EXPECTED_CARDS),
-    searchQuery: process.env.E2E_OVER_LIMIT_SEARCH_QUERY || DEFAULT_OVER_LIMIT_SEARCH_QUERY,
-    uploadTimeoutMs: 420_000,
-    importTimeoutMs: 480_000,
-    expectMultiChunk: true,
-    signIn: () => signInPremiumUser(page),
-  });
+  const disposablePremium = await maybeCreateDisposablePremium('prem3');
+  if (disposablePremium) {
+    await page.addInitScript(({ fbUid, sbUid }) => {
+      localStorage.setItem(`mopiq.studyTutorial.${fbUid}`, 'complete');
+      localStorage.setItem(`mopiq.studyTutorial.${sbUid}`, 'complete');
+    }, { fbUid: disposablePremium.firebaseUid, sbUid: disposablePremium.supabaseUid });
+  }
+
+  try {
+    await runSuccessfulApkgImportFlow({
+      page,
+      testInfo,
+      label: 'premium-over-free-limit',
+      apkgPath: process.env.E2E_OVER_LIMIT_APKG_PATH || DEFAULT_OVER_LIMIT_APKG_PATH,
+      expectedCards: Number(process.env.E2E_OVER_LIMIT_EXPECTED_CARDS || DEFAULT_OVER_LIMIT_EXPECTED_CARDS),
+      searchQuery: process.env.E2E_OVER_LIMIT_SEARCH_QUERY || DEFAULT_OVER_LIMIT_SEARCH_QUERY,
+      uploadTimeoutMs: 420_000,
+      importTimeoutMs: 480_000,
+      expectMultiChunk: true,
+      signIn: () => (
+        disposablePremium
+          ? signInDisposablePremiumUser(page, disposablePremium)
+          : signInPremiumUser(page)
+      ),
+    });
+  } finally {
+    await disposablePremium?.cleanup();
+  }
 });
 
 function createSparseOver3GbFixture(): { dir: string; filePath: string; fileName: string; sizeBytes: number; expectedHash: string } {
@@ -737,15 +774,22 @@ test('Pre-release 4/4 (Premium — blocked over 3 GB hard limit): 4.2 GB APKG sh
     }
   });
 
-  await page.addInitScript(() => {
+  const disposablePremium = await maybeCreateDisposablePremium('prem4');
+  await page.addInitScript(({ fbUid, sbUid }) => {
     localStorage.setItem('mopiq-language', 'en');
     localStorage.setItem('mopiq-theme', 'light');
     localStorage.setItem('mopiq-analytics-consent', 'denied');
-  });
+    if (fbUid) localStorage.setItem(`mopiq.studyTutorial.${fbUid}`, 'complete');
+    if (sbUid) localStorage.setItem(`mopiq.studyTutorial.${sbUid}`, 'complete');
+  }, { fbUid: disposablePremium?.firebaseUid || '', sbUid: disposablePremium?.supabaseUid || '' });
 
   try {
     await test.step('1. Sign in as Premium user and open Magic Import -> Anki', async () => {
-      await signInPremiumUser(page);
+      if (disposablePremium) {
+        await signInDisposablePremiumUser(page, disposablePremium);
+      } else {
+        await signInPremiumUser(page);
+      }
       await page.getByRole('button', { name: /Add a deck/i }).click();
       await page.locator('button.option.magic').click();
       await page.locator('button.magic-row').filter({ hasText: /^Anki$/i }).click();
@@ -802,6 +846,7 @@ test('Pre-release 4/4 (Premium — blocked over 3 GB hard limit): 4.2 GB APKG sh
     });
   } finally {
     rmSync(fixture.dir, { recursive: true, force: true });
+    await disposablePremium?.cleanup();
   }
 });
 
@@ -834,10 +879,13 @@ function loadOptionalEnvKey(keyName: string): string {
   return '';
 }
 
-async function createDisposablePremiumProdUser(proxySecret: string): Promise<DisposablePremiumSession> {
-  const email = `mopiq-e2e-core027-web-${Date.now()}-${randomUUID().slice(0, 8)}@example.com`;
+async function createDisposablePremiumProdUser(
+  proxySecret: string,
+  label = 'core027',
+): Promise<DisposablePremiumSession> {
+  const email = `mopiq-e2e-${label}-web-${Date.now()}-${randomUUID().slice(0, 8)}@example.com`;
   const password = `Pw!${randomUUID()}a9`;
-  const name = 'Core 027 E2E';
+  const name = `Release ${label} E2E`;
 
   const fbRes = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_API_KEY}`, {
     method: 'POST',

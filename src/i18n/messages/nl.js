@@ -381,6 +381,7 @@ export default extendReleaseMessages("nl", mergeCatalog(mergeCatalog(mergeCatalo
     "addSubfolder": "Submap toevoegen",
     "addSubfolderMessage": "Deze map wordt toegevoegd aan {folder}",
     "folderName": "Mapnaam",
+    "folderNamePlaceholder": "Mapnaam",
     "renameFolder": "Hernoem map",
     "deleteFolder": "Map verwijderen",
     "deleteFolderMessage": "Weet u zeker dat u deze map wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt. Kaarten in deze map worden ook verwijderd",

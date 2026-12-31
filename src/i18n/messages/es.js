@@ -510,6 +510,7 @@ export default extendReleaseMessages('es', {
     addSubfolder: 'Añadir subcarpeta',
     addSubfolderMessage: 'Esta carpeta se añadirá dentro de {folder}',
     folderName: 'Nombre de la carpeta',
+    folderNamePlaceholder: 'Nombre de la carpeta',
     renameFolder: 'Renombrar carpeta',
     deleteFolder: 'Eliminar carpeta',
     deleteFolderMessage: '¿Seguro que quieres eliminar esta carpeta? Esta acción no se puede deshacer. Las tarjetas de esta carpeta también se eliminarán',

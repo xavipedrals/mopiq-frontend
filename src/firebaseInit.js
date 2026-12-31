@@ -1,6 +1,18 @@
 import { initializeApp } from "firebase/app";
-import { connectAuthEmulator, getAuth } from 'firebase/auth';
+import {
+  browserLocalPersistence,
+  browserPopupRedirectResolver,
+  browserSessionPersistence,
+  connectAuthEmulator,
+  getAuth,
+  indexedDBLocalPersistence,
+  initializeAuth,
+} from 'firebase/auth';
 import { connectFunctionsEmulator, getFunctions } from 'firebase/functions';
+import {
+  DEFAULT_SUPABASE_AUTH_STORAGE_KEY,
+  selectFirebaseAuthPersistence,
+} from './auth/authPersistence';
 import { localStaging } from './localStaging';
 
 const firebaseConfig = {
@@ -13,13 +25,37 @@ const firebaseConfig = {
   measurementId: "G-HKWN8CG2E8"
 };
 
-const app = initializeApp(localStaging?.firebase ?? firebaseConfig);
-const auth = getAuth(app);
+const activeFirebaseConfig = localStaging?.firebase ?? firebaseConfig;
+const app = initializeApp(activeFirebaseConfig);
+
+function initFirebaseAuth(firebaseApp, config) {
+  const persistence = selectFirebaseAuthPersistence({
+    localPersistence: browserLocalPersistence,
+    sessionPersistence: browserSessionPersistence,
+    indexedDBPersistence: indexedDBLocalPersistence,
+    apiKey: config.apiKey,
+    appName: firebaseApp.name,
+    supabaseStorageKey: localStaging?.storageKey ?? DEFAULT_SUPABASE_AUTH_STORAGE_KEY,
+  });
+  try {
+    return initializeAuth(firebaseApp, {
+      popupRedirectResolver: browserPopupRedirectResolver,
+      persistence,
+    });
+  } catch (error) {
+    if (error?.code === 'auth/already-initialized') {
+      return getAuth(firebaseApp);
+    }
+    throw error;
+  }
+}
+
+const auth = initFirebaseAuth(app, activeFirebaseConfig);
 const functions = getFunctions(app, 'us-central1');
 
 if (localStaging) {
   connectAuthEmulator(auth, 'http://127.0.0.1:55499');
-  connectFunctionsEmulator(functions, '127.0.0.1', 55401);
+  connectFunctionsEmulator(functions, 'http://127.0.0.1', 55401);
 }
 
 export { app, auth, functions };
