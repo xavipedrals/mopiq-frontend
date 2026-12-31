@@ -265,18 +265,42 @@
                     }}
                   </strong>
                   <span v-if="duplicateGroups.length > 0">
-                    {{ $t('duplicates.summaryBreakdown', { exact: duplicateExactCount, similar: duplicateSimilarCount }) }}
+                    {{
+                      $t('duplicates.summaryBreakdown', {
+                        exact: duplicateExactCount,
+                        similar: duplicateSimilarCount,
+                      })
+                    }}
                   </span>
                 </div>
                 <div class="dup-summary-actions">
                   <button
-                    v-if="duplicateExactCount > 0"
+                    v-if="duplicateExactDeleteIds.length > 0"
                     type="button"
                     class="dup-link-btn"
+                    data-testid="dup-clean-exact"
                     :disabled="duplicatesActionBusy"
                     @click="cleanAllExactDuplicates"
                   >
-                    {{ $t('duplicates.cleanExact', { count: duplicateExactCount }) }}
+                    {{
+                      duplicatesActiveBulkAction === 'exact'
+                        ? $t('duplicates.cleaning')
+                        : $t('duplicates.cleanExact', { count: duplicateExactCount })
+                    }}
+                  </button>
+                  <button
+                    v-if="duplicateSimilarCount > 0 && duplicateAllDeleteIds.length > 0"
+                    type="button"
+                    class="dup-link-btn dup-link-btn-danger"
+                    data-testid="dup-clean-all"
+                    :disabled="duplicatesActionBusy"
+                    @click="cleanAllDuplicates"
+                  >
+                    {{
+                      duplicatesActiveBulkAction === 'all'
+                        ? $t('duplicates.cleaning')
+                        : $t('duplicates.cleanAll', { count: duplicateGroups.length })
+                    }}
                   </button>
                   <button
                     type="button"
@@ -323,7 +347,7 @@
                 </button>
               </div>
 
-              <div v-if="visibleDuplicateGroups.length === 0" class="dup-state-card">
+              <div v-if="visibleDuplicateGroups.length === 0" class="dup-state-card" data-testid="dup-empty-clean">
                 <h3>{{ $t('duplicates.cleanTitle') }}</h3>
                 <p>{{ $t('duplicates.cleanBody') }}</p>
                 <div v-if="duplicatesDismissedCount > 0" class="dup-dismissed-row">
@@ -1012,6 +1036,7 @@ export default {
       duplicatesFilter: 'all',
       selectedDuplicateGroupId: null,
       duplicatesActionBusy: false,
+      duplicatesActiveBulkAction: null,
       duplicatesPollTimer: 0,
       foldersBusy: false,
       actionCards: [],
@@ -1301,6 +1326,41 @@ export default {
     duplicateSimilarCount() {
       return this.duplicateGroups.filter((g) => g.kind !== 'exact').length;
     },
+    duplicateExactDeleteIds() {
+      const ids = [];
+      const seen = new Set();
+      for (const group of this.duplicateGroups) {
+        if (group.kind !== 'exact') continue;
+        for (const card of group.cards) {
+          if (!card.recommendedKeep && !seen.has(card.cardId)) {
+            seen.add(card.cardId);
+            ids.push(card.cardId);
+          }
+        }
+      }
+      return ids;
+    },
+    duplicateSimilarDeleteIds() {
+      const exactSet = new Set(this.duplicateExactDeleteIds);
+      const ids = [];
+      const seen = new Set();
+      for (const group of this.duplicateGroups) {
+        if (group.kind === 'exact') continue;
+        for (const card of group.cards) {
+          if (!card.recommendedKeep && !exactSet.has(card.cardId) && !seen.has(card.cardId)) {
+            seen.add(card.cardId);
+            ids.push(card.cardId);
+          }
+        }
+      }
+      return ids;
+    },
+    duplicateSimilarOnlyDeleteCount() {
+      return this.duplicateSimilarDeleteIds.length;
+    },
+    duplicateAllDeleteIds() {
+      return [...this.duplicateExactDeleteIds, ...this.duplicateSimilarDeleteIds];
+    },
     duplicatesDismissedCount() {
       return Number(this.duplicatesScan?.dismissedCount || 0);
     },
@@ -1589,37 +1649,61 @@ export default {
       }, 2500);
     },
     selectDuplicateGroup(group) {
+      if (group?.id) {
+        this.settingsOpen = false;
+        this.addingCard = false;
+        this.closeInspector();
+      }
       this.selectedDuplicateGroupId = group?.id || null;
     },
-    async deleteDuplicateCardIds(cardIds) {
+    async deleteDuplicateCardIds(cardIds, bulkAction = null) {
       if (!this.deck || !Array.isArray(cardIds) || cardIds.length === 0 || this.duplicatesActionBusy) return;
+      const groupsBefore = this.duplicateGroups.length;
       this.duplicatesActionBusy = true;
+      this.duplicatesActiveBulkAction = bulkAction;
       try {
         const cardsToDelete = cardIds.map((id) => ({ id }));
         await deleteDeckCards(this.deck, cardsToDelete);
         this.removeListedCards(cardIds);
         const updatedScan = await resolveDeckDuplicateCards(this.deck.id, cardIds);
         if (updatedScan) this.applyDuplicateScanResult(updatedScan);
-        this.showActionToast(
-          cardIds.length === 1
-            ? this.$t('duplicates.deletedOne')
-            : this.$t('duplicates.deletedMany', { count: cardIds.length }),
-        );
+        const cleanedGroups = Math.max(0, groupsBefore - this.duplicateGroups.length);
+        if (cleanedGroups > 0) {
+          this.showActionToast(
+            cleanedGroups === 1
+              ? this.$t('duplicates.cleanedGroupsOne')
+              : this.$t('duplicates.cleanedGroupsMany', { count: cleanedGroups }),
+          );
+        } else {
+          this.showActionToast(
+            cardIds.length === 1
+              ? this.$t('duplicates.deletedOne')
+              : this.$t('duplicates.deletedMany', { count: cardIds.length }),
+          );
+        }
       } catch (err) {
         this.showActionToast(err?.message || this.$t('study.actionError'));
       } finally {
         this.duplicatesActionBusy = false;
+        this.duplicatesActiveBulkAction = null;
       }
     },
     async cleanAllExactDuplicates() {
-      const ids = [];
-      for (const group of this.duplicateGroups) {
-        if (group.kind !== 'exact') continue;
-        for (const card of group.cards) {
-          if (!card.recommendedKeep) ids.push(card.cardId);
-        }
-      }
-      if (ids.length > 0) await this.deleteDuplicateCardIds(ids);
+      const ids = this.duplicateExactDeleteIds;
+      if (ids.length > 0) await this.deleteDuplicateCardIds(ids, 'exact');
+    },
+    async cleanAllDuplicates() {
+      const ids = this.duplicateAllDeleteIds;
+      if (ids.length === 0 || this.duplicatesActionBusy) return;
+      const confirmed = window.confirm(
+        this.$t('duplicates.cleanAllConfirm', {
+          count: this.duplicateGroups.length,
+          exact: this.duplicateExactCount,
+          similar: this.duplicateSimilarCount,
+        }),
+      );
+      if (!confirmed) return;
+      await this.deleteDuplicateCardIds(ids, 'all');
     },
     async dismissSelectedDuplicateGroup(group) {
       if (!this.deck || !group?.cards?.length || this.duplicatesActionBusy) return;
@@ -1975,12 +2059,14 @@ export default {
     },
     openSettings() {
       if (!this.deck?.canManage) return;
+      this.exitDuplicatesMode();
       this.closeInspector();
       this.addingCard = false;
       this.settingsOpen = true;
     },
     openCard(card) {
       if (!card) return;
+      this.exitDuplicatesMode();
       this.settingsOpen = false;
       this.addingCard = false;
       this.menuCardId = null;
@@ -2026,6 +2112,7 @@ export default {
       this.$el?.querySelector?.('.card-row.selected')?.scrollIntoView?.({ block: 'nearest' });
     },
     openAddCard() {
+      this.exitDuplicatesMode();
       this.settingsOpen = false;
       this.closeInspector();
       this.addingCard = true;
@@ -2982,6 +3069,13 @@ h1 {
   font-weight: 600;
   cursor: pointer;
   padding: 0;
+}
+.dup-link-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dup-link-btn-danger {
+  color: var(--error);
 }
 .dup-filter-chips {
   display: flex;

@@ -2054,13 +2054,49 @@ export async function deleteDeckCard(deck, card) {
   await deleteDeckCards(deck, [card]);
 }
 
+function isMissingBatchDeleteRpc(error) {
+  if (!error) return false;
+  if (error.code === 'PGRST202' || error.code === '42883') return true;
+  const msg = String(error.message || '').toLowerCase();
+  return msg.includes('delete_cards_batch_for_caller_v1')
+    && (msg.includes('does not exist') || msg.includes('could not find the function'));
+}
+
 export async function deleteDeckCards(deck, cards) {
+  const uniqueIds = Array.from(
+    new Set(cards.map((card) => String(card?.id || '').trim()).filter(Boolean)),
+  );
+  if (uniqueIds.length === 0) return;
+
   const updatedAt = new Date().toISOString();
-  await invokeBulkSyncChunked(cards.map((card, index) => bulkOp(index + 1, 'card', 'delete', card.id, {
-    deckId: deck.id,
-    cardId: card.id,
-    updatedAt,
-  })), 'Could not delete these cards');
+  const chunkSize = 500;
+  for (let offset = 0; offset < uniqueIds.length; offset += chunkSize) {
+    const chunk = uniqueIds.slice(offset, offset + chunkSize);
+    const { data, error } = await supabase.rpc('delete_cards_batch_for_caller_v1', {
+      p_deck_version_id: deck.id,
+      p_card_ids: chunk,
+      p_updated_at: updatedAt,
+    });
+    if (error) {
+      if (isMissingBatchDeleteRpc(error)) {
+        await invokeBulkSyncChunked(
+          uniqueIds.map((cardId, index) => bulkOp(index + 1, 'card', 'delete', cardId, {
+            deckId: deck.id,
+            cardId,
+            updatedAt,
+          })),
+          'Could not delete these cards',
+        );
+        return;
+      }
+      throwIfError(error, 'Could not delete these cards');
+    }
+    const conflicted = Array.isArray(data?.conflictedCardIds) ? data.conflictedCardIds : [];
+    const deleted = Array.isArray(data?.deletedCardIds) ? data.deletedCardIds : [];
+    if (conflicted.length > 0 && deleted.length === 0) {
+      throw new Error('Could not delete these cards');
+    }
+  }
 }
 
 export async function moveCardToSubdeck(deck, card, subdeckId) {

@@ -25,7 +25,7 @@ import { test, expect } from '@playwright/test';
 
 const DEFAULT_SUPPORT_ENV_PATH = '/Users/xavierpedralscamprubi/iosProjects/mopiq/customScripts/mopiq_support_tools/.env';
 const DEFAULT_FIXTURE_PATH =
-  '/Users/xavierpedralscamprubi/iosProjects/anki-server/anki-supabase-local/.local-fixtures/rolando_mcat_deck.json';
+  '/Users/xavierpedralscamprubi/iosProjects/anki-server/anki-supabase-local/.local-fixtures/rolando_chem_pre_duplicates_deck.json';
 
 const firebaseSource = readFileSync(new URL('../src/firebaseInit.js', import.meta.url), 'utf8');
 const supabaseSource = readFileSync(new URL('../src/supabaseInit.js', import.meta.url), 'utf8');
@@ -346,14 +346,14 @@ async function seedRolandoDeckViaBulkSync(
 test.describe.configure({ mode: 'serial' });
 test.setTimeout(420_000);
 
-test('Prod Large-Deck Duplicates Scanner (Rolando 2,447-card MCAT deck, Web)', async ({ page }) => {
+test('Prod Large-Deck Duplicates Scanner (Rolando 3,250-card Chem pre-duplicates deck, Web)', async ({ page }) => {
   test.skip(
     process.env.E2E_DECK_DUPLICATES_PROD !== '1' && process.env.E2E_RELEASE_PROD !== '1',
     'Production large-deck duplicates E2E only; run with E2E_DECK_DUPLICATES_PROD=1.',
   );
 
   const fixtureCards = loadRolandoFixtureCards();
-  const deckName = 'Rolando MCAT Duplicates E2E';
+  const deckName = 'Rolando Chemistry Duplicates E2E';
   const user = await createDisposablePremiumProdUser();
   let deckId = '';
 
@@ -369,7 +369,7 @@ test('Prod Large-Deck Duplicates Scanner (Rolando 2,447-card MCAT deck, Web)', a
       localStorage.setItem(`mopiq.studyTutorial.${sbUid}`, 'complete');
     }, { fbUid: user.firebaseUid, sbUid: user.supabaseUid });
 
-    await test.step('1. Sign in as disposable Premium user and open Rolando 2,447-card deck', async () => {
+    await test.step(`1. Sign in as disposable Premium user and open Rolando ${seeded.totalSeeded}-card deck`, async () => {
       await page.goto('/login');
       await page.locator('input[type="email"]').fill(user.email);
       await page.locator('input[type="password"]').fill(user.password);
@@ -380,18 +380,19 @@ test('Prod Large-Deck Duplicates Scanner (Rolando 2,447-card MCAT deck, Web)', a
       await expect(page.getByRole('heading', { name: deckName })).toBeVisible({ timeout: 25_000 });
     });
 
-    await test.step('2. Run Duplicates scan across all 2,447 cards', async () => {
+    await test.step(`2. Run Duplicates scan across all ${seeded.totalSeeded} cards`, async () => {
       const dupButton = page.getByTestId('browse-duplicates-desktop');
       await expect(dupButton).toBeVisible({ timeout: 20_000 });
       await dupButton.click();
 
-      // Wait for real multi-hop prod scan_deck_duplicates_v1 to complete (up to 4 min).
+      // Wait for real multi-hop prod scan_deck_duplicates_v1 (v3 DeepSeek verifier) to complete (up to 4 min).
       const summaryBar = page.locator('.dup-summary-bar');
       await expect(summaryBar).toBeVisible({ timeout: 240_000 });
       await expect(summaryBar).toContainText(/duplicate groups? found/i, { timeout: 15_000 });
     });
 
-    await test.step('3. Filter Exact & Similar, delete 1 Exact group duplicate, dismiss 1 Similar group', async () => {
+    await test.step('3. Similar 2-card KEEP/DELETE swap + delete 1, dismiss 1, fast Clean Exact, confirmed Clean All', async () => {
+      const allChip = page.locator('.dup-filter-chips .dup-chip').nth(0);
       const exactChip = page.locator('.dup-filter-chips .dup-chip').nth(1);
       const similarChip = page.locator('.dup-filter-chips .dup-chip').nth(2);
       await expect(exactChip).toBeVisible();
@@ -404,24 +405,66 @@ test('Prod Large-Deck Duplicates Scanner (Rolando 2,447-card MCAT deck, Web)', a
       expect(exactBefore, `Expected >= 10 natural exact groups in Rolando deck, got "${exactTextBefore}"`).toBeGreaterThanOrEqual(10);
       expect(similarBefore, `Expected >= 1 semantic group in Rolando deck, got "${similarTextBefore}"`).toBeGreaterThanOrEqual(1);
 
-      // Delete duplicates in the first Exact group
-      await exactChip.click();
+      // 3a. Open first Similar group -> test 2-card KEEP/DELETE swap -> delete 1 duplicate
+      await similarChip.click();
       await page.locator('.dup-group-row').first().click();
+      const cardsInPane = page.locator('.dup-card-pick');
+      await expect(cardsInPane.first()).toBeVisible({ timeout: 10_000 });
+      if ((await cardsInPane.count()) === 2) {
+        const keepCard = page.locator('.dup-card-pick.keep').first();
+        const delCard = page.locator('.dup-card-pick.del').first();
+        const keepText = (await keepCard.textContent()) || '';
+        await keepCard.click();
+        // After tapping the sole KEEP card in a 2-card group, the other card should now have .keep!
+        await expect(page.locator('.dup-card-pick.keep')).toHaveCount(1);
+        const swappedKeepText = (await page.locator('.dup-card-pick.keep').first().textContent()) || '';
+        expect(swappedKeepText).not.toBe(keepText);
+        // Swap back to recommended card before deleting
+        await page.locator('.dup-card-pick.keep').first().click();
+        await expect(delCard).toBeVisible();
+      }
       const deleteBtn = page.locator('.dup-btn-delete');
       await expect(deleteBtn).toBeVisible({ timeout: 10_000 });
       await deleteBtn.click();
-      await expect(exactChip).not.toHaveText(exactTextBefore, { timeout: 25_000 });
+      await expect(similarChip).not.toHaveText(similarTextBefore, { timeout: 20_000 });
 
-      // Dismiss the first Similar group as "Keep all · Not duplicates"
-      await similarChip.click();
-      await page.locator('.dup-group-row').first().click();
-      const dismissBtn = page.locator('.dup-btn-dismiss');
-      await expect(dismissBtn).toBeVisible({ timeout: 10_000 });
-      await dismissBtn.click();
-      await expect(similarChip).not.toHaveText(similarTextBefore, { timeout: 25_000 });
+      // 3b. Dismiss next Similar group ("Keep all · Not duplicates")
+      const similarTextAfterDelete = (await similarChip.textContent()) || '';
+      const similarAfterDelete = Number(similarTextAfterDelete.match(/(\d+)/)?.[1] || '0');
+      if (similarAfterDelete >= 1) {
+        await page.locator('.dup-group-row').first().click();
+        const dismissBtn = page.locator('.dup-btn-dismiss');
+        await expect(dismissBtn).toBeVisible({ timeout: 10_000 });
+        await dismissBtn.click();
+        await expect(similarChip).not.toHaveText(similarTextAfterDelete, { timeout: 20_000 });
+      }
+
+      // 3c. Clean Exact — assert fast batch deletion (< 20s via delete_cards_batch_for_caller_v1)
+      await allChip.click();
+      const cleanExactBtn = page.getByTestId('dup-clean-exact');
+      await expect(cleanExactBtn).toBeVisible({ timeout: 10_000 });
+      const cleanExactStart = Date.now();
+      await cleanExactBtn.click();
+      await expect(cleanExactBtn).toBeHidden({ timeout: 20_000 });
+      const cleanExactSec = ((Date.now() - cleanExactStart) / 1000).toFixed(2);
+      console.log(`[web-dups-e2e] Clean Exact finished in ${cleanExactSec}s`);
+
+      // 3d. Clean All (confirmed dialog) — delete all remaining Similar duplicates rapidly
+      const emptyClean = page.getByTestId('dup-empty-clean');
+      if (!(await emptyClean.isVisible())) {
+        const cleanAllBtn = page.getByTestId('dup-clean-all');
+        await expect(cleanAllBtn).toBeVisible({ timeout: 10_000 });
+        page.once('dialog', (dialog) => dialog.accept());
+        const cleanAllStart = Date.now();
+        await cleanAllBtn.click();
+        await expect(emptyClean).toBeVisible({ timeout: 20_000 });
+        const cleanAllSec = ((Date.now() - cleanAllStart) / 1000).toFixed(2);
+        console.log(`[web-dups-e2e] Clean All finished in ${cleanAllSec}s`);
+      }
+      await page.waitForTimeout(1000);
     });
 
-    await test.step('4. Verify production Supabase scan cardCount=2447, dismissedCount>=1, and deleted card_count', async () => {
+    await test.step(`4. Verify production Supabase v3 scan (${seeded.totalSeeded} cards), tombstones, and card_count`, async () => {
       const scanRes = await fetch(`${SUPABASE_URL}/functions/v1/scan_deck_duplicates_v1`, {
         method: 'POST',
         headers: user.sbHeaders,
@@ -429,7 +472,7 @@ test('Prod Large-Deck Duplicates Scanner (Rolando 2,447-card MCAT deck, Web)', a
       });
       expect(scanRes.ok, `scan status failed (${scanRes.status})`).toBe(true);
       const scanBody = (await scanRes.json()) as {
-        scan?: { status?: string; cardCount?: number; dismissedCount?: number };
+        scan?: { status?: string; cardCount?: number; dismissedCount?: number; groups?: unknown[] };
       };
       const scan = scanBody.scan;
       expect(scan?.status).toBe('completed');
@@ -438,6 +481,7 @@ test('Prod Large-Deck Duplicates Scanner (Rolando 2,447-card MCAT deck, Web)', a
         `Expected all ${seeded.totalSeeded} cards scanned (> 2,000 cap), got ${scan?.cardCount}`,
       ).toBe(seeded.totalSeeded);
       expect(scan?.dismissedCount ?? 0).toBeGreaterThanOrEqual(1);
+      expect(scan?.groups?.length ?? -1).toBe(0);
 
       const deckRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_user_deck`, {
         method: 'POST',
@@ -446,7 +490,34 @@ test('Prod Large-Deck Duplicates Scanner (Rolando 2,447-card MCAT deck, Web)', a
       });
       expect(deckRes.ok).toBe(true);
       const deckRows = (await deckRes.json()) as Array<{ card_count?: number }>;
-      expect(deckRows?.[0]?.card_count ?? seeded.totalSeeded).toBeLessThan(seeded.totalSeeded);
+      const remaining = Number(deckRows?.[0]?.card_count ?? seeded.totalSeeded);
+      const deletedDelta = seeded.totalSeeded - remaining;
+      expect(deletedDelta, `Expected >= 100 duplicates deleted, got ${deletedDelta}`).toBeGreaterThanOrEqual(100);
+
+      const serviceRoleKey = loadEnvKey('SUPABASE_SERVICE_ROLE_KEY');
+      if (serviceRoleKey) {
+        const svcHeaders = { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}`, Prefer: 'count=exact' };
+        const liveRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/cards_static?deck_version_id=eq.${encodeURIComponent(deckId)}&deleted_at=is.null&select=id&limit=1`,
+          { headers: svcHeaders },
+        );
+        const delRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/cards_static?deck_version_id=eq.${encodeURIComponent(deckId)}&deleted_at=not.is.null&select=id&limit=1`,
+          { headers: svcHeaders },
+        );
+        const scanRowRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/deck_duplicate_scans_v1?deck_version_id=eq.${encodeURIComponent(deckId)}&select=deck_fingerprint`,
+          { headers: svcHeaders },
+        );
+        const parseTotal = (h: string | null) => Number((h || '').split('/')[1] || '-1');
+        expect(parseTotal(liveRes.headers.get('content-range'))).toBe(remaining);
+        expect(parseTotal(delRes.headers.get('content-range'))).toBe(deletedDelta);
+        const scanRows = (await scanRowRes.json()) as Array<{ deck_fingerprint?: string }>;
+        expect(String(scanRows?.[0]?.deck_fingerprint || '')).toMatch(/^v3:/);
+      }
+      console.log(
+        `[web-dups-e2e] Confirmed in Postgres: scanned ${scan?.cardCount}/${seeded.totalSeeded} (v3), deleted=${deletedDelta}, remaining=${remaining}, dismissedCount=${scan?.dismissedCount}.`,
+      );
     });
   } finally {
     if (deckId) {

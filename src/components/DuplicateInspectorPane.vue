@@ -60,9 +60,11 @@
             @click="$emit('delete-cards', deleteIds)"
           >
             {{
-              deleteIds.length === 1
-                ? $t('duplicates.deleteOne')
-                : $t('duplicates.deleteMany', { count: deleteIds.length })
+              busy
+                ? $t('duplicates.deleting')
+                : (deleteIds.length === 1
+                  ? $t('duplicates.deleteOne')
+                  : $t('duplicates.deleteMany', { count: deleteIds.length }))
             }}
           </button>
           <button
@@ -139,7 +141,15 @@ export default {
     toggleKeep(cardId) {
       const next = { ...this.keptMap, [cardId]: !this.keptMap[cardId] };
       const keptCount = Object.values(next).filter(Boolean).length;
-      if (keptCount === 0) return;
+      if (keptCount === 0) {
+        if (this.group?.cards?.length === 2) {
+          const other = this.group.cards.find((card) => card.cardId !== cardId);
+          if (other) {
+            this.keptMap = { [cardId]: false, [other.cardId]: true };
+          }
+        }
+        return;
+      }
       this.keptMap = next;
     },
     progressLabel(card) {
