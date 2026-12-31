@@ -10,6 +10,12 @@ const ankiLiveMode = process.env.E2E_ANKI_LIVE === '1'
   || process.env.E2E_BROWSE_VIEWER_PROD === '1'
   || process.env.E2E_LIBRARY_FOLDERS_PROD === '1'
   || process.env.E2E_LIBRARY_FOLDER_SORTING_PROD === '1'
+  || process.env.E2E_FSRS6_200_PROD === '1'
+  || process.env.E2E_FSRS6_TRANSITION_PROD === '1'
+  || process.env.E2E_FILTERED_STUDY_PROD === '1'
+  || process.env.E2E_ON_DEMAND_MEDIA_PROD === '1'
+  || process.env.E2E_WEBP_MEDIA_PROD === '1'
+  || process.env.E2E_FSRS6_CROSS_DEVICE_PROD === '1'
   || process.env.E2E_MULTI_ROOT_PROD === '1';
 const externalBaseURL = process.env.E2E_BASE_URL;
 // GCS staging bucket CORS allows http://127.0.0.1:5173 (plus https://mopiq.app).
@@ -155,6 +161,72 @@ export default defineConfig({
       name: 'library-folder-sorting-prod',
       testMatch: '**/library-folder-sorting-prod.live.spec.ts',
       timeout: 300_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'fsrs6-200-prod',
+      testMatch: '**/fsrs6-200-cards-study-prod.live.spec.ts',
+      timeout: 420_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'fsrs6-transition-prod',
+      testMatch: '**/fsrs6-transition-prod.live.spec.ts',
+      timeout: 420_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'filtered-study-prod',
+      testMatch: '**/filtered-study-prod.live.spec.ts',
+      timeout: 240_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'on-demand-media-prod',
+      testMatch: '**/on-demand-media-prod.live.spec.ts',
+      timeout: 240_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'webp-media-prod',
+      testMatch: '**/webp-media-optimization-prod.live.spec.ts',
+      timeout: 240_000,
+      use: {
+        trace: 'off',
+        video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
+        viewport: { width: 1280, height: 800 },
+        reducedMotion: process.env.E2E_VIDEO === '0' ? 'reduce' : 'no-preference',
+      },
+    },
+    {
+      name: 'fsrs6-cross-device-web',
+      testMatch: '**/fsrs6-cross-device-web-step-prod.live.spec.ts',
+      timeout: 240_000,
       use: {
         trace: 'off',
         video: process.env.E2E_VIDEO === '0' ? 'off' : { mode: 'on', size: { width: 1280, height: 800 } },
